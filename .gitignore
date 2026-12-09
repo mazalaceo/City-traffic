@@ -1,0 +1,7 @@
+# Raw SUMO output: large (about 42 MB) and fully regenerable with run_everything.sh
+sim_*/output/
+# Python cache files
+__pycache__/
+*.pyc
+# Downloaded source reports (copyrighted; see data/sources.md for links)
+*.pdf

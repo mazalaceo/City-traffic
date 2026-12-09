@@ -1,0 +1,14 @@
+<additional>
+  <busStop id="stop_J2_J3" lane="J2_J3_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J4_J5" lane="J4_J5_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J6_J7" lane="J6_J7_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J8_J9" lane="J8_J9_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J10_J11" lane="J10_J11_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J12_J13" lane="J12_J13_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J13_J12" lane="J13_J12_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J11_J10" lane="J11_J10_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J9_J8" lane="J9_J8_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J7_J6" lane="J7_J6_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J5_J4" lane="J5_J4_0" startPos="200" endPos="240"/>
+  <busStop id="stop_J3_J2" lane="J3_J2_0" startPos="200" endPos="240"/>
+</additional>

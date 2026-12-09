@@ -1,0 +1,24 @@
+Automatic checks (written by scripts/analyze.py)
+
+baseline_seed1: loaded=5340 inserted=5340 arrived=5340 tripinfo_rows=5340 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+baseline_seed2: loaded=5273 inserted=5273 arrived=5273 tripinfo_rows=5273 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+baseline_seed3: loaded=5280 inserted=5280 arrived=5280 tripinfo_rows=5280 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+baseline_seed4: loaded=5284 inserted=5284 arrived=5284 tripinfo_rows=5284 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+baseline_seed5: loaded=5231 inserted=5231 arrived=5231 tripinfo_rows=5231 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+buslane_seed1: loaded=5340 inserted=5340 arrived=5340 tripinfo_rows=5340 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+buslane_seed2: loaded=5273 inserted=5273 arrived=5273 tripinfo_rows=5273 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+buslane_seed3: loaded=5280 inserted=5280 arrived=5280 tripinfo_rows=5280 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+buslane_seed4: loaded=5284 inserted=5284 arrived=5284 tripinfo_rows=5284 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+buslane_seed5: loaded=5231 inserted=5231 arrived=5231 tripinfo_rows=5231 still_running=0 teleports=0 errors_in_log=0 sim_ended_at=7199.00s -> PASS
+baseline seed 1: avg travel time from tripinfo=867.5s vs SUMO statistics=867.5s, count 5340 vs 5340 -> MATCH
+baseline seed 2: avg travel time from tripinfo=854.6s vs SUMO statistics=854.6s, count 5273 vs 5273 -> MATCH
+baseline seed 3: avg travel time from tripinfo=881.3s vs SUMO statistics=881.0s, count 5280 vs 5280 -> MATCH
+baseline seed 4: avg travel time from tripinfo=868.7s vs SUMO statistics=869.0s, count 5284 vs 5284 -> MATCH
+baseline seed 5: avg travel time from tripinfo=869.4s vs SUMO statistics=869.7s, count 5231 vs 5231 -> MATCH
+buslane seed 1: avg travel time from tripinfo=1200.8s vs SUMO statistics=1201.0s, count 5340 vs 5340 -> MATCH
+buslane seed 2: avg travel time from tripinfo=1184.8s vs SUMO statistics=1184.6s, count 5273 vs 5273 -> MATCH
+buslane seed 3: avg travel time from tripinfo=1220.9s vs SUMO statistics=1221.2s, count 5280 vs 5280 -> MATCH
+buslane seed 4: avg travel time from tripinfo=1200.8s vs SUMO statistics=1200.5s, count 5284 vs 5284 -> MATCH
+buslane seed 5: avg travel time from tripinfo=1181.3s vs SUMO statistics=1181.0s, count 5231 vs 5231 -> MATCH
+
+Worst intersection in baseline: J10 (48.6 vehicle-hours lost per run)

@@ -1,0 +1,164 @@
+<routes>
+  <vType id="car" vClass="passenger" length="4.5" maxSpeed="16.7" sigma="0.5"/>
+  <vType id="bus" vClass="bus" length="12" maxSpeed="16.7" accel="1.2" decel="4" sigma="0.3"/>
+  <flow id="thru_EB" type="car" begin="0" end="3600" from="W_J1" to="J14_E" probability="0.30556" departLane="best" departSpeed="max"/>
+  <flow id="thru_WB" type="car" begin="0" end="3600" from="E_J14" to="J1_W" probability="0.36111" departLane="best" departSpeed="max"/>
+  <flow id="N1_toE" type="car" begin="0" end="3600" from="N1_J1" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N1_toW" type="car" begin="0" end="3600" from="N1_J1" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N1_across" type="car" begin="0" end="3600" from="N1_J1" to="J1_S1" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N1" type="car" begin="0" end="3600" from="W_J1" to="J1_N1" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N1" type="car" begin="0" end="3600" from="E_J14" to="J1_N1" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S1_toE" type="car" begin="0" end="3600" from="S1_J1" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S1_toW" type="car" begin="0" end="3600" from="S1_J1" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S1_across" type="car" begin="0" end="3600" from="S1_J1" to="J1_N1" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S1" type="car" begin="0" end="3600" from="W_J1" to="J1_S1" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S1" type="car" begin="0" end="3600" from="E_J14" to="J1_S1" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N2_toE" type="car" begin="0" end="3600" from="N2_J2" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N2_toW" type="car" begin="0" end="3600" from="N2_J2" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N2_across" type="car" begin="0" end="3600" from="N2_J2" to="J2_S2" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N2" type="car" begin="0" end="3600" from="W_J1" to="J2_N2" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N2" type="car" begin="0" end="3600" from="E_J14" to="J2_N2" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S2_toE" type="car" begin="0" end="3600" from="S2_J2" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S2_toW" type="car" begin="0" end="3600" from="S2_J2" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S2_across" type="car" begin="0" end="3600" from="S2_J2" to="J2_N2" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S2" type="car" begin="0" end="3600" from="W_J1" to="J2_S2" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S2" type="car" begin="0" end="3600" from="E_J14" to="J2_S2" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N3_toE" type="car" begin="0" end="3600" from="N3_J3" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N3_toW" type="car" begin="0" end="3600" from="N3_J3" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N3_across" type="car" begin="0" end="3600" from="N3_J3" to="J3_S3" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N3" type="car" begin="0" end="3600" from="W_J1" to="J3_N3" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N3" type="car" begin="0" end="3600" from="E_J14" to="J3_N3" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S3_toE" type="car" begin="0" end="3600" from="S3_J3" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S3_toW" type="car" begin="0" end="3600" from="S3_J3" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S3_across" type="car" begin="0" end="3600" from="S3_J3" to="J3_N3" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S3" type="car" begin="0" end="3600" from="W_J1" to="J3_S3" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S3" type="car" begin="0" end="3600" from="E_J14" to="J3_S3" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N4_toE" type="car" begin="0" end="3600" from="N4_J4" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N4_toW" type="car" begin="0" end="3600" from="N4_J4" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N4_across" type="car" begin="0" end="3600" from="N4_J4" to="J4_S4" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N4" type="car" begin="0" end="3600" from="W_J1" to="J4_N4" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N4" type="car" begin="0" end="3600" from="E_J14" to="J4_N4" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S4_toE" type="car" begin="0" end="3600" from="S4_J4" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S4_toW" type="car" begin="0" end="3600" from="S4_J4" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S4_across" type="car" begin="0" end="3600" from="S4_J4" to="J4_N4" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S4" type="car" begin="0" end="3600" from="W_J1" to="J4_S4" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S4" type="car" begin="0" end="3600" from="E_J14" to="J4_S4" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N5_toE" type="car" begin="0" end="3600" from="N5_J5" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N5_toW" type="car" begin="0" end="3600" from="N5_J5" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N5_across" type="car" begin="0" end="3600" from="N5_J5" to="J5_S5" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N5" type="car" begin="0" end="3600" from="W_J1" to="J5_N5" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N5" type="car" begin="0" end="3600" from="E_J14" to="J5_N5" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S5_toE" type="car" begin="0" end="3600" from="S5_J5" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S5_toW" type="car" begin="0" end="3600" from="S5_J5" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S5_across" type="car" begin="0" end="3600" from="S5_J5" to="J5_N5" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S5" type="car" begin="0" end="3600" from="W_J1" to="J5_S5" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S5" type="car" begin="0" end="3600" from="E_J14" to="J5_S5" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N6_toE" type="car" begin="0" end="3600" from="N6_J6" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N6_toW" type="car" begin="0" end="3600" from="N6_J6" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N6_across" type="car" begin="0" end="3600" from="N6_J6" to="J6_S6" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N6" type="car" begin="0" end="3600" from="W_J1" to="J6_N6" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N6" type="car" begin="0" end="3600" from="E_J14" to="J6_N6" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S6_toE" type="car" begin="0" end="3600" from="S6_J6" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S6_toW" type="car" begin="0" end="3600" from="S6_J6" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S6_across" type="car" begin="0" end="3600" from="S6_J6" to="J6_N6" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S6" type="car" begin="0" end="3600" from="W_J1" to="J6_S6" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S6" type="car" begin="0" end="3600" from="E_J14" to="J6_S6" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N7_toE" type="car" begin="0" end="3600" from="N7_J7" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N7_toW" type="car" begin="0" end="3600" from="N7_J7" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N7_across" type="car" begin="0" end="3600" from="N7_J7" to="J7_S7" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N7" type="car" begin="0" end="3600" from="W_J1" to="J7_N7" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N7" type="car" begin="0" end="3600" from="E_J14" to="J7_N7" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S7_toE" type="car" begin="0" end="3600" from="S7_J7" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S7_toW" type="car" begin="0" end="3600" from="S7_J7" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S7_across" type="car" begin="0" end="3600" from="S7_J7" to="J7_N7" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S7" type="car" begin="0" end="3600" from="W_J1" to="J7_S7" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S7" type="car" begin="0" end="3600" from="E_J14" to="J7_S7" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N8_toE" type="car" begin="0" end="3600" from="N8_J8" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N8_toW" type="car" begin="0" end="3600" from="N8_J8" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N8_across" type="car" begin="0" end="3600" from="N8_J8" to="J8_S8" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N8" type="car" begin="0" end="3600" from="W_J1" to="J8_N8" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N8" type="car" begin="0" end="3600" from="E_J14" to="J8_N8" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S8_toE" type="car" begin="0" end="3600" from="S8_J8" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S8_toW" type="car" begin="0" end="3600" from="S8_J8" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S8_across" type="car" begin="0" end="3600" from="S8_J8" to="J8_N8" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S8" type="car" begin="0" end="3600" from="W_J1" to="J8_S8" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S8" type="car" begin="0" end="3600" from="E_J14" to="J8_S8" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N9_toE" type="car" begin="0" end="3600" from="N9_J9" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N9_toW" type="car" begin="0" end="3600" from="N9_J9" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N9_across" type="car" begin="0" end="3600" from="N9_J9" to="J9_S9" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N9" type="car" begin="0" end="3600" from="W_J1" to="J9_N9" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N9" type="car" begin="0" end="3600" from="E_J14" to="J9_N9" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S9_toE" type="car" begin="0" end="3600" from="S9_J9" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S9_toW" type="car" begin="0" end="3600" from="S9_J9" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S9_across" type="car" begin="0" end="3600" from="S9_J9" to="J9_N9" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S9" type="car" begin="0" end="3600" from="W_J1" to="J9_S9" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S9" type="car" begin="0" end="3600" from="E_J14" to="J9_S9" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N10_toE" type="car" begin="0" end="3600" from="N10_J10" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N10_toW" type="car" begin="0" end="3600" from="N10_J10" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N10_across" type="car" begin="0" end="3600" from="N10_J10" to="J10_S10" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N10" type="car" begin="0" end="3600" from="W_J1" to="J10_N10" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N10" type="car" begin="0" end="3600" from="E_J14" to="J10_N10" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S10_toE" type="car" begin="0" end="3600" from="S10_J10" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S10_toW" type="car" begin="0" end="3600" from="S10_J10" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S10_across" type="car" begin="0" end="3600" from="S10_J10" to="J10_N10" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S10" type="car" begin="0" end="3600" from="W_J1" to="J10_S10" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S10" type="car" begin="0" end="3600" from="E_J14" to="J10_S10" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N11_toE" type="car" begin="0" end="3600" from="N11_J11" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N11_toW" type="car" begin="0" end="3600" from="N11_J11" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N11_across" type="car" begin="0" end="3600" from="N11_J11" to="J11_S11" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N11" type="car" begin="0" end="3600" from="W_J1" to="J11_N11" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N11" type="car" begin="0" end="3600" from="E_J14" to="J11_N11" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S11_toE" type="car" begin="0" end="3600" from="S11_J11" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S11_toW" type="car" begin="0" end="3600" from="S11_J11" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S11_across" type="car" begin="0" end="3600" from="S11_J11" to="J11_N11" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S11" type="car" begin="0" end="3600" from="W_J1" to="J11_S11" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S11" type="car" begin="0" end="3600" from="E_J14" to="J11_S11" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N12_toE" type="car" begin="0" end="3600" from="N12_J12" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N12_toW" type="car" begin="0" end="3600" from="N12_J12" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N12_across" type="car" begin="0" end="3600" from="N12_J12" to="J12_S12" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N12" type="car" begin="0" end="3600" from="W_J1" to="J12_N12" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N12" type="car" begin="0" end="3600" from="E_J14" to="J12_N12" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S12_toE" type="car" begin="0" end="3600" from="S12_J12" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S12_toW" type="car" begin="0" end="3600" from="S12_J12" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S12_across" type="car" begin="0" end="3600" from="S12_J12" to="J12_N12" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S12" type="car" begin="0" end="3600" from="W_J1" to="J12_S12" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S12" type="car" begin="0" end="3600" from="E_J14" to="J12_S12" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N13_toE" type="car" begin="0" end="3600" from="N13_J13" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N13_toW" type="car" begin="0" end="3600" from="N13_J13" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N13_across" type="car" begin="0" end="3600" from="N13_J13" to="J13_S13" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N13" type="car" begin="0" end="3600" from="W_J1" to="J13_N13" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N13" type="car" begin="0" end="3600" from="E_J14" to="J13_N13" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S13_toE" type="car" begin="0" end="3600" from="S13_J13" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S13_toW" type="car" begin="0" end="3600" from="S13_J13" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S13_across" type="car" begin="0" end="3600" from="S13_J13" to="J13_N13" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S13" type="car" begin="0" end="3600" from="W_J1" to="J13_S13" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S13" type="car" begin="0" end="3600" from="E_J14" to="J13_S13" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="N14_toE" type="car" begin="0" end="3600" from="N14_J14" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N14_toW" type="car" begin="0" end="3600" from="N14_J14" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="N14_across" type="car" begin="0" end="3600" from="N14_J14" to="J14_S14" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_N14" type="car" begin="0" end="3600" from="W_J1" to="J14_N14" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_N14" type="car" begin="0" end="3600" from="E_J14" to="J14_N14" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="S14_toE" type="car" begin="0" end="3600" from="S14_J14" to="J14_E" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S14_toW" type="car" begin="0" end="3600" from="S14_J14" to="J1_W" probability="0.00833" departLane="best" departSpeed="max"/>
+  <flow id="S14_across" type="car" begin="0" end="3600" from="S14_J14" to="J14_N14" probability="0.00556" departLane="best" departSpeed="max"/>
+  <flow id="W_to_S14" type="car" begin="0" end="3600" from="W_J1" to="J14_S14" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="E_to_S14" type="car" begin="0" end="3600" from="E_J14" to="J14_S14" probability="0.00278" departLane="best" departSpeed="max"/>
+  <flow id="bus_EB" type="bus" begin="0" end="3600" period="90" departLane="0" departSpeed="max">
+    <route edges="W_J1 J1_J2 J2_J3 J3_J4 J4_J5 J5_J6 J6_J7 J7_J8 J8_J9 J9_J10 J10_J11 J11_J12 J12_J13 J13_J14 J14_E"/>
+    <stop busStop="stop_J2_J3" duration="20"/>
+    <stop busStop="stop_J4_J5" duration="20"/>
+    <stop busStop="stop_J6_J7" duration="20"/>
+    <stop busStop="stop_J8_J9" duration="20"/>
+    <stop busStop="stop_J10_J11" duration="20"/>
+    <stop busStop="stop_J12_J13" duration="20"/>
+  </flow>
+  <flow id="bus_WB" type="bus" begin="0" end="3600" period="90" departLane="0" departSpeed="max">
+    <route edges="E_J14 J14_J13 J13_J12 J12_J11 J11_J10 J10_J9 J9_J8 J8_J7 J7_J6 J6_J5 J5_J4 J4_J3 J3_J2 J2_J1 J1_W"/>
+    <stop busStop="stop_J13_J12" duration="20"/>
+    <stop busStop="stop_J11_J10" duration="20"/>
+    <stop busStop="stop_J9_J8" duration="20"/>
+    <stop busStop="stop_J7_J6" duration="20"/>
+    <stop busStop="stop_J5_J4" duration="20"/>
+    <stop busStop="stop_J3_J2" duration="20"/>
+  </flow>
+</routes>
