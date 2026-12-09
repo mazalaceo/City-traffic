@@ -1,0 +1,75 @@
+record_id,metric,location,direction,time_period,vehicle_class,value,unit,description,data_type,survey_year,survey_date,source_file,source_page,table_or_figure,confidence,notes
+MS00001,total person trips per day,Ulaanbaatar,,day,,5109,000 trips/day,"Demand model, 2020",model base year,2020,,jica_2022.pdf,195,Table 4.12,high,
+MS00002,trip rate,Ulaanbaatar,,day,,3.41,trips/person/day,"Demand model, 2020",model base year,2020,,jica_2022.pdf,195,Table 4.12,high,
+MS00003,total person trips per day,Ulaanbaatar,,day,,5920,000 trips/day,"Demand model, 2025",model forecast,2025,,jica_2022.pdf,195,Table 4.12,high,
+MS00004,trip rate,Ulaanbaatar,,day,,3.52,trips/person/day,"Demand model, 2025",model forecast,2025,,jica_2022.pdf,195,Table 4.12,high,
+MS00005,total person trips per day,Ulaanbaatar,,day,,6692,000 trips/day,"Demand model, 2030",model forecast,2030,,jica_2022.pdf,195,Table 4.12,high,
+MS00006,trip rate,Ulaanbaatar,,day,,3.58,trips/person/day,"Demand model, 2030",model forecast,2030,,jica_2022.pdf,195,Table 4.12,high,
+MS00007,total person trips per day,Ulaanbaatar,,day,,8295,000 trips/day,"Demand model, 2040",model forecast,2040,,jica_2022.pdf,195,Table 4.12,high,
+MS00008,trip rate,Ulaanbaatar,,day,,3.97,trips/person/day,"Demand model, 2040",model forecast,2040,,jica_2022.pdf,195,Table 4.12,high,
+MS00009,person trips by mode,Ulaanbaatar,,day,Private,1726,000 trips/day,"Demand model, 2020, mode = Private",model base year,2020,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00010,person trips by mode,Ulaanbaatar,,day,Public,2460,000 trips/day,"Demand model, 2020, mode = Public",model base year,2020,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00011,person trips by mode,Ulaanbaatar,,day,Walk,923,000 trips/day,"Demand model, 2020, mode = Walk",model base year,2020,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00012,person trips by mode,Ulaanbaatar,,day,Private,1936,000 trips/day,"Demand model, 2025, mode = Private",model forecast,2025,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00013,person trips by mode,Ulaanbaatar,,day,Public,2741,000 trips/day,"Demand model, 2025, mode = Public",model forecast,2025,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00014,person trips by mode,Ulaanbaatar,,day,Walk,1244,000 trips/day,"Demand model, 2025, mode = Walk",model forecast,2025,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00015,person trips by mode,Ulaanbaatar,,day,Private,2239,000 trips/day,"Demand model, 2030, mode = Private",model forecast,2030,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00016,person trips by mode,Ulaanbaatar,,day,Public,3144,000 trips/day,"Demand model, 2030, mode = Public",model forecast,2030,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00017,person trips by mode,Ulaanbaatar,,day,Walk,1310,000 trips/day,"Demand model, 2030, mode = Walk",model forecast,2030,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00018,person trips by mode,Ulaanbaatar,,day,Private,2796,000 trips/day,"Demand model, 2040, mode = Private",model forecast,2040,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00019,person trips by mode,Ulaanbaatar,,day,Public,3859,000 trips/day,"Demand model, 2040, mode = Public",model forecast,2040,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00020,person trips by mode,Ulaanbaatar,,day,Walk,1640,000 trips/day,"Demand model, 2040, mode = Walk",model forecast,2040,,jica_2022.pdf,195,Figure 4.8,medium,Bar-chart data labels (also present in PDF text layer); sums match Table 4.12 totals.
+MS00021,share of public modes by income group,Ulaanbaatar,,day,Public modes,17.2,%,"HIS 2019, income group I (lowest 20%)",reported,2019,,jica_2022.pdf,134,Table 3.9,high,Public+private do not sum to 100%; remainder presumably walking/other (not stated).
+MS00022,share of private modes by income group,Ulaanbaatar,,day,Private modes,33.7,%,"HIS 2019, income group I (lowest 20%)",reported,2019,,jica_2022.pdf,134,Table 3.9,high,
+MS00023,share of public modes by income group,Ulaanbaatar,,day,Public modes,26.7,%,"HIS 2019, income group II",reported,2019,,jica_2022.pdf,134,Table 3.9,high,Public+private do not sum to 100%; remainder presumably walking/other (not stated).
+MS00024,share of private modes by income group,Ulaanbaatar,,day,Private modes,32.1,%,"HIS 2019, income group II",reported,2019,,jica_2022.pdf,134,Table 3.9,high,
+MS00025,share of public modes by income group,Ulaanbaatar,,day,Public modes,16.7,%,"HIS 2019, income group III",reported,2019,,jica_2022.pdf,134,Table 3.9,high,Public+private do not sum to 100%; remainder presumably walking/other (not stated).
+MS00026,share of private modes by income group,Ulaanbaatar,,day,Private modes,43.0,%,"HIS 2019, income group III",reported,2019,,jica_2022.pdf,134,Table 3.9,high,
+MS00027,share of public modes by income group,Ulaanbaatar,,day,Public modes,21.0,%,"HIS 2019, income group IV",reported,2019,,jica_2022.pdf,134,Table 3.9,high,Public+private do not sum to 100%; remainder presumably walking/other (not stated).
+MS00028,share of private modes by income group,Ulaanbaatar,,day,Private modes,54.4,%,"HIS 2019, income group IV",reported,2019,,jica_2022.pdf,134,Table 3.9,high,
+MS00029,share of public modes by income group,Ulaanbaatar,,day,Public modes,10.8,%,"HIS 2019, income group V (top 20%)",reported,2019,,jica_2022.pdf,134,Table 3.9,high,Public+private do not sum to 100%; remainder presumably walking/other (not stated).
+MS00030,share of private modes by income group,Ulaanbaatar,,day,Private modes,60.8,%,"HIS 2019, income group V (top 20%)",reported,2019,,jica_2022.pdf,134,Table 3.9,high,
+MS00031,households with vehicles,Ulaanbaatar,,day,,72.2,% of households,HIS 2019 (600 households),reported,2019,,jica_2022.pdf,130,Table 3.5,high,
+MS00032,HIS sample size,Ulaanbaatar,,day,,600,households,Household interview survey 2019,reported,2019,,jica_2022.pdf,128,Section 3.3.1(2)2) text,high,
+MS00033,car+motorcycle ownership by income group,Ulaanbaatar,,day,,73.0,% of households,"Income group I, 2019",reported,2019,,jica_2022.pdf,132,Table 3.8,high,
+MS00034,car+motorcycle ownership by income group,Ulaanbaatar,,day,,57.9,% of households,"Income group I, 2007",reported,2007,,jica_2022.pdf,132,Table 3.8,high,
+MS00035,car+motorcycle ownership by income group,Ulaanbaatar,,day,,58.7,% of households,"Income group II, 2019",reported,2019,,jica_2022.pdf,132,Table 3.8,high,
+MS00036,car+motorcycle ownership by income group,Ulaanbaatar,,day,,74.2,% of households,"Income group II, 2007",reported,2007,,jica_2022.pdf,132,Table 3.8,high,
+MS00037,car+motorcycle ownership by income group,Ulaanbaatar,,day,,66.1,% of households,"Income group III, 2019",reported,2019,,jica_2022.pdf,132,Table 3.8,high,
+MS00038,car+motorcycle ownership by income group,Ulaanbaatar,,day,,70.8,% of households,"Income group III, 2007",reported,2007,,jica_2022.pdf,132,Table 3.8,high,
+MS00039,car+motorcycle ownership by income group,Ulaanbaatar,,day,,72.0,% of households,"Income group IV, 2019",reported,2019,,jica_2022.pdf,132,Table 3.8,high,
+MS00040,car+motorcycle ownership by income group,Ulaanbaatar,,day,,64.8,% of households,"Income group IV, 2007",reported,2007,,jica_2022.pdf,132,Table 3.8,high,
+MS00041,car+motorcycle ownership by income group,Ulaanbaatar,,day,,64.5,% of households,"Income group V, 2019",reported,2019,,jica_2022.pdf,132,Table 3.8,high,
+MS00042,car+motorcycle ownership by income group,Ulaanbaatar,,day,,61.7,% of households,"Income group V, 2007",reported,2007,,jica_2022.pdf,132,Table 3.8,high,
+MS00043,person trips by mode,Ulaanbaatar,,day,Walking,1031,000 trips/day,"2007 HIS, mode Walking",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00044,person trips by mode,Ulaanbaatar,,day,Car,816,000 trips/day,"2007 HIS, mode Car",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00045,person trips by mode,Ulaanbaatar,,day,Taxi,311,000 trips/day,"2007 HIS, mode Taxi",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00046,person trips by mode,Ulaanbaatar,,day,Bus,1127,000 trips/day,"2007 HIS, mode Bus",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00047,person trips by mode,Ulaanbaatar,,day,Others,88,000 trips/day,"2007 HIS, mode Others",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00048,person trips by mode,Ulaanbaatar,,day,Total,3373,000 trips/day,"2007 HIS, mode Total",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00049,mode share incl. walking,Ulaanbaatar,,day,Walking,30.6,%,"2007, Walking",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00050,mode share incl. walking,Ulaanbaatar,,day,Car,24.2,%,"2007, Car",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00051,mode share excl. walking,Ulaanbaatar,,day,Car,34.8,%,"2007, Car",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00052,mode share incl. walking,Ulaanbaatar,,day,Taxi,9.2,%,"2007, Taxi",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00053,mode share excl. walking,Ulaanbaatar,,day,Taxi,13.3,%,"2007, Taxi",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00054,mode share incl. walking,Ulaanbaatar,,day,Bus,33.4,%,"2007, Bus",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00055,mode share excl. walking,Ulaanbaatar,,day,Bus,48.1,%,"2007, Bus",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00056,mode share incl. walking,Ulaanbaatar,,day,Others,2.6,%,"2007, Others",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00057,mode share excl. walking,Ulaanbaatar,,day,Others,3.8,%,"2007, Others",reported,2007,,jica_masterplan_summary.pdf,1,Table 6.1,high,
+MS00058,trip rate incl. walking,Ulaanbaatar,,day,,3.9,trips/person/day,2007 HIS,reported,2007,,jica_masterplan_summary.pdf,2,Section 6.1 2) text,high,
+MS00059,trip rate excl. walking,Ulaanbaatar,,day,,2.7,trips/person/day,2007 HIS,reported,2007,,jica_masterplan_summary.pdf,2,Section 6.1 2) text,high,
+MS00060,peak travel periods,Ulaanbaatar,,peaks,,"07-08, 12-13, 17-18",clock hours,Peaks in hourly trip starts (Figure 6.3),reported,2007,,jica_masterplan_summary.pdf,3,Section 6.1 2) d) text,high,
+MS00061,average trip time,Ulaanbaatar,,day,,29,min,"All purposes, 2007 HIS",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00062,average trip distance,Ulaanbaatar,,day,,3.9,km,"All purposes, 2007 HIS",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00063,average trip time by mode,Ulaanbaatar,,day,Walking,14,min,"2007 HIS, Walking",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00064,average trip distance by mode,Ulaanbaatar,,day,Walking,1.3,km,"2007 HIS, Walking",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00065,average trip time by mode,Ulaanbaatar,,day,Car,28,min,"2007 HIS, Car",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00066,average trip distance by mode,Ulaanbaatar,,day,Car,4.9,km,"2007 HIS, Car",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00067,average trip time by mode,Ulaanbaatar,,day,Minibus,39,min,"2007 HIS, Minibus",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00068,average trip distance by mode,Ulaanbaatar,,day,Minibus,5.4,km,"2007 HIS, Minibus",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00069,average trip time by mode,Ulaanbaatar,,day,Standard bus,43,min,"2007 HIS, Standard bus",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00070,average trip distance by mode,Ulaanbaatar,,day,Standard bus,5.4,km,"2007 HIS, Standard bus",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00071,average trip time by mode,Ulaanbaatar,,day,Taxi,27,min,"2007 HIS, Taxi",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00072,average trip distance by mode,Ulaanbaatar,,day,Taxi,3.4,km,"2007 HIS, Taxi",reported,2007,,jica_masterplan_summary.pdf,3,Table 6.2,high,
+MS00073,total trips 2030 (forecast),Ulaanbaatar,,day,,5486,000 trips/day,"Trend scenario, roads only (excl. walking per 2007 base 2,288)",model forecast,2030,,jica_masterplan_summary.pdf,25,Table 6.8,high,
+MS00074,total trips (excl. walking),Ulaanbaatar,,day,,2288,000 trips/day,2007 base in traffic impact analysis,reported,2007,,jica_masterplan_summary.pdf,25,Table 6.8,high,

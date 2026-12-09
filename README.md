@@ -17,7 +17,7 @@ and only scaling up once that one is proven against real measurements.
 | Folder | What it is | Status |
 |---|---|---|
 | `sim_v0_synthetic/` | First proof of method: a made-up 8 km road shaped like Peace Avenue, with ASSUMED traffic, comparing today's layout with a bus-only lane. | Works and reproduces exactly. Not a model of the real street. |
-| `data/` | Real numbers extracted from published studies (mainly JICA), each with a page reference. | In progress |
+| `data/` | 3,065 real numbers extracted from published JICA studies and one paper, each with the PDF page it came from. Start with `data/README.md`. | Done for public sources; spot-checked against the source pages |
 
 ## Quick start
 

@@ -1,0 +1,73 @@
+record_id,metric,location,direction,time_period,vehicle_class,value,unit,description,data_type,survey_year,survey_date,source_file,source_page,table_or_figure,confidence,notes
+VP00001,registered vehicles,Ulaanbaatar,,,,604818,vehicles,Total registered in UB City as of 1 October 2020,reported,2020,,jica_2022.pdf,105,Section 3.1.1(3)1) text,high,
+VP00002,registered vehicle growth 2016-2020,Ulaanbaatar,,,,7.7,% per year (average),Average annual increase 2016-2020,reported,2016-2020,,jica_2022.pdf,105,Section 3.1.1(3)1) text,high,
+VP00003,registered vehicle growth since 2010,Ulaanbaatar,,,,9.5,% per year,Annual growth since 2010 (vs 1.5%/yr road network),reported,2010-2020,,jica_2022.pdf,114,Section 3.1.3(1) text / Figure 3.18,high,
+VP00004,registered vehicle annual growth,Ulaanbaatar,,,,15,%,Growth ratio label for 2010 in bar chart,reported,2010,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00005,registered vehicle annual growth,Ulaanbaatar,,,,20,%,Growth ratio label for 2011 in bar chart,reported,2011,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00006,registered vehicle annual growth,Ulaanbaatar,,,,15,%,Growth ratio label for 2012 in bar chart,reported,2012,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00007,registered vehicle annual growth,Ulaanbaatar,,,,6,%,Growth ratio label for 2013 in bar chart,reported,2013,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00008,registered vehicle annual growth,Ulaanbaatar,,,,5,%,Growth ratio label for 2014 in bar chart,reported,2014,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00009,registered vehicle annual growth,Ulaanbaatar,,,,8,%,Growth ratio label for 2015 in bar chart,reported,2015,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00010,registered vehicle annual growth,Ulaanbaatar,,,,5,%,Growth ratio label for 2016 in bar chart,reported,2016,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00011,registered vehicle annual growth,Ulaanbaatar,,,,9,%,Growth ratio label for 2017 in bar chart,reported,2017,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00012,registered vehicle annual growth,Ulaanbaatar,,,,4,%,Growth ratio label for 2018 in bar chart,reported,2018,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00013,registered vehicle annual growth,Ulaanbaatar,,,,12,%,Growth ratio label for 2019 in bar chart,reported,2019,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00014,registered vehicle annual growth,Ulaanbaatar,,,,6,%,Growth ratio label for 2020 in bar chart,reported,2020,,jica_2022.pdf,105,Figure 3.3,medium,Read from chart labels on rendered image; bar heights (vehicle numbers) are not labelled.
+VP00015,vehicles inspected,Ulaanbaatar,,,,162710,vehicles,Vehicles inspected in 2010,reported,2010,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00016,vehicles inspected,Ulaanbaatar,,,,209791,vehicles,Vehicles inspected in 2011,reported,2011,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00017,vehicles inspected,Ulaanbaatar,,,,228952,vehicles,Vehicles inspected in 2012,reported,2012,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00018,vehicles inspected,Ulaanbaatar,,,,257498,vehicles,Vehicles inspected in 2013,reported,2013,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00019,vehicles inspected,Ulaanbaatar,,,,297008,vehicles,Vehicles inspected in 2014,reported,2014,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00020,vehicles inspected,Ulaanbaatar,,,,331564,vehicles,Vehicles inspected in 2015,reported,2015,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00021,vehicles inspected,Ulaanbaatar,,,,339626,vehicles,Vehicles inspected in 2016,reported,2016,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00022,vehicles inspected,Ulaanbaatar,,,,365819,vehicles,Vehicles inspected in 2017,reported,2017,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00023,vehicles inspected,Ulaanbaatar,,,,401725,vehicles,Vehicles inspected in 2018,reported,2018,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00024,vehicles inspected,Ulaanbaatar,,,,422652,vehicles,Vehicles inspected in 2019,reported,2019,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00025,vehicles inspected,Ulaanbaatar,,,,408727,vehicles,Vehicles inspected in 2020,reported,2020,,jica_2022.pdf,106,Figure 3.4,medium,Read from chart labels on rendered image (labels also in text layer). Text: 9.6%/yr growth.
+VP00026,vehicle age distribution,Ulaanbaatar,,,,22549,vehicles,Vehicles aged less than 3 years (3.7%),reported,2020,,jica_2022.pdf,106,Figure 3.5,medium,Read from infographic; text says '22% are 7 to 8 years old' while figure says 7 to 9 years.
+VP00027,vehicle age distribution,Ulaanbaatar,,,,24353,vehicles,Vehicles aged 4 to 6 years (4%),reported,2020,,jica_2022.pdf,106,Figure 3.5,medium,Read from infographic; text says '22% are 7 to 8 years old' while figure says 7 to 9 years.
+VP00028,vehicle age distribution,Ulaanbaatar,,,,133648,vehicles,Vehicles aged 7 to 9 years (22%),reported,2020,,jica_2022.pdf,106,Figure 3.5,medium,Read from infographic; text says '22% are 7 to 8 years old' while figure says 7 to 9 years.
+VP00029,vehicle age distribution,Ulaanbaatar,,,,424268,vehicles,Vehicles aged over 10 years (70.2%),reported,2020,,jica_2022.pdf,106,Figure 3.5,medium,Read from infographic; text says '22% are 7 to 8 years old' while figure says 7 to 9 years.
+VP00030,registered vehicles (Table 3.1),Ulaanbaatar,,,,605,thousand vehicles,Vehicle registration number used for road density comparison,reported,2020,,jica_2022.pdf,114,Table 3.1 (Comparison of Road Density),high,
+VP00031,population (Table 3.1),Ulaanbaatar,,,,1597290,persons,UB City population used in road-density comparison; also in summary p7 as 2020,reported,2020,,jica_2022.pdf,114,Table 3.1 (Comparison of Road Density),high,"Differs from NSO resident population 1,499,140 (Table 4.1) - see conflicts."
+VP00032,road density,Ulaanbaatar,,,,2.116,km/km2,UB City (Khoroo area 376 km2),reported,2020,,jica_2022.pdf,114,Table 3.1,high,
+VP00033,"road network length, centre",Ulaanbaatar,,,,779.2,km,Arterial 148.7 + feeder 226.0 + district 404.5,reported,UBRD2030 data,,jica_2022.pdf,104,Figure 3.1 / text,high,
+VP00034,primary arterial road length,Ulaanbaatar,,,,93.6,km,"Primary arterial roads (incl. Peace Ave, Chinggis Ave)",reported,UBRD2030 data,,jica_2022.pdf,104,Figure 3.1,high,
+VP00035,population,UB Total,,,,749427,persons,"Population of UB Total, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00036,population,UB Total,,,,1161785,persons,"Population of UB Total, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00037,population,UB Total,,,,1499140,persons,"Population of UB Total, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00038,population,Khan Uul,,,,70442,persons,"Population of Khan Uul, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00039,population,Khan Uul,,,,112055,persons,"Population of Khan Uul, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00040,population,Khan Uul,,,,195927,persons,"Population of Khan Uul, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00041,population,Baganuur,,,,20318,persons,"Population of Baganuur, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00042,population,Baganuur,,,,26905,persons,"Population of Baganuur, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00043,population,Baganuur,,,,29342,persons,"Population of Baganuur, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00044,population,Bayanzurkh,,,,144712,persons,"Population of Bayanzurkh, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00045,population,Bayanzurkh,,,,265997,persons,"Population of Bayanzurkh, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00046,population,Bayanzurkh,,,,367679,persons,"Population of Bayanzurkh, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00047,population,Nalaikh,,,,23207,persons,"Population of Nalaikh, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00048,population,Nalaikh,,,,31458,persons,"Population of Nalaikh, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00049,population,Nalaikh,,,,38690,persons,"Population of Nalaikh, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00050,population,Sukhbaatar,,,,92224,persons,"Population of Sukhbaatar, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00051,population,Sukhbaatar,,,,136917,persons,"Population of Sukhbaatar, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00052,population,Sukhbaatar,,,,144616,persons,"Population of Sukhbaatar, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00053,population,Bayangol,,,,137507,persons,"Population of Bayangol, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00054,population,Bayangol,,,,185104,persons,"Population of Bayangol, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00055,population,Bayangol,,,,231517,persons,"Population of Bayangol, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00056,population,Bagakhangai,,,,3486,persons,"Population of Bagakhangai, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00057,population,Bagakhangai,,,,3647,persons,"Population of Bagakhangai, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00058,population,Bagakhangai,,,,4463,persons,"Population of Bagakhangai, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00059,population,Chingeltei,,,,104203,persons,"Population of Chingeltei, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00060,population,Chingeltei,,,,147438,persons,"Population of Chingeltei, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00061,population,Chingeltei,,,,151203,persons,"Population of Chingeltei, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00062,population,Songinokhairkhan,,,,153328,persons,"Population of Songinokhairkhan, 2000",reported,2000,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00063,population,Songinokhairkhan,,,,252264,persons,"Population of Songinokhairkhan, 2010",reported,2010,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00064,population,Songinokhairkhan,,,,335703,persons,"Population of Songinokhairkhan, 2020",reported,2020,,jica_2022.pdf,185,Table 4.1,high,Source: National Statistics Office (1212.mn)
+VP00065,population forecast,Ulaanbaatar,,,,1683,thousand persons,"UB City night-time population, Do Nothing case",model forecast,2025,,jica_2022.pdf,188,Table 4.5,high,
+VP00066,population forecast,Ulaanbaatar,,,,1867,thousand persons,"UB City night-time population, Do Nothing case",model forecast,2030,,jica_2022.pdf,188,Table 4.5,high,
+VP00067,population forecast,Ulaanbaatar,,,,2090,thousand persons,"UB City night-time population, Do Nothing case",model forecast,2040,,jica_2022.pdf,188,Table 4.5,high,
+VP00068,population forecast (NSO),Ulaanbaatar,,,,2510517,persons,NSO estimate for UB City 2040,forecast,2040,,jica_2022.pdf,187,Table 4.2,high,
+VP00069,population forecast (MP2040),Ulaanbaatar,,,,2014200,persons,MP2040 assumed UB population 2040,plan assumption,2040,,jica_2022.pdf,187,Table 4.2,high,
+VP00070,registered vehicles,Ulaanbaatar,,,,"about 92,700",vehicles,"Registered vehicles in the city, 2007",reported,2007,,jica_masterplan_summary.pdf,2,Section 6.1 1) text,high,
+VP00071,registered vehicle growth 2001-2007,Ulaanbaatar,,,,11.6,% (as printed: 'increased by 11.6% between 2001 and 2007'),Ambiguous whether per year or total,reported,2001-2007,,jica_masterplan_summary.pdf,2,Section 6.1 1) text,medium,
+VP00072,GDP per capita UB City,Ulaanbaatar,,,,16314.1,"1,000 MNT",GDP per capita 2020,reported,2020,,jica_2022.pdf,187,Table 4.3,high,
