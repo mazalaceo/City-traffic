@@ -1,0 +1,92 @@
+<edges>
+  <edge id="W_J1" from="W" to="W_J1_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="W_J1_app" from="W_J1_s" to="J1" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J1_W" from="J1" to="W" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J1_J2" from="J1" to="J1_J2_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J1_J2_app" from="J1_J2_s" to="J2" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J2_J1" from="J2" to="J2_J1_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J2_J1_app" from="J2_J1_s" to="J1" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J2_J3" from="J2" to="J2_J3_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J2_J3_app" from="J2_J3_s" to="J3" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J3_J2" from="J3" to="J3_J2_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J3_J2_app" from="J3_J2_s" to="J2" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J3_J4" from="J3" to="J3_J4_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J3_J4_app" from="J3_J4_s" to="J4" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J4_J3" from="J4" to="J4_J3_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J4_J3_app" from="J4_J3_s" to="J3" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J4_J5" from="J4" to="J4_J5_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J4_J5_app" from="J4_J5_s" to="J5" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J5_J4" from="J5" to="J5_J4_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J5_J4_app" from="J5_J4_s" to="J4" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J5_J6" from="J5" to="J5_J6_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J5_J6_app" from="J5_J6_s" to="J6" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J6_J5" from="J6" to="J6_J5_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J6_J5_app" from="J6_J5_s" to="J5" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J6_J7" from="J6" to="J6_J7_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J6_J7_app" from="J6_J7_s" to="J7" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J7_J6" from="J7" to="J7_J6_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="J7_J6_app" from="J7_J6_s" to="J6" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="J7_E" from="J7" to="E" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="E_J7" from="E" to="E_J7_s" numLanes="3" speed="13.89" priority="3">
+    <lane index="0" allow="bus custom1"/>
+  </edge>
+  <edge id="E_J7_app" from="E_J7_s" to="J7" numLanes="4" speed="13.89" priority="3"/>
+  <edge id="N1_J1" from="N1" to="J1" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J1_N1" from="J1" to="N1" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S1_J1" from="S1" to="J1" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J1_S1" from="J1" to="S1" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="N2_J2" from="N2" to="J2" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J2_N2" from="J2" to="N2" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S2_J2" from="S2" to="J2" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J2_S2" from="J2" to="S2" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="N3_J3" from="N3" to="J3" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J3_N3" from="J3" to="N3" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S3_J3" from="S3" to="J3" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J3_S3" from="J3" to="S3" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="N4_J4" from="N4" to="J4" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J4_N4" from="J4" to="N4" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S4_J4" from="S4" to="J4" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J4_S4" from="J4" to="S4" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="N5_J5" from="N5" to="J5" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J5_N5" from="J5" to="N5" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S5_J5" from="S5" to="J5" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J5_S5" from="J5" to="S5" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="N6_J6" from="N6" to="J6" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J6_N6" from="J6" to="N6" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S6_J6" from="S6" to="J6" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J6_S6" from="J6" to="S6" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="N7_J7" from="N7" to="J7" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J7_N7" from="J7" to="N7" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="S7_J7" from="S7" to="J7" numLanes="2" speed="13.89" priority="1"/>
+  <edge id="J7_S7" from="J7" to="S7" numLanes="2" speed="13.89" priority="1"/>
+</edges>

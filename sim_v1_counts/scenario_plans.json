@@ -1,0 +1,234 @@
+{
+ "info": {
+  "calibrated": {
+   "main_green_share": 0.55,
+   "cycle_s": 140,
+   "tau_s": 1.0
+  },
+  "D_demand_matched_main_share": 0.631,
+  "D_y_main": 0.432,
+  "D_y_side": 0.253
+ },
+ "plans": {
+  "A_baseline": {
+   "J1": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 13
+   },
+   "J2": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 51
+   },
+   "J3": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 46
+   },
+   "J4": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 1
+   },
+   "J5": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 117
+   },
+   "J6": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 87
+   },
+   "J7": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 126
+   }
+  },
+  "B_buslane": {
+   "J1": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 13
+   },
+   "J2": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 51
+   },
+   "J3": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 46
+   },
+   "J4": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 1
+   },
+   "J5": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 117
+   },
+   "J6": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 87
+   },
+   "J7": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 126
+   }
+  },
+  "C_buslane_tsp": {
+   "J1": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 13
+   },
+   "J2": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 51
+   },
+   "J3": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 46
+   },
+   "J4": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 1
+   },
+   "J5": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 117
+   },
+   "J6": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 87
+   },
+   "J7": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 126
+   }
+  },
+  "D_retiming": {
+   "J1": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 0
+   },
+   "J2": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 64
+   },
+   "J3": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 128
+   },
+   "J4": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 51
+   },
+   "J5": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 115
+   },
+   "J6": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 39
+   },
+   "J7": {
+    "cycle": 140,
+    "g_main": 76,
+    "g_side": 45,
+    "offset": 103
+   }
+  },
+  "E_buslane_violation": {
+   "J1": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 13
+   },
+   "J2": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 51
+   },
+   "J3": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 46
+   },
+   "J4": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 1
+   },
+   "J5": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 117
+   },
+   "J6": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 87
+   },
+   "J7": {
+    "cycle": 140,
+    "g_main": 67,
+    "g_side": 54,
+    "offset": 126
+   }
+  }
+ }
+}

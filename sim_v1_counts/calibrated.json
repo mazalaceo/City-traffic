@@ -1,0 +1,70 @@
+{
+ "main_green_share": 0.55,
+ "cycle_s": 140,
+ "tau_s": 1.0,
+ "speed_rmse_pct": 65.8,
+ "geh_ok": true,
+ "n_combinations": 24,
+ "n_combinations_geh_ok": 3,
+ "selection_note": "chosen among combinations with GEH < 5 in both directions",
+ "best_row": {
+  "main_green_share": 0.55,
+  "cycle_s": 140,
+  "tau_s": 1.0,
+  "seeds": "101 102",
+  "observed_speed_kmh_WE": 8.64,
+  "sim_speed_kmh_WE": 15.94,
+  "sim_speed_kmh_WE_per_seed": "15.0 17.0",
+  "error_pct_WE": 84.4,
+  "tc7_count_WE": 2622,
+  "tc7_sim_WE": 2411,
+  "GEH_WE": 4.21,
+  "observed_speed_kmh_EW": 31.75,
+  "sim_speed_kmh_EW": 19.3,
+  "sim_speed_kmh_EW_per_seed": "21.1 17.8",
+  "error_pct_EW": -39.2,
+  "tc7_count_EW": 1997,
+  "tc7_sim_EW": 1890,
+  "GEH_EW": 2.43,
+  "speed_rmse_pct": 65.8,
+  "geh_ok": true,
+  "not_inserted_by_end": 0.0,
+  "teleports": 0.0,
+  "avg_insert_wait_s": 36.8,
+  "chosen": true
+ },
+ "targets": {
+  "WE": {
+   "hours": [
+    0.14
+   ],
+   "km": 1.21,
+   "speed_kmh": 8.642857142857142,
+   "speed_runs_kmh": [
+    8.642857142857142
+   ],
+   "rounding_range_kmh": [
+    8.344827586206895,
+    8.962962962962962
+   ],
+   "n_runs": 1
+  },
+  "EW": {
+   "hours": [
+    0.04,
+    0.04
+   ],
+   "km": 1.27,
+   "speed_kmh": 31.75,
+   "speed_runs_kmh": [
+    31.75,
+    31.75
+   ],
+   "rounding_range_kmh": [
+    28.222222222222225,
+    36.285714285714285
+   ],
+   "n_runs": 2
+  }
+ }
+}

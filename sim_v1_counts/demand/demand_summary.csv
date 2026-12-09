@@ -1,0 +1,4 @@
+hour,TC7_count_WE,TC7_count_EW,general_from_road_ends,joining_from_side_streets,crossing_side_to_side,large_buses,total_vehicles
+07:00-08:00,1762,1171,2820,3916,665,113,7514
+08:00-09:00,2622,1997,4442,6259,1095,177,11973
+09:00-10:00,2432,2154,4412,5787,839,174,11212

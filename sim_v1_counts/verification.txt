@@ -1,0 +1,111 @@
+Automatic checks (written by scripts/analyze.py)
+
+1. VEHICLE CONSERVATION per run (every planned vehicle is accounted for).
+   planned = loaded;  loaded = inserted + still waiting to enter at 12:00;
+   inserted = arrived + still driving at 12:00;  tripinfo rows = inserted.
+
+A_baseline_seed1: planned=30661 loaded=30661 inserted=30661 waiting_to_enter_at_end=0 arrived=30661 still_driving_at_end=0 tripinfo_rows=30661 teleports=0 (jam 0) collisions=0 errors=0 warnings=52 last_arrival=10:18 -> PASS
+A_baseline_seed1_repeat: planned=30661 loaded=30661 inserted=30661 waiting_to_enter_at_end=0 arrived=30661 still_driving_at_end=0 tripinfo_rows=30661 teleports=0 (jam 0) collisions=0 errors=0 warnings=52 last_arrival=10:18 -> PASS
+A_baseline_seed2: planned=30770 loaded=30770 inserted=30770 waiting_to_enter_at_end=0 arrived=30770 still_driving_at_end=0 tripinfo_rows=30770 teleports=0 (jam 0) collisions=0 errors=0 warnings=67 last_arrival=10:21 -> PASS
+A_baseline_seed3: planned=30998 loaded=30998 inserted=30998 waiting_to_enter_at_end=0 arrived=30998 still_driving_at_end=0 tripinfo_rows=30998 teleports=0 (jam 0) collisions=0 errors=0 warnings=70 last_arrival=10:21 -> PASS
+A_baseline_seed4: planned=30669 loaded=30669 inserted=30669 waiting_to_enter_at_end=0 arrived=30669 still_driving_at_end=0 tripinfo_rows=30669 teleports=0 (jam 0) collisions=0 errors=0 warnings=50 last_arrival=10:18 -> PASS
+A_baseline_seed5: planned=30684 loaded=30684 inserted=30684 waiting_to_enter_at_end=0 arrived=30684 still_driving_at_end=0 tripinfo_rows=30684 teleports=0 (jam 0) collisions=0 errors=0 warnings=52 last_arrival=10:21 -> PASS
+B_buslane_seed1: planned=30661 loaded=30661 inserted=30661 waiting_to_enter_at_end=0 arrived=30661 still_driving_at_end=0 tripinfo_rows=30661 teleports=5 (jam 0) collisions=0 errors=0 warnings=58 last_arrival=11:28 -> PASS
+B_buslane_seed2: planned=30770 loaded=30770 inserted=30770 waiting_to_enter_at_end=0 arrived=30770 still_driving_at_end=0 tripinfo_rows=30770 teleports=1 (jam 0) collisions=0 errors=0 warnings=47 last_arrival=11:36 -> PASS
+B_buslane_seed3: planned=30998 loaded=30998 inserted=30998 waiting_to_enter_at_end=0 arrived=30998 still_driving_at_end=0 tripinfo_rows=30998 teleports=6 (jam 0) collisions=1 errors=0 warnings=50 last_arrival=11:26 -> PASS
+B_buslane_seed4: planned=30669 loaded=30669 inserted=30669 waiting_to_enter_at_end=0 arrived=30669 still_driving_at_end=0 tripinfo_rows=30669 teleports=5 (jam 0) collisions=0 errors=0 warnings=53 last_arrival=11:31 -> PASS
+B_buslane_seed5: planned=30684 loaded=30684 inserted=30684 waiting_to_enter_at_end=0 arrived=30684 still_driving_at_end=0 tripinfo_rows=30684 teleports=7 (jam 0) collisions=0 errors=0 warnings=55 last_arrival=11:26 -> PASS
+C_buslane_tsp_seed1: planned=30661 loaded=30661 inserted=30661 waiting_to_enter_at_end=0 arrived=30661 still_driving_at_end=0 tripinfo_rows=30661 teleports=0 (jam 0) collisions=0 errors=0 warnings=48 last_arrival=11:06 -> PASS
+C_buslane_tsp_seed2: planned=30770 loaded=30770 inserted=30770 waiting_to_enter_at_end=0 arrived=30770 still_driving_at_end=0 tripinfo_rows=30770 teleports=0 (jam 0) collisions=0 errors=0 warnings=43 last_arrival=11:16 -> PASS
+C_buslane_tsp_seed3: planned=30998 loaded=30998 inserted=30998 waiting_to_enter_at_end=0 arrived=30998 still_driving_at_end=0 tripinfo_rows=30998 teleports=0 (jam 0) collisions=0 errors=0 warnings=40 last_arrival=11:08 -> PASS
+C_buslane_tsp_seed4: planned=30669 loaded=30669 inserted=30669 waiting_to_enter_at_end=0 arrived=30669 still_driving_at_end=0 tripinfo_rows=30669 teleports=0 (jam 0) collisions=0 errors=0 warnings=40 last_arrival=11:04 -> PASS
+C_buslane_tsp_seed5: planned=30684 loaded=30684 inserted=30684 waiting_to_enter_at_end=0 arrived=30684 still_driving_at_end=0 tripinfo_rows=30684 teleports=0 (jam 0) collisions=0 errors=0 warnings=43 last_arrival=11:02 -> PASS
+D_retiming_seed1: planned=30661 loaded=30661 inserted=30661 waiting_to_enter_at_end=0 arrived=30661 still_driving_at_end=0 tripinfo_rows=30661 teleports=0 (jam 0) collisions=0 errors=0 warnings=44 last_arrival=10:16 -> PASS
+D_retiming_seed2: planned=30770 loaded=30770 inserted=30770 waiting_to_enter_at_end=0 arrived=30770 still_driving_at_end=0 tripinfo_rows=30770 teleports=0 (jam 0) collisions=0 errors=0 warnings=60 last_arrival=10:21 -> PASS
+D_retiming_seed3: planned=30998 loaded=30998 inserted=30998 waiting_to_enter_at_end=0 arrived=30998 still_driving_at_end=0 tripinfo_rows=30998 teleports=0 (jam 0) collisions=0 errors=0 warnings=52 last_arrival=10:18 -> PASS
+D_retiming_seed4: planned=30669 loaded=30669 inserted=30669 waiting_to_enter_at_end=0 arrived=30669 still_driving_at_end=0 tripinfo_rows=30669 teleports=0 (jam 0) collisions=0 errors=0 warnings=67 last_arrival=10:16 -> PASS
+D_retiming_seed5: planned=30684 loaded=30684 inserted=30684 waiting_to_enter_at_end=0 arrived=30684 still_driving_at_end=0 tripinfo_rows=30684 teleports=0 (jam 0) collisions=0 errors=0 warnings=54 last_arrival=10:11 -> PASS
+E_buslane_violation_seed1: planned=30661 loaded=30661 inserted=30661 waiting_to_enter_at_end=0 arrived=30661 still_driving_at_end=0 tripinfo_rows=30661 teleports=2 (jam 0) collisions=0 errors=0 warnings=49 last_arrival=11:03 -> PASS
+E_buslane_violation_seed2: planned=30770 loaded=30770 inserted=30770 waiting_to_enter_at_end=0 arrived=30770 still_driving_at_end=0 tripinfo_rows=30770 teleports=1 (jam 0) collisions=0 errors=0 warnings=52 last_arrival=11:03 -> PASS
+E_buslane_violation_seed3: planned=30998 loaded=30998 inserted=30998 waiting_to_enter_at_end=0 arrived=30998 still_driving_at_end=0 tripinfo_rows=30998 teleports=1 (jam 0) collisions=0 errors=0 warnings=53 last_arrival=11:10 -> PASS
+E_buslane_violation_seed4: planned=30669 loaded=30669 inserted=30669 waiting_to_enter_at_end=0 arrived=30669 still_driving_at_end=0 tripinfo_rows=30669 teleports=7 (jam 0) collisions=0 errors=0 warnings=64 last_arrival=11:12 -> PASS
+E_buslane_violation_seed5: planned=30684 loaded=30684 inserted=30684 waiting_to_enter_at_end=0 arrived=30684 still_driving_at_end=0 tripinfo_rows=30684 teleports=1 (jam 0) collisions=0 errors=0 warnings=62 last_arrival=11:00 -> PASS
+
+   Overall conservation and error check: PASS
+   SUMO-detected collisions over all runs: 1 (SUMO's car-following model is collision-free on lanes; rare collisions happen inside junctions or during lane changes and SUMO resolves them by removing/teleporting the vehicle - not a bookkeeping error, but reported for completeness).
+
+2. TELEPORTS. SUMO removes a vehicle that has been stuck for 300 s and puts it
+   further along ('teleport'). Few teleports = no gridlock. Totals per scenario:
+   A_baseline: 0 teleports in 5 runs (0.000% of vehicles)
+   B_buslane: 24 teleports in 5 runs (0.016% of vehicles)
+   C_buslane_tsp: 0 teleports in 5 runs (0.000% of vehicles)
+   D_retiming: 0 teleports in 5 runs (0.000% of vehicles)
+   E_buslane_violation: 12 teleports in 5 runs (0.008% of vehicles)
+
+3. CROSS-CHECK of our averages (from tripinfo, arrived vehicles) against SUMO's own
+   statistics.xml. MATCH if within 1 s and counts are equal.
+
+A_baseline_seed1: duration 368.5 vs 368.5 s; wait-to-enter 11.4 vs 11.4 s; timeLoss 210.4 vs 210.4 s; count 30661 vs 30661 -> MATCH
+A_baseline_seed1_repeat: duration 368.5 vs 368.5 s; wait-to-enter 11.4 vs 11.4 s; timeLoss 210.4 vs 210.4 s; count 30661 vs 30661 -> MATCH
+A_baseline_seed2: duration 387.9 vs 387.9 s; wait-to-enter 35.4 vs 35.4 s; timeLoss 229.9 vs 229.9 s; count 30770 vs 30770 -> MATCH
+A_baseline_seed3: duration 402.1 vs 402.1 s; wait-to-enter 18.3 vs 18.3 s; timeLoss 243.3 vs 243.3 s; count 30998 vs 30998 -> MATCH
+A_baseline_seed4: duration 389.1 vs 389.1 s; wait-to-enter 19.1 vs 19.1 s; timeLoss 229.3 vs 229.3 s; count 30669 vs 30669 -> MATCH
+A_baseline_seed5: duration 366.3 vs 366.3 s; wait-to-enter 18.9 vs 18.9 s; timeLoss 208.0 vs 208.0 s; count 30684 vs 30684 -> MATCH
+B_buslane_seed1: duration 468.0 vs 468.0 s; wait-to-enter 379.1 vs 379.1 s; timeLoss 309.8 vs 309.8 s; count 30661 vs 30661 -> MATCH
+B_buslane_seed2: duration 456.3 vs 456.3 s; wait-to-enter 403.7 vs 403.7 s; timeLoss 298.3 vs 298.3 s; count 30770 vs 30770 -> MATCH
+B_buslane_seed3: duration 466.2 vs 466.2 s; wait-to-enter 451.4 vs 451.4 s; timeLoss 307.4 vs 307.4 s; count 30998 vs 30998 -> MATCH
+B_buslane_seed4: duration 501.8 vs 501.8 s; wait-to-enter 430.9 vs 430.9 s; timeLoss 342.0 vs 342.0 s; count 30669 vs 30669 -> MATCH
+B_buslane_seed5: duration 479.5 vs 479.6 s; wait-to-enter 416.4 vs 416.4 s; timeLoss 321.3 vs 321.3 s; count 30684 vs 30684 -> MATCH
+C_buslane_tsp_seed1: duration 397.4 vs 397.4 s; wait-to-enter 798.3 vs 798.3 s; timeLoss 239.3 vs 239.3 s; count 30661 vs 30661 -> MATCH
+C_buslane_tsp_seed2: duration 399.3 vs 399.3 s; wait-to-enter 805.8 vs 805.8 s; timeLoss 241.2 vs 241.2 s; count 30770 vs 30770 -> MATCH
+C_buslane_tsp_seed3: duration 402.0 vs 402.0 s; wait-to-enter 763.2 vs 763.2 s; timeLoss 243.2 vs 243.2 s; count 30998 vs 30998 -> MATCH
+C_buslane_tsp_seed4: duration 395.5 vs 395.5 s; wait-to-enter 710.6 vs 710.6 s; timeLoss 235.7 vs 235.7 s; count 30669 vs 30669 -> MATCH
+C_buslane_tsp_seed5: duration 399.6 vs 399.6 s; wait-to-enter 782.1 vs 782.1 s; timeLoss 241.3 vs 241.3 s; count 30684 vs 30684 -> MATCH
+D_retiming_seed1: duration 326.3 vs 326.4 s; wait-to-enter 50.4 vs 50.4 s; timeLoss 168.2 vs 168.2 s; count 30661 vs 30661 -> MATCH
+D_retiming_seed2: duration 327.9 vs 327.9 s; wait-to-enter 58.4 vs 58.4 s; timeLoss 169.8 vs 169.8 s; count 30770 vs 30770 -> MATCH
+D_retiming_seed3: duration 328.9 vs 328.9 s; wait-to-enter 51.2 vs 51.2 s; timeLoss 170.1 vs 170.1 s; count 30998 vs 30998 -> MATCH
+D_retiming_seed4: duration 329.3 vs 329.4 s; wait-to-enter 39.5 vs 39.5 s; timeLoss 169.6 vs 169.6 s; count 30669 vs 30669 -> MATCH
+D_retiming_seed5: duration 324.9 vs 324.9 s; wait-to-enter 42.3 vs 42.3 s; timeLoss 166.6 vs 166.6 s; count 30684 vs 30684 -> MATCH
+E_buslane_violation_seed1: duration 456.5 vs 456.5 s; wait-to-enter 212.8 vs 212.8 s; timeLoss 298.3 vs 298.3 s; count 30661 vs 30661 -> MATCH
+E_buslane_violation_seed2: duration 463.9 vs 463.9 s; wait-to-enter 226.2 vs 226.2 s; timeLoss 305.9 vs 305.9 s; count 30770 vs 30770 -> MATCH
+E_buslane_violation_seed3: duration 487.1 vs 487.1 s; wait-to-enter 263.3 vs 263.3 s; timeLoss 328.2 vs 328.2 s; count 30998 vs 30998 -> MATCH
+E_buslane_violation_seed4: duration 480.9 vs 480.9 s; wait-to-enter 224.7 vs 224.7 s; timeLoss 321.1 vs 321.1 s; count 30669 vs 30669 -> MATCH
+E_buslane_violation_seed5: duration 450.8 vs 450.8 s; wait-to-enter 242.7 vs 242.7 s; timeLoss 292.5 vs 292.5 s; count 30684 vs 30684 -> MATCH
+
+4. GEH at the virtual TC-7 detector, 08:00-09:00 (count: W-E 2622, E-W 1997 vehicles). GEH < 5 = acceptable.
+
+A_baseline seed 1: W-E 2407 (GEH 4.3), E-W 1897 (GEH 2.3) -> OK
+A_baseline seed 2: W-E 2379 (GEH 4.9), E-W 1969 (GEH 0.6) -> OK
+A_baseline seed 3: W-E 2392 (GEH 4.6), E-W 1941 (GEH 1.3) -> OK
+A_baseline seed 4: W-E 2379 (GEH 4.9), E-W 1946 (GEH 1.1) -> OK
+A_baseline seed 5: W-E 2370 (GEH 5.0), E-W 1980 (GEH 0.4) -> ABOVE 5
+B_buslane seed 1: W-E 1930 (GEH 14.5), E-W 1836 (GEH 3.7) -> ABOVE 5
+B_buslane seed 2: W-E 1979 (GEH 13.4), E-W 1843 (GEH 3.5) -> ABOVE 5
+B_buslane seed 3: W-E 2004 (GEH 12.8), E-W 1750 (GEH 5.7) -> ABOVE 5
+B_buslane seed 4: W-E 1907 (GEH 15.0), E-W 1839 (GEH 3.6) -> ABOVE 5
+B_buslane seed 5: W-E 1925 (GEH 14.6), E-W 1823 (GEH 4.0) -> ABOVE 5
+C_buslane_tsp seed 1: W-E 1890 (GEH 15.4), E-W 1651 (GEH 8.1) -> ABOVE 5
+C_buslane_tsp seed 2: W-E 1895 (GEH 15.3), E-W 1729 (GEH 6.2) -> ABOVE 5
+C_buslane_tsp seed 3: W-E 1923 (GEH 14.7), E-W 1735 (GEH 6.1) -> ABOVE 5
+C_buslane_tsp seed 4: W-E 1887 (GEH 15.5), E-W 1740 (GEH 6.0) -> ABOVE 5
+C_buslane_tsp seed 5: W-E 1840 (GEH 16.6), E-W 1709 (GEH 6.7) -> ABOVE 5
+D_retiming seed 1: W-E 2325 (GEH 6.0), E-W 1933 (GEH 1.4) -> ABOVE 5
+D_retiming seed 2: W-E 2383 (GEH 4.8), E-W 1969 (GEH 0.6) -> OK
+D_retiming seed 3: W-E 2402 (GEH 4.4), E-W 1977 (GEH 0.5) -> OK
+D_retiming seed 4: W-E 2377 (GEH 4.9), E-W 1952 (GEH 1.0) -> OK
+D_retiming seed 5: W-E 2341 (GEH 5.6), E-W 1994 (GEH 0.1) -> ABOVE 5
+E_buslane_violation seed 1: W-E 2024 (GEH 12.4), E-W 1892 (GEH 2.4) -> ABOVE 5
+E_buslane_violation seed 2: W-E 2089 (GEH 11.0), E-W 1930 (GEH 1.5) -> ABOVE 5
+E_buslane_violation seed 3: W-E 1990 (GEH 13.2), E-W 1856 (GEH 3.2) -> ABOVE 5
+E_buslane_violation seed 4: W-E 2055 (GEH 11.7), E-W 1937 (GEH 1.4) -> ABOVE 5
+E_buslane_violation seed 5: W-E 2017 (GEH 12.6), E-W 1940 (GEH 1.3) -> ABOVE 5
+
+5. DETERMINISM: baseline A, seed 1, run twice.
+   tripinfo content hash: 8414903082b992d6 vs 8414903082b992d6 -> IDENTICAL
+   all computed measures: IDENTICAL
+
+6. CALIBRATION (from calibration_log.csv; seeds 101 102)
+   chosen: main green share 0.55, cycle 140 s, tau 1.0 s (chosen among combinations with GEH < 5 in both directions)
+   W-E (Sapporo->Narni): observed 8.64 km/h, simulated 15.94 km/h (+84%)
+   E-W (Narni->Sapporo): observed 31.75 km/h, simulated 19.3 km/h (-39%)
+   TC-7 GEH: W-E 4.21, E-W 2.43
