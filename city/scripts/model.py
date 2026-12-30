@@ -62,7 +62,7 @@ class City:
         self.attraction = np.array([float(r["attraction"]) for r in Z])
         # 8 "pizza slices" of the city around the square: 0 = east, then counter-clockwise
         east, north = (self.zone[:, 1] - CENTRE[1]) * KX, (self.zone[:, 0] - CENTRE[0]) * KY
-        self.sector = ((np.degrees(np.arctan2(north, east)) % 360) // 45).astype(int)
+        self.sector = ((np.degrees(np.arctan2(north, east)) % 360) // 45).astype(int) % 8
 
     def node_positions(self):
         pos = {}
@@ -138,10 +138,8 @@ class City:
             # leave home -> the START of a road piece; arrive <- the END of one, so whole pieces are driven
             for ends, leaving in ((self.a, True), (self.b, False)):
                 d = np.hypot((ends[:, 0] - self.zone[z, 0]) * KY, (ends[:, 1] - self.zone[z, 1]) * KX)
-                d[self.is_new] = np.inf          # projects may not change where people join the network
+                d[self.is_new | self.closed] = np.inf          # nobody joins at a new or a closed road
                 for i in np.argsort(d)[:8]:
-                    if self.closed[i]:
-                        continue
                     sec = d[i] / 20 * 3600
                     if leaving:
                         out[n + z].append((i, sec))

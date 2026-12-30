@@ -1,29 +1,56 @@
 # City-traffic: an evidence-based traffic plan for Ulaanbaatar
 
 Goal: use simulation to test which changes to roads, signals and public transport
-actually reduce congestion in Ulaanbaatar, starting with one corridor (Peace Avenue)
-and only scaling up once that one is proven against real measurements.
+actually reduce congestion in Ulaanbaatar. The main tool is a **whole-city model of the
+morning rush hour** in `city/`. It is only useful once it matches real measurements, so it
+sits an honest exam on measurements it has never seen before (see `city/README.md`).
+The first work was on one corridor (Peace Avenue); that work is kept in `sim_v0_synthetic/`
+and `sim_v1_counts/`.
+
+**Status of the city model:** it has not passed its exam yet. Until it does, treat its
+results as learning material, not as a forecast. The live result is always in
+`city/results/exam.txt`.
 
 ## Method
 
 1. Gather data (road network, traffic counts, speeds, trip origins/destinations, signal timings, bus data).
-2. Build a simulation of one corridor with the free [SUMO](https://eclipse.dev/sumo/) simulator.
-3. Calibrate: adjust the model until it reproduces measured speeds and queues.
-4. Test improvements (bus lane, signal timing, bus priority) and measure the effect.
-5. Scale up and turn the evidence into a plan with numbers.
+2. Build a model. The corridor work used the free [SUMO](https://eclipse.dev/sumo/) simulator on one road. The city model is a faster, simpler calculation that covers the whole city (`city/`).
+3. Calibrate: adjust the model until it reproduces measured speeds and traffic counts.
+4. Exam: check the model against measurements it was NOT tuned on.
+5. Test improvements (new roads, lane changes, signal timing, fewer car trips) and measure the effect, always as a range.
+6. Scale up and turn the evidence into a plan with numbers.
 
 ## What is in this repository
 
-| Folder | What it is | Status |
+| Folder / file | What it is | Status |
 |---|---|---|
+| `city/` | **Main work.** Whole-city model of the morning rush hour (08:00-09:00) for comparing road projects. Start with `city/README.md`. | Version 3 awaits its exam. Versions 1 and 2 failed theirs. Results are for learning only until it passes. |
+| `city/test_road.py` | The tool for testing your own road idea. Reads a short scenario file (examples in `city/scenarios/`). | Works. Its answers carry the exam result. |
+| `tools/council.py` (run as `./council`) | Asks two outside AI advisers (GPT and Gemini) the same question, lets them criticise each other, and saves the talk. Add `--code` for questions about code. See the top of the file. | Works. Needs the advisers' keys. |
+| `CLAUDE.md` | Working rules for the coding assistant: who does what, when to use the council, and the rules that protect the model's exam. | Kept up to date |
 | `sim_v0_synthetic/` | First proof of method: a made-up 8 km road shaped like Peace Avenue, with ASSUMED traffic, comparing today's layout with a bus-only lane. | Works and reproduces exactly. Not a model of the real street. |
 | `data/` | 3,065 real numbers extracted from published JICA studies and one paper, each with the PDF page it came from. Start with `data/README.md`. | Done for public sources; spot-checked against the source pages |
 | `sim_v1_counts/` | Same kind of synthetic road, but with the REAL 2012 Peace Avenue counts as traffic, calibrated against 2012 measured speeds, comparing five options (today, bus lane, bus lane + bus priority at signals, signal retiming, bus lane with violations). | Runs and passes its checks, but does NOT yet reproduce measured speeds (84% too fast eastbound, 39% too slow westbound). Use it to compare ideas, not as a forecast. |
 
 ## Quick start
 
+Install the Python packages once:
+
 ```bash
-pip install -r requirements.txt     # installs SUMO and the Python tools
+pip install -r requirements.txt     # installs SUMO, the city model's tools and the plotting library
+```
+
+**Test a road idea on the city model** (read `city/README.md` first):
+
+```bash
+python3 city/test_road.py city/scenarios/example_new_bridge.json --quick    # 3 settings: only checks your file works
+python3 city/test_road.py city/scenarios/example_new_bridge.json            # full run: 20 settings, writes a result file and a map
+python3 city/tests/check_model.py                                            # safety tests for the model
+```
+
+**Run the first corridor model (SUMO):**
+
+```bash
 cd sim_v0_synthetic
 bash run_everything.sh              # builds the road, runs 10 simulations, writes results (about 3 minutes)
 ```
@@ -37,3 +64,5 @@ Version 1 result in one line: on the model road, retiming the signals helped eve
 Nothing here is yet a prediction about the real Peace Avenue. The v0 road is synthetic
 and its traffic volumes are assumptions. Results become meaningful only after the real
 map, real counts and real signal timings are in, and the model matches observed speeds.
+The whole-city model uses the real map and real counts, but it has not passed its exam
+yet, so the same warning applies to it.

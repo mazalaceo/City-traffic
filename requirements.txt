@@ -1,4 +1,16 @@
-eclipse-sumo
-traci
-sumolib
-matplotlib
+# One package per line. Install everything with:  pip install -r requirements.txt
+
+# --- sim_v0_synthetic and sim_v1_counts (SUMO corridor models) ---
+eclipse-sumo    # the SUMO traffic simulator itself
+traci           # Python link that lets scripts control a running SUMO simulation
+sumolib         # reads SUMO road-network files (also used by city/scripts/build_inputs.py)
+
+# --- city model (city/) ---
+numpy           # fast number tables; used by every city script
+numba           # turns the route-search code into fast machine code (city/scripts/model.py)
+matplotlib      # draws the result maps and charts (also used by the corridor models)
+
+# --- only needed to REBUILD the city input tables (city/scripts/build_inputs.py) ---
+rasterio        # reads the WorldPop population grid (a .tif map file)
+scikit-learn    # groups the population squares into 150 neighbourhoods (k-means)
+pyproj          # converts map coordinates; sumolib needs it for this (named in build_inputs.py's header)

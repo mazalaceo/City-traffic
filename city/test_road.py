@@ -97,13 +97,15 @@ def main():
         hours(od1, s1)                           # stops here if somebody is cut off
         od2, v2, t2, s2, g2 = od1, v1, t1, s1, g1
         for _ in range(8):                       # more driving -> slower -> less driving ... until it settles
-            goal = od1 * (np.maximum(s2, 1) / np.maximum(s0, 1)) ** -ELASTICITY
+            goal = np.where(od1 > 0, od1 * (np.maximum(s2, 1) / np.maximum(s0, 1)) ** -ELASTICITY, 0)
             if np.abs(goal - od2).sum() < 0.001 * od2.sum():
                 break
             od2 = np.sqrt(od2 * goal)
             v2, t2, s2, g2 = solve(after, od2, p, iters=250, target=0.0005)
+        else:
+            print("  warning: extra driving had not fully settled in one run, so treat 'later' with care")
         # "rule of half": people who already drove get the full time saving, new drivers on average half of it
-        gain.append([float(((od1 + q) * (s0 - s)).sum() / 7200) for q, s in ((od1, s1), (od2, s2))])
+        gain.append([float(np.where(od1 + q > 0, (od1 + q) * (s0 - s), 0).sum() / 7200) for q, s in ((od1, s1), (od2, s2))])
         res.append([hours(od, s0), hours(od1, s1), hours(od2, s2), od.sum(), od1.sum(), od2.sum(), max(g0, g1, g2)])
         delays.append([v0 * t0 / 3600, v1[:n0] * t1[:n0] / 3600])
         if len(after.length) > n0:

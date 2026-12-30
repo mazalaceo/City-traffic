@@ -14,7 +14,7 @@ PASS MARKS (set before the first tuning run, never loosened):
 
 HISTORY: version 1 FAILED on routes (median error 40 %, 2 of 5 in range). Its 5 exam routes
 moved to tuning. Version 2 narrowly FAILED on 10 new routes (median error 23 %, 8 of 10 in range);
-those moved to tuning too. Version 3's 10 exam routes (data/exam3_routes.csv) were chosen before
+those moved to tuning too. Version 3 also corrects 804 wrong default speed limits. Its 10 exam routes (data/exam3_routes.csv) were chosen before
 tuning and measured only after the settings were frozen. The 6 exam junctions were already seen
 in versions 1 and 2, so the junction result is weaker evidence than the route result.
 

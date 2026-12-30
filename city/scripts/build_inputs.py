@@ -24,6 +24,15 @@ net = sumolib.net.readNet(str(DATA / "ub.net.xml.gz"))
 edges = [e for e in net.getEdges() if e.allows("passenger")]
 index = {e.getID(): i for i, e in enumerate(edges)}
 
+
+def speed_limit(e):
+    """Speed limit in km/h. Where the map has none, SUMO's converter fills in 100 (or 80 on tertiary roads),
+    which would make unlabelled side roads faster than Peace Avenue. ASSUMED instead: 60, because nearly
+    every road here that does have a limit on the map says 60."""
+    kmh, kind = round(e.getSpeed() * 3.6), e.getType().replace("highway.", "").replace("_link", "")
+    return 60 if kmh >= 100 or (kind == "tertiary" and kmh == 80) else kmh
+
+
 with open(DATA / "links.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow("id name type length_m lanes speed_kmh signal from_node to_node lat1 lon1 lat2 lon2 shape".split())
@@ -32,7 +41,7 @@ with open(DATA / "links.csv", "w", newline="", encoding="utf-8") as f:
         pts = [net.convertXY2LonLat(*p) for p in e.getShape()]
         (lo1, la1), (lo2, la2) = pts[0], pts[-1]
         w.writerow([e.getID(), e.getName(), e.getType().replace("highway.", ""), round(e.getLength(), 1), lanes,
-                    round(e.getSpeed() * 3.6), int(e.getToNode().getType().startswith("traffic_light")),
+                    speed_limit(e), int(e.getToNode().getType().startswith("traffic_light")),
                     e.getFromNode().getID(), e.getToNode().getID(),
                     round(la1, 6), round(lo1, 6), round(la2, 6), round(lo2, 6),
                     ";".join(f"{la:.5f} {lo:.5f}" for lo, la in pts)])
