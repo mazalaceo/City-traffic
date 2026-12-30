@@ -1,0 +1,2 @@
+EXAM routes:    median error 40% (pass <= 20%), inside typical range 2/5 (pass >= 4) -> FAIL
+EXAM junctions: median error 16% (pass <= 25%), within 35% 5/6 (pass >= 4) -> PASS

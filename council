@@ -1,0 +1,3 @@
+#!/bin/bash
+# Shortcut: ./council "your question"   (see tools/council.py for all options)
+exec python3 "$(dirname "$0")/tools/council.py" "$@"

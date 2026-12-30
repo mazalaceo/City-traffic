@@ -5,3 +5,9 @@ __pycache__/
 *.pyc
 # Downloaded source reports (copyrighted; see data/sources.md for links)
 *.pdf
+
+# AI council transcripts (may contain private discussion; this repository is public)
+council_transcripts/
+
+# measured driving times from a map provider: licence does not clearly allow publishing
+city/private/

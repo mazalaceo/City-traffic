@@ -1,0 +1,97 @@
+Төрөл_code,Төрөл,Бүс_code,Бүс,Он_code,Он,value
+0,Total,5,Ulaanbaatar,0,2025,795756
+0,Total,5,Ulaanbaatar,1,2024,796989
+0,Total,5,Ulaanbaatar,2,2023,697870
+0,Total,5,Ulaanbaatar,3,2022,712992
+0,Total,5,Ulaanbaatar,4,2021,662644
+0,Total,5,Ulaanbaatar,5,2020,615622
+0,Total,511,Ulaanbaatar,0,2025,795756
+0,Total,511,Ulaanbaatar,1,2024,796989
+0,Total,511,Ulaanbaatar,2,2023,697870
+0,Total,511,Ulaanbaatar,3,2022,712992
+0,Total,511,Ulaanbaatar,4,2021,662644
+0,Total,511,Ulaanbaatar,5,2020,615622
+1,Bus,5,Ulaanbaatar,0,2025,12463
+1,Bus,5,Ulaanbaatar,1,2024,13145
+1,Bus,5,Ulaanbaatar,2,2023,12464
+1,Bus,5,Ulaanbaatar,3,2022,16192
+1,Bus,5,Ulaanbaatar,4,2021,16573
+1,Bus,5,Ulaanbaatar,5,2020,16834
+1,Bus,511,Ulaanbaatar,0,2025,12463
+1,Bus,511,Ulaanbaatar,1,2024,13145
+1,Bus,511,Ulaanbaatar,2,2023,12464
+1,Bus,511,Ulaanbaatar,3,2022,16192
+1,Bus,511,Ulaanbaatar,4,2021,16573
+1,Bus,511,Ulaanbaatar,5,2020,16834
+2,Truck,5,Ulaanbaatar,0,2025,116666
+2,Truck,5,Ulaanbaatar,1,2024,121663
+2,Truck,5,Ulaanbaatar,2,2023,110336
+2,Truck,5,Ulaanbaatar,3,2022,114883
+2,Truck,5,Ulaanbaatar,4,2021,107243
+2,Truck,5,Ulaanbaatar,5,2020,98176
+2,Truck,511,Ulaanbaatar,0,2025,116666
+2,Truck,511,Ulaanbaatar,1,2024,121663
+2,Truck,511,Ulaanbaatar,2,2023,110336
+2,Truck,511,Ulaanbaatar,3,2022,114883
+2,Truck,511,Ulaanbaatar,4,2021,87372
+2,Truck,511,Ulaanbaatar,5,2020,98176
+3,Passenger car,5,Ulaanbaatar,0,2025,583030
+3,Passenger car,5,Ulaanbaatar,1,2024,580220
+3,Passenger car,5,Ulaanbaatar,2,2023,505463
+3,Passenger car,5,Ulaanbaatar,3,2022,513953
+3,Passenger car,5,Ulaanbaatar,4,2021,478469
+3,Passenger car,5,Ulaanbaatar,5,2020,447413
+3,Passenger car,511,Ulaanbaatar,0,2025,583030
+3,Passenger car,511,Ulaanbaatar,1,2024,580220
+3,Passenger car,511,Ulaanbaatar,2,2023,505463
+3,Passenger car,511,Ulaanbaatar,3,2022,513953
+3,Passenger car,511,Ulaanbaatar,4,2021,478469
+3,Passenger car,511,Ulaanbaatar,5,2020,447413
+4,Special purpose vehicle,5,Ulaanbaatar,0,2025,12607
+4,Special purpose vehicle,5,Ulaanbaatar,1,2024,11528
+4,Special purpose vehicle,5,Ulaanbaatar,2,2023,9868
+4,Special purpose vehicle,5,Ulaanbaatar,3,2022,10404
+4,Special purpose vehicle,5,Ulaanbaatar,4,2021,10084
+4,Special purpose vehicle,5,Ulaanbaatar,5,2020,9925
+4,Special purpose vehicle,511,Ulaanbaatar,0,2025,12607
+4,Special purpose vehicle,511,Ulaanbaatar,1,2024,11528
+4,Special purpose vehicle,511,Ulaanbaatar,2,2023,9868
+4,Special purpose vehicle,511,Ulaanbaatar,3,2022,10404
+4,Special purpose vehicle,511,Ulaanbaatar,4,2021,29955
+4,Special purpose vehicle,511,Ulaanbaatar,5,2020,9925
+5,Mechanisms,5,Ulaanbaatar,0,2025,16315
+5,Mechanisms,5,Ulaanbaatar,1,2024,15026
+5,Mechanisms,5,Ulaanbaatar,2,2023,11946
+5,Mechanisms,5,Ulaanbaatar,3,2022,12705
+5,Mechanisms,5,Ulaanbaatar,4,2021,12000
+5,Mechanisms,5,Ulaanbaatar,5,2020,10988
+5,Mechanisms,511,Ulaanbaatar,0,2025,16315
+5,Mechanisms,511,Ulaanbaatar,1,2024,15026
+5,Mechanisms,511,Ulaanbaatar,2,2023,11946
+5,Mechanisms,511,Ulaanbaatar,3,2022,12705
+5,Mechanisms,511,Ulaanbaatar,4,2021,12000
+5,Mechanisms,511,Ulaanbaatar,5,2020,10988
+6,Trailer,5,Ulaanbaatar,0,2025,40113
+6,Trailer,5,Ulaanbaatar,1,2024,45007
+6,Trailer,5,Ulaanbaatar,2,2023,40078
+6,Trailer,5,Ulaanbaatar,3,2022,34538
+6,Trailer,5,Ulaanbaatar,4,2021,27326
+6,Trailer,5,Ulaanbaatar,5,2020,22452
+6,Trailer,511,Ulaanbaatar,0,2025,40113
+6,Trailer,511,Ulaanbaatar,1,2024,45007
+6,Trailer,511,Ulaanbaatar,2,2023,40078
+6,Trailer,511,Ulaanbaatar,3,2022,34538
+6,Trailer,511,Ulaanbaatar,4,2021,27326
+6,Trailer,511,Ulaanbaatar,5,2020,22452
+7,Motocycle,5,Ulaanbaatar,0,2025,14562
+7,Motocycle,5,Ulaanbaatar,1,2024,10400
+7,Motocycle,5,Ulaanbaatar,2,2023,7715
+7,Motocycle,5,Ulaanbaatar,3,2022,10317
+7,Motocycle,5,Ulaanbaatar,4,2021,10949
+7,Motocycle,5,Ulaanbaatar,5,2020,9834
+7,Motocycle,511,Ulaanbaatar,0,2025,14562
+7,Motocycle,511,Ulaanbaatar,1,2024,10400
+7,Motocycle,511,Ulaanbaatar,2,2023,7715
+7,Motocycle,511,Ulaanbaatar,3,2022,10317
+7,Motocycle,511,Ulaanbaatar,4,2021,10949
+7,Motocycle,511,Ulaanbaatar,5,2020,9834
