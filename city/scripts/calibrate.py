@@ -16,8 +16,8 @@ HISTORY: version 1 FAILED on routes (median error 40 %, 2 of 5 in range). Its 5 
 moved to tuning, and 10 new ones were measured for this version. The 6 exam junctions were
 already seen once in version 1, so the junction result is weaker evidence than the route result.
 
-Usage: python3 calibrate.py          tune only, exam stays closed
-       python3 calibrate.py --exam   also open the exam (do this once per version)
+Usage: python3 calibrate.py          tune and save data/settings.json; the exam stays closed
+       python3 calibrate.py --exam   no tuning: sit the exam with the saved settings (once per version)
 """
 import csv
 import json
@@ -53,6 +53,10 @@ def run(x, iters=35):
     e = np.exp(x)
     p = {k: float(v) for k, v in zip(NAMES, e)}
     p["home"], p["work"] = e[10:18].tolist(), e[18:26].tolist()
+    return drive(p, iters)
+
+
+def drive(p, iters):
     city.prepare(p)
     od = make_od(city, p, load(none, city.ptr, city.to, city.extra, city.t0, n)[1])
     v, t, skim, gap = solve(city, od, p, iters=iters)
@@ -75,32 +79,11 @@ real = np.log([float(r["free_min"]) for r in tune_routes] + [float(r["am_min"]) 
               + [float(j["peak_vph"]) for j in tune_j] + [TRIP_KM])
 noise = np.array([.2] * 30 + [.25] * 10 + [.25])               # how closely we ask it to match each kind
 
-# --- A crowd of 120 models. Each round nudges all of them towards the evidence, using what the
-#     crowd itself shows about "if I raise this setting, that road gets slower".
-#     (The textbook name is "ensemble smoother with multiple data assimilation".) ---
-rng, M, ROUNDS = np.random.default_rng(5), 120, 4
-X = mean + sd * rng.standard_normal((M, len(mean)))
-for stage in range(ROUNDS + 1):
-    Y = np.array([predict(x) for x in X])
-    e = Y - real
-    print(f"round {stage}: typical error empty roads {rms(e[:, :15]):.0%}, rush hour {rms(e[:, 15:30]):.0%}, junctions {rms(e[:, 30:40]):.0%}, trip {np.exp(Y[:, 40]).mean():.1f} km", flush=True)
-    if stage == ROUNDS:
-        break
-    dX, dY = X - X.mean(0), Y - Y.mean(0)
-    gain = (dX.T @ dY / (M - 1)) @ np.linalg.inv(dY.T @ dY / (M - 1) + ROUNDS * np.diag(noise ** 2))
-    X = X + (real + np.sqrt(ROUNDS) * noise * rng.standard_normal(Y.shape) - Y) @ gain.T
-top = [dict(x=x, p=run(x, 1)[0]) for x in X[:20]]                # 20 members of the crowd = our uncertainty
-json.dump([r["p"] for r in top], open(ROOT / "data" / "settings.json", "w"), indent=1)
-for i, k in enumerate(NAMES):
-    q = np.exp(np.percentile(X[:, i], [10, 50, 90]))
-    print(f"  {k:11} first guess {PRIOR[k][0]:8g}   after tuning {q[1]:9.2f}  (80 % range {q[0]:.2f} - {q[2]:.2f})")
-
-
 # --- C: report. The model's answer is the middle value of the 20 kept settings ---
 def table(routes, js):
     T, F = [], []
-    for r in top:
-        p, od, v, t, gap = run(r["x"], iters=100)
+    for p in json.load(open(ROOT / "data" / "settings.json")):
+        p, od, v, t, gap = drive(p, iters=100)
         T.append([route_time(city, t, *pts(q)) + p["park_min"] for q in routes])
         F.append(inflows(v, js))
     out = []
@@ -115,9 +98,6 @@ def table(routes, js):
     return out, (a, b, len(routes), c, d, len(js))
 
 
-out, (a, b, nr, c, d, nj) = table(tune_routes, tune_j)
-print("TUNING DATA (not proof of anything, the model has seen these)", *out, sep="\n")
-print(f"  routes: median error {a:.0%}, {b}/{nr} in range; junctions: median error {c:.0%}, {d}/{nj} within 35%")
 if "--exam" in sys.argv:
     out, (a, b, nr, c, d, nj) = table(read("exam2_times.csv"), [j for j in juncs if j["use"] == "test"])
     verdict = [f"EXAM routes:    median error {a:.0%} (pass <= 20%), in typical range {b}/{nr} (pass >= {int(np.ceil(.8 * nr))}) -> {'PASS' if a <= .2 and b >= .8 * nr else 'FAIL'}",
@@ -125,3 +105,28 @@ if "--exam" in sys.argv:
     print("EXAM", *out, *verdict, sep="\n")
     (ROOT / "private" / "exam_details.txt").write_text("\n".join(out + verdict) + "\n")
     (ROOT / "results" / "exam.txt").write_text("\n".join(verdict) + "\n")
+    sys.exit()
+
+# --- A crowd of 120 models. Each round nudges all of them towards the evidence, using what the
+#     crowd itself shows about "if I raise this setting, that road gets slower".
+#     (The textbook name is "ensemble smoother with multiple data assimilation".) ---
+rng, M, ROUNDS = np.random.default_rng(5), 120, 4
+X = mean + sd * rng.standard_normal((M, len(mean)))
+for stage in range(ROUNDS + 1):
+    Y = np.array([predict(x) for x in X])
+    e = Y - real
+    print(f"round {stage}: typical error empty roads {rms(e[:, :15]):.0%}, rush hour {rms(e[:, 15:30]):.0%}, junctions {rms(e[:, 30:40]):.0%}, trip {np.exp(Y[:, 40]).mean():.1f} km", flush=True)
+    if stage == ROUNDS:
+        break
+    dX, dY = X - X.mean(0), Y - Y.mean(0)
+    gain = (dX.T @ dY / (M - 1)) @ np.linalg.inv(dY.T @ dY / (M - 1) + ROUNDS * np.diag(noise ** 2))
+    X = X + (real + np.sqrt(ROUNDS) * noise * rng.standard_normal(Y.shape) - Y) @ gain.T
+top = [run(x, 1)[0] for x in X[:20]]                             # 20 members of the crowd = our uncertainty
+json.dump(top, open(ROOT / "data" / "settings.json", "w"), indent=1)
+for i, k in enumerate(NAMES):
+    q = np.exp(np.percentile(X[:, i], [10, 50, 90]))
+    print(f"  {k:11} first guess {PRIOR[k][0]:8g}   after tuning {q[1]:9.2f}  (80 % range {q[0]:.2f} - {q[2]:.2f})")
+
+out, (a, b, nr, c, d, nj) = table(tune_routes, tune_j)
+print("TUNING DATA (not proof of anything, the model has seen these)", *out, sep="\n")
+print(f"  routes: median error {a:.0%}, {b}/{nr} in range; junctions: median error {c:.0%}, {d}/{nj} within 35%")
