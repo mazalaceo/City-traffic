@@ -32,6 +32,7 @@ import getpass
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -109,15 +110,19 @@ def ask_gemini(prompt):
     text, reason = [], None
     for ev in stream("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
                      get_key("GEMINI_API_KEY"),
-                     {"model": GEMINI_MODEL, "reasoning_effort": EFFORT, "stream": True,
+                     {"model": GEMINI_MODEL, "stream": True,
+                      # "include_thoughts" makes it send its thoughts as it goes. Without that the line
+                      # stays silent while it thinks, and is cut off after 5 minutes (seen as HTTP 502).
+                      "extra_body": {"google": {"thinking_config": {"thinking_level": EFFORT, "include_thoughts": True}}},
                       "messages": [{"role": "system", "content": ROLE},
                                    {"role": "user", "content": prompt}]}):
         for choice in ev.get("choices", []):
             text.append(choice.get("delta", {}).get("content") or "")
             reason = choice.get("finish_reason") or reason
-    if reason != "stop" or not "".join(text).strip():
+    answer = re.sub(r"<thought>.*?</thought>", "", "".join(text), flags=re.S).strip()     # keep only the answer
+    if reason != "stop" or not answer or "<thought>" in answer:
         raise RuntimeError(f"the answer was empty or cut off (finish reason: {reason})")
-    return "".join(text)
+    return answer
 
 
 ADVISERS = {"GPT": (GPT_MODEL, ask_gpt), "Gemini": (GEMINI_MODEL, ask_gemini)}
