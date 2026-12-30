@@ -7,9 +7,10 @@ sits an honest exam on measurements it has never seen before (see `city/README.m
 The first work was on one corridor (Peace Avenue); that work is kept in `sim_v0_synthetic/`
 and `sim_v1_counts/`.
 
-**Status of the city model:** it has not passed its exam yet. Until it does, treat its
-results as learning material, not as a forecast. The live result is always in
-`city/results/exam.txt`.
+**Status of the city model:** version 3 passed its exam: it reproduces today's rush-hour driving
+times on 10 routes it had never seen (median error 11 %). That shows it describes today's traffic
+well. It does not yet prove that it predicts the effect of a new road. Use it to compare ideas, not
+as a forecast. The live result is always in `city/results/exam.txt`.
 
 ## Method
 
@@ -24,7 +25,7 @@ results as learning material, not as a forecast. The live result is always in
 
 | Folder / file | What it is | Status |
 |---|---|---|
-| `city/` | **Main work.** Whole-city model of the morning rush hour (08:00-09:00) for comparing road projects. Start with `city/README.md`. | Version 3 awaits its exam. Versions 1 and 2 failed theirs. Results are for learning only until it passes. |
+| `city/` | **Main work.** Whole-city model of the morning rush hour (08:00-09:00) for comparing road projects. Start with `city/README.md`. | Version 3 passed its exam; versions 1 and 2 failed theirs. Good for comparing ideas, not for exact forecasts. |
 | `city/test_road.py` | The tool for testing your own road idea. Reads a short scenario file (examples in `city/scenarios/`). | Works. Its answers carry the exam result. |
 | `tools/council.py` (run as `./council`) | Asks two outside AI advisers (GPT and Gemini) the same question, lets them criticise each other, and saves the talk. Add `--code` for questions about code. See the top of the file. | Works. Needs the advisers' keys. |
 | `CLAUDE.md` | Working rules for the coding assistant: who does what, when to use the council, and the rules that protect the model's exam. | Kept up to date |
@@ -64,5 +65,5 @@ Version 1 result in one line: on the model road, retiming the signals helped eve
 Nothing here is yet a prediction about the real Peace Avenue. The v0 road is synthetic
 and its traffic volumes are assumptions. Results become meaningful only after the real
 map, real counts and real signal timings are in, and the model matches observed speeds.
-The whole-city model uses the real map and real counts, but it has not passed its exam
-yet, so the same warning applies to it.
+The whole-city model uses the real map and real counts, and it matches today's driving
+times, but its prediction of a project's effect has never been checked against a real one.

@@ -6,8 +6,8 @@ This is a computer model of the morning rush hour (08:00-09:00) for the whole of
 It was built so you can compare road projects: "What happens if we build this bridge, take a
 lane for buses, or fix the signals?" You describe the project in a small text file. The model
 runs the rush hour with and without it and shows how driving times and traffic change, and where
-traffic moves to. It is **not** finished: it has not yet passed its exam (see the last section),
-so for now use it to learn how the city behaves, not to decide anything.
+traffic moves to. Version 3 passed its exam (see the last section), so it describes today's rush
+hour well. Use it to compare ideas and find promising ones, not to decide on its own.
 
 ## How it works
 
@@ -235,7 +235,17 @@ within 35 %.
 - **Version 1 failed.** Median driving-time error was 40 % (limit 20 %).
 - **Version 2 failed narrowly.** Median error 23 %, 8 of 10 routes in range. The junctions
   passed with a median error of 10 %.
-- **Version 3 is awaiting its exam.** Its 10 exam routes were chosen before tuning.
+- **Version 3 passed.** Median driving-time error 11 %, all 10 routes in range; junctions 11 %, 5 of 6
+  within 35 %. The routes were chosen before tuning and measured only after the settings were frozen.
+
+What the pass does **not** prove:
+
+- The exam checks today's traffic. Whether the model predicts the *change* after a project is untested.
+  The best test would be a real road closure, measured before and after.
+- Several exam routes start or end at the same places as tuning routes, so they are new trips but not
+  entirely new parts of the city.
+- Weak spots: Nisekh junction has half the real traffic, 100 Ail about 45 % too little, Sapporo and
+  the West junction over 50 % too much. Be careful with projects next to them.
 
 The live result is always in `results/exam.txt`, and `test_road.py` prints it under every
-answer. **Until a version passes, treat all results as for learning only.**
+answer.
