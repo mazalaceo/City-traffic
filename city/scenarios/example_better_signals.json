@@ -1,0 +1,6 @@
+{
+  "name": "EXAMPLE: roads in the centre carry 10 % more cars thanks to better traffic signals (assumed gain)",
+  "changes": [
+    {"type": "capacity", "factor": 1.1, "box": [47.905, 106.880, 47.935, 106.950]}
+  ]
+}

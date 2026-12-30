@@ -1,0 +1,6 @@
+{
+  "name": "EXAMPLE: one lane per direction of central Peace Avenue becomes a bus lane (effect on cars only)",
+  "changes": [
+    {"type": "lanes", "add": -1, "road": "Энх тайв", "box": [47.905, 106.875, 47.925, 106.945]}
+  ]
+}

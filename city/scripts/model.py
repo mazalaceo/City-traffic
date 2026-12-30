@@ -20,6 +20,13 @@ from numba import njit, prange
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KX, KY = 74.7, 111.2      # km per degree of longitude / latitude here
+CENTRE = (47.9189, 106.9176)      # Sukhbaatar Square
+CENTRE_KM = 3.0                   # "the centre" = within 3 km of the square (ASSUMED boundary)
+
+
+def km_from_centre(points):
+    return np.hypot((points[:, 0] - CENTRE[0]) * KY, (points[:, 1] - CENTRE[1]) * KX)
+
 
 # Cars per hour that one lane can carry. ASSUMED textbook-style values; calibration scales
 # all of them together. First number: lane ends at a traffic light. Second: it does not.
@@ -52,6 +59,9 @@ class City:
         self.zone = np.array([[float(r["lat"]), float(r["lon"])] for r in Z])
         self.people = np.array([float(r["people"]) for r in Z])
         self.attraction = np.array([float(r["attraction"]) for r in Z])
+        # 8 "pizza slices" of the city around the square: 0 = east, then counter-clockwise
+        east, north = (self.zone[:, 1] - CENTRE[1]) * KX, (self.zone[:, 0] - CENTRE[0]) * KY
+        self.sector = ((np.degrees(np.arctan2(north, east)) % 360) // 45).astype(int)
 
     def node_positions(self):
         pos = {}
@@ -107,10 +117,16 @@ class City:
     # ---- numbers the solver needs --------------------------------------------
     def prepare(self, p):
         """Free-flow time and capacity of every road piece, and the graph to search."""
-        n, nz = len(self.length), len(self.zone)
+        centre = km_from_centre((self.a + self.b) / 2) < CENTRE_KM
         cap = np.array([CAPACITY[k][0 if s else 1] for k, s in zip(self.kind, self.signal)], float)
-        self.cap = cap * self.lanes * p["capacity"]
-        self.t0 = self.length / (self.speed / 3.6 * p["speed"]) + self.signal * p["signal_s"]
+        self.cap = cap * self.lanes * p["capacity"] * np.where(centre, p["centre_cap"], 1.0)
+        self.t0 = self.length / (self.speed / 3.6 * np.where(centre, p["speed_in"], p["speed_out"])) + self.signal * p["signal_s"]
+        if getattr(self, "graph_size", None) != len(self.length):
+            self.build_graph()
+
+    def build_graph(self):
+        n, nz = len(self.length), len(self.zone)
+        self.graph_size = n
         # graph points: 0..n-1 = road pieces, then one "leave home" and one "arrive" point per zone
         out = [[] for _ in range(n + 2 * nz)]
         for i, j in self.turns:
@@ -128,53 +144,46 @@ class City:
         self.extra = np.array([c for o in out for _, c in o])
 
 
-@njit(cache=True)
+@njit(cache=True, fastmath=False)
 def _tree(src, ptr, to, extra, t, n):
-    """Fastest time from one point to everywhere (Dijkstra's algorithm with a binary heap)."""
+    """Fastest time from one point to everywhere: Dijkstra's algorithm.
+    `heap` is a waiting list kept half-sorted so the nearest point is always on top."""
     N = len(ptr) - 1
-    dist = np.full(N, np.inf); prev = np.full(N, -1); done = np.zeros(N, np.bool_)
+    dist = np.full(N, np.inf); prev = np.full(N, -1)
+    where = np.full(N, -1)                 # position of each point in the heap (-1 = not in it)
+    heap = np.empty(N, np.int64); size = 1
     order = np.empty(N, np.int64); k = 0
-    heap = [(0.0, src)]; dist[src] = 0.0
-    import_heap = heap
-    while len(import_heap) > 0:
-        d, u = _pop(import_heap)
-        if done[u]:
-            continue
-        done[u] = True; order[k] = u; k += 1
+    heap[0] = src; where[src] = 0; dist[src] = 0.0
+    while size > 0:
+        u = heap[0]; order[k] = u; k += 1
+        size -= 1
+        if size > 0:                       # move the last one to the top and let it sink
+            x = heap[size]; dx = dist[x]; i = 0
+            while True:
+                c = 2 * i + 1
+                if c >= size:
+                    break
+                if c + 1 < size and dist[heap[c + 1]] < dist[heap[c]]:
+                    c += 1
+                if dx <= dist[heap[c]]:
+                    break
+                heap[i] = heap[c]; where[heap[i]] = i; i = c
+            heap[i] = x; where[x] = i
         for e in range(ptr[u], ptr[u + 1]):
             v = to[e]
-            nd = d + extra[e] + (t[v] if v < n else 0.0)
+            nd = dist[u] + extra[e] + (t[v] if v < n else 0.0)
             if nd < dist[v]:
                 dist[v] = nd; prev[v] = u
-                _push(import_heap, (nd, v))
+                i = where[v]
+                if i < 0:
+                    i = size; size += 1
+                while i > 0:               # let it rise to its place
+                    q = (i - 1) // 2
+                    if dist[heap[q]] <= nd:
+                        break
+                    heap[i] = heap[q]; where[heap[i]] = i; i = q
+                heap[i] = v; where[v] = i
     return dist, prev, order[:k]
-
-
-@njit(cache=True)
-def _push(h, x):
-    h.append(x); i = len(h) - 1
-    while i > 0:
-        p = (i - 1) // 2
-        if h[p][0] <= h[i][0]:
-            break
-        h[p], h[i] = h[i], h[p]; i = p
-
-
-@njit(cache=True)
-def _pop(h):
-    top = h[0]; last = h.pop()
-    if len(h) > 0:
-        h[0] = last; i = 0
-        while True:
-            c = 2 * i + 1
-            if c >= len(h):
-                break
-            if c + 1 < len(h) and h[c + 1][0] < h[c][0]:
-                c += 1
-            if h[i][0] <= h[c][0]:
-                break
-            h[i], h[c] = h[c], h[i]; i = c
-    return top
 
 
 @njit(parallel=True, cache=True)
@@ -200,32 +209,55 @@ def load(od, ptr, to, extra, t, n):
     return total, skim
 
 
-def solve(city, od, p, iters=60, start=None):
-    """Find the balance between route choice and congestion. Returns flow, time per road, zone times, gap."""
+def solve(city, od, p, iters=100, target=0.002):
+    """Find the balance between route choice and congestion. Returns flow, time per road, zone times, gap.
+    `gap` = how much total time could still be saved by switching routes (0 = perfectly settled)."""
     n = len(city.length)
     time = lambda v: city.t0 * (1 + p["alpha"] * (v / city.cap) ** 4)
-    v = start if start is not None else load(od, city.ptr, city.to, city.extra, city.t0, n)[0]
-    gap = 1.0
-    for _ in range(iters):
-        t = time(v)
+    slope = lambda v: city.t0 * p["alpha"] * 4 * v ** 3 / city.cap ** 4
+    trips = np.where(od > 0, od, 0)
+
+    def fastest(t):       # everybody on today's fastest route; `side` = time spent on side streets
         y, skim = load(od, city.ptr, city.to, city.extra, t, n)
-        gap = float((v @ t - y @ t) / (v @ t))        # 0 = nobody can save time by switching
-        if gap < 0.002:
+        total = float((trips * np.where(np.isfinite(skim), skim, 0)).sum())
+        return y, skim, total, total - float(y @ t)
+
+    v, _, _, side_v = fastest(city.t0)
+    s, gap = None, 1.0
+    for k in range(iters):
+        t = time(v)
+        y, skim, total, side_y = fastest(t)
+        gap = 1 - total / (float(v @ t) + side_v)
+        if gap < target:
             break
-        d, lo, hi = y - v, 0.0, 1.0                   # Frank-Wolfe: best mix of old and new routes
+        if s is None:
+            s, side_s = y, side_y
+        else:                                         # "conjugate" step: remember the last direction, settles faster
+            h, last = slope(v), s - v
+            down = float(last @ (h * (y - s)))
+            mix = float(np.clip((last @ (h * (y - v))) / down, 0, 0.95)) if down else 0.0
+            s, side_s = mix * s + (1 - mix) * y, mix * side_s + (1 - mix) * side_y
+        d, lo, hi = s - v, 0.0, 1.0                   # best mix of old and new routes, found by halving
+        ds = side_s - side_v
         for _ in range(18):
             m = (lo + hi) / 2
-            lo, hi = (m, hi) if d @ time(v + m * d) < 0 else (lo, m)
-        v = v + (lo + hi) / 2 * d
+            lo, hi = (m, hi) if d @ time(v + m * d) + ds < 0 else (lo, m)
+        m = (lo + hi) / 2
+        v, side_v = v + m * d, side_v + m * ds
+        if m > 0.99:
+            s = None
     t = time(v)
-    return v, t, load(od, city.ptr, city.to, city.extra, t, n)[1], gap
+    return v, t, fastest(t)[1], gap
 
 
 def make_od(city, p, skim):
     """Trips between every pair of zones: home -> attractive places, plus a smaller flow the other way."""
-    pop = city.people / city.people.sum()
-    att = city.attraction / city.attraction.sum()
-    att = 0.75 * att + 0.25 * pop                     # unmapped shops and jobs exist everywhere
+    pop = city.people * np.exp(-km_from_centre(city.zone) / p["rate_km"])   # fewer car trips per person far out
+    pop = pop * np.array(p.get("home", [1] * 8))[city.sector]            # some parts of town drive more ...
+    pop = pop / pop.sum()
+    att = city.attraction * np.array(p.get("work", [1] * 8))[city.sector]  # ... or attract more trips
+    att = att / att.sum()
+    att = 0.75 * att + 0.25 * pop                     # ASSUMED: unmapped shops and jobs exist everywhere
     f = np.exp(-skim / 60 / p["tau_min"])
     np.fill_diagonal(f, 0)
     f[~np.isfinite(skim)] = 0

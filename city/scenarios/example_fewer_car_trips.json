@@ -1,0 +1,6 @@
+{
+  "name": "EXAMPLE: 10 % fewer car trips, for instance because buses got better",
+  "changes": [
+    {"type": "car_trips", "factor": 0.9}
+  ]
+}

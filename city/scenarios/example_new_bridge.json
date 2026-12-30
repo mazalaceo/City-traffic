@@ -1,0 +1,6 @@
+{
+  "name": "EXAMPLE: new bridge over the railway, 2 lanes each way, Narny Road (at Khatanbaatar Magsarjav St) to Industrial Street",
+  "changes": [
+    {"type": "add_road", "points": [[47.9092, 106.8845], [47.9022, 106.8876]], "lanes": 2, "speed": 60}
+  ]
+}
