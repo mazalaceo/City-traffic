@@ -10,19 +10,33 @@ HOW IT WORKS
            The models advise. They are often confidently wrong, so nothing they say
            counts as data until it has been checked against a real source.
 
+WHERE THE ANSWERS COME FROM
+  GPT     through OpenAI's API (a web address for programs). Each question costs money.
+  Gemini  through Google's Antigravity CLI (the program "agy"), using the owner's
+          Google AI Pro subscription. It uses up the plan's quota, not money per question.
+          Knowledge questions: Gemini Helium (xhigh). With --code: Gemini Neon (high).
+
 HOW TO USE IT (from the project folder)
   ./council "Should we model the whole city or one corridor?"
   ./council -f README.md -f data/README.md "What is the weakest part of this plan?"
   ./council --rounds 1 "Quick question"       # cheaper: skips the criticism round
   ./council --code -f city/scripts/model.py "Find bugs"    # code: Gemini uses its coding model
-  ./council --check                           # only tests that both keys work
+  ./council --check                           # only tests that both advisers answer
 
-KEYS
-  In the Claude cloud: saved as "Network secrets"; the network adds them to each
+KEY FOR GPT
+  In the Claude cloud: saved as a "Network secret"; the network adds it to each
   request by itself, so there is nothing to type here.
-  On your own computer: run  ./council --setup  once. It asks for both keys (what
-  you type stays hidden) and stores them in ~/.config/city-traffic/keys.json, which
-  is outside this project, so they can never end up on GitHub.
+  On your own computer: run  ./council --setup  once. It asks for the key (what
+  you type stays hidden) and stores it in ~/.config/city-traffic/keys.json, which
+  is outside this project, so it can never end up on GitHub.
+
+SIGN-IN FOR GEMINI (once on each machine)
+  1. Install:  curl -fsSL https://antigravity.google/cli/install.sh | bash
+  2. Sign in:  agy login --no-browser
+  agy keeps the sign-in itself; this script never reads it. In the Claude cloud,
+  both the program and the sign-in are lost when the container (the temporary
+  computer) is replaced, so do both steps again then.
+  Useful:  agy models  (names of the models)   agy usage  (quota left)
 
 Only Python's built-in libraries are used, so there is nothing to install.
 """
@@ -34,16 +48,36 @@ import json
 import os
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
 
 # The two advisers. Change them here, or for one run with GPT_MODEL=... ./council ...
 GPT_MODEL = os.environ.get("GPT_MODEL", "gpt-6.3-astra")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-carbon")            # knowledge questions
-GEMINI_CODE_MODEL = os.environ.get("GEMINI_CODE_MODEL", "gemini-4-neon")    # code and code review (--code)
-EFFORT = "high"          # how long the models think before they answer
+# The Gemini names include how long it thinks ("-xhigh", "-high"). See them all with: agy models
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium-xhigh")              # knowledge questions
+GEMINI_CODE_MODEL = os.environ.get("GEMINI_CODE_MODEL", "gemini-4-neon-high")    # code and code review (--code)
+EFFORT = "high"          # how long GPT thinks before it answers
+TIME_LIMIT = 30 * 60     # seconds; after this agy is stopped (ASSUMED: enough for the hardest question)
+
+# agy is a coding agent: it can read files, change them and run commands. Here it must only
+# think and answer, so these settings (for this one run, never saved) switch that off.
+AGY_SETTINGS = {
+    "agentMode": "",               # the plain mode, not "auto", which approves some actions by itself
+    "toolPermission": "strict",    # ask before every action; nobody is there to say yes, so it is "no"
+    "allowNonWorkspaceAccess": False,
+    "permissions": {"deny": [      # forbidden outright ("*" means everything)
+        "command(*)", "unsandboxed(*)", "read_file(*)", "write_file(*)",
+        "read_url(*)", "execute_url(*)", "download_url(*)", "mcp(*)"]},
+    "useG1Credits": False,         # quota used up = stop; never spend extra AI credits
+    "modelProvider": "",           # use the subscription sign-in, never a paid Gemini API key
+}
+NO_TOOLS = ("Answer directly in text. Do not use any tools, do not read or write files, "
+            "do not run commands and do not make a plan file.")
 
 KEY_FILE = pathlib.Path.home() / ".config" / "city-traffic" / "keys.json"
 SAVE_DIR = pathlib.Path(__file__).resolve().parent.parent / "council_transcripts"
@@ -107,23 +141,83 @@ def ask_gpt(prompt):
     return "".join(text)
 
 
+class ServerHiccup(RuntimeError):
+    """A temporary problem on Google's side: worth trying again."""
+
+
+def agy_problem(said):
+    """Turn what agy reported into a plain-language error."""
+    detail = f"\nagy said: {said[:600]}"
+    if re.search(r"invalid model selection|not recognized as a known model|unknown model", said, re.I):
+        return RuntimeError(f"the model '{GEMINI_MODEL}' is not available on this account. "
+                            f"List the ones that are with: agy models{detail}")
+    if re.search(r"authentication (required|failed)|not (signed|logged) in|please sign in", said, re.I):
+        return RuntimeError(f"agy is not signed in. Run: agy login --no-browser{detail}")
+    if re.search(r"(code|HTTP|error)\W{0,3}(502|503|529)\b|\bUNAVAILABLE\b|overloaded", said, re.I):
+        return ServerHiccup(f"Google's server had a temporary problem.{detail}")
+    if re.search(r"RESOURCE_EXHAUSTED|\b429\b|quota|rate limit", said, re.I):
+        return RuntimeError(f"the Gemini quota of the subscription is used up (or Google is limiting "
+                            f"requests). See what is left with: agy usage{detail}")
+    return RuntimeError(f"agy failed.{detail}")
+
+
 def ask_gemini(prompt):
-    # Google also offers an "OpenAI-compatible" address, which accepts a Bearer key.
-    text, reason = [], None
-    for ev in stream("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                     get_key("GEMINI_API_KEY"),
-                     {"model": GEMINI_MODEL, "stream": True,
-                      # "include_thoughts" makes it send its thoughts as it goes. Without that the line
-                      # stays silent while it thinks, and is cut off after 5 minutes (seen as HTTP 502).
-                      "extra_body": {"google": {"thinking_config": {"thinking_level": EFFORT, "include_thoughts": True}}},
-                      "messages": [{"role": "system", "content": ROLE},
-                                   {"role": "user", "content": prompt}]}):
-        for choice in ev.get("choices", []):
-            text.append(choice.get("delta", {}).get("content") or "")
-            reason = choice.get("finish_reason") or reason
-    answer = re.sub(r"<thought>.*?</thought>", "", "".join(text), flags=re.S).strip()     # keep only the answer
-    if reason != "stop" or not answer or "<thought>" in answer:
-        raise RuntimeError(f"the answer was empty or cut off (finish reason: {reason})")
+    agy = shutil.which("agy")                      # where is the program? None = not found
+    if not agy:
+        raise RuntimeError("the program 'agy' (Antigravity CLI) was not found. Install it with: "
+                           "curl -fsSL https://antigravity.google/cli/install.sh | bash "
+                           "(if it is installed, add ~/.local/bin to your PATH)")
+    # agy gets a copy of the environment without API keys: it has no need for them
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY")}
+    try:
+        status = subprocess.run([agy, "login", "--status"], env=env, stdin=subprocess.DEVNULL,
+                                capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("'agy login --status' did not answer within a minute") from None
+    if status.returncode != 0:                     # 0 = signed in
+        raise RuntimeError("agy is not signed in. Run: agy login --no-browser\n"
+                           f"agy said: {(status.stdout + status.stderr).strip()[:600]}")
+
+    # The question goes in through "standard input" (like typing it), as one line of JSON.
+    # A command line has a size limit; standard input does not.
+    message = {"event": "user", "message": {"content": f"{ROLE} {NO_TOOLS}\n\n{prompt}"}}
+    command = [agy,
+               "--no-server",                      # keep everything inside this one process
+               "--input-format", "stream-json", "--output-format", "stream-json",
+               "--model", GEMINI_MODEL,
+               "--disable-slash-commands",         # text starting with "/" is just text
+               "--settings", json.dumps(AGY_SETTINGS)]
+    # agy starts in a new, empty folder (deleted afterwards), so it cannot see the project.
+    # Its output goes to temporary files, so that stopping it after TIME_LIMIT always works.
+    with tempfile.TemporaryDirectory() as folder, \
+            tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        try:
+            done = subprocess.run(command, cwd=folder, env=env, stdout=out, stderr=err,
+                                  input=(json.dumps(message) + "\n").encode(), timeout=TIME_LIMIT)
+        except subprocess.TimeoutExpired:          # subprocess.run has already stopped agy
+            raise RuntimeError(f"no answer after {TIME_LIMIT / 60:g} minutes, so agy was stopped") from None
+        out.seek(0)
+        err.seek(0)
+        lines = out.read().decode("utf-8", "replace").splitlines()
+        warnings = err.read().decode("utf-8", "replace").strip()
+
+    result = {}
+    for line in lines:                             # one JSON object per line; we want the "result" one
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue                               # not JSON: ignore
+        if isinstance(event, dict) and event.get("event") == "result":
+            result = event.get("result") or {}
+    answer = (result.get("response") or "").strip()
+
+    if done.returncode != 0 or result.get("status") != "SUCCESS" or not answer:
+        said = "\n".join(t for t in (result.get("error"), warnings) if t)
+        raise agy_problem(said or f"exit code {done.returncode}, status {result.get('status')}, "
+                                  f"answer {len(answer)} characters")
+    if warnings:                                   # it answered, but also complained: show that
+        print(f"(note from agy: {warnings[:600]})", file=sys.stderr)
     return answer
 
 
@@ -132,12 +226,13 @@ ADVISERS = {"GPT": (GPT_MODEL, ask_gpt), "Gemini": (GEMINI_MODEL, ask_gemini)}
 
 def ask_all(prompts):
     """Ask the advisers at the same time. One failing does not stop the other."""
-    def patient(ask, prompt):                       # "502/503" = their server had a hiccup: try again
+    def patient(ask, prompt):                       # their server had a hiccup: wait and try again
         for wait in (20, 60, None):
             try:
                 return ask(prompt)
             except RuntimeError as e:
-                if wait is None or not str(e).startswith(("HTTP 502", "HTTP 503", "HTTP 529")):
+                hiccup = isinstance(e, ServerHiccup) or str(e).startswith(("HTTP 502", "HTTP 503", "HTTP 529"))
+                if wait is None or not hiccup:
                     raise
                 time.sleep(wait)
 
@@ -156,10 +251,9 @@ def ask_all(prompts):
 
 def setup():
     keys = json.loads(KEY_FILE.read_text()) if KEY_FILE.exists() else {}
-    for env_name, label in (("OPENAI_API_KEY", "OpenAI"), ("GEMINI_API_KEY", "Gemini")):
-        typed = getpass.getpass(f"{label} API key (hidden while you type; Enter = keep current): ").strip()
-        if typed:
-            keys[env_name] = typed
+    typed = getpass.getpass("OpenAI API key (hidden while you type; Enter = keep current): ").strip()
+    if typed:
+        keys["OPENAI_API_KEY"] = typed
     KEY_FILE.parent.mkdir(parents=True, exist_ok=True)
     # 0o600 = only you can read this file; set at creation so it is never open to others
     fd = os.open(KEY_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -176,8 +270,8 @@ def main():
     ap.add_argument("--rounds", type=int, choices=(1, 2), default=2)
     ap.add_argument("--code", action="store_true", help="code or code review: use Gemini's coding model")
     ap.add_argument("--only", choices=list(ADVISERS), help="ask just one adviser (implies --rounds 1)")
-    ap.add_argument("--check", action="store_true", help="test both keys and stop")
-    ap.add_argument("--setup", action="store_true", help="store keys on your own computer")
+    ap.add_argument("--check", action="store_true", help="test both advisers and stop")
+    ap.add_argument("--setup", action="store_true", help="store the OpenAI key on your own computer")
     a = ap.parse_args()
 
     if a.setup:
@@ -193,7 +287,7 @@ def main():
     if a.check:
         ok, bad = ask_all({n: "Reply with the single word: ready" for n in ADVISERS})
         for n in ADVISERS:
-            print(f"{n:7} {ADVISERS[n][0]:18} {'OK' if n in ok else 'FAILED'}")
+            print(f"{n:7} {ADVISERS[n][0]:22} {'OK' if n in ok else 'FAILED'}")
         sys.exit(1 if bad else 0)
     if not a.question:
         ap.error("please give a question")
