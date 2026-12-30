@@ -1,0 +1,24 @@
+EXAMPLE: roads in the centre carry 10 % more cars thanks to better traffic signals (assumed gain)
+
+Whole city, 08:00-09:00, minus = better
+  today: average car trip 27 min (range 23-33)
+  soon : average trip time -5.2  (range -6.8 to -3.9) %   total hours in traffic -2113.7  (range -3427.3 to -1545.2)   better in 20 of 20 runs
+  later: average trip time -2.9  (range -3.4 to -2.4) %   total hours in traffic -576.7  (range -881.0 to -463.4)   better in 20 of 20 runs
+  time saved for drivers (hours each morning rush hour): soon +2113.7  (range +1545.2 to +3427.3), later +1154.7  (range +924.0 to +1763.1)
+  car trips later: +1.5  (range +1.2 to +1.7) %
+Streets with the most relief (hours of driving, soon)
+   -143.7  Энх тайваны өргөн чөлөө
+   -125.0  Их тойруу
+   -118.1  Нарны зам
+   -103.6  Чингисийн өргөн чөлөө
+    -87.2  Л.Энэбишийн өргөн чөлөө
+Streets that get worse
+    +12.2  Наадамчдын зам
+    +11.0  Цагдаагийн академийн өргөн чөлөө
+     +2.9  Чингэлтэйн өргөн чөлөө
+     +2.6  Улаанхуарангийн гудамж
+     +2.5  Дилав Хутагт Жамсранжавын гудамж
+(numerical noise in each run: up to 0.05 % of total time; smaller effects may be noise)
+How far to trust this model:
+  EXAM routes:    median error 11% (pass <= 20%), in typical range 10/10 (pass >= 8) -> PASS
+  EXAM junctions: median error 11% (pass <= 25%), within 35% 5/6 (pass >= 4) -> PASS

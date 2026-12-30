@@ -1,0 +1,24 @@
+EXAMPLE: one lane per direction of central Peace Avenue becomes a bus lane (effect on cars only)
+
+Whole city, 08:00-09:00, minus = better
+  today: average car trip 27 min (range 23-33)
+  soon : average trip time +3.4  (range +2.6 to +4.4) %   total hours in traffic +1432.9  (range +922.5 to +2170.5)   better in 0 of 20 runs
+  later: average trip time +1.7  (range +1.3 to +2.0) %   total hours in traffic +344.7  (range +237.2 to +496.2)   better in 0 of 20 runs
+  time saved for drivers (hours each morning rush hour): soon -1432.9  (range -2170.5 to -922.5), later -689.2  (range -993.7 to -474.4)
+  car trips later: -0.8  (range -1.0 to -0.7) %
+Streets with the most relief (hours of driving, soon)
+   -163.4  Энх тайваны өргөн чөлөө
+    -85.5  Энх тайвны өргөн чөлөө
+     -8.5  Ард Аюушийн өргөн чөлөө
+     -7.8  Цагдаагийн академийн өргөн чөлөө
+     -7.0  Х.Чингүнжавын гудамж
+Streets that get worse
+   +181.0  Нарны зам
+   +151.8  Их тойруу
+   +113.8  Л.Энэбишийн өргөн чөлөө
+   +101.6  Чингисийн өргөн чөлөө
+    +62.6  Сөүлийн гудамж
+(numerical noise in each run: up to 0.05 % of total time; smaller effects may be noise)
+How far to trust this model:
+  EXAM routes:    median error 11% (pass <= 20%), in typical range 10/10 (pass >= 8) -> PASS
+  EXAM junctions: median error 11% (pass <= 25%), within 35% 5/6 (pass >= 4) -> PASS

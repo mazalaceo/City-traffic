@@ -1,0 +1,25 @@
+EXAMPLE: new bridge over the railway, 2 lanes each way, Narny Road (at Khatanbaatar Magsarjav St) to Industrial Street
+
+Whole city, 08:00-09:00, minus = better
+  today: average car trip 27 min (range 23-33)
+  soon : average trip time -2.5  (range -3.1 to -1.6) %   total hours in traffic -985.0  (range -1411.8 to -638.8)   better in 20 of 20 runs
+  later: average trip time -1.4  (range -1.7 to -1.0) %   total hours in traffic -281.1  (range -382.8 to -195.7)   better in 20 of 20 runs
+  time saved for drivers (hours each morning rush hour): soon +985.0  (range +638.8 to +1411.8), later +565.3  (range +385.9 to +763.0)
+  car trips later: +0.7  (range +0.5 to +0.9) %
+  cars on the new road, soon: 3000 per hour, both directions (range 2438-3774)
+Streets with the most relief (hours of driving, soon)
+   -298.9  Ажилчны гудамж
+   -164.8  Нарны гүүр
+    -87.2  Чингисийн өргөн чөлөө
+    -72.1  Москвагийн гудамж
+    -70.3  Сонсголонгийн зам
+Streets that get worse
+    +49.5  Наадамчдын зам
+    +29.2  Эрчим хүчний гудамж
+    +23.7  Хатанбаатар Магсаржавын гудамж
+    +19.2  Зайсангийн гудамж
+    +16.0  С.Амарсанаагийн гудамж
+(numerical noise in each run: up to 0.05 % of total time; smaller effects may be noise)
+How far to trust this model:
+  EXAM routes:    median error 11% (pass <= 20%), in typical range 10/10 (pass >= 8) -> PASS
+  EXAM junctions: median error 11% (pass <= 25%), within 35% 5/6 (pass >= 4) -> PASS

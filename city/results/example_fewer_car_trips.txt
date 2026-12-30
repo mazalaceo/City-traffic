@@ -1,0 +1,20 @@
+EXAMPLE: 10 % fewer car trips, for instance because buses got better
+
+Whole city, 08:00-09:00, minus = better
+  today: average car trip 27 min (range 23-33)
+  soon : average trip time -13.4  (range -16.9 to -11.4) %   total hours in traffic -8606.5  (range -12729.8 to -7452.6)   better in 20 of 20 runs
+  later: average trip time -7.7  (range -9.1 to -7.2) %   total hours in traffic -5424.5  (range -7239.7 to -4673.0)   better in 20 of 20 runs
+  time saved for drivers (hours each morning rush hour): soon +4760.4  (range +4041.3 to +7679.9), later +2915.1  (range +2504.9 to +4368.9)
+  car trips later: -6.5  (range -6.7 to -5.8) %
+Streets with the most relief (hours of driving, soon)
+   -488.1  Энх тайваны өргөн чөлөө
+   -422.7  Чингисийн өргөн чөлөө
+   -338.9  Нарны зам
+   -324.6  Хувьсгалын зам
+   -290.9  Их тойруу
+Streets that get worse
+     +0.6  Сайн ноён хан Намнансүрэнгийн гудамж
+(numerical noise in each run: up to 0.05 % of total time; smaller effects may be noise)
+How far to trust this model:
+  EXAM routes:    median error 11% (pass <= 20%), in typical range 10/10 (pass >= 8) -> PASS
+  EXAM junctions: median error 11% (pass <= 25%), within 35% 5/6 (pass >= 4) -> PASS
