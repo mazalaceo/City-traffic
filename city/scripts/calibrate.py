@@ -1,7 +1,7 @@
 """
 STEP 2 - tune the unknown settings, then sit an honest exam.
 
-TUNING uses 15 driving routes (empty and rush hour), 10 junction counts and the average trip length.
+TUNING uses 25 rush-hour driving routes (15 of them also on empty roads), 10 junction counts and the average trip length.
 THE EXAM uses 10 OTHER driving routes and 6 OTHER junctions that tuning never looks at.
 A model that only memorised its tuning data would fail the exam.
 
@@ -13,8 +13,10 @@ PASS MARKS (set before the first tuning run, never loosened):
   junctions median error <= 25 %  and at least 4 of 6 within +-35 %
 
 HISTORY: version 1 FAILED on routes (median error 40 %, 2 of 5 in range). Its 5 exam routes
-moved to tuning, and 10 new ones were measured for this version. The 6 exam junctions were
-already seen once in version 1, so the junction result is weaker evidence than the route result.
+moved to tuning. Version 2 narrowly FAILED on 10 new routes (median error 23 %, 8 of 10 in range);
+those moved to tuning too. Version 3's 10 exam routes (data/exam3_routes.csv) were chosen before
+tuning and measured only after the settings were frozen. The 6 exam junctions were already seen
+in versions 1 and 2, so the junction result is weaker evidence than the route result.
 
 Usage: python3 calibrate.py          tune and save data/settings.json; the exam stays closed
        python3 calibrate.py --exam   no tuning: sit the exam with the saved settings (once per version)
@@ -29,7 +31,9 @@ from model import City, junction_inflow, load, make_od, route_time, rows, solve
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 read = lambda name: list(csv.DictReader(open(ROOT / "private" / name)))
-tune_routes = read("route_times.csv")
+tune_routes = read("route_times.csv") + read("exam2_times.csv")
+empty_routes = [r for r in tune_routes if r.get("free_min")]          # also measured at 03:00
+E, R = len(empty_routes), len(empty_routes) + len(tune_routes)
 juncs = rows("junction_counts.csv")
 tune_j = [j for j in juncs if j["use"] == "tune"]
 pts = lambda r: [float(r[k]) for k in ("olat", "olon", "dlat", "dlon")]
@@ -70,14 +74,14 @@ def inflows(v, js):
 def predict(x):
     """What the model says for every piece of tuning evidence (as logarithms, so errors are in %)."""
     p, od, v, t, gap = run(x)
-    return np.log([route_time(city, city.t0, *pts(r)) + p["park_min"] for r in tune_routes]
+    return np.log([route_time(city, city.t0, *pts(r)) + p["park_min"] for r in empty_routes]
                   + [route_time(city, t, *pts(r)) + p["park_min"] for r in tune_routes]
                   + [max(1, f) for f in inflows(v, tune_j)] + [v @ city.length / 1000 / od.sum()])
 
 
-real = np.log([float(r["free_min"]) for r in tune_routes] + [float(r["am_min"]) for r in tune_routes]
+real = np.log([float(r["free_min"]) for r in empty_routes] + [float(r["am_min"]) for r in tune_routes]
               + [float(j["peak_vph"]) for j in tune_j] + [TRIP_KM])
-noise = np.array([.2] * 30 + [.25] * 10 + [.25])               # how closely we ask it to match each kind
+noise = np.array([.2] * R + [.25] * 10 + [.25])               # how closely we ask it to match each kind
 
 # --- C: report. The model's answer is the middle value of the 20 kept settings ---
 def table(routes, js):
@@ -99,7 +103,7 @@ def table(routes, js):
 
 
 if "--exam" in sys.argv:
-    out, (a, b, nr, c, d, nj) = table(read("exam2_times.csv"), [j for j in juncs if j["use"] == "test"])
+    out, (a, b, nr, c, d, nj) = table(read("exam3_times.csv"), [j for j in juncs if j["use"] == "test"])
     verdict = [f"EXAM routes:    median error {a:.0%} (pass <= 20%), in typical range {b}/{nr} (pass >= {int(np.ceil(.8 * nr))}) -> {'PASS' if a <= .2 and b >= .8 * nr else 'FAIL'}",
                f"EXAM junctions: median error {c:.0%} (pass <= 25%), within 35% {d}/{nj} (pass >= 4) -> {'PASS' if c <= .25 and d >= 4 else 'FAIL'}"]
     print("EXAM", *out, *verdict, sep="\n")
@@ -115,7 +119,7 @@ X = mean + sd * rng.standard_normal((M, len(mean)))
 for stage in range(ROUNDS + 1):
     Y = np.array([predict(x) for x in X])
     e = Y - real
-    print(f"round {stage}: typical error empty roads {rms(e[:, :15]):.0%}, rush hour {rms(e[:, 15:30]):.0%}, junctions {rms(e[:, 30:40]):.0%}, trip {np.exp(Y[:, 40]).mean():.1f} km", flush=True)
+    print(f"round {stage}: typical error empty roads {rms(e[:, :E]):.0%}, rush hour {rms(e[:, E:R]):.0%}, junctions {rms(e[:, R:R + 10]):.0%}, trip {np.exp(Y[:, R + 10]).mean():.1f} km", flush=True)
     if stage == ROUNDS:
         break
     dX, dY = X - X.mean(0), Y - Y.mean(0)
