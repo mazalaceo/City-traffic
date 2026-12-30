@@ -4,6 +4,8 @@ TEST A ROAD PROJECT on the whole-city model.
 
     python3 city/test_road.py city/scenarios/example_new_bridge.json
 
+Add --quick to try only 3 settings (fast check that your file works, NOT a result).
+
 It runs the morning rush hour with and without your project, 20 times, each time with
 different plausible settings, and reports the RANGE of answers. For every setting it asks:
   soon   the road opens, people choose new routes, but make the same trips as before
@@ -50,11 +52,15 @@ def apply(city, changes):
             sys.exit(f"No road in the model matches {c}. Check the spelling in city/data/links.csv.")
         touched += idx.tolist()
         if c["type"] == "lanes":
-            city.lanes[idx] = np.maximum(1, city.lanes[idx] + c["add"])
+            single = city.lanes[idx] + c["add"] < 1
+            if single.any():
+                print(f"  note: {single.sum()} of these pieces have too few lanes to remove one, so they stay as they are")
+            city.lanes[idx] = np.where(single, city.lanes[idx], city.lanes[idx] + c["add"])
         elif c["type"] == "capacity":
             cap_factor[idx] *= c["factor"]
         elif c["type"] == "close":
-            cap_factor[idx] *= 0.001
+            city.closed[idx] = True
+            city.graph_size = None               # the routes must be worked out again
         else:
             sys.exit(f"Unknown change type: {c['type']}")
         print(f"  {c['type']}: {len(idx)} road pieces, {city.length[idx].sum() / 1000:.1f} km, on " + ", ".join(sorted({city.name[i] or '(no name)' for i in idx})[:4]))
@@ -62,18 +68,24 @@ def apply(city, changes):
 
 
 def hours(od, skim):
+    if (od[~np.isfinite(skim)] > 0).any():
+        sys.exit("This project cuts some neighbourhoods off completely, so the results would be misleading.")
     return float((od * np.where(np.isfinite(skim), skim, 0)).sum() / 3600)
 
 
 def main():
+    quick = "--quick" in sys.argv
+    if quick:
+        sys.argv.remove("--quick")
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     job = json.load(open(sys.argv[1], encoding="utf-8"))
     print(job["name"])
     before, after = City(), City()
     touched, cap_factor, trip_factor = apply(after, job["changes"])
-    n0, res, flows, delays = len(before.length), [], [], []
-    for p in json.load(open(HERE / "data" / "settings.json")):
+    n0, res, gain, delays = len(before.length), [], [], []
+    settings = json.load(open(HERE / "data" / "settings.json"))
+    for p in settings[:3] if quick else settings:
         before.prepare(p)
         free = load(np.zeros((len(before.zone),) * 2), before.ptr, before.to, before.extra, before.t0, n0)[1]
         od = make_od(before, p, free)
@@ -82,12 +94,17 @@ def main():
         after.cap = after.cap * cap_factor
         od1 = od * trip_factor
         v1, t1, s1, g1 = solve(after, od1, p, iters=250, target=0.0005)
-        od2 = od1
-        for _ in range(3):                       # more driving -> slower -> less driving ... until it settles
-            od2 = (od2 * od1 * (np.maximum(s1 if od2 is od1 else s2, 1) / np.maximum(s0, 1)) ** -ELASTICITY) ** 0.5
+        hours(od1, s1)                           # stops here if somebody is cut off
+        od2, v2, t2, s2, g2 = od1, v1, t1, s1, g1
+        for _ in range(8):                       # more driving -> slower -> less driving ... until it settles
+            goal = od1 * (np.maximum(s2, 1) / np.maximum(s0, 1)) ** -ELASTICITY
+            if np.abs(goal - od2).sum() < 0.001 * od2.sum():
+                break
+            od2 = np.sqrt(od2 * goal)
             v2, t2, s2, g2 = solve(after, od2, p, iters=250, target=0.0005)
+        # "rule of half": people who already drove get the full time saving, new drivers on average half of it
+        gain.append([float(((od1 + q) * (s0 - s)).sum() / 7200) for q, s in ((od1, s1), (od2, s2))])
         res.append([hours(od, s0), hours(od1, s1), hours(od2, s2), od.sum(), od1.sum(), od2.sum(), max(g0, g1, g2)])
-        flows.append([v0, v1[:n0], v2[:n0]])
         delays.append([v0 * t0 / 3600, v1[:n0] * t1[:n0] / 3600])
         if len(after.length) > n0:
             res[-1].append(v1[n0:].sum())
@@ -98,24 +115,28 @@ def main():
     for k, label in ((1, "soon "), (2, "later")):
         pct, d = (mins[:, k] / mins[:, 0] - 1) * 100, r[:, k] - r[:, 0]
         out.append(f"  {label}: average trip time {rng(pct)} %   total hours in traffic {rng(d)}   better in {(pct < 0).sum()} of {len(r)} runs")
+    G = np.array(gain)
+    out.append(f"  time saved for drivers (hours each morning rush hour): soon {rng(G[:, 0])}, later {rng(G[:, 1])}")
     out.append(f"  car trips later: {rng((r[:, 5] / r[:, 3] - 1) * 100)} %")
     if len(res[0]) > 7:
         use = np.array([x[7] for x in res])
         out.append(f"  cars on the new road, soon: {np.median(use):.0f} per hour, both directions (range {use.min():.0f}-{use.max():.0f})")
     D = np.array(delays)
-    change = np.median(D[:, 1] - D[:, 0], 0)
-    streets = {}
-    for i in range(n0):
-        if before.name[i]:
-            streets[before.name[i]] = streets.get(before.name[i], 0) + change[i]
+    each = D[:, 1] - D[:, 0]
+    change, streets = np.median(each, 0), {}
+    for s in sorted(set(before.name) - {""}):              # add up each street first, then take the middle run
+        streets[s] = float(np.median(each[:, [i for i in range(n0) if before.name[i] == s]].sum(1)))
     order = sorted(streets, key=streets.get)
     out += ["Streets with the most relief (hours of driving, soon)"] + [f"  {streets[s]:+7.1f}  {s}" for s in order[:5] if streets[s] < 0]
     out += ["Streets that get worse"] + [f"  {streets[s]:+7.1f}  {s}" for s in order[::-1][:5] if streets[s] > 0]
     worst = r[:, 6].max()
-    out.append(f"(numerical noise in each run: up to {worst * 100:.2f} % of total time; smaller effects than that mean nothing)")
+    out.append(f"(numerical noise in each run: up to {worst * 100:.2f} % of total time; smaller effects may be noise)")
     exam = (HERE / "results" / "exam.txt").read_text().strip()
     out += ["How far to trust this model:", *("  " + x for x in exam.splitlines())]
     print("\n".join(out[1:]))
+    if quick:
+        print("QUICK CHECK ONLY (3 settings): nothing saved, do not use these numbers.")
+        return
     stem = pathlib.Path(sys.argv[1]).stem
     (HERE / "results" / f"{stem}.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
     draw(before, after, change, touched, n0, job["name"], HERE / "results" / f"{stem}.png")

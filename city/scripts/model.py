@@ -55,6 +55,7 @@ class City:
         self.fnode, self.tnode = [r["from_node"] for r in L], [r["to_node"] for r in L]
         self.turns = [(int(r["from_link"]), int(r["to_link"])) for r in rows("turns.csv")]
         self.is_new = np.zeros(len(L), bool)
+        self.closed = np.zeros(len(L), bool)
         Z = rows("zones.csv")
         self.zone = np.array([[float(r["lat"]), float(r["lon"])] for r in Z])
         self.people = np.array([float(r["people"]) for r in Z])
@@ -100,6 +101,7 @@ class City:
             self.speed = np.append(self.speed, speed)
             self.signal = np.append(self.signal, int(signals))
             self.is_new = np.append(self.is_new, True)
+            self.closed = np.append(self.closed, False)
             self.a = np.vstack([self.a, pts[0]]); self.b = np.vstack([self.b, pts[-1]])
         return km
 
@@ -130,15 +132,21 @@ class City:
         # graph points: 0..n-1 = road pieces, then one "leave home" and one "arrive" point per zone
         out = [[] for _ in range(n + 2 * nz)]
         for i, j in self.turns:
-            out[i].append((j, 0.0))
-        mid = (self.a + self.b) / 2
-        for z in range(nz):          # side streets are not in the model: reach the 6 nearest roads at 20 km/h
-            d = np.hypot((mid[:, 0] - self.zone[z, 0]) * KY, (mid[:, 1] - self.zone[z, 1]) * KX)
-            d[self.is_new] = np.inf
-            for i in np.argsort(d)[:6]:
-                sec = d[i] / 20 * 3600
-                out[n + z].append((i, sec))
-                out[i].append((n + nz + z, sec))
+            if not self.closed[i] and not self.closed[j]:
+                out[i].append((j, 0.0))
+        for z in range(nz):          # side streets are not in the model: reach the nearest roads at 20 km/h
+            # leave home -> the START of a road piece; arrive <- the END of one, so whole pieces are driven
+            for ends, leaving in ((self.a, True), (self.b, False)):
+                d = np.hypot((ends[:, 0] - self.zone[z, 0]) * KY, (ends[:, 1] - self.zone[z, 1]) * KX)
+                d[self.is_new] = np.inf          # projects may not change where people join the network
+                for i in np.argsort(d)[:8]:
+                    if self.closed[i]:
+                        continue
+                    sec = d[i] / 20 * 3600
+                    if leaving:
+                        out[n + z].append((i, sec))
+                    else:
+                        out[i].append((n + nz + z, sec))
         self.ptr = np.cumsum([0] + [len(o) for o in out]).astype(np.int64)
         self.to = np.array([j for o in out for j, _ in o], np.int64)
         self.extra = np.array([c for o in out for _, c in o])
@@ -247,7 +255,8 @@ def solve(city, od, p, iters=100, target=0.002):
         if m > 0.99:
             s = None
     t = time(v)
-    return v, t, fastest(t)[1], gap
+    _, skim, total, _ = fastest(t)
+    return v, t, skim, 1 - total / (float(v @ t) + side_v)
 
 
 def make_od(city, p, skim):
@@ -265,7 +274,7 @@ def make_od(city, p, skim):
     for _ in range(40):                               # balance so rows and columns add up
         m *= (pop / m.sum(1))[:, None]
         m *= (att / m.sum(0))[None, :]
-    return p["trips"] * (0.75 * m + 0.25 * m.T)       # ASSUMED: a quarter of traffic runs the other way
+    return p["trips"] * (0.75 * m + 0.25 * m.T * (f > 0))       # ASSUMED: a quarter of traffic runs the other way
 
 
 def route_time(city, t, olat, olon, dlat, dlon):

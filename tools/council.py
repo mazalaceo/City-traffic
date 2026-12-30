@@ -33,6 +33,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -124,9 +125,18 @@ ADVISERS = {"GPT": (GPT_MODEL, ask_gpt), "Gemini": (GEMINI_MODEL, ask_gemini)}
 
 def ask_all(prompts):
     """Ask the advisers at the same time. One failing does not stop the other."""
+    def patient(ask, prompt):                       # "502/503" = their server had a hiccup: try again
+        for wait in (20, 60, None):
+            try:
+                return ask(prompt)
+            except RuntimeError as e:
+                if wait is None or not str(e).startswith(("HTTP 502", "HTTP 503", "HTTP 529")):
+                    raise
+                time.sleep(wait)
+
     answers, errors = {}, {}
     with cf.ThreadPoolExecutor() as pool:
-        jobs = {pool.submit(ADVISERS[name][1], p): name for name, p in prompts.items()}
+        jobs = {pool.submit(patient, ADVISERS[name][1], p): name for name, p in prompts.items()}
         for job in cf.as_completed(jobs):
             name = jobs[job]
             try:
@@ -157,12 +167,17 @@ def main():
     ap.add_argument("question", nargs="?", help="the question, or - to read it from standard input")
     ap.add_argument("-f", "--file", action="append", default=[], help="attach a text file (repeatable)")
     ap.add_argument("--rounds", type=int, choices=(1, 2), default=2)
+    ap.add_argument("--only", choices=list(ADVISERS), help="ask just one adviser (implies --rounds 1)")
     ap.add_argument("--check", action="store_true", help="test both keys and stop")
     ap.add_argument("--setup", action="store_true", help="store keys on your own computer")
     a = ap.parse_args()
 
     if a.setup:
         return setup()
+    if a.only:
+        a.rounds = 1
+        for name in [n for n in ADVISERS if n != a.only]:
+            del ADVISERS[name]
     if a.check:
         ok, bad = ask_all({n: "Reply with the single word: ready" for n in ADVISERS})
         for n in ADVISERS:
