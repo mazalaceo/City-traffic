@@ -14,6 +14,7 @@ HOW TO USE IT (from the project folder)
   ./council "Should we model the whole city or one corridor?"
   ./council -f README.md -f data/README.md "What is the weakest part of this plan?"
   ./council --rounds 1 "Quick question"       # cheaper: skips the criticism round
+  ./council --code -f city/scripts/model.py "Find bugs"    # code: Gemini uses its coding model
   ./council --check                           # only tests that both keys work
 
 KEYS
@@ -40,7 +41,8 @@ import urllib.request
 
 # The two advisers. Change them here, or for one run with GPT_MODEL=... ./council ...
 GPT_MODEL = os.environ.get("GPT_MODEL", "gpt-6.3-astra")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-carbon")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-carbon")            # knowledge questions
+GEMINI_CODE_MODEL = os.environ.get("GEMINI_CODE_MODEL", "gemini-4-neon")    # code and code review (--code)
 EFFORT = "high"          # how long the models think before they answer
 
 KEY_FILE = pathlib.Path.home() / ".config" / "city-traffic" / "keys.json"
@@ -172,6 +174,7 @@ def main():
     ap.add_argument("question", nargs="?", help="the question, or - to read it from standard input")
     ap.add_argument("-f", "--file", action="append", default=[], help="attach a text file (repeatable)")
     ap.add_argument("--rounds", type=int, choices=(1, 2), default=2)
+    ap.add_argument("--code", action="store_true", help="code or code review: use Gemini's coding model")
     ap.add_argument("--only", choices=list(ADVISERS), help="ask just one adviser (implies --rounds 1)")
     ap.add_argument("--check", action="store_true", help="test both keys and stop")
     ap.add_argument("--setup", action="store_true", help="store keys on your own computer")
@@ -179,6 +182,10 @@ def main():
 
     if a.setup:
         return setup()
+    if a.code:
+        global GEMINI_MODEL
+        GEMINI_MODEL = GEMINI_CODE_MODEL
+        ADVISERS["Gemini"] = (GEMINI_MODEL, ask_gemini)
     if a.only:
         a.rounds = 1
         for name in [n for n in ADVISERS if n != a.only]:

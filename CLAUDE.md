@@ -4,6 +4,8 @@
 - **Think with the council.** Before settling a feature, plan or modelling choice, run
   `./council "question"` (add `-f file` for context) and tell the owner where the advisers agreed,
   where they disagreed, and your own verdict. Check their factual claims: they are often confidently wrong.
+  **Which Gemini (owner's choice):** for code and code review always add `--code` (Gemini 4 Neon, high).
+  Without it, Gemini 4 Carbon (high) answers: use that only for knowledge questions Claude is unsure about.
   Skip it for small fixes. Each question costs the owner money on two AI accounts and takes 5-10 minutes,
   so run it in the background. If keys are missing, say so and carry on alone.
 - **This repository is public.** Never commit keys, names, contacts, `council_transcripts/`,
