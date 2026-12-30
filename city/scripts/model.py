@@ -215,9 +215,13 @@ def load(od, ptr, to, extra, t, n):
     return total, skim
 
 
-def solve(city, od, p, iters=100, target=0.002):
+def solve(city, od, p, iters=100, target=0.002, record=None):
     """Find the balance between route choice and congestion. Returns flow, time per road, zone times, gap.
-    `gap` = how much total time could still be saved by switching routes (0 = perfectly settled)."""
+    `gap` = how much total time could still be saved by switching routes (0 = perfectly settled).
+    `record` is optional (used only by export_view.py to draw moving cars). Give it an empty dict and
+    it is filled with: "times" = road times each round's routes were chosen under, "loads" = the traffic
+    of each round, "weights" = each round's share of the final flow (final flow = sum of weight x load).
+    With record=None nothing extra happens and the results are exactly the same as before."""
     n = len(city.length)
     time = lambda v: city.t0 * (1 + p["alpha"] * (v / city.cap) ** 4)
     slope = lambda v: city.t0 * p["alpha"] * 4 * v ** 3 / city.cap ** 4
@@ -230,19 +234,29 @@ def solve(city, od, p, iters=100, target=0.002):
 
     v, _, _, side_v = fastest(city.t0)
     s, gap = None, 1.0
+    if record is not None:        # round 0 = everybody on the empty-road routes; it is all of v at the start
+        record["times"], record["loads"] = [city.t0.copy()], [v.copy()]
+        wv, ws = np.zeros(iters + 1), None      # shares of v and of s, one number per round
+        wv[0] = 1.0
     for k in range(iters):
         t = time(v)
         y, skim, total, side_y = fastest(t)
         gap = 1 - total / (float(v @ t) + side_v)
         if gap < target:
             break
+        if record is not None:
+            record["times"].append(t.copy()); record["loads"].append(y.copy())
         if s is None:
             s, side_s = y, side_y
+            if record is not None:
+                ws = np.zeros(iters + 1); ws[k + 1] = 1.0
         else:                                         # "conjugate" step: remember the last direction, settles faster
             h, last = slope(v), s - v
             down = float(last @ (h * (y - s)))
             mix = float(np.clip((last @ (h * (y - v))) / down, 0, 0.95)) if down else 0.0
             s, side_s = mix * s + (1 - mix) * y, mix * side_s + (1 - mix) * side_y
+            if record is not None:
+                ws = mix * ws; ws[k + 1] += 1 - mix
         d, lo, hi = s - v, 0.0, 1.0                   # best mix of old and new routes, found by halving
         ds = side_s - side_v
         for _ in range(18):
@@ -250,9 +264,13 @@ def solve(city, od, p, iters=100, target=0.002):
             lo, hi = (m, hi) if d @ time(v + m * d) + ds < 0 else (lo, m)
         m = (lo + hi) / 2
         v, side_v = v + m * d, side_v + m * ds
+        if record is not None:
+            wv = (1 - m) * wv + m * ws
         if m > 0.99:
             s = None
     t = time(v)
+    if record is not None:
+        record["weights"] = wv[:len(record["times"])]
     _, skim, total, _ = fastest(t)
     return v, t, skim, 1 - total / (float(v @ t) + side_v)
 

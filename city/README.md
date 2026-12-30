@@ -9,6 +9,13 @@ runs the rush hour with and without it and shows how driving times and traffic c
 traffic moves to. Version 3 passed its exam (see the last section), so it describes today's rush
 hour well. Use it to compare ideas and find promising ones, not to decide on its own.
 
+## Watch the city
+
+Open `view/index.html` in a web browser. Dots drive along the real roads for one rush hour, pale when
+moving freely and red when jammed. Pick a project from the menu, switch to "What changes", or tap a road
+to see its numbers. The dots follow the routes and speeds the model calculated; they are not live traffic.
+To rebuild the page after the model or a project changes: `python3 city/scripts/export_view.py`.
+
 ## How it works
 
 The top of `scripts/model.py` lists four questions. The model answers them in this order.
@@ -164,6 +171,7 @@ Look at both. A project can look great "soon" and much weaker "later".
 | `test_road.py` | **The tool you use.** Runs a scenario file with and without the project, 20 times, and writes the result. |
 | `scenarios/*.json` | Your project descriptions. Four examples are included. |
 | `scripts/model.py` | The model itself: the road network, the four questions, the route search and the road-slowing formula. |
+| `view/index.html` | **The moving map.** Built by `scripts/export_view.py` from `view/template.html`. |
 | `scripts/calibrate.py` | Tunes the unknown settings and runs the exam. Needs the private driving-time files, see "Where the data comes from". **Do not run it casually**: running the exam changes the record (see `CLAUDE.md`). |
 | `scripts/build_inputs.py` | Turns the raw map and the population map into the tables in `data/`. Only needed to rebuild them. |
 | `scripts/osm_json_to_xml.py` | Converts the downloaded OpenStreetMap file into the format SUMO's `netconvert` reads. |

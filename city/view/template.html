@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ulaanbaatar rush hour</title>
+<meta name="claude:search" content="A moving map of Ulaanbaatar's weekday morning rush hour (08:00-09:00) from a computer model of the whole city: dots drive along real roads, coloured by how slow the road is. Choose a road project (a new railway bridge, a bus lane on Peace Avenue, fewer car trips, better signals) to see where traffic moves and how driving times change. It is a model, not live traffic.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+/* ONE fixed palette, the same in every theme */
+:root {
+  color-scheme: dark;
+  --ground: #10201f;   /* map background */
+  --road:   #35494a;   /* roads */
+  --text:   #eef5f3;
+  --free:   #cfeaf2;   /* road moves at its empty-road speed */
+  --slow:   #e0a83c;   /* slow */
+  --jam:    #ff5a36;   /* jammed */
+  --saved:  #5ea8d8;   /* "What changes": hours of driving saved */
+  --panel:  rgba(16, 32, 31, 0.93);
+  --edge:   #35494a;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--ground); color: var(--text); font: 15px/1.4 var(--font); overflow: hidden;
+       -webkit-text-size-adjust: 100%; position: relative; }
+canvas#map { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;
+             touch-action: none; cursor: grab; }
+canvas#map.dragging { cursor: grabbing; }
+
+/* every button / select is at least 44 px tall and wide enough to tap */
+button, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--edge);
+                 border-radius: 8px; min-height: 44px; min-width: 44px; padding: 0 12px; cursor: pointer; }
+button:hover, select:hover { border-color: #6c8888; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--free); outline-offset: 2px; }
+button[aria-pressed="true"] { background: #274042; border-color: var(--free); }
+select { max-width: 100%; }
+
+.card { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
+
+/* clock, top left */
+#clock { position: absolute; left: 8px; top: 8px; padding: 6px 12px; pointer-events: none; }
+#clock b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#clock span { font-size: 15px; opacity: .85; }
+
+/* About + zoom buttons, top right */
+#tools { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#tools button { font-size: 20px; line-height: 1; width: 60px; padding: 0; }
+#tools button.word { font-size: 15px; }
+
+/* control panel: a card on the left (laptop) or a sheet at the bottom (phone) */
+#panel { position: absolute; left: 8px; top: 78px; width: 384px; max-width: calc(100% - 76px); padding: 10px; }
+#panel .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+#panel .row:first-child { margin-top: 0; }
+#panel label { display: block; font-size: 15px; opacity: .85; margin-bottom: 2px; }
+#project { width: 100%; }
+#view { display: flex; }
+#view button { border-radius: 0; margin: 0 0 0 -1px; flex: 1; padding: 0 4px; white-space: nowrap; }
+#view button:first-child { border-radius: 8px 0 0 8px; margin: 0; }
+#view button:last-child { border-radius: 0 8px 8px 0; }
+#details { margin-top: 8px; }
+#details p { margin: 6px 0; }
+#details .small { font-size: 15px; opacity: .85; }
+#headline strong { font-weight: 600; }
+.bar { height: 10px; border-radius: 5px; margin: 6px 0 2px; }
+#legendCars { background: linear-gradient(90deg, var(--free), var(--slow), var(--jam)); }
+#legendChange { background: linear-gradient(90deg, var(--saved), var(--road), var(--jam)); }
+.ends { display: flex; justify-content: space-between; font-size: 15px; opacity: .85; }
+
+/* panel with the numbers of the tapped road */
+#info { position: absolute; right: 78px; top: 8px; width: 310px; padding: 10px 12px; display: none; }
+#info.show { display: block; }
+#info .head { display: flex; gap: 8px; justify-content: space-between; align-items: flex-start; }
+#info h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; word-break: break-word; align-self: center; }
+#info p { margin: 3px 0; }
+#info .today { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--edge); opacity: .9; }
+#info .x { flex: none; font-size: 22px; padding: 0; margin: -4px -6px 0 0; }
+
+/* About */
+#aboutBack { position: absolute; inset: 0; background: rgba(8, 16, 15, .75); display: none; align-items: center;
+             justify-content: center; padding: 12px; }
+#aboutBack.show { display: flex; }
+#about { max-width: 560px; max-height: 100%; overflow: auto; padding: 16px 18px; }
+#about h2 { margin: 0 0 8px; font-size: 20px; }
+#about ul { margin: 6px 0 10px; padding-left: 20px; }
+#about li { margin: 4px 0; }
+#about pre { white-space: pre-wrap; font: inherit; margin: 4px 0 10px; opacity: .9; }
+
+/* phone: panel becomes a sheet at the bottom so the map stays visible */
+@media (max-width: 640px) {
+  #panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none; }
+  #info { left: 8px; right: 78px; top: 78px; width: auto; }
+  #clock b { font-size: 24px; }
+  #panel label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+
+<div id="clock" class="card"><b id="clockText">08:00</b><span>typical weekday</span></div>
+
+<div id="tools">
+  <button id="zin" aria-label="Zoom in">+</button>
+  <button id="zout" aria-label="Zoom out">&minus;</button>
+  <button id="zhome" class="word" aria-label="Back to the whole centre">Reset</button>
+  <button id="aboutBtn" class="word" aria-label="About this page">About</button>
+</div>
+
+<div id="panel" class="card">
+  <div class="row">
+    <div style="flex:1; min-width:0">
+      <label for="project">Project</label>
+      <select id="project"></select>
+    </div>
+  </div>
+  <div class="row">
+    <button id="play" aria-pressed="false" style="min-width:76px">Pause</button>
+    <select id="speed" aria-label="Animation speed">
+      <option value="15">1 s = 15 s</option>
+      <option value="60" selected>1 s = 1 min</option>
+      <option value="120">1 s = 2 min</option>
+      <option value="300">1 s = 5 min</option>
+    </select>
+    <button id="more" aria-expanded="true">Numbers</button>
+  </div>
+  <div class="row">
+    <div id="view" role="group" aria-label="What to show" style="flex:1; min-width:200px">
+      <button id="vCars" aria-pressed="true">Cars</button>
+      <button id="vChange" aria-pressed="false">What changes</button>
+    </div>
+    <button id="zoomProject" hidden style="padding:0 8px; white-space:nowrap">Zoom to project</button>
+  </div>
+  <div id="details">
+    <div id="headline"></div>
+    <p id="notice" class="small"></p>
+    <div id="keyCars"><div class="bar" id="legendCars"></div>
+      <div class="ends"><span>moving freely</span><span>slow</span><span>jammed</span></div></div>
+    <div id="keyChange" hidden><div class="bar" id="legendChange"></div>
+      <div class="ends"><span>less driving time</span><span>same</span><span>more</span></div></div>
+    <p id="dotNote" class="small"></p>
+  </div>
+</div>
+
+<div id="info" class="card" role="status">
+  <div class="head"><h2 id="infoName"></h2><button class="x" id="infoX" aria-label="Close">&times;</button></div>
+  <div id="infoBody"></div></div>
+
+<div id="aboutBack"><div id="about" class="card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About this picture</h2>
+  <ul>
+    <li>It shows the model's <b>typical weekday, 08:00-09:00</b>. It is not live traffic, and the dots are not real individual cars.</li>
+    <li>It is <b>one of 20 versions</b> of the model (the one with the middle average trip time). The headline range uses all 20.</li>
+    <li>The model passed its check on <b>today's driving times</b>. Its prediction of what a <b>project</b> changes has <b>not been checked</b> against real life.</li>
+    <li>Not in the model: buses, small streets, and queues that block junctions behind them.</li>
+    <li>"Soon" means the same car trips as today, with people choosing new routes. Extra driving that easier roads may attract later is not shown.</li>
+    <li>Each dot stands for several real cars (the number is in the key). Routes are split the way the model splits them, not all on one fastest road.</li>
+  </ul>
+  <p>Exam of the model, as recorded:</p><pre id="exam"></pre>
+  <p style="opacity:.85">Map data &copy; OpenStreetMap contributors</p>
+  <button id="aboutClose">Close</button>
+</div></div>
+
+<!--DATA-->
+
+<script>
+(function () {
+'use strict';
+
+/* ================================================================== 1. THE DATA
+   The export script put everything in one JSON block. Numbers are packed as base64 text
+   to keep the file small; unpack() turns them back into typed arrays. */
+var D = JSON.parse(document.getElementById('data').textContent);
+var META = D.meta, HOUR = META.hour;
+
+function unpack(text, Type) {
+  var bin = atob(text), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Type(bytes.buffer);
+}
+
+// the roads every picture shares (index = road piece number; each direction of a street is its own piece)
+var R = D.roads;
+var base = {
+  n: R.n, pts: unpack(R.pts, Int32Array), cnt: unpack(R.cnt, Uint16Array), lanes: unpack(R.lanes, Uint8Array),
+  limit: unpack(R.limit, Uint8Array), length: unpack(R.length, Float32Array), name: unpack(R.name, Uint16Array)
+};
+
+/* ================================================================== 2. THE ROAD NETWORK OF THE CHOSEN PICTURE
+   `net` = the shared roads plus the new road of the chosen project (if any), with its traffic numbers. */
+var scenarios = D.scenarios, today = scenarios[0];
+var net = null, trips = null, cur = null, tripCache = {};
+
+function buildNet(sc) {
+  var n0 = base.n, add = sc.added, extra = add ? add.lanes.length : 0, n = n0 + extra;
+  var addPts = add ? unpack(add.pts, Int32Array) : new Int32Array(0), addCnt = add ? unpack(add.cnt, Uint16Array) : new Uint16Array(0);
+  var pts = new Float32Array(base.pts.length + addPts.length);
+  pts.set(base.pts); pts.set(addPts, base.pts.length);
+  var cnt = new Uint16Array(n); cnt.set(base.cnt); cnt.set(addCnt, n0);
+  var lanes = new Uint8Array(n); lanes.set(base.lanes); var limit = new Uint8Array(n); limit.set(base.limit);
+  var length = new Float32Array(n); length.set(base.length);
+  for (var e = 0; e < extra; e++) { lanes[n0 + e] = add.lanes[e]; limit[n0 + e] = add.limit[e]; length[n0 + e] = add.length[e]; }
+  var start = new Uint32Array(n + 1), tot = new Float32Array(n);   // start[i] = first point of road i
+  for (var i = 0; i < n; i++) start[i + 1] = start[i] + cnt[i];
+  var np = start[n], px = new Float32Array(np), py = new Float32Array(np), cum = new Float32Array(np);
+  var bx0 = new Float32Array(n), by0 = new Float32Array(n), bx1 = new Float32Array(n), by1 = new Float32Array(n);
+  var maxPts = 0;
+  for (i = 0; i < n; i++) {                     // x, y of every point; distance along the road; bounding box
+    var a = start[i], k, minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
+    maxPts = Math.max(maxPts, cnt[i]);
+    for (k = 0; k < cnt[i]; k++) {
+      var x = pts[2 * a + 2 * k], y = pts[2 * a + 2 * k + 1];
+      px[a + k] = x; py[a + k] = y;
+      if (k) cum[a + k] = cum[a + k - 1] + Math.hypot(x - px[a + k - 1], y - py[a + k - 1]);
+      minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y);
+    }
+    tot[i] = cum[a + cnt[i] - 1];
+    bx0[i] = minx; by0[i] = miny; bx1[i] = maxx; by1[i] = maxy;
+  }
+  // names: 0 = no name
+  return { n: n, n0: n0, start: start, px: px, py: py, cum: cum, tot: tot, lanes: lanes, limit: limit, length: length,
+           bx0: bx0, by0: by0, bx1: bx1, by1: by1, maxPts: maxPts, name: base.name,
+           flow: unpack(sc.flow, Float32Array), time: unpack(sc.time, Float32Array), t0: unpack(sc.t0, Float32Array),
+           isProject: (function () { var s = new Uint8Array(n); sc.touched.forEach(function (j) { s[j] = 1; }); return s; })() };
+}
+
+// the sample trips of a picture, plus the time each car needs for each road piece on its route
+function buildTrips(sc, net) {
+  var T = sc.trips, len = unpack(T.len, Uint16Array), dep = unpack(T.dep, Uint16Array), links = unpack(T.links, Uint16Array);
+  var off = new Uint32Array(T.n + 1), ends = new Float32Array(links.length), dur = new Float32Array(T.n);
+  for (var i = 0; i < T.n; i++) {
+    off[i + 1] = off[i] + len[i];
+    var acc = 0;
+    for (var j = off[i]; j < off[i + 1]; j++) { acc += net.time[links[j]]; ends[j] = acc; }   // time when the car LEAVES this piece
+    dur[i] = acc;                          // (a few trips last more than an hour: handled in drawDots)
+  }
+  return { n: T.n, off: off, links: links, dep: dep, ends: ends, dur: dur };
+}
+
+/* ================================================================== 3. COLOURS
+   Free (pale ice) -> slow (ochre) -> jammed (red-orange). The number that decides is how many times
+   longer the road takes than when empty (time now / empty-road time). */
+function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+var C_FREE = hex('#cfeaf2'), C_SLOW = hex('#e0a83c'), C_JAM = hex('#ff5a36'), C_ROAD = hex('#35494a'), C_SAVED = hex('#5ea8d8'),
+    C_TEXT = hex('#eef5f3');
+function mix(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }
+function css(c, alpha) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (alpha === undefined ? 1 : alpha) + ')'; }
+var RATIO_SLOW = 1.8, RATIO_JAM = 3.2;      // times longer than empty: ochre at 1.8x, red-orange at 3.2x and beyond
+var NB = 12;                                // number of colour steps
+function slowness(ratio) {                  // 0 = free ... 1 = jammed
+  if (ratio <= 1.1) return 0;
+  if (ratio >= RATIO_JAM) return 1;
+  return ratio <= RATIO_SLOW ? 0.5 * (ratio - 1.1) / (RATIO_SLOW - 1.1) : 0.5 + 0.5 * (ratio - RATIO_SLOW) / (RATIO_JAM - RATIO_SLOW);
+}
+var dotColour = [], roadColour = [];
+for (var b = 0; b < NB; b++) {
+  var u = b / (NB - 1), c = u < 0.5 ? mix(C_FREE, C_SLOW, u * 2) : mix(C_SLOW, C_JAM, (u - 0.5) * 2);
+  dotColour.push(css(c));
+  roadColour.push(css(mix(C_ROAD, c, 0.6 * Math.sqrt(u))));   // roads take a little of the colour so jams show as a whole
+}
+var NC = 11;                                // steps of the "What changes" colours: blue (saved) ... grey ... red (added)
+var changeColour = [];
+for (var q = 0; q < NC; q++) {
+  var cc = (q - (NC - 1) / 2) / ((NC - 1) / 2);               // -1 ... +1
+  changeColour.push(css(cc < 0 ? mix(C_ROAD, C_SAVED, -cc) : mix(C_ROAD, C_JAM, cc)));
+}
+
+/* ================================================================== 4. THE VIEW (pan and zoom)
+   World coordinates are metres east / north of Sukhbaatar Square. screen = (world - centre) * scale. */
+var canvas = document.getElementById('map'), ctx = canvas.getContext('2d');
+var layer = document.createElement('canvas'), lctx = layer.getContext('2d');   // the roads, drawn once per view
+var W = 0, H = 0, dpr = 1;
+var view = { cx: 0, cy: 0, scale: 0.1 };
+var MIN_SCALE = 0.02, MAX_SCALE = 6;
+var dirty = true, redraw = true;     // dirty = roads must be redrawn; redraw = the frame must be redrawn
+
+function homeView() {               // opens on the centre of the city
+  var s = Math.min(W, H) / (W < 700 ? 5200 : 7000);
+  return { cx: 0, cy: 0, scale: s };
+}
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.clientWidth; H = canvas.clientHeight;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  layer.width = canvas.width; layer.height = canvas.height;
+  dirty = redraw = true;
+}
+function clampView() {
+  view.scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, view.scale));
+  view.cx = Math.max(-16000, Math.min(16000, view.cx)); view.cy = Math.max(-12000, Math.min(12000, view.cy));
+}
+function zoomAt(factor, sx, sy) {   // zoom keeping the point under (sx, sy) where it is
+  var s = Math.max(MIN_SCALE, Math.min(MAX_SCALE, view.scale * factor));
+  view.cx += (sx - W / 2) * (1 / view.scale - 1 / s);
+  view.cy += (H / 2 - sy) * (1 / view.scale - 1 / s);
+  view.scale = s; clampView(); dirty = redraw = true;
+}
+var tween = null;
+function flyTo(target) {            // smooth move to another view (instant if the user prefers less motion)
+  if (reduceMotion) { view = target; clampView(); dirty = redraw = true; return; }
+  tween = { from: { cx: view.cx, cy: view.cy, scale: view.scale }, to: target, t0: performance.now(), ms: 700 };
+}
+function flyToBox(b) {              // b = [x0, y0, x1, y1] in metres
+  var w = Math.max(b[2] - b[0], 300), h = Math.max(b[3] - b[1], 300);
+  var s = Math.min(W / (w * 1.6), H / (h * 1.6));
+  flyTo({ cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, scale: Math.max(MIN_SCALE, Math.min(MAX_SCALE, s)) });
+}
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================================================================== 5. DRAWING THE ROADS
+   Roads are drawn into the hidden `layer` canvas only when the view, picture or mode changes. */
+var mode = 'cars';                 // 'cars' or 'change'
+var tmp = new Float32Array(2 * 4096), nrm = new Float32Array(2 * 4096);
+
+function laneWidth(lanes) {         // width in pixels of ONE direction of a road
+  return Math.max(1.1 + 0.45 * lanes, Math.min(60, lanes * 3.3 * view.scale));
+}
+// fills `tmp` with the screen points of road i, moved `off` pixels to the RIGHT of its direction (Mongolia drives on the right)
+function roadPoints(i, off) {
+  var a = net.start[i], n = net.start[i + 1] - a, k;
+  var sx = view.scale, hw = W / 2, hh = H / 2;
+  for (k = 0; k < n; k++) {
+    tmp[2 * k] = (net.px[a + k] - view.cx) * sx + hw;
+    tmp[2 * k + 1] = hh - (net.py[a + k] - view.cy) * sx;
+  }
+  if (off && n > 1) {
+    for (k = 0; k < n - 1; k++) {            // right-hand normal of every segment
+      var dx = tmp[2 * k + 2] - tmp[2 * k], dy = tmp[2 * k + 3] - tmp[2 * k + 1], l = Math.hypot(dx, dy) || 1;
+      nrm[2 * k] = -dy / l; nrm[2 * k + 1] = dx / l;
+    }
+    for (k = n - 1; k >= 0; k--) {           // vertex offset = average of the two neighbouring normals
+      var p = k > 0 ? k - 1 : 0, q = k < n - 1 ? k : n - 2;
+      var ux = nrm[2 * p] + nrm[2 * q], uy = nrm[2 * p + 1] + nrm[2 * q + 1], ul = Math.hypot(ux, uy);
+      if (ul < 0.2) { ux = nrm[2 * q]; uy = nrm[2 * q + 1]; ul = 1; }
+      tmp[2 * k] += off * ux / ul; tmp[2 * k + 1] += off * uy / ul;
+    }
+  }
+  return n;
+}
+
+function changeValue(i) {           // driving hours added (+) or saved (-) on road piece i versus today
+  var now = net.flow[i] * net.time[i];
+  var before = i < net.n0 ? today.flowArr[i] * today.timeArr[i] : 0;
+  return (now - before) / 3600;
+}
+
+// work out, for each road, which colour step it gets (done when the picture or mode changes)
+var roadStep = null, carStep = null, changeScale = 1;
+function colourRoads() {
+  roadStep = new Uint8Array(net.n);
+  carStep = new Uint8Array(net.n);              // colour of the dots on each road: always "how slow is it"
+  for (var j = 0; j < net.n; j++) carStep[j] = Math.min(NB - 1, Math.round(slowness(net.time[j] / net.t0[j]) * (NB - 1)));
+  if (mode === 'change' && cur !== today) {
+    var vals = [], i;
+    for (i = 0; i < net.n; i++) vals.push(Math.abs(changeValue(i)));
+    vals.sort(function (a, b) { return a - b; });
+    changeScale = Math.max(vals[Math.floor(vals.length * 0.995)], 0.5);
+    for (i = 0; i < net.n; i++) {
+      var c = Math.max(-1, Math.min(1, changeValue(i) / changeScale));
+      roadStep[i] = Math.round((c + 1) / 2 * (NC - 1));
+    }
+  } else {
+    roadStep.set(carStep);
+  }
+}
+
+function drawRoads() {
+  var g = lctx;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  var groups = {}, i, key;
+  var showChange = mode === 'change' && cur !== today;
+  var x0 = view.cx - W / 2 / view.scale - 50, x1 = view.cx + W / 2 / view.scale + 50;
+  var y0 = view.cy - H / 2 / view.scale - 50, y1 = view.cy + H / 2 / view.scale + 50;
+  for (i = 0; i < net.n; i++) {                                   // group roads that look the same, then draw each group in one go
+    if (net.bx1[i] < x0 || net.bx0[i] > x1 || net.by1[i] < y0 || net.by0[i] > y1) continue;
+    var step = roadStep[i];
+    var strong = showChange ? Math.abs(step - (NC - 1) / 2) / ((NC - 1) / 2) : 0;   // 0..1 how much it changed
+    key = net.lanes[i] + ':' + step + ':' + (strong > 0.3 ? 1 : 0);
+    (groups[key] || (groups[key] = [])).push(i);
+  }
+  var keys = Object.keys(groups).sort(function (a, b) { return a.split(':')[2] - b.split(':')[2]; });   // changed roads on top
+  keys.forEach(function (k) {
+    var parts = k.split(':'), lanes = +parts[0], step = +parts[1], extra = parts[2] === '1' ? 1.5 : 0;
+    var w = laneWidth(lanes) + extra;
+    g.strokeStyle = showChange ? changeColour[step] : roadColour[step];
+    g.lineWidth = w;
+    g.beginPath();
+    groups[k].forEach(function (i) {
+      var n = roadPoints(i, laneWidth(lanes) / 2 + 0.2);
+      g.moveTo(tmp[0], tmp[1]);
+      for (var j = 1; j < n; j++) g.lineTo(tmp[2 * j], tmp[2 * j + 1]);
+    });
+    g.stroke();
+  });
+  // the project itself: white. A new road is drawn solid; changed existing roads (lanes, signals) as a thin white edge.
+  var many = cur.touched.length > 200;
+  g.strokeStyle = many ? 'rgba(255,255,255,0.45)' : '#ffffff';
+  cur.touched.forEach(function (i) {
+    var w = laneWidth(net.lanes[i]);
+    g.lineWidth = i >= net.n0 ? w + 1.5 : Math.max(1.2, w * 0.45);   // a new road is solid white; changed roads get a white core
+    g.beginPath();
+    var n = roadPoints(i, w / 2 + 0.2);
+    g.moveTo(tmp[0], tmp[1]);
+    for (var j = 1; j < n; j++) g.lineTo(tmp[2 * j], tmp[2 * j + 1]);
+    g.stroke();
+  });
+  dirty = false;
+}
+
+/* ================================================================== 6. THE MOVING CARS */
+var simT = 0;                      // seconds since 08:00 (0 .. 3599), loops
+var playing = true, speed = 60;    // speed = seconds of rush hour per real second
+var dx = new Float32Array(0), dy = new Float32Array(0), dstep = new Uint8Array(0);
+
+function drawDots() {
+  var tr = trips, N = tr.n, hw = W / 2, hh = H / 2, s = view.scale;
+  if (dx.length < 2 * N) { dx = new Float32Array(2 * N); dy = new Float32Array(2 * N); dstep = new Uint8Array(2 * N); }
+  var m = 0, i;
+  var xl = view.cx - hw / s - 40, xr = view.cx + hw / s + 40, yb = view.cy - hh / s - 40, yt = view.cy + hh / s + 40;
+  for (i = 0; i < N; i++) {
+    var ph0 = (simT - tr.dep[i]) % HOUR; if (ph0 < 0) ph0 += HOUR;
+    // The hour repeats, so a trip longer than an hour is also on the road one hour "earlier": try phase and phase + 1 hour
+    for (var ph = ph0; ph < tr.dur[i]; ph += HOUR) {
+      var lo = tr.off[i], hi = tr.off[i + 1] - 1, first = lo;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (tr.ends[mid] > ph) hi = mid; else lo = mid + 1; }   // which road piece is it on?
+      var L = tr.links[lo], t1 = tr.ends[lo], t0 = lo > first ? tr.ends[lo - 1] : 0;
+      if (net.bx1[L] < xl || net.bx0[L] > xr || net.by1[L] < yb || net.by0[L] > yt) continue;           // off screen
+      var d = t1 > t0 ? (ph - t0) / (t1 - t0) * net.tot[L] : 0;     // distance along that piece
+      var l2 = net.start[L], h2 = net.start[L + 1] - 1;
+      while (l2 < h2 - 1) { var m2 = (l2 + h2) >> 1; if (net.cum[m2] > d) h2 = m2; else l2 = m2; }   // which segment?
+      var segLen = net.cum[h2] - net.cum[l2], u = segLen > 0 ? (d - net.cum[l2]) / segLen : 0;
+      var wx = net.px[l2] + (net.px[h2] - net.px[l2]) * u, wy = net.py[l2] + (net.py[h2] - net.py[l2]) * u;
+      var off = laneWidth(net.lanes[L]) / 2 + 0.2;
+      var ddx = net.px[h2] - net.px[l2], ddy = net.py[h2] - net.py[l2], dl = Math.hypot(ddx, ddy) || 1;
+      if (m >= dx.length) continue;
+      dx[m] = (wx - view.cx) * s + hw + off * ddy / dl;            // right of the direction of travel (screen y points down)
+      dy[m] = hh - (wy - view.cy) * s + off * ddx / dl;
+      dstep[m] = carStep[L];
+      m++;
+    }
+  }
+  var r = Math.max(1.5, Math.min(4, 1.5 + s * 8));
+  var faded = mode === 'change' && cur !== today;               // in "What changes" the dots are pale and all one colour
+  for (var st = 0; st < NB; st++) {                              // one fill per colour: fast
+    ctx.fillStyle = faded ? 'rgba(207,234,242,0.5)' : dotColour[st];
+    ctx.beginPath();
+    for (i = 0; i < m; i++) if (faded || dstep[i] === st) { ctx.moveTo(dx[i] + r, dy[i]); ctx.arc(dx[i], dy[i], r, 0, 6.2832); }
+    ctx.fill();
+    if (faded) break;
+  }
+}
+
+/* ================================================================== 7. LANDMARK LABELS */
+var LANDMARKS = [        // [name, lat, lon], most important first: those win when labels would overlap
+  ['Sukhbaatar Square', 47.9189, 106.9176], ['Peace Bridge', 47.9075, 106.9130], ['Zaisan', 47.8876, 106.9107],
+  ['Sapporo', 47.9129, 106.8549], ['Narantuul market', 47.9097, 106.9480], ['Nisekh', 47.8562, 106.7683],
+  ['100 Ail', 47.9299, 106.9270], ['Bayankhoshuu', 47.9554, 106.8407], ['Dambadarjaa', 47.9753, 106.9184]
+].map(function (l) {
+  return { name: l[0], x: (l[2] - META.lon0) * META.kx * 1000, y: (l[1] - META.lat0) * META.ky * 1000 };
+});
+function drawLabels() {
+  ctx.font = '15px ' + getComputedStyle(document.body).fontFamily;
+  ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  var placed = [];
+  LANDMARKS.forEach(function (l) {
+    var x = (l.x - view.cx) * view.scale + W / 2, y = H / 2 - (l.y - view.cy) * view.scale;
+    if (x < -10 || x > W + 10 || y < -10 || y > H + 10) return;
+    var w = ctx.measureText(l.name).width, box = [x + 7, y - 10, x + 7 + w, y + 10];
+    for (var i = 0; i < placed.length; i++) {                  // skip a label that would overlap one already drawn
+      var p = placed[i];
+      if (box[0] < p[2] + 4 && box[2] > p[0] - 4 && box[1] < p[3] + 2 && box[3] > p[1] - 2) return;
+    }
+    placed.push(box);
+    ctx.fillStyle = '#eef5f3'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(16,32,31,0.9)'; ctx.lineWidth = 4; ctx.strokeText(l.name, x + 7, y);
+    ctx.fillStyle = '#eef5f3'; ctx.fillText(l.name, x + 7, y);
+  });
+}
+
+/* ================================================================== 8. THE FRAME LOOP */
+var selected = -1, last = performance.now(), frames = 0;
+function frame(now) {
+  var dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (tween) {                                              // moving the view smoothly
+    var k = Math.min(1, (now - tween.t0) / tween.ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    view.cx = tween.from.cx + (tween.to.cx - tween.from.cx) * e;
+    view.cy = tween.from.cy + (tween.to.cy - tween.from.cy) * e;
+    view.scale = Math.exp(Math.log(tween.from.scale) + (Math.log(tween.to.scale) - Math.log(tween.from.scale)) * e);
+    dirty = redraw = true; if (k >= 1) tween = null;
+  }
+  if (playing) { simT = (simT + dt * speed) % HOUR; redraw = true; }
+  if (redraw) {
+    if (dirty) drawRoads();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(layer, 0, 0, W, H);
+    if (selected >= 0) highlightSelected();
+    drawDots();
+    drawLabels();
+    updateClock();
+    redraw = false;
+  }
+  frames++;
+  requestAnimationFrame(frame);
+}
+function updateClock() {
+  var m = Math.floor(simT / 60), el = document.getElementById('clockText');
+  var text = '08:' + (m < 10 ? '0' : '') + m;
+  if (el.textContent !== text) el.textContent = text;
+}
+function highlightSelected() {
+  var w = laneWidth(net.lanes[selected]);
+  var n = roadPoints(selected, w / 2 + 0.2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = w + 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.moveTo(tmp[0], tmp[1]);
+  for (var j = 1; j < n; j++) ctx.lineTo(tmp[2 * j], tmp[2 * j + 1]);
+  ctx.stroke(); ctx.globalAlpha = 1;
+}
+
+/* ================================================================== 9. TAP A ROAD */
+function pickRoad(sx, sy, radius) {   // closest road piece to the tap, within `radius` pixels
+  var best = -1, bestD = radius, i, k;
+  for (i = 0; i < net.n; i++) {
+    var wx0 = net.bx0[i], wx1 = net.bx1[i], wy0 = net.by0[i], wy1 = net.by1[i];
+    var l = (wx0 - view.cx) * view.scale + W / 2 - radius - 8, r = (wx1 - view.cx) * view.scale + W / 2 + radius + 8;
+    var t = H / 2 - (wy1 - view.cy) * view.scale - radius - 8, bt = H / 2 - (wy0 - view.cy) * view.scale + radius + 8;
+    if (sx < l || sx > r || sy < t || sy > bt) continue;
+    var n = roadPoints(i, laneWidth(net.lanes[i]) / 2 + 0.2);
+    for (k = 0; k < n - 1; k++) {
+      var ax = tmp[2 * k], ay = tmp[2 * k + 1], bx = tmp[2 * k + 2], by = tmp[2 * k + 3];
+      var vx = bx - ax, vy = by - ay, ll = vx * vx + vy * vy, u = ll ? Math.max(0, Math.min(1, ((sx - ax) * vx + (sy - ay) * vy) / ll)) : 0;
+      var dd = Math.hypot(sx - (ax + u * vx), sy - (ay + u * vy));
+      if (dd < bestD) { bestD = dd; best = i; }
+    }
+  }
+  return best;
+}
+function fmt(x, digits) { return x.toLocaleString('en-US', { maximumFractionDigits: digits || 0, minimumFractionDigits: digits || 0 }); }
+function addLine(parent, text, cls) { var p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; parent.appendChild(p); return p; }
+function roadName(i) {
+  if (i >= net.n0) return 'New road: ' + cur.label;
+  var id = net.name[i];
+  return id ? D.roads.names[id - 1] : 'Road without a name on the map';
+}
+function showInfo(i) {
+  selected = i; redraw = true;
+  var box = document.getElementById('info');
+  if (i < 0) { box.classList.remove('show'); return; }
+  document.getElementById('infoName').textContent = roadName(i);
+  var body = document.getElementById('infoBody'); body.textContent = '';
+  var spd = function (len, t) { return len / t * 3.6; };
+  var now = spd(net.length[i], net.time[i]), empty = spd(net.length[i], net.t0[i]);
+  addLine(body, 'Speed now: ' + fmt(now) + ' km/h (empty road: ' + fmt(empty) + ' km/h; limit ' + net.limit[i] + ')');
+  addLine(body, 'Cars per hour: ' + fmt(net.flow[i], 0) + ' (this direction)');
+  addLine(body, 'Lanes: ' + net.lanes[i] + ' in this direction');
+  if (cur !== today && i < net.n0) {
+    var d = body.appendChild(document.createElement('div')); d.className = 'today';
+    addLine(d, 'Today: ' + fmt(spd(net.length[i], today.timeArr[i])) + ' km/h, ' + fmt(today.flowArr[i]) + ' cars per hour');
+    var ch = changeValue(i);
+    addLine(d, 'Driving hours per rush hour: ' + (ch > 0 ? '+' : '') + fmt(ch, 1) + (ch < 0 ? ' (saved)' : ' (added)'));
+  } else if (cur !== today) {
+    addLine(body, 'This road is part of the project; it does not exist today.');
+  }
+  box.classList.add('show');
+}
+
+/* ================================================================== 10. CHOOSING A PICTURE */
+function headline() {
+  var h = document.getElementById('headline'); h.textContent = '';
+  var rangeToday = null;
+  scenarios.forEach(function (s) { if (!rangeToday && s.range) rangeToday = s.range.today; });
+  var para = function () { var p = document.createElement('p'); h.appendChild(p); return p; };
+  var strong = function (p, t) { var s = document.createElement('strong'); s.textContent = t; p.appendChild(s); };
+  var text = function (p, t) { p.appendChild(document.createTextNode(t)); };
+  var sign = function (x) { return (x > 0 ? '+' : x < 0 ? '\u2212' : '') + fmt(Math.abs(x), 1); };
+  var p1 = para(), p2 = para();
+  if (cur === today) {
+    text(p1, 'Average car trip today in this picture: '); strong(p1, fmt(today.avgMin, 0) + ' min'); text(p1, '.');
+    text(p2, rangeToday ? 'Over the 20 versions of the model: ' + rangeToday[1] + '-' + rangeToday[2] + ' min.' : 'Range over the 20 versions: not calculated yet.');
+  } else {
+    var pct = (cur.avgMin / today.avgMin - 1) * 100;
+    text(p1, 'In this picture the average car trip takes ' + fmt(today.avgMin, 1) + ' min today and '); strong(p1, fmt(cur.avgMin, 1) + ' min with the project (' + sign(pct) + ' %)'); text(p1, '.');
+    var r = cur.range;
+    if (r) { text(p2, 'Over the 20 versions of the model: '); strong(p2, sign(r.soonPct[0]) + ' %'); text(p2, ' (range ' + sign(r.soonPct[1]) + ' to ' + sign(r.soonPct[2]) + ' %), better in ' + r.better + ' of ' + r.of + '.'); }
+    else text(p2, 'Range over the 20 versions of the model: not calculated yet.');
+  }
+  document.getElementById('notice').textContent = cur === today
+    ? 'Pick a project to see what it changes.'
+    : cur.blurb + ' Shown: the state "soon" (same trips, new routes).';
+  document.getElementById('dotNote').textContent = 'One dot stands for about ' + fmt(cur.carsPerDot, 0) + ' cars (' + fmt(cur.totalTrips, 0) + ' car trips in the hour; ' + fmt(META.samples, 0) + ' shown).';
+}
+
+function choose(index) {
+  cur = scenarios[index];
+  net = buildNet(cur);
+  if (!tripCache[cur.id]) tripCache[cur.id] = buildTrips(cur, net);
+  trips = tripCache[cur.id];
+  selected = -1; document.getElementById('info').classList.remove('show');
+  colourRoads(); headline();
+  var zb = document.getElementById('zoomProject');
+  zb.hidden = !cur.zoom;
+  zb.textContent = cur.touched.length > 200 ? 'Zoom to area' : 'Zoom to project';
+  updateViewButtons();
+  dirty = redraw = true;
+}
+function updateViewButtons() {
+  document.getElementById('vCars').setAttribute('aria-pressed', mode === 'cars');
+  document.getElementById('vChange').setAttribute('aria-pressed', mode === 'change');
+  var showChange = mode === 'change';
+  document.getElementById('keyCars').hidden = showChange; document.getElementById('keyChange').hidden = !showChange;
+  if (showChange && cur === today) document.getElementById('notice').textContent = 'Pick a project: this view compares it with today.';
+}
+function setMode(m) { mode = m; colourRoads(); updateViewButtons(); dirty = redraw = true; }
+
+/* ================================================================== 11. START-UP AND CONTROLS */
+// keep today's numbers handy for comparisons
+today.flowArr = unpack(today.flow, Float32Array); today.timeArr = unpack(today.time, Float32Array);
+
+var sel = document.getElementById('project');
+scenarios.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s.label; sel.appendChild(o); });
+sel.addEventListener('change', function () { choose(+sel.value); });
+document.getElementById('exam').textContent = META.exam;
+
+function setPlaying(p) {
+  playing = p; var b = document.getElementById('play');
+  b.textContent = p ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', !p); redraw = true; last = performance.now();
+}
+document.getElementById('play').addEventListener('click', function () { setPlaying(!playing); });
+document.getElementById('speed').addEventListener('change', function (e) { speed = +e.target.value; });
+document.getElementById('vCars').addEventListener('click', function () { setMode('cars'); });
+document.getElementById('vChange').addEventListener('click', function () { setMode('change'); });
+document.getElementById('zin').addEventListener('click', function () { zoomAt(1.6, W / 2, H / 2); });
+document.getElementById('zout').addEventListener('click', function () { zoomAt(1 / 1.6, W / 2, H / 2); });
+document.getElementById('zhome').addEventListener('click', function () { flyTo(homeView()); });
+document.getElementById('zoomProject').addEventListener('click', function () { if (cur.zoom) flyToBox(cur.zoom); });
+document.getElementById('infoX').addEventListener('click', function () { showInfo(-1); });
+var details = document.getElementById('details'), more = document.getElementById('more');
+more.addEventListener('click', function () {
+  var open = details.hidden; details.hidden = !open; more.setAttribute('aria-expanded', open); resize();
+});
+var aboutBack = document.getElementById('aboutBack');
+function showAbout(open) { aboutBack.classList.toggle('show', open); if (open) document.getElementById('aboutClose').focus(); }
+document.getElementById('aboutBtn').addEventListener('click', function () { showAbout(true); });
+document.getElementById('aboutClose').addEventListener('click', function () { showAbout(false); });
+aboutBack.addEventListener('click', function (e) { if (e.target === aboutBack) showAbout(false); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { showAbout(false); showInfo(-1); }
+  else if (e.key === '+' || e.key === '=') zoomAt(1.4, W / 2, H / 2);
+  else if (e.key === '-') zoomAt(1 / 1.4, W / 2, H / 2);
+});
+
+/* mouse, touch and pinch (Pointer Events handle all of them) */
+var pointers = {}, dragMoved = 0, downAt = 0, pinchDist = 0;
+function pcount() { return Object.keys(pointers).length; }
+canvas.addEventListener('pointerdown', function (e) {
+  canvas.setPointerCapture(e.pointerId);
+  pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+  tween = null; canvas.classList.add('dragging');
+  if (pcount() === 1) { dragMoved = 0; downAt = performance.now(); }
+  if (pcount() === 2) { var p = Object.values(pointers); pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); dragMoved = 99; }
+});
+canvas.addEventListener('pointermove', function (e) {
+  var p = pointers[e.pointerId]; if (!p) return;
+  var ox = p.x, oy = p.y; p.x = e.clientX; p.y = e.clientY;
+  if (pcount() === 1) {
+    dragMoved += Math.abs(p.x - ox) + Math.abs(p.y - oy);
+    view.cx -= (p.x - ox) / view.scale; view.cy += (p.y - oy) / view.scale; clampView(); dirty = redraw = true;
+  } else if (pcount() === 2) {                       // pinch: zoom around the middle of the two fingers and follow it
+    var q = Object.values(pointers), d = Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y);
+    var mx = (q[0].x + q[1].x) / 2, my = (q[0].y + q[1].y) / 2;
+    if (pinchDist > 0 && d > 0) zoomAt(d / pinchDist, mx, my);
+    pinchDist = d;
+    view.cx -= (e.clientX - ox) / 2 / view.scale; view.cy += (e.clientY - oy) / 2 / view.scale; clampView(); dirty = redraw = true;
+  }
+});
+function endPointer(e) {
+  if (!pointers[e.pointerId]) return;
+  var wasTap = pcount() === 1 && dragMoved < 8 && performance.now() - downAt < 600;
+  delete pointers[e.pointerId];
+  if (pcount() < 2) pinchDist = 0;
+  if (pcount() === 0) canvas.classList.remove('dragging');
+  if (wasTap && e.type === 'pointerup') {
+    var r = canvas.getBoundingClientRect();
+    showInfo(pickRoad(e.clientX - r.left, e.clientY - r.top, e.pointerType === 'touch' ? 22 : 12));
+  }
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('wheel', function (e) {
+  e.preventDefault(); var r = canvas.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+canvas.addEventListener('dblclick', function (e) { var r = canvas.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+window.addEventListener('resize', resize);
+
+// go
+if (window.innerWidth < 700) { details.hidden = true; more.setAttribute('aria-expanded', 'false'); }   // phone: start with the map clear
+resize(); view = homeView();
+choose(0);
+if (reduceMotion) setPlaying(false);
+window.__city = {                                          // handy for testing in the browser console
+  frames: function () { return frames; }, choose: choose, setMode: setMode, view: function () { return view; },
+  locate: function (id) {                                   // screen position of the middle of road piece `id`
+    var n = roadPoints(id, laneWidth(net.lanes[id]) / 2 + 0.2), k = n >> 1;
+    return { id: id, x: tmp[2 * k], y: tmp[2 * k + 1] };
+  },
+  busiest: function () {                                    // the road piece with the most cars
+    var best = 0; for (var i = 1; i < net.n; i++) if (net.flow[i] > net.flow[best]) best = i;
+    return window.__city.locate(best);
+  }
+};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
