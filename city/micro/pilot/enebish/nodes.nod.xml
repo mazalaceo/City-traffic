@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- cut from the frozen city map by extract.py; OpenStreetMap data (c) OpenStreetMap contributors -->
+
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <location netOffset="-641172.13,-5309512.60" convBoundary="-731.37,-538.67,1804.76,1528.85" origBoundary="106.505011,47.789079,107.455318,48.056959" projParameter="+proj=utm +zone=48 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <node id="1191585930#3-AddedOffRampNode" x="230.84" y="109.44" type="priority"/>
+    <node id="13533679509" x="1118.91" y="524.91" type="priority"/>
+    <node id="13827045669" x="1093.33" y="536.47" type="priority"/>
+    <node id="13849622469" x="316.09" y="165.03" type="priority"/>
+    <node id="13849622474" x="321.87" y="150.82" type="priority"/>
+    <node id="14039836049" x="1804.76" y="650.28" type="dead_end"/>
+    <node id="14137260706" x="847.36" y="-92.69" type="dead_end"/>
+    <node id="1426233685" x="1202.88" y="271.45" type="priority"/>
+    <node id="1653146478" x="1174.39" y="606.54" type="priority"/>
+    <node id="1653146529" x="1109.25" y="582.47" type="priority"/>
+    <node id="1653176512" x="813.62" y="-181.94" type="dead_end"/>
+    <node id="1653196904" x="-81.51" y="-20.16" type="priority"/>
+    <node id="1707027285" x="399.18" y="271.79" type="priority"/>
+    <node id="1707027519" x="376.54" y="192.12" type="priority"/>
+    <node id="1774294863" x="39.63" y="-37.38" type="priority"/>
+    <node id="1774294901" x="-41.97" y="-9.81" type="priority"/>
+    <node id="2084990198" x="509.90" y="252.81" type="priority"/>
+    <node id="2084990749" x="-207.56" y="1011.26" type="dead_end"/>
+    <node id="2084990965" x="1280.73" y="1309.80" type="dead_end"/>
+    <node id="2086224554" x="1027.13" y="482.05" type="priority"/>
+    <node id="2086224555" x="1153.74" y="505.82" type="priority"/>
+    <node id="2086224559" x="1149.34" y="546.35" type="priority"/>
+    <node id="2496989353" x="400.68" y="185.39" type="priority"/>
+    <node id="2498203595" x="1032.60" y="437.92" type="priority"/>
+    <node id="2515908475" x="1528.40" y="599.27" type="dead_end"/>
+    <node id="2531768613" x="-37.49" y="43.94" type="priority"/>
+    <node id="2531768617" x="213.00" y="101.15" type="priority"/>
+    <node id="2531768645" x="-192.49" y="383.85" type="priority"/>
+    <node id="2531768655" x="1144.41" y="539.16" type="priority"/>
+    <node id="2677043322" x="1081.85" y="507.52" type="priority"/>
+    <node id="3398626970" x="1096.84" y="546.64" type="priority"/>
+    <node id="3617523594" x="1053.82" y="463.55" type="priority"/>
+    <node id="386643952#3-AddedOnRampNode" x="225.37" y="122.99" type="priority"/>
+    <node id="386643952#4-AddedOffRampNode" x="138.93" y="81.55" type="priority"/>
+    <node id="386644347#2-AddedOffRampNode" x="937.25" y="438.21" type="priority"/>
+    <node id="386644347#2-AddedOnRampNode" x="599.72" y="277.44" type="priority"/>
+    <node id="3948989657" x="1261.71" y="-104.67" type="dead_end"/>
+    <node id="4262016699" x="186.35" y="104.19" type="priority"/>
+    <node id="4265853632" x="511.54" y="169.40" type="priority"/>
+    <node id="4389070541" x="-76.22" y="-38.15" type="priority"/>
+    <node id="4389070542" x="64.02" y="-96.24" type="priority"/>
+    <node id="441122070#2-AddedOnRampNode" x="-668.82" y="-85.35" type="dead_end"/>
+    <node id="5610483501" x="-21.90" y="27.08" type="priority"/>
+    <node id="5610483504" x="49.15" y="37.53" type="priority"/>
+    <node id="5854823937" x="-731.37" y="-69.51" type="dead_end"/>
+    <node id="5854823952" x="-37.64" y="29.45" type="priority"/>
+    <node id="5854823953" x="-69.39" y="-36.79" type="priority"/>
+    <node id="6540676396" x="500.48" y="180.39" type="priority"/>
+    <node id="6540676401" x="510.02" y="233.28" type="priority"/>
+    <node id="6540855982" x="-180.11" y="354.01" type="priority"/>
+    <node id="722658289" x="1155.38" y="618.54" type="priority"/>
+    <node id="722658336" x="1112.87" y="598.88" type="priority"/>
+    <node id="722658340" x="1164.32" y="551.02" type="priority"/>
+    <node id="722658458" x="1269.96" y="562.73" type="priority"/>
+    <node id="947444062" x="144.87" y="525.21" type="priority"/>
+    <node id="947444140" x="195.16" y="92.86" type="priority"/>
+    <node id="950346736" x="761.27" y="-160.79" type="priority"/>
+    <node id="cluster_2084991225_6236574694" x="1393.54" y="1528.85" type="dead_end"/>
+    <node id="cluster_2531768604_5610483518_5610483519_947444122" x="0.34" y="-0.34" type="priority"/>
+    <node id="cluster_4265853627_4265853628" x="460.55" y="219.69" type="traffic_light" tl="GS_cluster_4265853627_4265853628" tlType="actuated"/>
+    <node id="cluster_456720803_947443903" x="97.57" y="-538.22" type="dead_end"/>
+</nodes>

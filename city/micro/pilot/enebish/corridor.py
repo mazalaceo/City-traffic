@@ -1,0 +1,76 @@
+"""Facts and choices for the corridor Bayanburd roundabout - L.Enebish avenue - Eh nyalhas junction.
+
+FIRST VERSION, NOT VERIFIED. Every number has a tag: VERIFIED (official document), MAPPED
+(OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
+"""
+
+NAME = "Баянбүрд - Л.Энэбишийн өргөн чөлөө - Эх нялхас (corridor, unverified)"
+LAT, LON = 47.92338, 106.88974          # junction 1 (Eh nyalhas); all map metres are counted from here
+
+# ---- which part of the city map belongs to the corridor (our choice) ------------------------
+AXIS = [(-250, -55), (0, 0), (461, 220), (1110, 530)]     # middle line of the avenue, metres. MAPPED
+NEAR_AXIS = 110                         # roads within this of the middle line. ASSUMED
+RING = (1137, 556)                      # middle of the Bayanburd roundabout. MAPPED
+NEAR_RING = 120                         # ASSUMED
+ARM_IN_M, ARM_OUT_M = 500, 200          # length of the roads leading in and out. ASSUMED
+
+# ---- the two lights --------------------------------------------------------------------------
+# Junction 1: VERIFIED that it has a light (JICA 2022 table 3.16; TCC 2023 p.4-5).
+# Junction 2: VERIFIED that TCC has a light at "Tasgany ovoo" on this avenue (2022 p.54, 2023 p.5);
+# that this is THIS map junction is ASSUMED (the only signal-like junction near that landmark).
+# Bayanburd roundabout: no light here (ASSUMED; the reports disagree). Ring cars go first (ASSUMED).
+LIGHTS = {"J1": "cluster_2531768604_5610483518_5610483519_947444122",
+          "J2": "cluster_4265853627_4265853628"}
+ROAD = {  # short names for the roads that arrive at / leave the lights (ids of the city map)
+    "j1_east_in": "1528252078",     # avenue, arriving from the west, driving east
+    "j1_west_in": "386643952#5",    # avenue, arriving from the east, driving west
+    "j1_north_in": "587347976#1", "j1_south_in": "441135502#0",
+    "j1_east_out": "1191585930#1", "j1_west_out": "1191585932#1",
+    "j1_north_out": "587347975#0", "j1_south_out": "24994381",
+    "j2_east_in": "1528252073#1", "j2_west_in": "198492224#2",
+    "j2_north_in": "-1528252077#1", "j2_south_in": "134370647#2",
+}
+APPROACH_NAMES = {"j1_east_in": "junction 1, avenue from the west", "j1_west_in": "junction 1, avenue from the east",
+                  "j1_north_in": "junction 1, from the north", "j1_south_in": "junction 1, from the south",
+                  "j2_east_in": "junction 2, avenue from the south-west", "j2_west_in": "junction 2, avenue from the north-east",
+                  "j2_north_in": "junction 2, from the north-west", "j2_south_in": "junction 2, from the south-east"}
+
+# A dedicated left-turn lane where there is a left arrow: we remove "straight on" from the middle
+# lane of the avenue at junction 1. ASSUMED (no lane markings are mapped).
+REMOVE_CONNECTIONS = [("j1_east_in", "j1_east_out", 2), ("j1_west_in", "j1_west_out", 2)]
+
+# Phases: (name, the (from, to) pairs with green). None as "to" = every turn from that road.
+# The order at junction 1 (left arrow, then straight) is a PROPOSAL in TCC 2023 p.34: ASSUMED.
+PHASES = {
+    "J1": [("avenue left arrow", [("j1_east_in", "j1_north_out"), ("j1_west_in", "j1_south_out")]),
+           ("avenue straight and right", [("j1_east_in", "j1_east_out"), ("j1_east_in", "j1_south_out"),
+                                          ("j1_west_in", "j1_west_out"), ("j1_west_in", "j1_north_out")]),
+           ("side roads", [("j1_north_in", None), ("j1_south_in", None)])],
+    "J2": [("avenue", [("j2_east_in", None), ("j2_west_in", None)]),
+           ("side roads", [("j2_north_in", None), ("j2_south_in", None)])],
+}
+# Green split rule, fixed before any run: green in proportion to the number of stop-line lanes a
+# phase serves (never from our car numbers, which are only model estimates). ASSUMED.
+PHASE_LANES = {"J1": [2, 4, 4], "J2": [6, 4]}
+# Cycle rule, fixed before any run. Published 2022 plans of two OTHER junctions (TCC report p.42):
+# current 06-10 cycles 130 s and 140 s -> base = their median 135 s; short = the shortest cycle in
+# any of those tables (100 s), long = the longest (140 s). Using them here is ASSUMED.
+CYCLES = {"base": 135, "short": 100, "long": 140}
+YELLOW, ALL_RED = 3, 2      # ASSUMED (same as the pilot junctions)
+OFFSET = 0                  # ASSUMED: both lights start their first phase at second 0
+
+# ---- demand and timing ------------------------------------------------------------------------
+CLOCK_START = "08:00"       # ASSUMED: the clock at second 0 (the frozen scenario is "one morning hour")
+DEMAND_END = 3600           # the frozen scenario's departures stop here
+FILL_SHARE = 0.95           # warm-up rule, see demand.fill_time. ASSUMED
+SIM_END = 5400              # the run stops 30 minutes later; cars due after it are counted and reported
+TRACE_SECONDS = 900         # length of the recording
+
+# ---- cars (the same values as the two pilot junctions; all ASSUMED) ----------------------------
+STEP = 0.5
+LANE_CHANGE_SECONDS = 0
+SPEED_FACTOR = "normc(1.0,0.1,0.2,2.0)"
+CAR = dict(id="car", vClass="passenger", length="4.8", width="1.8", accel="2.6", decel="4.5",
+           emergencyDecel="9", sigma="0.5", tau="1.0", minGap="2.5", speedFactor=SPEED_FACTOR,
+           carFollowModel="Krauss")
+CROSSINGS = []              # no pedestrian crossings are drawn or simulated

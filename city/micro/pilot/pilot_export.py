@@ -37,6 +37,38 @@ def geometry(net_path, J, links):
     return lanes, junctions, crossings, out_links
 
 
+def vehicle_entries(fcd_path, t0, step, n_steps, lane_index, describe):
+    """The "vehicles" list of the recording. describe(id) -> (type, length, width, from, to).
+    Only the looks at exactly t0, t0 + step, ... are kept, so `step` may be coarser than the run's."""
+    # one entry per car; if it vanishes and comes back (teleport) a second entry "id#2" starts
+    entries, current, seen = [], {}, {}
+    for t, veh in read_fcd(fcd_path):
+        k = int(round((t - t0) / step))
+        if k < 0 or k >= n_steps or abs(t - t0 - k * step) > 1e-6:
+            continue
+        for vid, v in veh.items():
+            x, y, angle, speed, lane, sig = v
+            e = current.get(vid)
+            if e is None or e["start"] + len(e["x"]) != k:      # new, or there is a gap
+                seen[vid] = seen.get(vid, 0) + 1
+                typ, length, width, source, target = describe(vid)
+                e = dict(id=vid if seen[vid] == 1 else "%s#%d" % (vid, seen[vid]), type=typ,
+                         length=length, width=width, start=k,
+                         x=[], y=[], a=[], v=[], l=[], s=[])
+                e["from"], e["to"] = source, target
+                if seen[vid] > 1:
+                    e["after_teleport"] = True
+                entries.append(e)
+                current[vid] = e
+            e["x"].append(int(round(x * 10)))
+            e["y"].append(int(round(y * 10)))
+            e["a"].append(int(round(angle)) % 360)
+            e["v"].append(int(round(speed * 10)))
+            e["l"].append(lane_index[lane])
+            e["s"].append(sig)
+    return entries
+
+
 def export(J, net, routes, paths, links, cars, result, meta, out_path, t0, seconds):
     """Write the recording of t0 .. t0+seconds (simulation seconds)."""
     step = J.STEP
@@ -53,33 +85,12 @@ def export(J, net, routes, paths, links, cars, result, meta, out_path, t0, secon
             phases.append([k, state])
             last = state
 
-    # one entry per car; if it vanishes and comes back (teleport) a second entry "id#2" starts
-    entries, current, seen = [], {}, {}
-    for t, veh in read_fcd(paths["fcd"]):
-        k = int(round((t - t0) / step))
-        if k < 0 or k >= n_steps:
-            continue
-        for vid, v in veh.items():
-            x, y, angle, speed, lane, sig = v
-            e = current.get(vid)
-            if e is None or e["start"] + len(e["x"]) != k:      # new, or there is a gap
-                seen[vid] = seen.get(vid, 0) + 1
-                typ, move = kind[vid]
-                a, b = move.split("-")
-                e = dict(id=vid if seen[vid] == 1 else "%s#%d" % (vid, seen[vid]), type=typ,
-                         length=sizes[typ][0], width=sizes[typ][1], start=k,
-                         x=[], y=[], a=[], v=[], l=[], s=[])
-                e["from"], e["to"] = J.ARM_NAME[a], J.ARM_NAME[b]
-                if seen[vid] > 1:
-                    e["after_teleport"] = True
-                entries.append(e)
-                current[vid] = e
-            e["x"].append(int(round(x * 10)))
-            e["y"].append(int(round(y * 10)))
-            e["a"].append(int(round(angle)) % 360)
-            e["v"].append(int(round(speed * 10)))
-            e["l"].append(lane_index[lane])
-            e["s"].append(sig)
+    def describe(vid):
+        typ, move = kind[vid]
+        x, y = move.split("-")
+        return typ, sizes[typ][0], sizes[typ][1], J.ARM_NAME[x], J.ARM_NAME[y]
+
+    entries = vehicle_entries(paths["fcd"], t0, step, n_steps, lane_index, describe)
 
     trace = {"format": "ubtrace", "version": 1,
              "meta": dict(meta, step_s=step, t0=t0, n_steps=n_steps,
