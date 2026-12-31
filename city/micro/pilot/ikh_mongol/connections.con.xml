@@ -1,0 +1,42 @@
+<!-- Which lane may go where. Lane 0 is the kerb (right-hand) lane.
+     contPos="0": a car that must wait does so at the stop line, not inside the junction. -->
+<connections>
+  <!-- west: 4 lanes. MAPPED (turn:lanes left|through|through|right) -->
+  <connection from="w_in_a" to="w_in" fromLane="0" toLane="0"/>
+  <connection from="w_in_a" to="w_in" fromLane="0" toLane="1"/>
+  <connection from="w_in_a" to="w_in" fromLane="1" toLane="2"/>
+  <connection from="w_in_a" to="w_in" fromLane="1" toLane="3"/>
+  <connection from="w_in" to="s_out"   fromLane="0" toLane="0" contPos="0"/>
+  <connection from="w_in" to="e_out_a" fromLane="1" toLane="0" contPos="0"/>
+  <connection from="w_in" to="e_out_a" fromLane="2" toLane="1" contPos="0"/>
+  <connection from="w_in" to="n_out"   fromLane="3" toLane="1" contPos="0"/>
+
+  <!-- east: 2 lanes. Count MAPPED; which lane turns where is ASSUMED (no turn:lanes) -->
+  <connection from="e_in" to="n_out"   fromLane="0" toLane="0" contPos="0"/>
+  <connection from="e_in" to="w_out_a" fromLane="0" toLane="0" contPos="0"/>
+  <connection from="e_in" to="w_out_a" fromLane="1" toLane="1" contPos="0"/>
+  <connection from="e_in" to="s_out"   fromLane="1" toLane="0" contPos="0"/>
+
+  <!-- north: both lanes go straight (MAPPED turn:lanes through|through;slight_right) into the ONE
+       southbound lane (MAPPED). The left turn must use lane 1 (ASSUMED). -->
+  <connection from="n_in_a" to="n_slip" fromLane="0" toLane="0"/>
+  <connection from="n_in_a" to="n_in"   fromLane="0" toLane="0"/>
+  <connection from="n_in_a" to="n_in"   fromLane="1" toLane="1"/>
+  <connection from="n_in" to="s_out"   fromLane="0" toLane="0" contPos="0"/>
+  <connection from="n_in" to="s_out"   fromLane="1" toLane="0" contPos="0"/>
+  <connection from="n_in" to="e_out_a" fromLane="1" toLane="1" contPos="0"/>
+
+  <!-- south: ONE lane for straight and left (MAPPED lane count); right turn by the slip road -->
+  <connection from="s_in_a" to="s_slip" fromLane="0" toLane="0"/>
+  <connection from="s_in_a" to="s_in"   fromLane="0" toLane="0"/>
+  <connection from="s_in" to="n_out"   fromLane="0" toLane="0" contPos="0"/>
+  <connection from="s_in" to="w_out_a" fromLane="0" toLane="1" contPos="0"/>
+
+  <!-- slip roads join the right-hand lane and give way there -->
+  <connection from="w_out_a" to="w_out" fromLane="0" toLane="0"/>
+  <connection from="w_out_a" to="w_out" fromLane="1" toLane="1"/>
+  <connection from="n_slip"  to="w_out" fromLane="0" toLane="0" contPos="0"/>
+  <connection from="e_out_a" to="e_out" fromLane="0" toLane="0"/>
+  <connection from="e_out_a" to="e_out" fromLane="1" toLane="1"/>
+  <connection from="s_slip"  to="e_out" fromLane="0" toLane="0" contPos="0"/>
+</connections>

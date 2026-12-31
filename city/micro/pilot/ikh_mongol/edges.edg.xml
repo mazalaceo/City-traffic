@@ -1,0 +1,44 @@
+<!-- Lane COUNTS are MAPPED (OpenStreetMap "lanes"). Lane width 3.25 m is ASSUMED.
+     Speed 16.67 m/s = 60 km/h (MAPPED "maxspeed"); slip roads 11.11 m/s = 40 km/h (ASSUMED).
+     Each slip road starts BESIDE the right-hand lane (our drawing choice, ASSUMED) and not on
+     top of it, so that only a short bit of the road is used up by the split.
+     priority: who goes first where two roads join; slip roads give way (ASSUMED rule). -->
+<edges>
+  <!-- west: arriving (2 lanes, then 4 near the light) and leaving -->
+  <edge id="w_in_a" from="w_far" to="w_add" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-334.5,-24.5 -219.2,-19.4 -144.1,-16.1 -107.6,-14.4"/>
+  <edge id="w_in" from="w_add" to="J" numLanes="4" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-107.6,-14.4 -60,-11.7 -30,-10.1 -10,-9.2 -1.5,-2.3"/>
+  <edge id="w_out_a" from="J" to="w_m" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-1.5,-2.3 -10,2.5 -24,2.1 -49.7,1.6"/>
+  <edge id="w_out" from="w_m" to="wx_far" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-49.7,1.6 -85.4,-0.2 -175,-4.3 -335.2,-10.6"/>
+
+  <!-- east: arriving and leaving, 2 lanes each all the way -->
+  <edge id="e_in" from="e_far" to="J" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="315.3,126.3 182.1,73.6 91,38.3 32.9,16 12.2,7.8 -1.5,-2.3"/>
+  <edge id="e_out_a" from="J" to="e_m" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-1.5,-2.3 12,-5.9 17.6,-3.6 46,8.1"/>
+  <edge id="e_out" from="e_m" to="ex_far" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="46,8.1 74.8,20.6 94.5,29.8 318.7,117.5"/>
+
+  <!-- north: arriving 2 lanes; the right-turn slip road leaves about 45 m before the light -->
+  <edge id="n_in_a" from="n_far" to="n_split" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-164.2,287.8 -149.2,253.4 -117.4,194.4 -97.4,158.9 -55,84.4 -29.2,38.5"/>
+  <edge id="n_in" from="n_split" to="J" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-29.2,38.5 -17.6,19.6 -15.5,16.2 -1.5,-2.3"/>
+  <edge id="n_slip" from="n_split" to="w_m" numLanes="1" speed="11.11" width="3.25" priority="1" spreadType="center"
+        shape="-33.4,35.9 -29.5,26 -28.5,19 -30.2,12.3 -35.3,8.1 -41.1,4.5 -49.7,1.6"/>
+  <edge id="n_out" from="J" to="nx_far" numLanes="2" speed="16.67" width="3.25" priority="10" spreadType="center"
+        shape="-1.5,-2.3 -4,18 -8.1,25.1 -33.5,69.2 -92,161.8 -103,180.6 -138,246.5 -156.9,293.4"/>
+
+  <!-- south: one lane each way on one road ("lanes=2", no one-way tag) -->
+  <edge id="s_in_a" from="s_far" to="s_split" numLanes="1" speed="16.67" width="3.25" priority="10" spreadType="right"
+        shape="166.2,-291.2 108.6,-191.4 73.4,-129.1 23.2,-45.1"/>
+  <edge id="s_in" from="s_split" to="J" numLanes="1" speed="16.67" width="3.25" priority="10" spreadType="right"
+        shape="23.2,-45.1 13,-26 9.2,-20 -1.5,-2.3"/>
+  <edge id="s_slip" from="s_split" to="e_m" numLanes="1" speed="11.11" width="3.25" priority="1" spreadType="center"
+        shape="27.5,-42.8 24,-28.7 23.3,-20.7 24.5,-12.4 26.5,-8.2 31.3,-2.7 46,8.1"/>
+  <edge id="s_out" from="J" to="s_far" numLanes="1" speed="16.67" width="3.25" priority="10" spreadType="right"
+        shape="-1.5,-2.3 9.2,-20 13,-26 23.2,-45.1 73.4,-129.1 108.6,-191.4 166.2,-291.2"/>
+</edges>

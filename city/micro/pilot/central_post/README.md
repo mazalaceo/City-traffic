@@ -100,11 +100,31 @@ Queued cars crossed the stop line 1.5 s apart (median; means 1.6-2.8 s, apart fr
 east right-turn lane, 2.6-4.9 s). The textbook range is about 1.8-2.4 s. So SUMO's default drivers are
 probably **too quick**, and real queues would be longer. This is a sanity check, not validation.
 
+### Sensitivity: slower drivers (ASSUMED, off unless asked for)
+`python3 run.py --driver-set textbook` changes one thing: the following time `tau` goes from 1.0 to
+1.4 s, so queued cars cross about 2.0 s apart. Demand, lights and road are the same. It shows **how
+much the answer depends on this one guess**. It is not a fix and not a better estimate.
+
+| seeds 42 43 44, 08:00-09:00 | default | textbook (ASSUMED) |
+|---|---|---|
+| seconds per queued car, through lanes | 1.64 - 1.65 | 2.01 - 2.02 |
+| entered / finished | 7,560-7,642 / 7,281-7,380 | 7,311-7,428 / 6,983-7,109 |
+| waiting outside the model at 09:00 | 544 - 588 | 777 - 793 |
+| of which north / east / south | 542-587 / 0-2 / 0-1 | 672-724 / 16-42 / 34-79 |
+| longest queue, cars: west / east | 60-65 / 52-54 | 62-91 / 58-60 |
+| longest queue, cars: north / south | 164-166 / 54-64 | 173-176 / 83 |
+| mean delay of finished cars, s: west-east / east-west | 43-47 / 36-39 | 50-75 / 68-94 |
+| mean delay, s: south-north / south-west | 51-60 / 56-61 | 160-224 / 161-217 |
+| overlapping cars, teleports | 0, 0 | 0, 0 |
+
+Queues and waiting grow a lot, mostly where demand is already close to what the lights can pass. So
+the driver values must be filmed before queue lengths here mean anything.
+
 ## Lane changes
 SUMO can draw a lane change as one step (default, used here) or as a 3 s slide. With the slide, cars
 moved sideways into each other: about 150 overlapping pairs in one seed. SUMO's own collision report
-does not see these, so `checks/overlaps.py` passes them; the rectangle test in `../pilot_results.py`
-finds them. `--smooth-lane-changes` turns the slide on if you want to look.
+does not see these; the rectangle test in `../../checks/overlaps.py` does, and the run then says FAIL.
+`--smooth-lane-changes` turns the slide on if you want to look.
 
 ## Automatic checks (`../../checks`)
 Traffic lights, accounting, overlaps and gridlock: PASS for all three seeds. Blocked turns:

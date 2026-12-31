@@ -50,6 +50,15 @@ def runs(built):
     return {s: run.run_seed(s, out, net, None, flows, end=END) for s in SEEDS}
 
 
+def test_slow_driver_set_is_off_unless_asked(tmp_path):
+    def tau(name, **kw):
+        path = str(tmp_path / name)
+        pilot_sim.write_routes(J, path, pilot_sim.load_flows(HERE), 42, 60, **kw)
+        return {v.get("id"): v.get("tau") for v in ET.parse(path).getroot().findall("vType")}
+    assert tau("a.xml") == {"car": "1.0", "bus": "1.0"}
+    assert tau("b.xml", driver=pilot_sim.DRIVER_SETS["textbook"]) == {"car": "1.4", "bus": "1.4"}
+
+
 def test_lanes_per_arm(built):
     net = pilot_sim.sumolib.net.readNet(built[1])
     want = {"w_in": 4, "e_in": 5, "n_in": 4, "s_in": 4, "w_out": 3, "e_out": 3, "n_out": 2, "s_out": 2}

@@ -2,8 +2,14 @@
 import collections
 import gzip
 import math
+import os
 import statistics
+import sys
 import xml.etree.ElementTree as ET
+
+# the overlap test lives with the shared automatic checks
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "checks"))
+import overlaps                       # noqa: E402
 
 QUEUE_SPEED = 5 / 3.6       # slower than 5 km/h counts as queueing (ASSUMED threshold)
 
@@ -33,60 +39,6 @@ def read_tls(path):
     return [(float(e.get("time")), e.get("state")) for e in ET.parse(path).getroot().findall("tlsState")]
 
 
-def corners(x, y, angle, length, width):
-    """The four corners of a car. (x, y) is the middle of the front bumper, angle is compass."""
-    a = math.radians(angle)
-    fx, fy = math.sin(a), math.cos(a)          # forward direction
-    sx, sy = fy * width / 2, -fx * width / 2   # half a width sideways
-    bx, by = x - fx * length, y - fy * length
-    return [(x + sx, y + sy), (x - sx, y - sy), (bx - sx, by - sy), (bx + sx, by + sy)]
-
-
-def rects_overlap(p, q, slack=0.05):
-    """Do two rectangles cover common ground? (separating line test, 5 cm tolerance)"""
-    for poly in (p, q):
-        for i in range(2):
-            ex, ey = poly[i + 1][0] - poly[i][0], poly[i + 1][1] - poly[i][1]
-            n = math.hypot(ex, ey)
-            ax, ay = -ey / n, ex / n
-            pp = [ax * x + ay * y for x, y in p]
-            qq = [ax * x + ay * y for x, y in q]
-            if max(pp) - min(qq) <= slack or max(qq) - min(pp) <= slack:
-                return False
-    return True
-
-
-def overlaps_in_step(vehicles, size):
-    """Pairs of cars that overlap in one step. size(id) -> (length, width)."""
-    cells, found, box = collections.defaultdict(list), [], {}
-    for vid, v in vehicles.items():
-        length, width = size(vid)
-        c = corners(v[0], v[1], v[2], length, width)
-        cx, cy = sum(p[0] for p in c) / 4, sum(p[1] for p in c) / 4
-        box[vid] = (cx, cy, c, math.hypot(length, width) / 2)
-        gx, gy = int(cx // 15), int(cy // 15)     # only compare cars in neighbouring 15 m squares
-        for i in (gx - 1, gx, gx + 1):
-            for j in (gy - 1, gy, gy + 1):
-                for other in cells.get((i, j), []):
-                    ox, oy, oc, orad = box[other]
-                    if math.hypot(cx - ox, cy - oy) < box[vid][3] + orad and rects_overlap(c, oc):
-                        found.append((other, vid))
-        cells[(gx, gy)].append(vid)
-    return found
-
-
-def road_heading(shape, x, y):
-    """Compass direction of the lane at the point of it nearest to (x, y)."""
-    best, heading = 1e18, 0
-    for (ax, ay), (bx, by) in zip(shape, shape[1:]):
-        dx, dy = bx - ax, by - ay
-        f = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy or 1)))
-        d = math.hypot(x - ax - f * dx, y - ay - f * dy)
-        if d < best:
-            best, heading = d, math.degrees(math.atan2(dx, dy)) % 360
-    return heading
-
-
 def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
     """Everything the report needs, for the window t_from..t_to (08:00-09:00)."""
     trips = read_tripinfo(paths["trips"])
@@ -98,8 +50,8 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
     queue = {a: (0, 0.0, 0.0) for a in J.ARM_EDGES}     # longest: cars, time, metres back
     crossings = collections.defaultdict(list)          # lane -> [(time, was it queued, which green)]
     previous, stopped, served = {}, set(), set()
-    green_number, last_colour, overlap_pairs = collections.Counter(), {}, {}
-    lane_changes = collections.defaultdict(list)       # car -> times it moved to the next lane
+    green_number, last_colour = collections.Counter(), {}
+    finder = overlaps.Finder(size, lane_shapes, sweep=False)     # cars on top of each other, step by step
     stand_since, longest_stand = {}, {}
     for t, veh in read_fcd(paths["fcd"]):
         if not t_from <= t < t_to:
@@ -114,6 +66,8 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
         for vid, v in veh.items():
             x, y, angle, speed, lane, _ = v
             edge = lane.rsplit("_", 1)[0]
+            if edge in getattr(J, "SLIP_EDGES", ()):      # a slip road has no light: on it = served
+                served.add(vid)
             if edge.startswith(":") and not edge.startswith(":J_"):    # a lane-adding spot
                 edge = J.ADD_SPOTS.get(edge.rsplit("_", 1)[0], edge)
             arm = arm_of_edge.get(edge)
@@ -129,8 +83,6 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
             else:
                 stand_since.pop(vid, None)
             old = previous.get(vid)
-            if old and old != lane and old.rsplit("_", 1)[0] == edge:
-                lane_changes[vid].append(t)
             # crossed the stop line: was on an approach lane last step, now inside the junction
             if old in stop_lane and lane.startswith(":J_"):
                 served.add(vid)
@@ -139,16 +91,7 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
         for a in queue:
             if counts[a] > queue[a][0]:
                 queue[a] = (counts[a], t, reach[a])
-        for pair in overlaps_in_step(veh, size):
-            pair = tuple(sorted(pair))
-            overlap_pairs.setdefault(pair, t)
-            # a car pointing more than 10 degrees off its road is in the middle of a lane change
-            for vid in pair:
-                x, y, angle, _, lane, _ = veh[vid]
-                if not lane.startswith(":"):
-                    off = abs((angle - road_heading(lane_shapes[lane], x, y) + 180) % 360 - 180)
-                    if off > 10:
-                        lane_changes[vid].append(t)
+        finder.step(t, veh)
 
     # seconds between queued cars crossing in the same green, skipping the first 3 (slow start)
     discharge = {}
@@ -191,8 +134,9 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
         outside[a] = dict(most=best, at_s=best_t, at_end=n)
 
     # an overlap is a "lane change clip" if one of the two cars was changing lane within 3 seconds
-    clips = {p: t for p, t in overlap_pairs.items()
-             if any(abs(c - t) <= 3 for v in p for c in lane_changes.get(v, []))}
+    pairs = finder.pairs()
+    overlap_pairs = {p: e["time"] for p, e in pairs.items()}
+    clips = {p: t for p, t in overlap_pairs.items() if pairs[p]["clip"]}
     others = {p: t for p, t in overlap_pairs.items() if p not in clips}
 
     stats = ET.parse(paths["stats"]).getroot()
@@ -227,13 +171,14 @@ def capacity(J, flows, plan, headways=(1.8, 2.0, 2.4)):
     method, not a simulation result."""
     lengths = J.PLANS[plan]
     out = []
-    for move in J.MOVEMENTS:
+    for move in getattr(J, "SIGNALLED", J.MOVEMENTS):    # turns by slip road have no light
         a, b = move.split("-")
         lanes = sum(b in dests for dests in J.LANE_USE[a])
+        lanes = min(lanes, getattr(J, "EXIT_LANES", {}).get(move, lanes))   # lanes that merge
         green = 0
         for k, seconds in enumerate(lengths):
             if move in J.PHASES[k]:
-                stays = move in J.PHASES[(k + 1) % 4]
+                stays = move in J.PHASES[(k + 1) % len(J.PHASES)]
                 green += seconds if stays else seconds - J.YELLOW - J.ALL_RED
         out.append(dict(move=move, lanes=lanes, green_s=green, cycle_s=sum(lengths),
                         wanted_per_h=flows[move],

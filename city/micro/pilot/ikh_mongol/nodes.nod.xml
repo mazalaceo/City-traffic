@@ -1,0 +1,30 @@
+<!-- Ikh Mongol junction. Metres east/north of 47.89984 N, 106.93080 E.
+     Road positions are MAPPED (OpenStreetMap); the junction outline is ASSUMED.
+     The two slip-road splits get a very short outline: netconvert's own was so long that it used
+     up most of the short road between the split and the light. -->
+<nodes>
+  <node id="J" x="-1.5" y="-2.3" type="traffic_light" tl="J"
+        shape="-18.5,6 -18.5,-17 6.1,-26.5 16.9,-21.1 23.5,-6.2 15.7,14.4 -4.2,27.4 -21.9,17.1"/>
+
+  <!-- west arm: Niislel Khuree avenue -->
+  <node id="w_far"  x="-334.5" y="-24.5" type="priority"/>
+  <node id="w_add"  x="-107.6" y="-14.4" type="priority"/>   <!-- 2 lanes become 4 -->
+  <node id="w_m"    x="-49.7"  y="1.6"   type="priority"/>   <!-- slip road from the north joins -->
+  <node id="wx_far" x="-335.2" y="-10.6" type="priority"/>
+
+  <!-- east arm: Niislel Khuree avenue -->
+  <node id="e_far"  x="315.3" y="126.3" type="priority"/>
+  <node id="ex_far" x="318.7" y="117.5" type="priority"/>
+  <node id="e_m"    x="46"    y="8.1"   type="priority"/>    <!-- slip road from the south joins -->
+
+  <!-- north arm: Ikh Mongol street -->
+  <node id="n_far"   x="-164.2" y="287.8" type="priority"/>
+  <node id="n_split" x="-29.2"  y="38.5"  type="priority"
+        shape="-29.1,45.4 -38.2,40.3 -34.3,33.3 -25.2,38.5"/>                  <!-- slip to the west leaves -->
+  <node id="nx_far"  x="-156.9" y="293.4" type="priority"/>
+
+  <!-- south arm: Ikh Mongol street, one road used in both directions -->
+  <node id="s_far"   x="166.2" y="-291.2" type="priority"/>
+  <node id="s_split" x="23.2"  y="-45.1"  type="priority"
+        shape="25.8,-50.5 32.2,-47.1 28.4,-40.1 22.1,-43.4"/>                  <!-- slip to the east leaves -->
+</nodes>

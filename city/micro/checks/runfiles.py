@@ -51,6 +51,21 @@ def summary(run_dir):
     return out
 
 
+def per_run(route_files, n):
+    """One list of route files for each of n runs.
+
+    route_files is either files shared by all runs ["r.xml"], or one list per run [["a.xml"], ["b.xml"]]."""
+    if isinstance(route_files, str):
+        route_files = [route_files]
+    if route_files and not isinstance(route_files[0], str):
+        if len(route_files) == 1:
+            return [route_files[0]] * n
+        if len(route_files) != n:
+            raise Missing(f"{len(route_files)} groups of route files for {n} runs: give one for all, or one per run")
+        return [list(g) for g in route_files]
+    return [list(route_files)] * n
+
+
 def routes(paths):
     """{car id: (departure second, list of roads or None)} from one or more route / trip files."""
     cars = {}

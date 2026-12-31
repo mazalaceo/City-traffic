@@ -49,8 +49,15 @@ def arrivals(flows, seed, seconds):
     return sorted(out)
 
 
-def write_routes(J, path, flows, seed, seconds, bus_share=0.0):
-    """Write one vehicle per arrival. Returns the list of (id, scheduled time, move, type)."""
+# How drivers behave. "default" = the vehicle types in junction.py. "textbook" is a sensitivity
+# case, OFF unless asked for: a longer following time (tau, seconds) so that a queue empties at
+# about one car every 2 seconds per lane, the usual textbook figure. ASSUMED, not measured in UB.
+DRIVER_SETS = {"default": {}, "textbook": {"tau": "1.4"}}
+
+
+def write_routes(J, path, flows, seed, seconds, bus_share=0.0, driver=None):
+    """Write one vehicle per arrival. Returns the list of (id, scheduled time, move, type).
+    driver = values that replace those of the vehicle types (see DRIVER_SETS)."""
     dice = random.Random("bus %s" % seed)
     cars, count = [], {}
     for t, move in arrivals(flows, seed, seconds):
@@ -61,10 +68,13 @@ def write_routes(J, path, flows, seed, seconds, bus_share=0.0):
     with open(path, "w") as f:
         f.write("<routes>\n")
         for v in (J.CAR, J.BUS):
-            f.write("  <vType %s/>\n" % " ".join('%s="%s"' % kv for kv in v.items()))
+            f.write("  <vType %s/>\n" % " ".join('%s="%s"' % kv for kv in dict(v, **(driver or {})).items()))
         for move in sorted(flows):
             a, b = move.split("-")
-            f.write('  <route id="%s" edges="%s %s"/>\n' % (move, " ".join(J.ARM_EDGES[a]), J.EXIT_EDGE[b]))
+            edges = " ".join(J.ARM_EDGES[a]) + " " + J.EXIT_EDGE[b]
+            # a junction with slip roads gives the roads of each turn itself
+            edges = getattr(J, "ROUTES", {}).get(move, edges)
+            f.write('  <route id="%s" edges="%s"/>\n' % (move, edges))
         for vid, t, move, kind in cars:
             f.write('  <vehicle id="%s" type="%s" route="%s" depart="%.2f" departLane="best" '
                     'departSpeed="max"/>\n' % (vid, kind, move, t))

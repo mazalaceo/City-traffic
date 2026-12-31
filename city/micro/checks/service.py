@@ -278,11 +278,13 @@ def check_service(net, run_dirs, route_files, control_dirs=(), control_net=None,
     """net + run_dirs (one per seed) are the version being judged; control_* is the unchanged version."""
     try:
         net = net if isinstance(net, Net) else Net(net)
-        runs = [_one_run(net, d, route_files, junctions) for d in run_dirs]
+        files = runfiles.per_run(route_files, len(run_dirs))        # arrivals may differ from seed to seed
+        runs = [_one_run(net, d, r, junctions) for d, r in zip(run_dirs, files)]
         base = []
         if control_dirs:
             base_net = net if control_net is None else Net(control_net)
-            base = [_one_run(base_net, d, control_routes or route_files, junctions) for d in control_dirs]
+            base_files = runfiles.per_run(control_routes or route_files, len(control_dirs))
+            base = [_one_run(base_net, d, r, junctions) for d, r in zip(control_dirs, base_files)]
     except Missing as why:
         return result("blocked turns", "INCONCLUSIVE", [str(why)])
 
