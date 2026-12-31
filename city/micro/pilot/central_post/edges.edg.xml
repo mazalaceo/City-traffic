@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Road pieces. "shape" is the line between the two directions (or the median edge of a one-way
+     carriageway); lanes lie to the right of it, so lane 0 is the kerb lane.
+     Lane counts: MAPPED (OpenStreetMap). Lane widths: measured roughly from the 2022 overhead photo
+     (about +-0.3 m), so ASSUMED. Speed limit 60 km/h: MAPPED (16.67 m/s). -->
+<edges>
+    <!-- West arm: Peace Avenue, cars driving east toward the junction. A 4th (right turn) lane opens 47 m before the line. -->
+    <edge id="w_in_a" from="w_far" to="w_add" numLanes="3" width="3.25" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="-310,-13 -221,-6 -141,1 -96,3"/>
+    <edge id="w_in"   from="w_add" to="J"     numLanes="4" width="3.25" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="-96,3 -49,5 -35,5.6 -5,-5"/>
+    <edge id="w_out"  from="J"     to="w_far" numLanes="3" width="3.25" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="-5,-5 -35,5.6 -49,5 -96,3 -141,1 -221,-6 -310,-13"/>
+
+    <!-- East arm: Peace Avenue with a tree median between the two carriageways. 3, then 4, then 5 lanes toward the junction. -->
+    <edge id="e_in_a" from="e_far"  to="e_add4" numLanes="3" width="3.1" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="250,42.6 179,31.1"/>
+    <edge id="e_in_b" from="e_add4" to="e_add5" numLanes="4" width="3.1" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="179,31.1 146,24.1"/>
+    <edge id="e_in"   from="e_add5" to="J"      numLanes="5" width="3.1" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="146,21 98,13 36,3.8 22,1.7 -5,-5"/>
+    <edge id="e_out"  from="J"      to="e_far"  numLanes="3" width="3.1" speed="16.67" spreadType="right" name="Энх тайваны өргөн чөлөө" shape="-5,-5 22,-14.8 36,-11.6 106,4.3 125,9 186,24.8 250,39.5"/>
+
+    <!-- North arm: D.Sukhbaatar street, 4 lanes in and 2 lanes out. -->
+    <edge id="n_in"  from="n_far" to="J"     numLanes="4" width="3.0" speed="16.67" spreadType="right" name="Д.Сүхбаатарын гудамж" shape="-23,390 -15,328 -8,271 10.6,127 11.9,105 12.2,87 11.3,70 9.5,40 7.5,30 5.5,20 -5,-5"/>
+    <edge id="n_out" from="J"     to="n_far" numLanes="2" width="3.0" speed="16.67" spreadType="right" name="Д.Сүхбаатарын гудамж" shape="-5,-5 5.5,20 7.5,30 9.5,40 11.3,70 12.2,87 11.9,105 10.6,127 -8,271 -15,328 -23,390"/>
+
+    <!-- South arm: Chinggis Avenue. 2, then 3, then 4 lanes toward the junction, 2 lanes out. -->
+    <edge id="s_in_a" from="s_far"  to="s_add3" numLanes="2" width="3.3" speed="16.67" spreadType="right" name="Чингисийн өргөн чөлөө" shape="-67.8,-320.7 -63.8,-300.7 -33.5,-150.7"/>
+    <edge id="s_in_b" from="s_add3" to="s_add4" numLanes="3" width="3.3" speed="16.67" spreadType="right" name="Чингисийн өргөн чөлөө" shape="-33.5,-150.7 -31,-138.7 -22.3,-100.7"/>
+    <edge id="s_in"   from="s_add4" to="J"      numLanes="4" width="3.3" speed="16.67" spreadType="right" name="Чингисийн өргөн чөлөө" shape="-25.5,-100 -13.7,-47 -11.5,-37 -5,-5"/>
+    <edge id="s_out"  from="J"      to="s_far"  numLanes="2" width="3.3" speed="16.67" spreadType="right" name="Чингисийн өргөн чөлөө" shape="-5,-5 -11.5,-37 -13.7,-47 -25.5,-100 -34.2,-138 -36.7,-150 -67,-300 -71,-320"/>
+</edges>

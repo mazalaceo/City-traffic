@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Points of the junction map. Metres, x = east, y = north, (0,0) = lat 47.91677, lon 106.91625.
+     Positions are MAPPED (OpenStreetMap), rounded. -->
+<nodes>
+    <!-- The one signalised junction. Its outline sets where the lanes (stop lines) end. The outline is
+         ASSUMED, placed 2 m behind the pedestrian crossings seen in the 2022 photo. -->
+    <node id="J" x="-5" y="-5" type="traffic_light" tl="J" shape="-49,15 -49,-8.2 -33,-12 -24,-22 -20.6,-33 -20.4,-47 -0.2,-47 3,-34 12,-26 23,-22 36,-21.2 36,19.6 24,21 16,25 13.6,30 -4.7,30 -9,21 -22,16"/>
+
+    <!-- far ends of the arms: cars appear and disappear here -->
+    <node id="w_far" x="-310" y="-13" type="priority"/>   <!-- next signal (Baga Toiruu) is at about x=-318 -->
+    <node id="e_far" x="250"  y="39.5" type="priority"/>  <!-- next signal (Ikh Surguuli / Olympic St) is at about x=265 -->
+    <node id="n_far" x="-23"  y="390" type="priority"/>   <!-- no signal for several hundred metres further -->
+    <node id="s_far" x="-71"  y="-320" type="priority"/>  <!-- a signalised crossing is mapped at about y=-330 -->
+
+    <!-- places where a lane is added (MAPPED: lane counts change there in OpenStreetMap) -->
+    <node id="w_add"  x="-96"   y="3"    type="priority"/>
+    <node id="e_add4" x="179"   y="28"   type="priority"/>
+    <node id="e_add5" x="146"   y="21"   type="priority"/>
+    <node id="s_add3" x="-36.7" y="-150" type="priority"/>
+    <node id="s_add4" x="-25.5" y="-100" type="priority"/>
+</nodes>

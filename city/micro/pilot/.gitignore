@@ -1,0 +1,3 @@
+# built networks and simulation output
+build/
+__pycache__/

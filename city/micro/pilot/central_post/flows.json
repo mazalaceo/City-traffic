@@ -1,0 +1,26 @@
+{
+ "note": "MODEL ESTIMATE from the frozen city scenario, one hour; not measured",
+ "scenario_file": "trips_100.rou.xml",
+ "scenario_sha256": "52c5a02b653a473f3918be363f3cd70e0def4fb7f7765ca7e4ba7a71ed9f0cf4",
+ "scenario_trips": 87841,
+ "per_hour": {
+  "E-N": 222,
+  "E-S": 13,
+  "E-W": 1665,
+  "N-E": 461,
+  "N-S": 908,
+  "N-W": 156,
+  "S-E": 0,
+  "S-N": 939,
+  "S-W": 372,
+  "W-E": 1703,
+  "W-S": 0
+ },
+ "forbidden_in_scenario_not_simulated": {
+  "W-N": 9
+ },
+ "of_which_used_slip_roads_in_city_network": {
+  "W-E": 670,
+  "W-N": 1
+ }
+}

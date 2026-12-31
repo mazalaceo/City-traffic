@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Which lane leads to which lane. Lane 0 = right-hand (kerb) lane, highest number = left-hand lane.
+     Turn lanes: MAPPED (OpenStreetMap), they agree with the 2022 signal plan. Which exit lane each
+     turn goes into: ASSUMED. There is no left turn from the west and no U-turn anywhere.
+     contPos="0" = no waiting spot in the middle of the junction: every green turn here is protected. -->
+<connections>
+    <!-- lanes added along the arms -->
+    <connection from="w_in_a" to="w_in" fromLane="0" toLane="0"/>
+    <connection from="w_in_a" to="w_in" fromLane="0" toLane="1"/>
+    <connection from="w_in_a" to="w_in" fromLane="1" toLane="2"/>
+    <connection from="w_in_a" to="w_in" fromLane="2" toLane="3"/>
+    <connection from="e_in_a" to="e_in_b" fromLane="0" toLane="0"/>
+    <connection from="e_in_a" to="e_in_b" fromLane="0" toLane="1"/>
+    <connection from="e_in_a" to="e_in_b" fromLane="1" toLane="2"/>
+    <connection from="e_in_a" to="e_in_b" fromLane="2" toLane="3"/>
+    <connection from="e_in_b" to="e_in" fromLane="0" toLane="0"/>
+    <connection from="e_in_b" to="e_in" fromLane="1" toLane="1"/>
+    <connection from="e_in_b" to="e_in" fromLane="2" toLane="2"/>
+    <connection from="e_in_b" to="e_in" fromLane="3" toLane="3"/>
+    <connection from="e_in_b" to="e_in" fromLane="3" toLane="4"/>
+    <connection from="s_in_a" to="s_in_b" fromLane="0" toLane="0"/>
+    <connection from="s_in_a" to="s_in_b" fromLane="0" toLane="1"/>
+    <connection from="s_in_a" to="s_in_b" fromLane="1" toLane="2"/>
+    <connection from="s_in_b" to="s_in" fromLane="0" toLane="0"/>
+    <connection from="s_in_b" to="s_in" fromLane="1" toLane="1"/>
+    <connection from="s_in_b" to="s_in" fromLane="2" toLane="2"/>
+    <connection from="s_in_b" to="s_in" fromLane="2" toLane="3"/>
+
+    <!-- West approach: through, through, through, right -->
+    <connection from="w_in" to="s_out" fromLane="0" toLane="0" contPos="0"/>
+    <connection from="w_in" to="e_out" fromLane="1" toLane="0" contPos="0"/>
+    <connection from="w_in" to="e_out" fromLane="2" toLane="1" contPos="0"/>
+    <connection from="w_in" to="e_out" fromLane="3" toLane="2" contPos="0"/>
+
+    <!-- East approach: left, left, through, through, right -->
+    <connection from="e_in" to="n_out" fromLane="0" toLane="0" contPos="0"/>
+    <connection from="e_in" to="w_out" fromLane="1" toLane="1" contPos="0"/>
+    <connection from="e_in" to="w_out" fromLane="2" toLane="2" contPos="0"/>
+    <connection from="e_in" to="s_out" fromLane="3" toLane="0" contPos="0"/>
+    <connection from="e_in" to="s_out" fromLane="4" toLane="1" contPos="0"/>
+
+    <!-- South approach: left, through, through, right -->
+    <connection from="s_in" to="e_out" fromLane="0" toLane="0" contPos="0"/>
+    <connection from="s_in" to="n_out" fromLane="1" toLane="0" contPos="0"/>
+    <connection from="s_in" to="n_out" fromLane="2" toLane="1" contPos="0"/>
+    <connection from="s_in" to="w_out" fromLane="3" toLane="2" contPos="0"/>
+
+    <!-- North approach: left, through, through, right -->
+    <connection from="n_in" to="w_out" fromLane="0" toLane="0" contPos="0"/>
+    <connection from="n_in" to="s_out" fromLane="1" toLane="0" contPos="0"/>
+    <connection from="n_in" to="s_out" fromLane="2" toLane="1" contPos="0"/>
+    <connection from="n_in" to="e_out" fromLane="3" toLane="2" contPos="0"/>
+</connections>
