@@ -117,6 +117,7 @@ const near = (a, b, tol) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
 
   // --- traffic lights
   let lights = 0, painted = 0, badLight = 0, badColour = 0, badPlace = 0, seen = new Set();
+  const wrong = [];                                      // what was painted instead, to explain a failure
   const changes = T.phases.slice(0, 8).map(p => p[0]).concat(steps);
   for (const step of changes) {
     const shown = await page.evaluate(step => {
@@ -146,18 +147,22 @@ const near = (a, b, tol) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
       if (covered) continue;
       painted++;
       const want = { G: "#23e06a", g: "#23e06a", y: "#ffc21a", r: "#ff3b30" }[state];
-      if (want && !near(await pixel(page, sx, sy), rgb(want), 30)) badColour++;
+      const got = await pixel(page, sx, sy);
+      if (want && !near(got, rgb(want), 30)) { badColour++; wrong.push(`step ${step} light ${l.i} ${state} middle ${sx.toFixed(2)},${sy.toFixed(2)}: ${got}`); }
       // 30 % along the bar: solid for G, a dark stripe for g
       if (state === "G" || state === "g") {
         const off = l.wide * 0.2 * shown.cam.s;
         const c = await pixel(page, sx + l.nx * off, sy - l.ny * off);
-        if (near(c, rgb("#23e06a"), 30) !== (state === "G")) badColour++;
+        if (near(c, rgb("#23e06a"), 30) !== (state === "G")) {
+          badColour++;
+          wrong.push(`step ${step} light ${l.i} ${state} side ${(sx + l.nx * off).toFixed(2)},${(sy - l.ny * off).toFixed(2)}: ${c}`);
+        }
       }
     }
   }
   check(lights > 0 && !badLight, "light states match the recording", `${lights} checks, states seen ${[...seen].join("")}`);
   check(painted > 50 && !badColour && !badPlace, "lights are painted in that colour at their stop line",
-        `${painted} pixels, ${badColour} wrong colour, ${badPlace} wrong place`);
+        `${painted} pixels, ${badColour} wrong colour, ${badPlace} wrong place${wrong.map(w => "; " + w).join("")}`);
 
   // --- tap a car to follow it
   const target = await page.evaluate(step => {
