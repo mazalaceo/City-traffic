@@ -1,6 +1,6 @@
 # Lane "corridor44": the corridor with correct speeds, evidence and open questions as scenarios
 Folder you own: city/micro/pilot/enebish/. You may also add small general features to city/micro/variants/ (keep its tests passing).
-Read pilot/enebish/README.md (every version tried so far), variants/README.md and observe/evidence.csv.
+Read pilot/enebish/README.md (every version tried so far), variants/README.md and city/micro/evidence/junction_facts.csv.
 Known state: version 4.2 passes at 25 % of the cars and jams completely in 1 of 3 runs at 50 %. Versions that jammed more were rejected.
 1. Correct a fault of ours: five or six drawn pieces have a speed of 100 km/h only because the converter invents it where the map has no limit
    (edges.edg.xml: 134370583, 198492220, 32297473, 356298483#0/#1/#2 and any other you find). The rule is speed_limit() in

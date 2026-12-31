@@ -112,20 +112,24 @@ Hard stop 2027-01-01 10:04:27 UTC in the runner, and a second independent stop o
 If the runner died: `cd S/dev/lanes && setsid nohup python3 runner.py >> runner.log 2>&1 &`; it continues lanes and refuses to run twice.
 The public-evidence search is done: `city/micro/evidence/` (40 facts with links; suggestions not yet in the model).
 
-### Update 13:30 UTC
-| Lane | State |
-|---|---|
-| app, tests, ends, audit, lanes | finished, reviewed, committed (`city/view/`, `run_tests.py` and tests, `city/micro/demand/`, `city/micro/audit/`, `network/lane_continuity/`) |
-| variants | reviewing its own work |
-| speed | building |
-| fix_checks | building since 13:37; repairs the audit's findings |
-| fix_gates | waiting for a free place; the same |
+### Update 14:40 UTC
+| Lane | State | Input tokens (about 98 % cached) |
+|---|---|---|
+| app, tests, ends, audit, lanes | reviewed, committed | 18.4, 22.2, 15.6, 17.6, 31.2 million |
+| speed | reviewed, committed: same answers as the old code on 4,624 drivers | 20.5 |
+| fix_checks | reviewed, two faults corrected, committed | 20.5 |
+| fix_gates | junction_load and observe/measure committed. **Its `working_v2` part waits** for the map team, who changes the same files: `S/dev/lanes2/results/fix_gates/work.patch` (control.py, loadtest.py, gates.py, build.py, test_working.py, README.md, audit/test_working.py) | 17.9 |
+| variants | code read, tests pass; Place 1 and corridor studies being repeated in `S/dev/varcheck.*`; commit after that | 33.9 |
+| fix_learn | started 14:34 (`S/dev/lanes3/`): the learning rows of the audit | |
+| corridor44 | started 14:34 (`S/dev/lanes3/`): correct speeds in the corridor, alternatives, why it jams | |
 
-- The two repair lanes have their own queue, `S/dev/lanes2/` (same files, same limits, same cutoff; it counts the first queue's lanes, so
-  together never more than three run). They work on a newer copy of the project, `/home/lane/base2`, again without count tables or exam data.
+- Three queues, one after the other: `lanes`, `lanes2`, `lanes3`. The first two are empty. `lanes3` works on `/home/lane/base3` (this
+  project at 1060249 plus the variants tool, again without count tables or exam data). Same limits, same cutoff, same watchdog.
 - Lane results are complete only after "step 2 completed" in `runner.log`. Do not review earlier versions.
-- The audit's findings in `city/micro/learn/` are not assigned yet: the running learning jobs and the speed lane use that folder.
-  Two of them (`best_at_boundary`, `penalty_minutes`) touch the "minutes a driver could still save" numbers, not the number of cars lifted.
+- Always try a lane's checks on real recordings too. The lane's own small roads did not show that a lane change inside a junction
+  stopped two checks. Comparison script: `S/dev/checkcmp/rerun.sh` (six recordings, old against new).
+- One heavy job at a time: at 13:54 two city runs beside a map build filled the memory and three programs were killed.
+- Learning must not restart before fix_learn is merged and the corrected maps pass their gates.
 - Junction questions the owner cannot answer (Place 1, Баянхошуу x Толгойт, Алтай-3 and the corridor lights) are recorded as UNKNOWN in
   `evidence/junction_facts.csv`. No field visit is expected.
 
@@ -153,3 +157,7 @@ Quick patch used for the first look: `S/dev/speedfix/` (`fix.py`, `compare.py`).
 because the converter had also guessed ramps on roads it took for 100 km/h. v25p = v24 with only the speeds changed, to tell the two effects apart.
 The branch of the new road towards ГССҮТ keeps the default lane count: the reports do not give it.
 The wrong-speed learning runs are stopped (`S/dev/learn/v24/STOPPED.md`); they start again from morning 1 with the same gate.
+
+**Changed (14:10).** The rebuild from source lost a real slip road (way 898538239): without the ramp guess it no longer connects. So the map to
+work with is **v25p** (v24 with only the speeds corrected). v25b is v25p plus the three lanes, made on the finished map. The rebuild
+from source stays an unfinished experiment, NOT USABLE; the guessed ramps are listed in two groups, needed by the map and invented.

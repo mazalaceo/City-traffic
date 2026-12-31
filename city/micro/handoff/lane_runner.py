@@ -3,7 +3,7 @@ import datetime as dt, fcntl, glob, json, os, re, shutil, signal, subprocess, sy
 D = os.path.dirname(os.path.abspath(__file__)); H = "/home/lane"
 CUT = dt.datetime(2027, 1, 1, 10, 4, 27, tzinfo=dt.timezone.utc).timestamp()
 MODEL, EFFORT = "gpt-6.3-astra", "high"
-QUEUE, AT_ONCE, STEP_H, TOKENS = ["variants", "app", "tests", "ends", "audit", "lanes", "speed"], 3, 4.0, 60_000_000
+QUEUE, AT_ONCE, STEP_H, TOKENS = ["fix_learn", "corridor44"], 3, 4.0, 60_000_000
 lock = open(D + "/runner.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)      # never two runners
 FIRST = "Read AGENTS.md and TASK.md, then do the whole task. Work until it is done and tested, write REPORT.md and commit locally."
 SECOND = ("Now review your own work as a sceptical outsider: compare it with every point of TASK.md and AGENTS.md, rerun every test, look for claims in "
@@ -39,7 +39,7 @@ def save(lane):
 def start(lane, step):
     w = f"{H}/work/{lane}"
     if not os.path.exists(w):
-        shutil.copytree(H + "/base", w); shutil.copy(f"{H}/briefs/{lane}.md", w + "/TASK.md"); subprocess.run(["chown", "-R", "lane:lane", w], check=True)
+        shutil.copytree(H + "/base3", w); shutil.copy(f"{H}/briefs/{lane}.md", w + "/TASK.md"); subprocess.run(["chown", "-R", "lane:lane", w], check=True)
         subprocess.run(["su", "lane", "-s", "/bin/bash", "-c", f"cd {w} && git init -q && git config user.name lane && git config user.email lane@localhost && git add -A && git commit -qm base && git tag base"], check=True)
     tid = state().get(lane, {}).get("thread"); args = f"--json -m {MODEL} -c model_reasoning_effort={EFFORT}"
     text = {1: FIRST, 2: SECOND}[step]
@@ -60,6 +60,10 @@ def stop(r):
         try: os.killpg(r["p"].pid, s)
         except ProcessLookupError: return
         time.sleep(5)
+def others():
+    """Lanes of the first runner that run or wait: together never more than AT_ONCE."""
+    first = json.load(open(os.path.dirname(D) + "/lanes/state.json"))
+    return sum(v.get("status") in ("running", "queued") for v in first.values())
 run, wait_until, tries = {}, {}, {}
 for l, s in state().items():                                    # after a restart: lanes that were running continue
     if s.get("status") == "running": put(l, status="queued")
@@ -80,6 +84,6 @@ while True:
     if now >= CUT and not run: log("cutoff reached, all stopped"); break
     s = state(); todo = [l for l in QUEUE if s.get(l, {}).get("status", "queued") == "queued" and l not in run and wait_until.get(l, 0) < now]
     todo.sort(key=lambda l: -s.get(l, {}).get("step", 0))         # finish a started lane first
-    while todo and len(run) < AT_ONCE and now < CUT - 600: l = todo.pop(0); run[l] = start(l, s.get(l, {}).get("step", 1))
-    if not run and not [l for l in QUEUE if state().get(l, {}).get("status") == "queued"]: log("all lanes done"); break
+    while todo and len(run) + others() < AT_ONCE and now < CUT - 600: l = todo.pop(0); run[l] = start(l, s.get(l, {}).get("step", 1))
+    if not run and not [l for l in QUEUE if state().get(l, {}).get("status", "queued") == "queued"]: log("all lanes done"); break
     time.sleep(15)
