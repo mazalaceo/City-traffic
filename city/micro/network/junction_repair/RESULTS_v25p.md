@@ -41,7 +41,22 @@ Expected were passes at 8 and 10; for 2 and 6 the overlaps stay visible at every
 
 ## What this says about the map
 The copies carry the visits of all trips, with routes planned on empty roads. That is more than these streets take in the simulation. Places 1, 2 and 6 lock even
-with a quarter of the cars, so there the cause is not only the amount of traffic. That is the next question, before any new drawing.
+with a quarter of the cars, so there the cause is not only the amount of traffic (next section).
+
+## Why places 1, 2 and 6 lock with few cars: crossings the map cuts in two (`MEDIAN_PLAN.md`, `median.py`)
+Same cars (25 % of the visits), seeds 42-46, one hour. `same` = rebuilt without a change, `joined` = the two junctions of ONE small crossing made one.
+
+| place | copy | seeds with a lock | first lock at that crossing | cars finished | mean trip, s |
+|---|---|---|---|---|---|
+| 2 | same | 5 of 5 | 5 of 5 | 2,023-2,067 of 2,170 | 115-131 |
+| 2 | joined | **0 of 5** | 0 | 2,098-2,103 | 102-103 |
+| 6 | same | 3 of 5 | 3 of 3 | 2,354-3,800 of 3,899 | 98-452 |
+| 6 | joined | **0 of 5** | 0 | 3,787-3,799 | 97-98 |
+
+By the rule written before the runs the piece is THE cause of the locks at both places at this traffic level. No repeated overlap appears at the new junction. Place 6 was
+expected to lock elsewhere as well; that expectation was wrong. Not shown: full traffic, place 1 (one half has a light), other places, the whole city.
+**This is not an accepted repair.** The two halves lie 9.5 and 19 m apart. Whether the opening exists, whether cars may cross or turn there, and whether a
+car can wait in the middle is UNKNOWN per place. A crossing with room to wait, or none at all, are alternatives that must be tested the same way.
 
 ## Not done
 - The 90-minute comparison of the left turn at place 1 (the drawing it needs did not pass).

@@ -14,3 +14,8 @@ python3 -m pytest -q .
 
 `local.py` runs the cut-outs. The version with one street cut undone does not load for `north` (two street pieces lose their neighbours);
 it was not needed, because the cut-outs with the street cuts do not jam either. Runs go to `work/` (not in git).
+
+## Very short road pieces (`short_exposure.py`)
+Lifts per 100,000 passing cars at junctions that touch a road piece under 1 m / 1-5 m / 5-15 m / none under 15 m (all junctions, seeds 42 and 7; SOFTWARE TEST):
+old map 14, 17 / 6, 0 / 15, 20 / 4, 7; new map with old trips 8, 33 / 0, 0 / 17, 15 / 7, 6; new map with building trips **123, 172 / 141, 135 / 88, 111 / 51, 61**.
+Pieces under 5 m go with about 30 % of the lifts with building trips. A link, not a proof; the direct test is in `../junction_repair/RESULTS_v25p.md`.
