@@ -214,8 +214,10 @@ Numbers are distinct cars lifted. A "seed" is one random draw of trips and drivi
 | gate limit (1.25 x) | 60 | 88 |
 | **the MAP itself:** v25p, trips start and end where the frozen ones do | 160 (FAIL) | 152 (FAIL) |
 | v25p, trips from buildings | 1,474 (FAIL) | 1,754 (FAIL) |
+| v25b (v25p with lane counts from reports), trips from buildings | 1,390 (FAIL) | 1,920 (FAIL) |
 
 So v25p is **not accepted**, on both seeds. Correcting the speeds helped the frozen map a lot (205 -> 48) and the building trips little.
+The reported lane counts (v25b) do not help clearly either: fewer cars lifted on one seed, more on the other.
 
 **Why do building trips jam so much more?** Two diagnostics, each with its reading rule written before the run (seed 42 only: a direction, not
 a proof). They are never models to use (`diagnostics/`).
