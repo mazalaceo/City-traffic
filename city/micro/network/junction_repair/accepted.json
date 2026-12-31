@@ -1,0 +1,19 @@
+[
+ {
+  "name": "place 1",
+  "nodes": [
+   "cluster_6582117909_8838466512_8838466513"
+  ],
+  "separate": true,
+  "wait": "all"
+ },
+ {
+  "name": "place 2",
+  "nodes": [
+   "14127633345",
+   "cluster_13009663358_1827538612_8730563264_8730563348"
+  ],
+  "separate": true,
+  "wait": false
+ }
+]
