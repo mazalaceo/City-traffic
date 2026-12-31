@@ -68,10 +68,36 @@ TURNS = {
 SPLIT_NODE = "2496989353"
 SPLIT_SLIP = "427358482#0"
 SPLIT_TURNS = {"1528252073#0": [("427358482#0", 0, 0), ("427358482#0", 1, 1), ("1528252073#1", 1, 0),
-                                ("1528252073#1", 1, 1), ("1528252073#1", 2, 2)]}
+                                ("1528252073#1", 1, 1), ("1528252073#1", 2, 2)],
+               # version 4.1: the same at the split of the avenue west of the ring (node 2084990198)
+               "198492224#1": [("427358483", 0, 0), ("427358483", 1, 1), ("198492224#2", 1, 0),
+                               ("198492224#2", 1, 1), ("198492224#2", 2, 2)]}
 # metres the slip road is drawn further right at the split: smallest 0.5 m step that leaves CLEAR
 # between it and the avenue (measured on the built map, see the test)
 SPLIT_SHIFT = 5.5
+
+# ---- where a slip joins the avenue west of junction 1 (version 4.1) ---------------------------
+# The slip ran into the avenue on top of it. Only the slip is cut back to where it is clear: moving
+# its line instead made a bend of 4 m radius. ASSUMED
+MERGE_NODE = "1774294901"
+MERGE_AVENUE = ["1191585932#1", "1191585932#2"]
+
+
+# ---- the slip south-west of the ring (version 4.1) --------------------------------------------
+# The exit splits into the avenue and a slip road that goes off to the LEFT. Both were drawn from the
+# same middle point, so the slip lay on the avenue. The slip (and the one-lane road branching off it)
+# is drawn this many metres further left, full for 30 m and fading over the next 30. Smallest 0.5 m
+# step that keeps the two clear (measured on the built map, see the test). ASSUMED
+# Where the south road enters the ring its last piece is under 9 m. With the corners taken arm by arm, a car
+# waiting there stood ON the ring's lane; taken in order round the middle it stands clear. ASSUMED
+SOUTH_ENTRY = "2086224559"
+
+SLIP_SPLIT = "3398626970"
+SLIP_ROADS = ["332726687#0", "332726687#1", "1475201391"]
+SLIP_BRANCH = "1475201391"
+SLIP_FORK = "13827045669"       # where the one-lane road branches off: moves with the slip
+SLIP_SHIFT = 4.5
+SLIP_BACK = 10.0                  # the move fades out over the last metres before the far junction. ASSUMED
 
 
 # ---- small geometry helpers -------------------------------------------------------------------
@@ -121,14 +147,15 @@ def ring_speed(radius):
 
 
 # ---- the drawing ------------------------------------------------------------------------------
-def outline(node, arms):
+def outline(arms, wide=(), short=(), round_order=False):
     """The junction's shape. arms = [(road, lanes, line leading AWAY from the node)].
-    A ring piece gives up RING_CUT metres. A road that joins or leaves is cut back to where its
-    lanes are clear of the other roads there (but at most ARM_SHARE of a short road)."""
+    A ring piece gives up RING_CUT metres, except those named in `wide`, and so do the roads named in
+    `short`. Any other road is cut back to where its lanes are clear of the roads beside it (but at
+    most ARM_SHARE of a short road). round_order: take the corners in order round the middle."""
     corners = []
     for road, lanes, line in sorted(arms, key=lambda arm: math.atan2(*along(arm[2], 1.0)[1][::-1])):
         cut = RING_CUT
-        if road not in RING:
+        if road not in short and (road not in RING or road in wide):
             u = along(line, 1.0)[1]
             beside = [(n, other) for r, n, other in arms if r not in (road, "-" + road)
                       and road != "-" + r          # a road's own other direction does not count
@@ -140,7 +167,23 @@ def outline(node, arms):
                     break
                 cut += 0.5
         corners += corners_at(line, cut, lanes)
-    return corners
+    # reorder ONLY an outline that crosses itself: reordering a good one moves where its roads end
+    return in_order(corners) if round_order or crosses(corners) else corners
+
+
+def crosses(points):
+    """Does the outline through these points cross itself?"""
+    def turn(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    sides = list(zip(points, points[1:] + points[:1]))
+    return any(turn(a, b, c) * turn(a, b, d) < -1e-9 and turn(c, d, a) * turn(c, d, b) < -1e-9
+               for k, (a, b) in enumerate(sides) for c, d in sides[k + 1:])
+
+
+def in_order(corners):
+    """The same points, going round their middle once: such an outline never crosses itself."""
+    cx, cy = sum(p[0] for p in corners) / len(corners), sum(p[1] for p in corners) / len(corners)
+    return sorted(corners, key=lambda p: math.atan2(p[1] - cy, p[0] - cx))
 
 
 def corners_at(line, cut, lanes):
@@ -176,6 +219,38 @@ def arms_at(node, roads, points):
     return out
 
 
+def move_slip(nodes, edges, metres=None):
+    """Draw the slip road `metres` to the left of the avenue at their split. The road that runs on from
+    the fork fades back to where it was, and the branch only starts at the new fork: their far ends
+    must stay where they were, or cars waiting there stand on another road."""
+    metres = SLIP_SHIFT if metres is None else metres
+    points, roads = tables(nodes, edges)
+    u = along(line_of(roads[SLIP_ROADS[0]], points), 0.0)[1]
+    left = (-u[1], u[0])
+
+    def moved(p, share):
+        return p[0] + left[0] * metres * share, p[1] + left[1] * metres * share
+    for name in SLIP_ROADS:
+        line = line_of(roads[name], points)
+        if name == SLIP_BRANCH:                     # only its start follows the fork
+            roads[name].set("shape", " ".join("%.2f,%.2f" % p for p in [moved(line[0], 1.0)] + line[1:]))
+            continue
+        dense = [line[0]]
+        for a, b in zip(line, line[1:]):            # a point every 5 m at most, so it fades smoothly
+            n = max(1, int(math.dist(a, b) / 5.0) + 1)
+            dense += [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(1, n + 1)]
+        fades = roads[name].get("from") == SLIP_FORK        # the first road moves whole
+        done, out = 0.0, []
+        for k, p in enumerate(dense):
+            done += math.dist(dense[k - 1], p) if k else 0.0
+            out.append(moved(p, min((length(dense) - done) / SLIP_BACK, 1.0) if fades else 1.0))
+        roads[name].set("shape", " ".join("%.2f,%.2f" % p for p in out))
+    fork = nodes.getroot().find("node[@id='%s']" % SLIP_FORK)
+    x, y = moved(points[SLIP_FORK], 1.0)
+    fork.set("x", "%.2f" % x)
+    fork.set("y", "%.2f" % y)
+
+
 def set_outline(nodes, node, corners):
     element = nodes.getroot().find("node[@id='%s']" % node)
     element.set("shape", " ".join("%.2f,%.2f" % p for p in corners))
@@ -184,6 +259,8 @@ def set_outline(nodes, node, corners):
 def draw_roundabout(nodes, edges, links):
     points, roads = tables(nodes, edges)
     speed = ring_speed(ring_radius(roads, points))
+    move_slip(nodes, edges)
+    points, roads = tables(nodes, edges)
     for name, lanes in LANES.items():
         e = roads[name]
         e.set("numLanes", str(lanes))
@@ -203,7 +280,15 @@ def draw_roundabout(nodes, edges, links):
             c.set("contPos", "0")
     mine = {roads[r].get(end) for r in LANES for end in ("from", "to")}
     for node in sorted(mine):
-        set_outline(nodes, node, outline(node, arms_at(node, roads, points)))
+        # where a road enters the ring, the ring piece that ARRIVES is cut back like a joining road:
+        # with 3 m its last metres lay under the entering lanes
+        wide = [r for r in RING if node in ENTRY_NODES and roads[r].get("to") == node]
+        set_outline(nodes, node, outline(arms_at(node, roads, points), wide, round_order=node == SOUTH_ENTRY))
+
+
+def draw_merge(nodes, edges):
+    points, roads = tables(nodes, edges)
+    set_outline(nodes, MERGE_NODE, outline(arms_at(MERGE_NODE, roads, points), short=MERGE_AVENUE))
 
 
 def draw_split(nodes, edges, links, shift_road, metres=SPLIT_SHIFT):
@@ -213,7 +298,6 @@ def draw_split(nodes, edges, links, shift_road, metres=SPLIT_SHIFT):
     set_turns(links, SPLIT_TURNS)
     points, roads = tables(nodes, edges)
     corners = []
-    for road, lanes, line in sorted(arms_at(SPLIT_NODE, roads, points),
-                                    key=lambda arm: math.atan2(*along(arm[2], 1.0)[1][::-1])):
+    for road, lanes, line in arms_at(SPLIT_NODE, roads, points):
         corners += corners_at(line, SPLIT_CUT, lanes)
-    set_outline(nodes, SPLIT_NODE, corners)
+    set_outline(nodes, SPLIT_NODE, in_order(corners))

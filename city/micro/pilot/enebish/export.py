@@ -58,7 +58,7 @@ def light_phases(now, t0, n_steps):
     return out
 
 
-def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_path, warnings=(), share=1.0):
+def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_path, warnings=(), share=1.0, l2=False):
     """warnings = extra sentences about THIS run, shown with the facts."""
     lights = read_lights(paths["tls"])                  # the run may end before the full length
     n_steps = min(int(round(C.TRACE_SECONDS / TRACE_STEP)), int((max(lights) - t0) / TRACE_STEP) + 1)
@@ -79,12 +79,12 @@ def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_pa
 
     entries = pilot_export.vehicle_entries(paths["fcd"], t0, TRACE_STEP, n_steps, lane_index, describe)
     meta = dict(
-        title=title(share), place=C.NAME,
+        title=title(share, l2), place=C.NAME,
         lat=C.LAT, lon=C.LON, scenario="cycle %s, %s arrival times" % (cycle, times), seed=seed,
         step_s=TRACE_STEP, t0=t0, n_steps=n_steps, clock_start=clock(t0),
         sumo_version=pilot_sim.sumo_version(), net_sha256=pilot_export.sha256(net_path),
         trips_sha256=pilot_export.sha256(routes),
-        facts=[{"text": a, "status": b, "source": c} for a, b, c in share_fact(share) + list(warnings) + FACTS],
+        facts=[{"text": a, "status": b, "source": c} for a, b, c in share_fact(share) + plan_fact(l2) + list(warnings) + FACTS],
         result={k: result[k] for k in ("scheduled", "entered", "finished", "waiting_outside",
                                        "teleports", "overlaps")})
     trace = {"format": "ubtrace", "version": 1, "meta": meta, "lanes": lanes, "junctions": junctions,
@@ -104,8 +104,18 @@ def share_fact(share):
              "all the cars" % round(100 * share), "ASSUMED", "load step")]
 
 
-def title(share):
+def plan_fact(l2):
+    """Said when the run used the second light plan."""
+    if not l2:
+        return []
+    return [("Light plan L2, a MAP TEST: green is shared by our own model's flows. It is not the real plan "
+             "and not a proposal", "ASSUMED", "variant L2")]
+
+
+def title(share, l2=False):
     text = "Unverified corridor: Bayanburd - L.Enebish avenue - Eh nyalhas"
+    if l2:
+        text = "light plan L2 (map test) - " + text
     if share < 1:
         text = "%d %% of the cars, software test - %s" % (round(100 * share), text)
     return text

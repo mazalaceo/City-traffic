@@ -2,6 +2,7 @@
 
 The extracted files stay as they are; every change we make is made below, in code.
 """
+import collections
 import os
 import subprocess
 import sys
@@ -117,6 +118,7 @@ def edit_files(out, without=(), two_left=False):
         bayanburd.draw_roundabout(nodes, edges, links)
     if "split" not in without:
         bayanburd.draw_split(nodes, edges, links, shift_road)
+        bayanburd.draw_merge(nodes, edges)
     if "shift" not in without:
         for road, (meeting, metres) in C.SHIFTS.items():
             shift_road(nodes, edges, road, meeting, metres)
@@ -219,24 +221,52 @@ def greens(lanes, cycle):
     return out
 
 
+def lights_file(lights, path, name, cycle, green_of):
+    """Write one plan for both lights. green_of(light, links) = the green seconds of its phases."""
+    root = ET.Element("additional")
+    for light, (node, links) in lights.items():
+        table = types.SimpleNamespace(PHASES=phase_moves(light, links))       # for the shared function
+        tl = ET.SubElement(root, "tlLogic", id=light, type="static", programID=name, offset=str(C.OFFSET))
+        for k, green in enumerate(green_of(light, links)):
+            colours = pilot_build.light_states(table, node, links, k)
+            for seconds, state, part in zip((green, C.YELLOW, C.ALL_RED), colours, ("", " yellow", " all red")):
+                if seconds > 0:                     # no row for an all red of 0 s
+                    ET.SubElement(tl, "phase", duration=str(seconds), state=state, name="P%d%s" % (k + 1, part))
+    assert cycle == sum(int(p.get("duration")) for p in root[0])
+    ET.ElementTree(root).write(path)
+    return path
+
+
 def write_lights(net, out):
-    """One file per cycle variant, holding both lights."""
+    """One file per cycle variant: green shared by the number of lanes. No car numbers are used."""
     lights = signal_links(net)
-    files = {}
-    for variant, cycle in C.CYCLES.items():
-        root = ET.Element("additional")
-        for light, (node, links) in lights.items():
-            table = types.SimpleNamespace(PHASES=phase_moves(light, links))   # for the shared function
-            tl = ET.SubElement(root, "tlLogic", id=light, type="static", programID=variant,
-                               offset=str(C.OFFSET))
-            for k, green in enumerate(greens(phase_lanes(light, links), cycle)):
-                colours = pilot_build.light_states(table, node, links, k)
-                for seconds, state, part in zip((green, C.YELLOW, C.ALL_RED), colours, ("", " yellow", " all red")):
-                    if seconds > 0:                     # no row for an all red of 0 s
-                        ET.SubElement(tl, "phase", duration=str(seconds), state=state, name="P%d%s" % (k + 1, part))
-        files[variant] = os.path.join(out, "lights_%s.add.xml" % variant)
-        ET.ElementTree(root).write(files[variant])
-    return files
+    return {variant: lights_file(lights, os.path.join(out, "lights_%s.add.xml" % variant), variant, cycle,
+                                 lambda light, links: greens(phase_lanes(light, links), cycle))
+            for variant, cycle in C.CYCLES.items()}
+
+
+# ---- L2: a second light plan, ONLY to test the map (version 4.1) -------------------------------
+def critical_flows(light, links, cars):
+    """For each phase: cars per hour and lane on the busiest road that has green in it."""
+    pairs = collections.Counter(p for c in cars for p in zip(c["roads"], c["roads"][1:]))
+    out = []
+    for moves in phase_moves(light, links):
+        by_road = {}
+        for l in links:
+            if l["move"] in moves:
+                lanes, ways = by_road.setdefault(l["a"], (set(), set()))
+                lanes.add(l["frm"])
+                ways.add((l["a"], l["b"]))
+        out.append(max(sum(pairs[w] for w in ways) / len(lanes) for lanes, ways in by_road.values()))
+    return out
+
+
+def write_l2(net, out, cars):
+    """L2: same cycle, phases and lanes; green in proportion to the critical lane flows of OUR model's
+    cars (the textbook rule). Fitted to our own demand, so it says nothing about the real street."""
+    cycle = C.CYCLES["base"]
+    return lights_file(signal_links(net), os.path.join(out, "lights_L2.add.xml"), "L2", cycle,
+                       lambda light, links: greens(critical_flows(light, links, cars), cycle))
 
 
 def build(out, without=(), two_left=False):

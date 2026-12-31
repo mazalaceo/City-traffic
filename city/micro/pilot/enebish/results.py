@@ -27,13 +27,14 @@ def lane_groups(net_path):
     return groups
 
 
-def capacity(net_path, cars, variant="base"):
+def capacity(net_path, cars, variant="base", plan=None):
     """Cars wanted per hour against cars that can pass. An upper bound: it ignores left turns giving
-    way, lane changing and blocking from downstream. `cars` is the whole hour of demand."""
+    way, lane changing and blocking from downstream. `cars` is the whole hour of demand.
+    plan = {light: green seconds}; if not given, green is shared by lanes as in the base plan."""
     pairs = collections.Counter(p for c in cars for p in zip(c["roads"], c["roads"][1:]))
     cycle, out = C.CYCLES[variant], []
-    greens = {light: build.greens(build.phase_lanes(light, links), cycle)
-              for light, (_, links) in build.signal_links(net_path).items()}
+    greens = plan or {light: build.greens(build.phase_lanes(light, links), cycle)
+                      for light, (_, links) in build.signal_links(net_path).items()}
     for (light, approach, phase), g in sorted(lane_groups(net_path).items()):
         green = greens[light][phase]
         wanted = sum(pairs[m] for m in g["moves"])

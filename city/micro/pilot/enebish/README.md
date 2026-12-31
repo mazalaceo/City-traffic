@@ -1,4 +1,4 @@
-# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4, NOT verified)
+# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4.1, NOT verified)
 
 About 1.3 km of one avenue with three junctions. A **corridor** is a row of junctions on one road,
 simulated together, so that a queue at one can block the next.
@@ -14,6 +14,102 @@ known for these junctions. Do not quote its travel times as facts about Ulaanbaa
 | 2 | R1 join short pieces, R2 one loop list, R3 shifted side roads, R4 one left lane, R7 all red 0 s | LOCKS UP at second 1640 (Bayanburd, a circle of 42 cars) |
 | 3 | R8 general loop rule instead of R2, R9 waiting spots at junction 1 | LOCKS UP: Bayanburd ring, first closed circle at second 2180, set off through the short connector at its south arm |
 | 4 | Bayanburd and the split before junction 2 drawn by hand, trip ends moved off the short pieces | NOT PASSED: 25 % of the cars runs through; at 50 % the lock rule trips at the back of junction 1's left-turn queue (not the ring). 75 % and 100 % not run. New drawing fault at the slip south-west of the ring |
+| 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule passes at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit |
+
+## Version 4.1: rules and expectations, written before its runs
+
+The version 4 runs showed roads drawn ON TOP of each other. Version 4.1 repairs the drawing and repeats
+the same steps with the same light plan, so that only the drawing differs. Same cars, same seconds.
+
+| rule | what (all **ASSUMED**) | switch |
+|---|---|---|
+| D1 slip south-west of the ring | `332726687#0` and `#1` drawn 4.5 m further from the avenue (smallest 0.5 m step that left 2.8 m between lane centres), fading out over the last 10 m; `1475201391` only starts at the moved fork. Their far ends stay. Version 4 had the slip on top of the avenue | with `--without ring` |
+| D2 four other places | roads drawn on each other that the converter itself had made: `356298475` moved 3 m, `356298478` 1.5 m, `696495982` 2 m; the slip `587347973` is cut back where it joins (moving it made a bend of 4 m radius) | `--without shift` / `split` |
+| D3 junction outlines | corners taken in order round the centre, arm by arm, and round the middle only where that would cross itself (and at the south ring entry, where arm by arm left a waiting car on the ring's lane); a ring piece that ARRIVES where a road enters is cut back like a joining road (entering cars stood on its end) | `--without ring` |
+| D4 split west of the ring (`198492224#1`) | rule G6 again: each slip lane gets its own avenue lane (one lane fed both) | `--without split` |
+
+**Three new tests over the whole map:** (1) no junction outline crosses itself; (2) no two roads have lane
+centres closer than **2.8 m** outside a junction (**ASSUMED**: cars are 1.8 m wide, lanes 3.2 m); (3) no
+stop line lies closer than a car width (1.8 m) to another road's way through the junction, so a waiting car
+is not in the way. All fail on the version 4 map (6 outlines, 7 pairs of roads, 8 stop lines). Not tested:
+two turn paths running close inside one junction (unchanged from version 4: `587347974` 0.96 m, ring exit
+at the west 1.63 m).
+
+The same 126 movements as version 4. Some roads got shorter because their junctions grew: ring pieces
+`58269120#0` 58 to 48 m and `#2` 45 to 36 m, `356298483#0` 18 to 12 m, `332726687#1` 20 to 14 m,
+`1475201391` 18 to 13 m, the slip `587347973` 31 to 23 m.
+
+**A first run of 4.1 at 25 % and 50 % was thrown away.** My drawing code was wrong: it had moved the far end
+of `1475201391` into the through lane, and had dropped the arm-by-arm order of the outline corners, which
+pinched a turn at the ring's west exit. That run had 29 and 187 overlapping pairs; its lock rule passed both
+times. The rules below were not changed after it.
+
+### Light plan L2: a test of the MAP only
+
+The real plan at junction 1 is unknown. We wrote above and in `corridor.py` that the green split never uses
+our car numbers: that stays true for the **base** plan. **L2 breaks that on purpose.** It was introduced
+AFTER seeing the version 4 result, and it is **fitted to our own model demand**. So it is **not evidence about
+the real street and not a proposed improvement**; it only lets the map be tried without one starved arrow.
+Same 135 s cycle, phases, lanes and yellow; green shared in proportion to the busiest lane flow of each phase
+(textbook rule), all cars of the scenario, nothing hand-tuned, one plan for every step (`--l2`). It is never
+combined with a changed number of lanes.
+
+| green seconds | left arrow / avenue / side roads at junction 1 | avenue / side roads at junction 2 |
+|---|---|---|
+| base | 25 / 50 / 51 | 77 / 52 |
+| L2 | 52 / 46 / 28 | 66 / 63 |
+
+**Hand table: highest "wanted over can pass"** (above 1 = too much; range = headways 1.8 to 2.4 s):
+
+| step | roundabout entries | lights, base | lights, L2 |
+|---|---|---|---|
+| 25 % | 0.18-0.53 | 0.90-1.20 (left arrow) | (not run) |
+| 50 % | 0.54-1.13 | 1.81-2.42 (left arrow) | 0.87-1.16 (left arrow; two more approaches up to 1.11) |
+| 75 % | 1.26-2.63 | 2.68-3.57 | 1.29-1.72 (left arrow; side roads 1.23-1.64) |
+| 100 % | 1.87-5.34 | 3.49-4.66 | 1.68-2.24 |
+
+**Expectations, written before the runs:**
+- base 25 %: runs through, no ring circle. Overlaps fewer than 6 or about the same.
+- base 50 %: the drawing changes no capacity at junction 1, so the lock rule will probably still trip at the
+  left-turn queue. Overlaps far fewer than 241 (slip 172 and the split 25 should go; the 16 between the two
+  turn paths inside junction 1 were not changed). No ring circle.
+- L2 50 %: near the limit (left arrow 0.87-1.16). It may pass; a long queue would not surprise.
+- L2 75 %: demand is above the hand table at the ring and at junction 1: expected to fail. It is run only if
+  L2 50 % passes, and 100 % only if 75 % passes.
+- "Pass" = the lock rule (`stuck.py`) names no place. The rule is not changed.
+
+## Result of version 4.1 (one seed, 42; SOFTWARE TEST, not traffic results)
+
+| plan, share of cars | lock rule | ring circles | overlapping pairs | collisions SUMO reports | entered / scheduled | waiting outside at 5400 | window 2700-3600: finished / due |
+|---|---|---|---|---|---|---|---|
+| v4 base 25 % | pass | 0 | 6 | 3 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| v4 base 50 % | **FAIL** (1 place) | 0 | 241 | 35 | 7,779 / 8,181 | 402 | 1,627 / 2,048 |
+| 4.1 base 25 % | pass | 0 | 5 | 1 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| 4.1 base 50 % | pass | 0 | 95 | **54** | 7,697 / 8,181 | 484 | 1,606 / 2,048 |
+| 4.1 L2 50 % | pass | 0 | 49 | 22 | 7,541 / 8,181 | 640 | 1,602 / 2,048 |
+| 4.1 L2 75 % | pass | 0 | 68 | 28 | 9,897 / 12,281 | 2,384 | 1,911 / 3,101 |
+| 4.1 L2 100 % | pass | 0 | 63 | 29 | 11,106 / 16,376 | 5,270 | 1,740 / 4,128 |
+
+Lights and car accounting pass in all runs, no teleports. The overlap check FAILS in all of them, so every
+run is overall **FAIL**. "Pass" above is only the lock rule.
+
+**What the drawing repair did.** No overlaps are left where the slip lay on the avenue or where cars enter
+the ring. **What it did not do:**
+- Split west of the ring (`2084990198`, rule D4): **not repaired, and slightly worse.** Lane 1 now feeds two
+  lanes over a 31 m junction as the converter drew it, and cars on the two paths hit each other: 35 of the
+  54 collisions at base 50 % are there or on lane 1's paths (version 4: 25 at this node, mostly lane 0's).
+  The other split of the same kind has a 10 m junction drawn by hand; this one does not yet.
+- Turn paths running side by side inside junction 1 and at the ring's west exit still overlap.
+
+**The base plan passing at 50 % is not proof that junction 1 copes.** The left arrow is still asked 1.8 to
+2.4 times what it can pass. Version 4's failure was one car unable to change lane in that queue; this run had
+long waits that ended (longest 490 s). One seed.
+
+**L2 passing at 75 and 100 % does NOT mean the corridor carries these cars.** The hand table says it cannot
+(1.3 to 2.7), and the run agrees: at 100 % only 11,106 of 16,376 cars got in, and 1,740 of 4,128 due in the
+window finished. The lock rule only says that no queue front stood for ever.
+
+**Recordings** (made from these runs): base 50 % and L2 100 %, each saying its share and light plan.
 
 ## Version 4: rules and expectations, written before its runs
 

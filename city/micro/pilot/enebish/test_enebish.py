@@ -220,21 +220,102 @@ def test_only_ring_exits_cross_and_they_wait_before_the_junction(built):
     net = run.sumolib.net.readNet(net_path)
     turns = turns_of(net_path)
 
-    def heading(shape):
-        return math.atan2(shape[1][1] - shape[0][1], shape[1][0] - shape[0][0])
-
-    def left(a, b):                 # how far the turn from road a into road b goes to the left
-        x = heading(net.getEdge(b).getLanes()[0].getShape()[:2]) - heading(net.getEdge(a).getLanes()[0].getShape()[-2:])
-        return math.degrees(math.atan2(math.sin(x), math.cos(x)))
+    def side(a, b, lane):           # where the turn's new lane starts: metres LEFT of the arriving road's line
+        p, q = net.getEdge(a).getLanes()[0].getShape()[-2:]
+        x, y = net.getEdge(b).getLanes()[lane].getShape()[0][:2]
+        return ((q[0] - p[0]) * (y - q[1]) - (q[1] - p[1]) * (x - q[0])) / math.dist(p[:2], q[:2])
     crossing = set()
     for a in list(bayanburd.TURNS) + list(bayanburd.SPLIT_TURNS):
         for i, b, x, _ in turns[a]:
             for j, c, y, _ in turns[a]:
-                if i < j and ((b == c and x > y) or (b != c and left(a, b) > left(a, c) + 1)):
+                if i < j and ((b == c and x > y) or (b != c and side(a, b, x) > side(a, c, y) + 1)):
                     crossing.add((a, j, c))
     assert crossing and all(a in bayanburd.RING and c not in bayanburd.RING and j == 1 for a, j, c in crossing)
     for a, j, c in crossing:
         assert all(float(t[3].get("contPos")) == 0 for t in turns[a] if t[0] == j and t[1] == c), (a, c)
+
+
+# ---- version 4.1: tests of the drawing over the WHOLE corridor map --------------------------
+COVER_M = 2.8       # metres between lane centres of two roads, side by side. Cars are 1.8 m wide and a
+#                     lane 3.2 m; under this the drawing is wrong, whatever kind of split it is. ASSUMED
+
+
+def self_crossing(points):
+    """How often the outline through these points crosses itself."""
+    def turn(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    sides = list(zip(points, points[1:] + points[:1]))
+    return sum(turn(a, b, c) * turn(a, b, d) < -1e-9 and turn(c, d, a) * turn(c, d, b) < -1e-9
+               for k, (a, b) in enumerate(sides) for c, d in sides[k + 1:])
+
+
+def covering_roads(net):
+    """[(gap, road, road)] for every two roads whose lanes come closer than COVER_M outside a junction."""
+    boxes = {}
+    for e in net.getEdges():
+        pts = [p for lane in e.getLanes() for p in lane.getShape()]
+        boxes[e.getID()] = [(min(p[k] for p in pts), max(p[k] for p in pts)) for k in (0, 1)]
+    found = []
+    ids = sorted(boxes)
+    for k, a in enumerate(ids):
+        for b in ids[k + 1:]:
+            if all(boxes[a][d][0] <= boxes[b][d][1] + 4 and boxes[b][d][0] <= boxes[a][d][1] + 4 for d in (0, 1)):
+                gap = lane_gap(net, a, b)
+                if gap < COVER_M:
+                    found.append((round(gap, 2), a, b))
+    return found
+
+
+def test_the_two_drawing_tests_can_fail():
+    assert self_crossing([(0, 0), (2, 2), (2, 0), (0, 2)]) == 1
+    assert self_crossing([(0, 0), (2, 0), (2, 2), (0, 2)]) == 0
+
+
+def test_no_junction_outline_crosses_itself(built):
+    _, net_path, _ = built
+    bad = [n.getID() for n in run.sumolib.net.readNet(net_path).getNodes()
+           if self_crossing([p[:2] for p in n.getShape()])]
+    assert not bad
+
+
+def test_no_two_roads_cover_each_other(built):
+    _, net_path, _ = built
+    assert not covering_roads(run.sumolib.net.readNet(net_path))
+
+
+def waiting_on_a_path(net_path):
+    """[(gap, road, lane, other road, lane)]: the stop line of a lane lies closer than a car's width to
+    another road's way through a junction, so a car waiting there is in that road's way."""
+    net = run.sumolib.net.readNet(net_path, withInternal=True)
+    found = set()
+    for c in ET.parse(net_path).getroot().findall("connection"):
+        a, b, via = c.get("from"), c.get("to"), c.get("via")
+        if not via or a.startswith(":"):
+            continue
+        way = [p[:2] for p in net.getLane(via).getShape()]
+        node = net.getEdge(a).getToNode()
+        for edge in node.getIncoming():
+            f = edge.getID()
+            if f.startswith(":") or f in (a, b, "-" + a) or a == "-" + f:     # feeding in or its own two-way
+                continue
+            for lane in edge.getLanes():
+                end = lane.getShape()[-1][:2]
+                gap = min(seg_distance(end, u, v) for u, v in zip(way, way[1:]))
+                if gap < float(build.C.CAR["width"]):
+                    found.add((round(gap, 2), f, lane.getIndex(), a, int(c.get("fromLane"))))
+    return sorted(found)
+
+
+def seg_distance(p, u, v):
+    dx, dy = v[0] - u[0], v[1] - u[1]
+    l2 = dx * dx + dy * dy
+    t = 0 if l2 == 0 else max(0, min(1, ((p[0] - u[0]) * dx + (p[1] - u[1]) * dy) / l2))
+    return math.dist(p, (u[0] + t * dx, u[1] + t * dy))
+
+
+def test_no_waiting_car_stands_on_another_way(built):
+    _, net_path, _ = built
+    assert not waiting_on_a_path(net_path)
 
 
 def test_split_has_one_avenue_lane_per_slip_lane_and_stands_clear(built):
@@ -245,6 +326,10 @@ def test_split_has_one_avenue_lane_per_slip_lane_and_stands_clear(built):
     net = run.sumolib.net.readNet(net_path)
     assert net.getEdge("1528252073#1").getLength() > 35          # the converter had left 9 m
     assert lane_gap(net, "427358482#0", "1528252073#1") >= 2.8
+    # version 4.1: the same lane rule at the split west of the ring
+    other = {t[:3] for t in turns_of(net_path)["198492224#1"]}
+    assert {(0, "427358483", 0), (1, "427358483", 1), (1, "198492224#2", 0)} <= other
+    assert not [t for t in other if t[0] == 0 and t[1] == "198492224#2"]
 
 
 def test_a_light_can_be_added_to_the_roundabout_without_redrawing(built, tmp_path):
@@ -290,6 +375,24 @@ def test_load_steps_are_nested():
     assert steps[0] < steps[1] < steps[2] < steps[3]
     assert export.title(1.0).startswith("Unverified") and export.title(0.5).startswith("50 % of the cars, software test")
     assert export.share_fact(1.0) == [] and "50 %" in export.share_fact(0.5)[0][0]
+
+
+def test_l2_shares_green_by_flow_and_changes_nothing_else(built, tmp_path):
+    _, net_path, lights = built
+    links = build.signal_links(net_path)
+    east_left = [C.ROAD["j1_west_in"], C.ROAD["j1_south_out"]]        # the left turn from the east
+    west = [C.ROAD["j1_east_in"], C.ROAD["j1_east_out"]]
+    north = [C.ROAD["j1_north_in"], C.ROAD["j1_south_out"]]
+    cars = [dict(roads=east_left)] * 300 + [dict(roads=west)] * 400 + [dict(roads=north)] * 100
+    assert build.critical_flows("J1", links["J1"][1], cars) == [300, 200, 50]
+    cars += [dict(roads=[C.ROAD["j2_east_in"], "386644347#0"])] * 30       # junction 2 needs some too
+    path = build.write_l2(net_path, str(tmp_path), cars)
+    for light in C.LIGHTS:
+        new, base = program(path, light), program(lights["base"], light)
+        assert sum(d for d, _, _ in new) == C.CYCLES["base"]
+        assert [d for d, _, n in new if n.endswith("yellow")] == [C.YELLOW] * len(C.PHASES[light])
+    assert [s for _, s, _ in program(path, "J1")] == [s for _, s, _ in program(lights["base"], "J1")]
+    assert [d for d, _, n in program(path, "J1") if len(n) == 2] == [69, 46, 11]     # 126 s by 300 : 200 : 50
 
 
 def test_left_turn_variant(tmp_path):

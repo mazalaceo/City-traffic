@@ -1,6 +1,6 @@
 """Facts and choices for the corridor Bayanburd roundabout - L.Enebish avenue - Eh nyalhas junction.
 
-VERSION 4, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
+VERSION 4.1, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
 (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
 """
 
@@ -60,9 +60,12 @@ EXIT_AFTER = {"1527901564#0": "198492224#0", "1527901564#2": "262059430",
               "58269120#1": "58269091"}                         # the road leaving the ring after a piece
 SHARE_SEED = 1              # load steps: one fixed random order of the cars, so the steps are nested
 # shift: side roads that are drawn on top of the road they merge with.
-# road: (the point where they meet, metres to the right). Metres = smallest 0.5 m step that
+# road: (the point where they meet, metres to the right; minus = left). Metres = smallest 0.5 m step that
 # leaves 2.8 m between lane centres (measured on the built map, see the test).
-SHIFTS = {"587347974": ("2531768617", 5.5), "427358482#0": ("4265853632", 7.0)}
+SHIFTS = {"587347974": ("2531768617", 5.5), "427358482#0": ("4265853632", 7.0),
+          # version 4.1: the other places the whole-map test named (roads drawn on each other)
+          "356298475": ("2498203595", 3.0),
+          "356298478": ("2086224554", 1.5), "696495982": ("6540676401", 2.0)}
 
 # Phases: (name, the (from, to) pairs with green). None as "to" = every turn from that road.
 # The order at junction 1 (left arrow, then straight) is a PROPOSAL in TCC 2023 p.34: ASSUMED.
