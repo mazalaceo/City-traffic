@@ -75,9 +75,9 @@ FAIL_SECONDS = 900   # (ASSUMED)
 # ---------- reading the run ----------
 def read_cars(run_dir, route_files):
     """{car: dict(sched, depart or None, roads, left)}.  left[i] = second it left roads[i] (None = not known)."""
-    cars = {}
-    for vid, (depart, edges) in runfiles.routes(route_files).items():
-        cars[vid] = dict(sched=depart, depart=None, roads=edges or [], left=[])
+    cars, origins = {}, {}
+    for vid, (depart, edges) in runfiles.routes(route_files, origins).items():
+        cars[vid] = dict(sched=depart, depart=None, roads=edges or [], left=[], origin=origins[vid])
     path = runfiles.find(run_dir, "vehroutes.xml")
     options = runfiles.options_used(path)
     if options.get("vehroute-output.write-unfinished") != "true":
@@ -88,48 +88,61 @@ def read_cars(run_dir, route_files):
         if not found:
             continue
         roads = found[-1].get("edges").split()
-        car = cars.setdefault(el.get("id"), dict(sched=float(el.get("depart"))))
+        if el.get("id") not in cars:
+            raise Missing(f"no schedule for recorded car {el.get('id')}")
+        car = cars[el.get("id")]
         times = [float(x) for x in found[-1].get("exitTimes", "").split() if float(x) >= 0]
-        car.update(depart=float(el.get("depart")), roads=roads, left=times[:len(roads)])
+        depart = float(el.get("depart"))
+        car.update(depart=depart if depart >= 0 else None, roads=roads, left=times[:len(roads)])
         if float(el.get("arrival", -1)) >= 0:
             car["arrive"] = float(el.get("arrival"))
     return cars, timed
 
 
-def times_from_positions(run_dir, cars):
-    """No exit times in the route file: read them from the position file.  Returns its first second."""
-    start, last, seen = None, None, {}              # seen = {car: number of the road it is on}
-    on_road = set()                                 # cars last seen on a road, not inside a junction
+def times_from_positions(run_dir, cars, net=None, steps=None):
+    """No exit times in the route file: read them from the position file. Returns its first second."""
+    if net is None:
+        used = runfiles.options_used(runfiles.find(run_dir, "fcd.xml"))
+        if "net-file" not in used:
+            raise Missing("need the net to match internal lanes or record exit times")
+        net = Net(used["net-file"])
+    inside = {lane: k for k in net.links for lane in k["chain"]}
+    start, last, seen = None, None, {}
+    previous, samples = set(), []
     for t, now in runfiles.positions(run_dir):
+        samples.append((t, len(now)))
         start = t if start is None else start
+        if last is not None and not 0 < t - last <= 1:
+            raise Missing(f"gap in positions at second {t:g}, record exit times")
         last = t
         for vid, state in now.items():
             car, lane = cars.get(vid), state[4]
             if car is None or car["depart"] is None:
+                raise Missing(f"no recorded departure for {vid}")
+            old_lane = seen.get(vid)
+            if old_lane and vid not in previous:
+                raise Missing(f"gap in positions for {vid}, record exit times")
+            if old_lane == lane:
                 continue
-            if vid not in seen:                     # first look: earlier roads have unknown times
-                road = lane.rsplit("_", 1)[0]
-                seen[vid] = car["roads"].index(road) if road in car["roads"] else 0
-                car["left"] = [None] * seen[vid]
-                if seen[vid] and car["depart"] < t:
-                    car["since"] = (seen[vid], t)   # at least since now on this road
-            i = seen[vid]
-            if i >= len(car["roads"]):
+            # Several internal lanes can belong to one turn.
+            if lane in inside and old_lane in inside and runfiles.turn_of(inside[lane]) == runfiles.turn_of(inside[old_lane]):
                 continue
-            if lane.startswith(":"):                # inside a junction: it has just left road i
-                if vid in on_road and len(car["left"]) == i:
-                    car["left"].append(t)
-                    seen[vid] = i + 1
-                on_road.discard(vid)
-                continue
-            on_road.add(vid)
-            road = lane.rsplit("_", 1)[0]
-            if road != car["roads"][i] and road in car["roads"][i:]:
-                j = car["roads"].index(road, i)
-                car["left"] += [t] * (j - len(car["left"]))
-                seen[vid] = j
+            left = car["left"]
+            i = runfiles.route_index(car["roads"], len(left), lane, inside)
+            exits = i + int(lane in inside)
+            if old_lane is None and car["depart"] < start:
+                left.extend([None] * exits)
+                if exits:
+                    car["since"] = (exits, t)
+            else:
+                left.extend([t] * (exits - len(left)))
+            seen[vid] = lane
+        previous = now.keys()
     if last is None:
         raise Missing("the position file is empty")
+    if steps:
+        used = runfiles.options_used(runfiles.find(run_dir, "fcd.xml"))
+        runfiles.check_samples(steps, samples, used, runfiles.position_period(used))
     for vid, car in cars.items():                   # cars that have arrived have left every road
         if "arrive" not in car:
             continue
@@ -434,14 +447,14 @@ def window_of(roads, cycles, road):
     return window_length(cycles.get(roads.light.get(road), 0))
 
 
-def find_choke(net, cars, cycles, end, start):
+def find_choke(net, cars, cycles, end, start, begin=0):
     """Every place that lost flow, and whose fault it is.  start = first second for which road times are known."""
     roads = Roads(net)
     places, held = collect(cars, roads, end, start)
     longest = max(cycles.values(), default=0)
 
     def timing(kind, road):                                          # (start of the first window, window length)
-        return (0.0, window_length(longest)) if kind == "entry" else (start, window_of(roads, cycles, road))
+        return (begin, window_length(longest)) if kind == "entry" else (start, window_of(roads, cycles, road))
 
     # ---- step 1: which entries and light approaches lost flow? ----
     out, judged, waited, before_queue = [], 0, 0, []
@@ -584,13 +597,26 @@ def check_choke(run_dir, net, route_files):
         net = net if isinstance(net, Net) else Net(net)
         files = [route_files] if isinstance(route_files, str) else list(route_files)
         steps = runfiles.summary(run_dir)
-        end = steps[-1]["time"]
+        used = runfiles.options_used(runfiles.find(run_dir, "summary.xml"))
+        step = float(used.get("step-length", 1))
+        last = steps[-1]["time"]
+        end = round(last + step, 6)
         cars, timed = read_cars(run_dir, files)
-        start = 0.0 if timed else times_from_positions(run_dir, cars)
+        begin = steps[0]["time"]
+        cars = {v: c for v, c in cars.items() if begin <= c["sched"] <= last}
+        outside = [c for c in cars.values() if c["depart"] is None]
+        if "waiting" in steps[-1] and len(outside) != steps[-1]["waiting"]:
+            raise Missing(f"{len(outside)} outside in routes, {steps[-1]['waiting']:g} waiting in summary")
+        unknown = collections.Counter(c["origin"] or "unknown" for c in outside if not c["roads"])
+        if unknown:
+            raise Missing(f"unknown turns for waiting cars by start road: {dict(unknown)}")
+        start = begin if timed else times_from_positions(run_dir, cars, net, steps)
+        if timed and any(abs(b["time"] - a["time"] - step) > 1e-6 for a, b in zip(steps, steps[1:])):
+            raise Missing("need summary steps covering the run")
         used = runfiles.options_used(runfiles.find(run_dir, "vehroutes.xml"))
         if end - start < WINDOW:
             raise Missing(f"the run is shorter than one window of {WINDOW:g} s")
-        found = find_choke(net, cars, cycles_of_lights(net, used), end, start)
+        found = find_choke(net, cars, cycles_of_lights(net, used), end, start, begin)
     except Missing as why:
         return result("slow strangling", "INCONCLUSIVE", [str(why)])
 

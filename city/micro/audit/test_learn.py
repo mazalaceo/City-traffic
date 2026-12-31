@@ -232,10 +232,8 @@ def test_entrant_records(morning, tmp_path):
     assert account_morning(morning, tmp_path, False)["status"] == "PASS"
 
 
-@bug("checks/accounting.py:76-84 counts undeparted records as entrants")
 def test_waiting_records(morning, tmp_path):
     r = account_morning(morning, tmp_path, True)
-    if r["status"] == "FAIL":
-        assert "tripinfo has 3 cars, summary says 1 entered" in r["lines"]
-        assert "tripinfo has 3 unfinished cars, summary says 1 driving" in r["lines"]
-    check(r["status"], "PASS", "FAIL")
+    assert r["status"] == "PASS"
+    data = r["data"]
+    assert (data["entered"], data["driving"], data["waiting_outside"]) == (1, 1, 2)

@@ -67,7 +67,9 @@ known, and how many cars are queued behind.
   cars stuck behind a front that does still move, very slowly.
 
 Read the ALERT lines even on a PASS. It cannot judge cars that stopped less than one long wait before the run
-ended. If the position file starts late, it says when the car came onto its road instead.
+ended. With a late recording start, entry on a later road is unknown unless the previous
+road's exit time was recorded. Exit times up to the first look distinguish
+repeated visits to the same road. A known entry sorts ahead of an unknown one for tied starts.
 
 ## Slow strangling
     python3 choke.py --net NET --routes ROUTES --run-dir s42
@@ -112,6 +114,71 @@ see a car that must pick its lane early because the next road is very short; `st
 needs it says INCONCLUSIVE. If you start SUMO yourself, the positions need
 `--fcd-output.attributes x,y,angle,speed,pos,lane` (every second or more often), and the trip and route outputs
 need `write-unfinished true`.
+
+## Reading the repaired checks
+
+VERIFIED against the named programs and the small SOFTWARE TESTS in
+`tests/test_recordings.py`, `../audit/test_checks.py` and the waiting records
+case in `../audit/test_learn.py`. These checks do not establish street conditions.
+
+* `run_checks.py` has three seeds for `--simulate`. Give distinct folders,
+  at most three. An empty set of results cannot pass. `signals.py` reports
+  a missing program as an error. Include the plan in the net being checked
+  if SUMO uses an external plan.
+* `accounting.py` checks each entrant against its own scheduled departure
+  and the number inserted at each step. A negative departure means the
+  car has not entered. With undeparted records turned on, all due cars
+  outside must be accounted for. SUMO can list a future departure too.
+  A finish by teleport is included in finished, even when SUMO updates
+  its summary one step later. Missing or invalid trip times give INCONCLUSIVE.
+* `runfiles.py` reads positions by attribute name. Gridlock and stuck cars
+  need a look every ten seconds through the last such time in the summary.
+  Declare a late start with `--device.fcd.begin`. A ten-second recording
+  starting at 303 has looks at 303, 313 and so on. Each look must contain
+  the number running in the summary. Missing counts or unexplained gaps
+  give INCONCLUSIVE, including when positions supply crossing times.
+  Overlaps also checks coverage at the recording interval and needs
+  `--collision.check-junctions true --collision.action warn`. Its middle
+  depth is the median, averaging the two central depths for an even count.
+* `gridlock.py` keeps **two clocks**. `seconds` measures the same cars
+  blocking the same successors. `longest` is the greatest such age seen.
+  `place_seconds` measures a continuous jam. ASSUMED matching rule for
+  consecutive looks at the same place allows one car out and one in.
+  Retained cars must stay on their lanes within 2 m of their original
+  positions. A replacement inherits the same lane and 2 m test as the
+  car it replaces. Exchanging cars with another circle, an ambiguous
+  match or a break resets that clock. **Either
+  clock reaching 300 s in a ring still present at the final look means FAIL.**
+  For example, a fresh replacement can give 0 s and 300 s respectively.
+  A recording spanning only 290 s cannot clear a 300 s fault.
+* `service.py` counts each known route crossing between consecutive
+  observations, including a short road that fell between them. A split
+  turn still waiting inside has yet to pass. Only a departure from an
+  observed waiting lane with a prior queue can earn queued credit. It
+  goes into the new observation's second. Moving on by more
+  than 2 m or reaching another stop line ends a wait; creeping does not
+  (ASSUMED, the same 2 m as in `stuck.py`). A car that changes lane inside
+  a junction is still making the same turn. Missing light letters stay unknown.
+  ASSUMED interpretation of a five-minute window requires all 300
+  one-second samples. The 150 queued seconds rule stays the same.
+  The floor is the required minimum service in those windows.
+* Use distinct recorded seeds with the same observation times. Control
+  folders can be reordered with their route files. Each seed must match
+  in both versions, including the IDs, scheduled times and roads of
+  trips with turns. A parked car on a single road has no turn demand.
+  Demand may vary between seeds. Conflicting seeds in the recordings
+  or recorded cars missing from the schedule prevent a comparison.
+  A due car without a planned or recorded
+  path makes turn demand unknown. The comparison then gives INCONCLUSIVE.
+* `choke.py` includes the last step. Seconds 0 through 299 at a one-second
+  step fill the window ending just before second 300. Positions used
+  instead of exit times need the matching net to identify which roads
+  were left on the way into an internal lane (a lane inside a junction).
+  Entry windows start when the simulation starts. The schedule and
+  actual departures cover entries even before a late position recording.
+  Only trips due during the run count toward each direction's share.
+  Unknown turns of cars waiting outside are reported by start road.
+  A mismatch with the summary waiting count also prevents a pass.
 
 ## Limits (read before trusting a PASS)
 - A PASS means "these checks found nothing", not "the junction is right". Nothing here was compared with a street.

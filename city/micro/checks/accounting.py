@@ -6,6 +6,7 @@ the finish one second late.  That is allowed for, and nothing else is.
 """
 import bisect
 import collections
+import math
 import re
 
 import runfiles
@@ -16,6 +17,16 @@ def check_accounting(run_dir, route_files):
     try:
         steps = runfiles.summary(run_dir)
         trips = [dict(el.attrib) for el in runfiles.rows(runfiles.find(run_dir, "tripinfo.xml"), "tripinfo")]
+        for trip in trips:
+            if not trip.get("id"):
+                raise Missing("missing car ID in tripinfo.xml")
+            for field in ("depart", "arrival"):
+                try:
+                    value = float(trip.get(field, "nan"))
+                except ValueError:
+                    value = math.nan
+                if not math.isfinite(value):
+                    raise Missing(f"missing or invalid {field} for {trip['id']} in tripinfo.xml")
         cars = runfiles.routes(route_files)
         used = runfiles.options_used(runfiles.find(run_dir, "summary.xml"))
         log = open(runfiles.find(run_dir, "sumo.log"), errors="replace").read()
@@ -53,7 +64,18 @@ def check_accounting(run_dir, route_files):
     if unknown:
         bad.append(f"{len(unknown)} cars in tripinfo.xml are not in the route file")
 
-    finished = [t for t in trips if float(t["arrival"]) >= 0]
+    due = {v for v, (d, _) in cars.items() if begin <= d <= last["time"]}
+    entered = [t for t in trips if float(t["depart"]) >= 0]
+    for trip in entered:
+        v, depart, arrival = trip["id"], float(trip["depart"]), float(trip["arrival"])
+        if v not in due or not cars[v][0] <= depart <= last["time"]:
+            bad.append(f"{v} entered at {depart:g} without a matching due departure")
+        if arrival >= 0 and not depart <= arrival <= last["time"]:
+            bad.append(f"{v} has an arrival outside its trip")
+    waiting = {t["id"] for t in trips if float(t["depart"]) < 0}
+    if any(float(t["arrival"]) >= 0 for t in trips if t["id"] in waiting):
+        bad.append("an undeparted car has an arrival")
+    finished = [t for t in entered if float(t["arrival"]) >= 0]
     by_teleport = [t for t in finished if t.get("vaporized") == "teleport"]
     taken_off = [t for t in finished if t.get("vaporized") not in ("", None, "teleport", "end")]
     off = {t["id"] for t in taken_off}
@@ -77,21 +99,33 @@ def check_accounting(run_dir, route_files):
     last_late = bisect.bisect_right(late, last["time"]) - bisect.bisect_right(late, last["time"] - step)
     complete = used.get("tripinfo-output.write-unfinished") == "true"
     if complete:
-        if len(trips) != last["inserted"]:
-            bad.append(f"tripinfo has {len(trips)} cars, summary says {last['inserted']:.0f} entered")
-        if len(trips) - len(finished) != last["running"] - last_late:
-            bad.append(f"tripinfo has {len(trips) - len(finished)} unfinished cars, "
-                       f"summary says {last['running']:.0f} driving")
+        departures = sorted(float(t["depart"]) for t in entered)
+        for s in steps:
+            n = bisect.bisect_right(departures, s["time"])
+            if n != s["inserted"]:
+                bad.append(f"second {s['time']:g}: tripinfo has {n} entrants, summary says {s['inserted']:g}")
+                break
+        # SUMO can also list a loaded car whose scheduled time is beyond the last step.
+        outside = due - {t["id"] for t in entered}
+        if len(outside) != last["waiting"]:
+            bad.append(f"{len(outside)} due IDs outside, summary says {last['waiting']:g} waiting")
+        if waiting or used.get("tripinfo-output.write-undeparted") == "true":
+            if waiting & due != outside:
+                bad.append("undeparted IDs do not match due cars still waiting")
+        unfinished = len(entered) - len(finished)
+        if unfinished != last["running"] - last_late:
+            bad.append(f"tripinfo has {unfinished} unfinished entrants, summary says {last['running']:g} driving")
 
     teleports = collections.Counter(re.findall(r"Teleporting vehicle '[^']*'; ([^,]*),", log))
     data = dict(scheduled=scheduled(last["time"]), entered=int(last["inserted"]), waiting_outside=int(last["waiting"]),
-                finished=int(last["arrived"]), finished_by_teleport=len(by_teleport), driving=int(last["running"]),
+                finished=int(last["arrived"]) + last_late, finished_by_teleport=len(by_teleport),
+                driving=int(last["running"]) - last_late,
                 removed=removed, teleports=int(last.get("teleports", 0)), teleport_reasons=dict(teleports))
     lines = [f"at second {last['time']:.0f}: scheduled {data['scheduled']} = entered {data['entered']} + waiting "
              f"outside {data['waiting_outside']}",
              f"entered {data['entered']} = finished {data['finished']} + still driving {data['driving']} + "
              f"removed {data['removed']}",
-             f"finished by teleport (counted apart): {data['finished_by_teleport']}; teleports: {data['teleports']} "
+             f"finished by teleport (included in finished): {data['finished_by_teleport']}; teleports: {data['teleports']} "
              f"{data['teleport_reasons'] or ''}"] + bad
     if bad:
         return result("accounting", "FAIL", lines, data)

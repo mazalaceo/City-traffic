@@ -179,8 +179,9 @@ def cycles_of(taps):
                 fourth = queue[3]["t"] - start
             c["lanes"][lane] = dict(
                 cars=len(cars) if nxt is not None else None, gaps=gaps, fourth=fourth, queue=waiting,
-                on_yellow=sum(1 for x in cars if yellow <= x["t"] < red) if nxt is not None else None,
-                on_red=sum(1 for x in cars if x["t"] >= red) if nxt is not None else None,
+                excluded=max(0, len(queue) - 4) - len(gaps),
+                on_yellow=sum(1 for x in cars if yellow <= x["t"] < red) if red is not None else None,
+                on_red=sum(1 for x in cars if x["t"] >= red) if red is not None else None,
                 no_mark=not marked and len(on_green) >= 5, big=sum(x["big"] for x in cars))
         cycles.append(c)
     # a lane only counts between the first and the last green in which a car was tapped there
@@ -236,7 +237,7 @@ def number(cycles, value_of, has, values=None, draws=DRAWS, median=False, count=
     seen = [v for c in used for v in (values(c) if values else [])]
     out = dict(n=len(used), value=value_of(used), spread=(min(seen), max(seen)) if seen else None, range=None,
                median=median)
-    if len(used) >= MIN_CYCLES:
+    if out["value"] is not None and len(used) >= MIN_CYCLES:
         out["range"] = bootstrap_range(used, value_of, draws) if median \
             else jackknife_range(used, value_of, out["value"])
         if count and out["range"]:
@@ -269,6 +270,7 @@ def measure(taps, draws=DRAWS):
             return how(all_gaps) if all_gaps else None
         r = number(cycles, value, lambda c: bool(gaps(c)), gaps, draws, median=how is statistics.median)
         r["cars"] = sum(len(gaps(c)) for c in cycles)
+        r["excluded"] = sum(c["lanes"][l]["excluded"] for c in cycles for l in pick if l in c["lanes"])
         r["holes"] = sum(1 for c in cycles for g in gaps(c) if g > HOLE)
         return r
 
@@ -280,7 +282,10 @@ def measure(taps, draws=DRAWS):
             h = [g for c in cs for l in pick if l in c["lanes"] for g in c["lanes"][l]["gaps"]]
             f = [x for c in cs for x in fourths(c)]
             return statistics.fmean(f) - 4 * statistics.fmean(h) if h and f else None
-        r = number(cycles, value, lambda c: bool(fourths(c)), None, draws)
+        def contributes(c):
+            return bool(fourths(c)) or any(c["lanes"][l]["gaps"] for l in pick if l in c["lanes"])
+
+        r = number(cycles, value, contributes, None, draws)
         r["queues"] = sum(len(fourths(c)) for c in cycles)
         return r if r["value"] is not None else dict(r, n=0)
 
@@ -288,7 +293,11 @@ def measure(taps, draws=DRAWS):
     out["lost"] = lost(lanes)
     for l in lanes:
         def lane(key, l=l):
-            return simple(lambda c: c["lanes"].get(l, {}).get(key), count=True)
+            def get(c):
+                if key in ("on_yellow", "on_red") and c["cycle"] is None:
+                    return None
+                return c["lanes"].get(l, {}).get(key)
+            return simple(get, count=True)
         row = dict(cars=lane("cars"), queue=lane("queue"), on_yellow=lane("on_yellow"), on_red=lane("on_red"),
                    headway=headway([l]), median=headway([l], statistics.median), lost=lost([l]))
         for key in ("on_yellow", "on_red"):
@@ -319,12 +328,15 @@ def text(r, unit=" s", places=1):
 def warnings(headway, lost):
     out = []
     if not headway["n"]:
-        out.append("  no data: no green had 5 or more cars of the standing queue (L) cross on green")
+        if headway["excluded"]:
+            out.append("  no eligible gaps after car 4. Every candidate gap touched a big vehicle.")
+        else:
+            out.append("  no data: no green had 5 or more cars confirmed in the queue by an L mark")
     if headway["n"] and headway["holes"]:
         out.append(f"  WARNING: {headway['holes']} of {headway['cars']} gaps are holes (over {HOLE:.0f} s); "
                    "compare with the median")
     if lost["n"] and lost["value"] < 0:
-        out.append("  WARNING: a negative lost time has no meaning; the holes spoil it. Do not use it.")
+        out.append("  WARNING: negative lost time. Check the gaps and fourth crossings before use.")
     return out
 
 
@@ -348,8 +360,8 @@ def report(name, meta, m):
                   f"  seconds between cars   {text(row['headway'], places=2)}  [{row['headway']['cars']} gaps]",
                   f"    middle gap (median)  {text(dict(row['median'], spread=None), places=2)}",
                   f"  start-up lost time     {text(row['lost'], places=2)}  [{row['lost']['queues']} queues]",
-                  f"  crossed on yellow      {row['on_yellow']['total']} cars; per cycle {text(row['on_yellow'], '', 2)}",
-                  f"  crossed on red         {row['on_red']['total']} cars; per cycle {text(row['on_red'], '', 2)}"]
+                  f"  crossed on yellow      {row['on_yellow']['total']} observed cars, per complete cycle {text(row['on_yellow'], '', 2)}",
+                  f"  crossed on red         {row['on_red']['total']} observed cars, per complete cycle {text(row['on_red'], '', 2)}"]
         lines += warnings(row["headway"], row["lost"])
         if row["no_mark"]:
             lines.append(f"  note: {row['no_mark']} greens with 5 or more cars have no L mark "

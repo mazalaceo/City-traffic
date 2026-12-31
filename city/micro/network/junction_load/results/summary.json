@@ -40,7 +40,7 @@
   },
   "1500 per lane": {
    "junctions": 435,
-   "places": 346,
+   "places": 345,
    "over_1.0": 28,
    "places_1.0": 24,
    "trips_1.0": 0.6404,
@@ -78,7 +78,7 @@
   },
   "lanes as drawn": {
    "junctions": 435,
-   "places": 346,
+   "places": 345,
    "over_1.0": 27,
    "places_1.0": 25,
    "trips_1.0": 0.7186,
@@ -97,7 +97,7 @@
   },
   "strict (drawn lanes, lost time, strict ring)": {
    "junctions": 435,
-   "places": 346,
+   "places": 345,
    "over_1.0": 44,
    "places_1.0": 41,
    "trips_1.0": 0.792,
@@ -134,7 +134,7 @@
    "other_junctions_over_1": 0
   },
   "detours removed": {
-   "junctions": 425,
+   "junctions": 422,
    "places": 344,
    "over_1.0": 8,
    "places_1.0": 6,
@@ -154,7 +154,7 @@
   },
   "no sharing between crossing roads": {
    "junctions": 435,
-   "places": 347,
+   "places": 345,
    "over_1.0": 3,
    "places_1.0": 2,
    "trips_1.0": 0.1371,
@@ -173,7 +173,7 @@
   },
   "departures over 75 min": {
    "junctions": 435,
-   "places": 346,
+   "places": 345,
    "over_1.0": 4,
    "places_1.0": 2,
    "trips_1.0": 0.1441,
@@ -192,7 +192,7 @@
   },
   "departures over 90 min": {
    "junctions": 435,
-   "places": 346,
+   "places": 345,
    "over_1.0": 1,
    "places_1.0": 1,
    "trips_1.0": 0.0943,
@@ -240,11 +240,11 @@
    "over_1.5": 0,
    "places_1.5": 0,
    "trips_1.5": 0.0,
-   "excess": 1590,
-   "excess_by_place": 1450,
-   "excess_crossing": 286,
-   "excess_merge": 77,
-   "excess_roundabout": 1227,
+   "excess": 1670,
+   "excess_by_place": 1467,
+   "excess_crossing": 324,
+   "excess_merge": 112,
+   "excess_roundabout": 1234,
    "other_junctions_over_1": 0
   },
   "without trips ending next to it": {
@@ -268,7 +268,7 @@
   },
   "one more lane everywhere": {
    "junctions": 435,
-   "places": 344,
+   "places": 345,
    "over_1.0": 1,
    "places_1.0": 1,
    "trips_1.0": 0.0943,
@@ -286,7 +286,7 @@
    "other_junctions_over_1": 0
   },
   "detours removed + busiest hour": {
-   "junctions": 424,
+   "junctions": 421,
    "places": 344,
    "over_1.0": 3,
    "places_1.0": 1,
@@ -297,11 +297,11 @@
    "over_1.5": 0,
    "places_1.5": 0,
    "trips_1.5": 0.0,
-   "excess": 1743,
-   "excess_by_place": 1227,
-   "excess_crossing": 440,
-   "excess_merge": 77,
-   "excess_roundabout": 1227,
+   "excess": 1805,
+   "excess_by_place": 1234,
+   "excess_crossing": 460,
+   "excess_merge": 112,
+   "excess_roundabout": 1234,
    "other_junctions_over_1": 0
   }
  },

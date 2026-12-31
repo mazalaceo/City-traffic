@@ -58,3 +58,29 @@ Do not tap or send it until the model is frozen. Tick "This is day 3", or write 
     python3 measure.py sim_east.csv
 The exact definitions are at the top of `measure.py`. Tests: `python3 -m pytest -q tests` (needs node with
 Playwright, ffmpeg, SUMO). A simulation measured this way is still **not validated**: that needs your videos.
+
+## How to read the measurements
+
+VERIFIED in `measure.py`. A cycle runs from one green to the next. Yellow and red totals include
+crossings seen in the last usable cycle when both colour changes are known. The per-cycle averages
+use only complete cycles. A gap is the time between two cars. The report distinguishes gaps left out
+next to big vehicles from a queue with fewer than five confirmed crossings.
+
+Start-up lost time is the average time to the fourth eligible crossing minus four times the reported
+average gap. Each average uses all its own observations. A green can contribute to just one of them.
+The range calculation leaves out one contributing green at a time and recalculates both averages.
+If either average is missing there is no lost-time estimate.
+
+VERIFIED in `from_sim.py`. A cut includes the start time and excludes the end, after moving SUMO's
+light labels back one step. A missing position frame at green, a gap across a crossing or an
+unresolved path stops export. A short exit can be crossed in one step. The exporter follows the
+connecting lanes, using speed times the step length for travel over several pieces. It keeps track
+of a bumper that entered before the cut if the front wheels have yet to cross. ASSUMED for the
+standard SUMO step. A path of known length must fit the recorded distance, allowing 0.05 m for
+rounding. With missing lengths, only a lower bound is known. Two possible paths stop the export. A change of lane just as a car enters the junction uses its last observed
+approach lane. The nearest 20 standing cars by distance to the line are visible (ASSUMED).
+Q and L use that same set. Only the first crossing of each queued car in that cycle can earn L,
+and only in its original lane. The last such crossing gets the mark.
+
+VERIFIED in `tap.html`. Display and exported clocks round to hundredths before splitting into
+hours, minutes and seconds. The numeric video time in the CSV still uses milliseconds.

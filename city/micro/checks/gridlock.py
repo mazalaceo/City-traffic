@@ -2,7 +2,7 @@
 
 Every 10 s each standing car points at ONE car: the nearest standing car met anywhere along the rest of its own
 path through the junction (its lane, the inside of the junction), or the car filling the road it wants to leave
-by.  A ring that lasts 300 s and is still there at the end is a fault.
+by. At the end a 300 s circle or a 300 s standing jam with gradual replacements is a fault.
 
 Blind spot: a car waiting to change lane next to a car in another lane is not linked to it.
 """
@@ -18,6 +18,7 @@ CAR_LEN = 5.0       # m, SUMO's default car (ASSUMED for every car)
 NEED_SPACE = 7.5    # m, car plus gap needed to leave the junction (ASSUMED)
 EVERY = 10          # s between looks
 LASTING = 300       # s a ring must last
+MOVED = 2.0         # m, same standing place as stuck.py (ASSUMED)
 
 
 def body(car):
@@ -184,8 +185,12 @@ def find_rings(net, snapshots, routes):
 
     Returns (rings still there at the end, longest time any ring lasted)."""
     paths = Paths(net)
-    cursor, since, longest, groups, t = {}, {}, 0, [], None
+    cursor, since, places = {}, {}, {}
+    longest, active, previous = 0, [], None
     for t, cars in snapshots:
+        if previous is not None and t - previous != EVERY:
+            since, places = {}, {}
+        previous = t
         standing_on = {}
         for v, c in cars.items():
             if c["speed"] < STANDING:
@@ -201,24 +206,46 @@ def find_rings(net, snapshots, routes):
             for v in ids:
                 u = paths.blocker(v, cars, standing_on, routes.get(v, []), cursor.get(v, 0))
                 graph[v] = [u] if u else []
+        circles, jams, active = {}, {}, []
         groups = strongly_connected(graph)
-        members = {v for g in groups for v in g}
-        since = {v: since.get(v, t) for v in members}
-        for g in groups:
-            longest = max(longest, t - max(since[v] for v in g))
-        last_cars = cars
+        old_cars = {v for group in places for v in group}
+        new_cars = {v for group in groups for v in group}
+        for group in groups:
+            circle = frozenset((v, graph[v][0]) for v in group)
+            circles[circle] = since.get(circle, t)
+            seconds = t - circles[circle]
+            longest = max(longest, seconds)
+
+            # A place can survive one replacement. Do not join two different queues.
+            members = frozenset(group)
+            positions = {v: (cars[v]["lane"], cars[v]["pos"]) for v in members}
+            matches = []
+            for old, (start, anchors) in places.items():
+                gained, lost = members - old, old - members
+                if len(gained) > 1 or len(lost) > 1 or gained & old_cars or lost & new_cars:
+                    continue
+                # A replacement takes the old car's place. Keep that original position.
+                previous_places = {v: anchors[v] for v in members & old}
+                if gained and lost:
+                    previous_places[next(iter(gained))] = anchors[next(iter(lost))]
+                if all(positions[v][0] == lane and abs(positions[v][1] - pos) <= MOVED
+                       for v, (lane, pos) in previous_places.items()):
+                    matches.append((start, positions | previous_places))
+            jams[members] = matches[0] if len(matches) == 1 else (t, positions)
+            start = jams[members][0]
+            if seconds >= LASTING or t - start >= LASTING:
+                active.append((members, seconds, t - start))
+        since, places = circles, jams
+
     rings = []
-    for g in groups:
-        core = [v for v in g if t - since[v] >= LASTING]
-        if len(core) < 2:
-            continue
-        lanes = {v: last_cars[v]["lane"] for v in core}
+    for group, seconds, place_seconds in active:
+        lanes = {v: cars[v]["lane"] for v in group}
 
         def junction(lane):
             return junction_of_lane(lane) if lane.startswith(":") else net.edges[net.lanes[lane]["edge"]]["to"]
         where = {junction(l) for l in lanes.values()}
         kind = "junction" if len(where) == 1 and any(l.startswith(":") for l in lanes.values()) else "queue"
-        rings.append(dict(kind=kind, cars=len(core), seconds=min(t - since[v] for v in core),
+        rings.append(dict(kind=kind, cars=len(group), seconds=seconds, place_seconds=place_seconds,
                           junctions=sorted(where), members=lanes))
     return rings, longest
 
@@ -232,22 +259,23 @@ def check_gridlock(run_dir, net, route_files):
         path = runfiles.find(run_dir, "vehroutes.xml")
         routes.update(runfiles.driven_routes(run_dir))
         complete = runfiles.options_used(path).get("vehroute-output.write-unfinished") == "true"
-        seen, unknown = 0, set()
+        first, last, unknown = None, None, set()
 
         def counted():
-            nonlocal seen
-            for t, cars in runfiles.frames(run_dir, EVERY):
-                seen += 1
+            nonlocal first, last
+            for t, cars in runfiles.checked_frames(run_dir, steps, EVERY):
+                first = t if first is None else first
+                last = t
                 unknown.update(v for v in cars if v not in routes)
                 yield t, cars
         rings, longest = find_rings(net, counted(), routes)
     except Missing as why:
         return result("gridlock", "INCONCLUSIVE", [str(why)])
-    length = steps[-1]["time"] - steps[0]["time"]
     teleports = int(steps[-1].get("teleports", 0))
     lines = [f"{len(rings)} rings of standing cars at the end; longest any ring lasted {longest:.0f} s"]
     for r in rings[:10]:
-        lines.append(f"  {r['kind']} ring: {r['cars']} cars for at least {r['seconds']:.0f} s at {r['junctions']}")
+        lines.append(f"  {r['kind']} ring: {r['cars']} cars, same circle {r['seconds']:.0f} s, "
+                     f"jam at this place {r['place_seconds']:.0f} s at {r['junctions']}")
     data = dict(rings=rings, longest=longest)
     if rings:
         return result("gridlock", "FAIL", lines, data)
@@ -257,7 +285,7 @@ def check_gridlock(run_dir, net, route_files):
     if unknown or not complete:
         lines.append("the roads of some stuck cars may be unknown (need --vehroute-output.write-unfinished true)")
         return result("gridlock", "INCONCLUSIVE", lines, data)
-    if length < LASTING or seen < LASTING / EVERY:
+    if first is None or last - first < LASTING:
         lines.append(f"the run or its position file is too short to hold a ring for {LASTING} s")
         return result("gridlock", "INCONCLUSIVE", lines, data)
     return result("gridlock", "PASS", lines, data)

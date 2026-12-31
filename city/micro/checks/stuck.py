@@ -49,7 +49,8 @@ def driven(run_dir):
         found = el.findall("route") or el.findall("routeDistribution/route")
         if found:
             times = [float(x) for x in found[-1].get("exitTimes", "").split()]
-            out[el.get("id")] = (found[-1].get("edges").split(), times, float(el.get("depart", 0)))
+            depart = float(el.get("depart", -1))
+            out[el.get("id")] = (found[-1].get("edges").split(), times, depart if depart >= 0 else None)
     return out
 
 
@@ -365,16 +366,25 @@ def find_stuck(net, frames, routes, size, lights, limit):
         closed = max(anchor[x][0] for x in head)               # a circle exists only once its LAST car stands
         on_road = None
         if since == first:                                     # already standing when the recording began
-            roads, times, depart = routes.get(v, ([], [], 0))
-            i = cursor.get(v, 0)
-            on_road = times[i - 1] if 0 < i <= len(times) else depart
+            roads, times, depart = routes.get(v, ([], [], None))
+            i = cursor.get(v)
+            if i is not None and not lane.startswith(":"):
+                # A late first look may show a later visit to the same road.
+                if times:
+                    i = sum(0 <= t <= first for t in times)
+                    if i >= len(roads) or roads[i] != net.lanes[lane]["edge"]:
+                        i = None
+                if i == 0 and (times or roads.count(roads[0]) == 1):
+                    on_road = depart
+                elif i is not None and 0 < i <= len(times) and 0 <= times[i - 1] <= first:
+                    on_road = times[i - 1]
         link = road.link_of(lane, routes.get(v, ([],))[0], cursor.get(v, 0))
         green, greens = green_seconds(lights, link, since, t) if link and link["tl"] else (None, None)
         groups.append(dict(kind=kind, reason=why, cars=sorted(head), lane=lane, pos=cars[v]["pos"],
                            x=cars[v]["x"], y=cars[v]["y"], since=since, closed=closed,
                            on_road_since=on_road, seconds=t - since,
                            queued=len(queued), green_s=green, greens=greens))
-    groups.sort(key=lambda g: (g["since"], g["on_road_since"] or 0, -g["queued"]))
+    groups.sort(key=lambda g: (g["since"], g["on_road_since"] is None, g["on_road_since"], -g["queued"]))
     return dict(groups=groups, ended=sorted(ended, key=lambda e: -e["seconds"]), queue=queue, first=first, last=t,
                 moving_front=sum(moving_front.values()),
                 slow_fronts=[(v, cars[v]["lane"], n) for v, n in moving_front.most_common(5)])
@@ -408,7 +418,7 @@ def check_stuck(run_dir, net, route_files):
         lights = sorted(runfiles.light_states(run_dir).items()) if net.programs else []
         cycle = longest_cycle(net, used)
         limit = max(AT_LEAST, CYCLES * cycle)
-        found = find_stuck(net, runfiles.frames(run_dir, EVERY), routes, size, lights, limit)
+        found = find_stuck(net, runfiles.checked_frames(run_dir, steps, EVERY), routes, size, lights, limit)
         if found["first"] is None:
             raise Missing("the position file is empty")
     except Missing as why:

@@ -65,7 +65,7 @@ One change at a time, generous reading. **The parts overlap, so they do not add 
 | nothing | 8 | 4,549 | |
 | (a) crossing roads do not share (each road on its own, as in the city model) | 2 | 2,410 | about 2,100 (47 %) exists only because crossing roads must take turns; the other 2,400 is too few lanes at an entry |
 | (b) same trips leave over 75 / 90 / 120 minutes | 2 / 1 / 0 | 1,202 / 369 / 0 | very sensitive to the one-hour assumption |
-| (b) count only the busiest hour of arrivals, starting from an empty city | 2 | 1,450 | what a simulation that starts empty would see |
+| (b) count only the busiest hour of arrivals, starting from an empty city | 2 | 1,467 | what a simulation that starts empty would see |
 | (c) needless loops removed (`../working_v2/loops.py`) | 6 | 3,744 | loops cause about 800 (18 %): the Нарны зам slip road and one Хувьсгалын зам place |
 | (d) without trips that start or end right next to the junction | 6 | 3,727 | about 800 (18 %) is local trip ends |
 | (e) one more lane on every road | 1 | 554 | very sensitive to lane numbers |
@@ -114,3 +114,23 @@ python3 -m pytest -q test_junction_load.py                        # hand-compute
 Queues blocking the junction behind, short turn pockets, pedestrians and weaving would all make things worse.
 A map fault that draws a bridge as a crossing, or too few lanes, would make this study too strict. The eight
 places have not been checked on the street.
+
+## Recount rules
+
+The study was repeated after the counting code was repaired. Every headline number stayed the same (8 of 345 places,
+about 4,500 cars per hour too many). Only the busiest-hour row moved, from 1,450 to 1,467. The version without detours
+has 422 junction pieces instead of 425 because the tool that removes detours had been improved in the meantime.
+
+VERIFIED in `study.py`. The busiest hour can start at
+any arrival, with the earliest such start winning ties. Count the start and exclude the exact end.
+The two route files need the same unique trip IDs, departures and first and last roads. The middle
+of a path can change when removing detours. A missing connection stops the study and identifies
+the turn. A circulating car is linked to the entry
+on that visit, even when it comes back later. A trip that starts on the ring has no earlier entry.
+
+ASSUMED grouping convention. Use the generous main pieces in decreasing order of excess, breaking
+ties by load then ID. Attach a piece to the first centre within 80 m or start a place. Add any pieces
+unique to other scenarios in ID order. Keep these places across scenarios and limits. Each eligible
+piece must belong to exactly one place. Count a place
+when any eligible piece qualifies and use its largest eligible excess in that scenario. The trip share
+still counts each trip once across all overloaded pieces.

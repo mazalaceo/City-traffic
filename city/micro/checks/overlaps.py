@@ -12,6 +12,7 @@ through another between steps.  Those hits are guesses about unrecorded moments,
 import collections
 import math
 import os
+import statistics
 
 import runfiles
 from netfile import Net, junction_of_lane, open_text
@@ -306,15 +307,22 @@ def from_positions(run_dir, route_files=None, net=None):
     finder = Finder(size, {i: l["shape"] for i, l in net.lanes.items()} if net else None)
     first = previous = None
     gap = 0.0
+    samples = []
     for t, vehicles in recorded_steps(run_dir):
         first = t if first is None else first
         gap = max(gap, t - previous) if previous is not None else gap
         previous = t
+        samples.append((t, len(vehicles)))
         finder.step(t, vehicles)
     if first is None:
         raise Missing("the position file is empty")
-    return finder.pairs(), finder.between_steps(), dict(first=first, last=previous, step=gap,
-                                                        unknown_sizes=len(unknown), net=net is not None)
+    info = dict(first=first, last=previous, step=gap, unknown_sizes=len(unknown), net=net is not None)
+    try:
+        steps = runfiles.summary(run_dir)
+        runfiles.check_samples(steps, samples, used, runfiles.position_period(used))
+    except Missing as why:
+        info["coverage_error"] = str(why)
+    return finder.pairs(), finder.between_steps(), info
 
 
 def check_overlaps(run_dir, route_files=None, net=None):
@@ -339,7 +347,7 @@ def check_overlaps(run_dir, route_files=None, net=None):
     except Missing as why:
         bad_data.append(f"no SUMO collision list: {why}")
     action = used.get("collision.action", "teleport")
-    if used and (used.get("collision.check-junctions") != "true" or action not in ("warn", "none")):
+    if used.get("collision.check-junctions") != "true" or action != "warn":
         bad_data.append("SUMO's list needs --collision.check-junctions true --collision.action warn")
 
     sumo_only = {p: e for p, e in sumo.items() if p not in pairs}
@@ -357,8 +365,8 @@ def check_overlaps(run_dir, route_files=None, net=None):
     lines.append(f"{total} overlapping pairs: {clips} lane-change clips, {len(pairs) - clips} other, "
                  f"{len(sumo_only)} seen by SUMO only (SUMO's own list: {len(sumo)})")
     if pairs:
-        depths = sorted(e["depth"] for e in pairs.values())
-        lines.append(f"  depth: middle {depths[len(depths) // 2]:.2f} m, deepest {deepest:.2f} m")
+        depths = [e["depth"] for e in pairs.values()]
+        lines.append(f"  depth: middle {statistics.median(depths):.2f} m, deepest {deepest:.2f} m")
         for (a, b), e in sorted(pairs.items(), key=lambda kv: -kv[1]["depth"])[:3]:
             lines.append(f"  e.g. {a} and {b} at second {e['time']:g}, {e['depth']:.2f} m, {place_of(e['lane'])}"
                          f"{', lane-change clip' if e['clip'] else ''}")
@@ -369,6 +377,10 @@ def check_overlaps(run_dir, route_files=None, net=None):
                      f"deepest {worst:.2f} m)")
     if info:
         lines.append(f"positions looked at: second {info['first']:g} to {info['last']:g}, step up to {info['step']:g} s")
+        if "coverage_error" in info:
+            bad_data.append(info["coverage_error"])
+        if info["last"] <= info["first"]:
+            bad_data.append("need at least two position samples")
         if info["step"] > 1.01:
             bad_data.append("positions are more than 1 s apart: too much can happen unseen")
         if info["unknown_sizes"]:

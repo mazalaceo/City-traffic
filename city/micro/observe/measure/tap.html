@@ -124,11 +124,18 @@ function listSaved() {
 
 // ---------- times ----------
 const pad = n => String(n).padStart(2, "0");
-function videoTime(t) { return Math.floor(t / 60) + ":" + (t % 60).toFixed(2).padStart(5, "0"); }
+function seconds(hundredths) {
+  return pad(Math.floor(hundredths / 100) % 60) + "." + pad(hundredths % 100);
+}
+function videoTime(t) {
+  const ticks = Math.round(t * 100);
+  return Math.floor(ticks / 6000) + ":" + seconds(ticks);
+}
 function clockOf(t) {
   if (session.meta.clock_at_zero === undefined) return "";
-  const s = (Number(session.meta.clock_at_zero) + t + 86400) % 86400;
-  return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + (s % 60).toFixed(2).padStart(5, "0");
+  const ticks = Math.round((Number(session.meta.clock_at_zero) + t) * 100);
+  const day = (ticks % 8640000 + 8640000) % 8640000;
+  return pad(Math.floor(day / 360000)) + ":" + pad(Math.floor(day / 6000) % 60) + ":" + seconds(day);
 }
 function say(text) { $("status").textContent = text; }
 

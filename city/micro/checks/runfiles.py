@@ -5,6 +5,7 @@ every second), tls_states.xml (what every light shows, every second) and sumo.lo
 """
 import gzip
 import html
+import math
 import os
 import re
 import subprocess
@@ -57,9 +58,9 @@ def per_run(route_files, n):
     """One list of route files for each of n runs.
 
     route_files is either files shared by all runs ["r.xml"], or one list per run [["a.xml"], ["b.xml"]]."""
-    if isinstance(route_files, str):
+    if isinstance(route_files, (str, os.PathLike)):
         route_files = [route_files]
-    if route_files and not isinstance(route_files[0], str):
+    if route_files and not isinstance(route_files[0], (str, os.PathLike)):
         if len(route_files) == 1:
             return [route_files[0]] * n
         if len(route_files) != n:
@@ -68,7 +69,7 @@ def per_run(route_files, n):
     return [list(route_files)] * n
 
 
-def routes(paths):
+def routes(paths, origins=None):
     """{car id: (departure second, list of roads or None)} from one or more route / trip files."""
     cars = {}
     for path in [paths] if isinstance(paths, str) else paths:
@@ -82,10 +83,34 @@ def routes(paths):
                 continue
             inner = el.find("route")
             edges = inner.get("edges").split() if inner is not None else named.get(el.get("route"))
-            cars[el.get("id")] = (float(el.get("depart")), edges)
+            vid = el.get("id")
+            if vid in cars:
+                raise Missing(f"duplicate scheduled car {vid}")
+            if origins is not None:
+                origins[vid] = edges[0] if edges else el.get("from")
+            cars[vid] = (float(el.get("depart")), edges)
     if not cars:
         raise Missing("the route file has no cars")
     return cars
+
+
+def turn_of(link):
+    """A turn is a pair of roads. Its parallel lanes inside the junction are separate links."""
+    return link["frm"], link["to"]
+
+
+def route_index(route, start, lane, inside):
+    """Index of this road, or the road just left for an internal lane."""
+    if not lane.startswith(":"):
+        edge = lane.rsplit("_", 1)[0]
+        if edge in route[start:]:
+            return route.index(edge, start)
+    elif lane in inside:
+        link = inside[lane]
+        for i in range(start, len(route) - 1):
+            if route[i] == link["frm"] and route[i + 1] == link["to"]:
+                return i
+    raise Missing(f"cannot match lane {lane} to the recorded route")
 
 
 def driven_routes(run_dir):
@@ -102,7 +127,7 @@ KEEP_BYTES = 80e6      # position files up to this size (packed) are kept in mem
 _kept = {}             # the last one read: (file, size, time changed) -> [(second, cars)]
 
 
-def positions(run_dir, every=None, need_pos=True):
+def positions(run_dir, every=None, need_pos=True, offset=0):
     """Yield (second, {car id: (x, y, angle, speed, lane, pos)}) from the position file.
 
     SUMO writes one car per line, so the lines are cut at the quote marks. This is several times faster than a
@@ -112,8 +137,8 @@ def positions(run_dir, every=None, need_pos=True):
     key = (os.path.abspath(path), stat.st_size, stat.st_mtime_ns)
     if key in _kept:
         for t, cars in _kept[key]:
-            if every is None or abs(t / every - round(t / every)) <= 1e-6:
-                if need_pos and cars and next(iter(cars.values()))[5] is None:
+            if every is None or abs(math.remainder(t - offset, every)) <= 1e-6:
+                if need_pos and any(c[5] is None for c in cars.values()):
                     raise Missing("the position file needs --fcd-output.attributes x,y,angle,speed,pos,lane")
                 yield t, cars
         return
@@ -126,12 +151,12 @@ def positions(run_dir, every=None, need_pos=True):
             for line in f:
                 if cars is not None and "<vehicle " in line:
                     part = line.split('"')
-                    if order is None or len(part) != order[0]:       # learn which attribute is where
+                    if order is None or part[:-1:2] != order[0]:       # learn which attribute is where
                         names = [p.split()[-1].rstrip("=") for p in part[:-1:2]]
                         at = {name: 2 * i + 1 for i, name in enumerate(names)}
                         if any(n not in at for n in needed):
                             raise Missing("the position file needs --fcd-output.attributes x,y,angle,speed,pos,lane")
-                        order = (len(part), at["id"], at["x"], at["y"], at["angle"], at["speed"], at["lane"],
+                        order = (part[:-1:2], at["id"], at["x"], at["y"], at["angle"], at["speed"], at["lane"],
                                  at.get("pos"))
                     _, i, x, y, a, s, l, p = order
                     if "&" in line:
@@ -140,7 +165,7 @@ def positions(run_dir, every=None, need_pos=True):
                                      None if p is None else float(part[p]))
                 elif "<timestep " in line:
                     t = float(line.split('"')[1])
-                    wanted = every is None or abs(t / every - round(t / every)) <= 1e-6
+                    wanted = every is None or abs(math.remainder(t - offset, every)) <= 1e-6
                     cars = {} if wanted else None
                     if wanted and line.rstrip().endswith("/>"):       # an empty step
                         if keep is not None:
@@ -164,13 +189,50 @@ def positions(run_dir, every=None, need_pos=True):
         _kept[key] = keep
 
 
-def frames(run_dir, every=1):
+def frames(run_dir, every=1, offset=0):
     """Yield (second, {car id: where it is}) from the position file, one look every `every` seconds.
 
     Runs with shorter steps (say 0.5 s) work too: the in-between steps are skipped."""
-    for t, cars in positions(run_dir, every):
+    for t, cars in positions(run_dir, every, offset=offset):
         yield t, {v: {"lane": c[4], "pos": c[5], "speed": c[3], "x": c[0], "y": c[1], "angle": c[2]}
                   for v, c in cars.items()}
+
+
+def position_period(used):
+    """SUMO writes every step unless a recording period is set."""
+    return float(used.get("device.fcd.period", 0)) or float(used.get("step-length", 1))
+
+
+def sample_offset(used):
+    """A recording every ten seconds starting at 303 has looks at 303, 313, ..."""
+    return float(used.get("device.fcd.begin", 0)) % position_period(used)
+
+
+def check_samples(steps, samples, used, every):
+    """Require one look at each expected time, even on an empty road."""
+    if every <= 0:
+        raise Missing("need a positive recording interval")
+    begin = max(steps[0]["time"], float(used.get("device.fcd.begin", 0)))
+    offset = sample_offset(used)
+    expected = offset + math.ceil((begin - offset) / every - 1e-6) * every
+    running = {s["time"]: s.get("running") for s in steps}
+    for t, count in samples:
+        if abs(t - expected) > 1e-6 or running.get(t) is None:
+            raise Missing(f"need positions and summary running count at second {expected:g}")
+        if count != running[t]:
+            raise Missing(f"second {t:g}: {count} positions but {running[t]:g} cars running")
+        expected = t + every
+    if expected <= steps[-1]["time"] + 1e-6:
+        raise Missing(f"positions end early, need second {expected:g}")
+
+
+def checked_frames(run_dir, steps, every):
+    used = options_used(find(run_dir, "fcd.xml"))
+    samples = []
+    for t, cars in frames(run_dir, every, sample_offset(used)):
+        samples.append((t, len(cars)))
+        yield t, cars
+    check_samples(steps, samples, used, every)
 
 
 def light_states(run_dir):

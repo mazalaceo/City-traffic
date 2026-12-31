@@ -19,6 +19,7 @@ WINDOW = 300            # s
 QUEUED_SECONDS = 150    # a window counts if a queue stood this long in it
 SLOW = 2.0              # m/s, "queued"
 STANDING = 0.1          # m/s
+CREEP = 2.0             # m; moving less than this is still the same wait, as in stuck.py (ASSUMED)
 AT_LINE = 5.0           # m, front car "at the stop line"
 CAR_LEN, NEED_SPACE = 5.0, 7.5
 MIN_DEMAND = 10         # cars scheduled
@@ -94,7 +95,10 @@ def turns_of(net, junctions=None):
 def measure(net, frames, lights, routes, turns):
     """Watch one run second by second.  Returns {turn: what happened to it} and the last pass of each junction."""
     links = [k for ks in turns.values() for k in ks]
-    in_box = {lane: k for k in links for lane in k["chain"]}                # inside lane -> link
+    inside = {lane: k for k in net.links for lane in k["chain"]}
+    connected = {(k["frm"], k["to"]) for k in net.links}
+    length = {l["edge"]: l["length"] for l in net.lanes.values()}
+
     # where a car can still be waiting for this link: its lane, and the waiting spot inside a two-step turn
     wait_lanes = {id(k): {k["from_lane"]} | ({k["chain"][0]} if len(k["chain"]) > 1 else set()) for k in links}
     onward, after = {}, {}                          # (lane, next road) -> lanes after it; inside lane -> next one
@@ -114,7 +118,10 @@ def measure(net, frames, lights, routes, turns):
     def letter(state, k):
         if not k["tl"]:
             return "O"                                                      # no light: always allowed
-        return state.get(k["tl"], "")[k["li"]:k["li"] + 1] or "r"
+        letters = state.get(k["tl"]) or ""
+        if not 0 <= k["li"] < len(letters):
+            raise Missing(f"missing signal for link {k['li']} at light {k['tl']}")
+        return letters[k["li"]]
 
     from_lane = {}                                          # (turn, lane) -> the link that starts on that lane
     for turn, ks in turns.items():
@@ -144,41 +151,55 @@ def measure(net, frames, lights, routes, turns):
         for ids in on_lane.values():
             ids.sort(key=lambda v: -cars[v]["pos"])                         # front car first
 
-        # which link is each car waiting for (or on)
-        now_at = {}
+        # Count completed turns along the route. A split turn can still be waiting inside.
+        now_at, progress = {}, {}
         for v, c in cars.items():
-            lane, route = c["lane"], routes.get(v, [])
-            if lane.startswith(":"):
-                if lane in in_box:
-                    now_at[v] = in_box[lane]
+            lane, route = c["lane"], routes.get(v)
+            if not route:
                 continue
-            edge, i = net.lanes[lane]["edge"], cursor.get(v, 0)
-            if edge in route[i:]:
-                i = cursor[v] = route.index(edge, i)
-                if i + 1 < len(route):
-                    turn = (edge, route[i + 1])
-                    ks = turns.get(turn)
-                    if ks:
-                        now_at[v] = from_lane.get((turn, lane), ks[0])
-
-        # cars that left their waiting place during the last second
-        for v, (k, lane) in before.items():
-            if v not in cars or lane not in wait_lanes[id(k)]:
+            old = before.get(v)
+            start = cursor.get(v, 0)
+            # A car that changes lane inside the junction is still making the same turn.
+            if old and old[1] in inside and not (
+                    lane in inside and runfiles.turn_of(inside[lane]) == runfiles.turn_of(inside[old[1]])):
+                start += 1
+            i = cursor[v] = runfiles.route_index(route, start, lane, inside)
+            passed = i
+            if lane in inside:
+                k = inside[lane]
+                if len(k["chain"]) == 1 or lane != k["chain"][0]:
+                    passed += 1
+                if (k["frm"], k["to"]) in turns:
+                    now_at[v] = k
+            elif i + 1 < len(route):
+                turn = (route[i], route[i + 1])
+                if turn in turns:
+                    now_at[v] = from_lane.get((turn, lane), turns[turn][0])
+            progress[v] = (passed, lane, i)
+            if not old:
                 continue
-            new = cars[v]["lane"]
-            if new in wait_lanes[id(k)]:
+            before_count, before_lane, before_index = old
+            if passed <= before_count:
                 continue
-            gone_on = new in k["chain"] or (not new.startswith(":") and net.lanes[new]["edge"] == k["to"])
-            if not gone_on and net.lanes[k["to_lane"]]["length"] < ONE_SECOND:      # already past a short road
-                gone_on = (not new.startswith(f":{k['junction']}_") if new.startswith(":")
-                           else net.lanes[new]["edge"] != k["frm"])
-            if gone_on:
-                turn = (k["frm"], k["to"])
+            # Skip apparent lifts over whole long roads.
+            end = i + 1 if lane in inside else i
+            skipped = route[before_index + 1:end]
+            if any(e not in length for e in skipped):
+                raise Missing(f"unknown road on the route of {v}")
+            if sum(length[e] for e in skipped) >= ONE_SECOND:
+                continue
+            for j in range(before_count, passed):
+                turn = (route[j], route[j + 1])
+                if turn not in connected:
+                    raise Missing(f"no connection for {v} from {turn[0]} to {turn[1]}")
+                if turn not in turns:
+                    continue
                 out[turn]["through"] += 1
-                last_pass[k["junction"]] = t
-                if turn in queued_before:
+                last_pass[turns[turn][0]["junction"]] = t
+                if j == before_count and turn in queued_before and any(
+                        before_lane in wait_lanes[id(k)] for k in turns[turn]):
                     window(turn, t)["cars"] += 1
-        before = {v: (k, cars[v]["lane"]) for v, k in now_at.items()}
+        before = progress
 
         # queues and the greens they are given
         line_up = {}                                        # (lane, turn) -> its cars, front car first
@@ -238,46 +259,83 @@ def measure(net, frames, lights, routes, turns):
             if len(k["chain"]) > 1:
                 ids = [v for v in on_lane.get(k["chain"][0], []) if now_at[v]["from_lane"] == k["from_lane"]]
                 if ids:
-                    heads[(ids[0], "inside")] = now_at[ids[0]]
+                    heads[(ids[0], k["chain"][0])] = now_at[ids[0]]
             line = on_lane.get(k["from_lane"])
             if line and line[0] in now_at and net.lanes[k["from_lane"]]["length"] - cars[line[0]]["pos"] <= AT_LINE:
-                heads[(line[0], "line")] = now_at[line[0]]
+                heads[(line[0], k["from_lane"])] = now_at[line[0]]
         episodes = {key: start for key, start in episodes.items() if key in heads}
         for (v, place), k in heads.items():
+            # Rolling forward a little is still the same wait.
+            start, at = episodes.get((v, place), (t, cars[v]["pos"]))
+            if abs(cars[v]["pos"] - at) > CREEP:
+                episodes.pop((v, place), None)
+                start, at = t, cars[v]["pos"]
             if cars[v]["speed"] >= STANDING:
                 continue
+            episodes[(v, place)] = start, at
             turn = (k["frm"], k["to"])
-            start = episodes.setdefault((v, place), t)
             out[turn]["max_wait"] = max(out[turn]["max_wait"], t - start)
-            if place == "inside" or letter(state, k) in PERMITTED:
+            if place.startswith(":") or letter(state, k) in PERMITTED:
                 out[turn]["waiting"] += 1
                 out[turn]["blocked"] += int(exit_full(k, v))
     for row in out.values():
         row["exit_share"] = row["blocked"] / row["waiting"] if row["waiting"] else 0.0
-        row["windows"] = [row["windows"][i] for i in sorted(row["windows"])]
+        row["windows"] = [row["windows"][i] for i in sorted(row["windows"])
+                          if first_t <= i * WINDOW and (i + 1) * WINDOW <= previous_t + 1]
     return out, last_pass, first_t
 
 
 def _one_run(net, run_dir, route_files, junctions):
     """Everything the rule needs from one run folder."""
     steps = runfiles.summary(run_dir)
+    used = runfiles.options_used(runfiles.find(run_dir, "summary.xml"))
+    if not used.get("seed", "").isdigit() or used.get("random") == "true":
+        raise Missing("need a recorded numeric seed in summary.xml")
+    seed = int(used["seed"])
     cars = runfiles.routes(route_files)
     driven = runfiles.driven_routes(run_dir)
+    if driven.keys() - cars.keys():
+        raise Missing("recorded cars are missing from the schedule")
     if runfiles.options_used(runfiles.find(run_dir, "vehroutes.xml")).get("vehroute-output.write-unfinished") != "true":
         raise Missing("need --vehroute-output.write-unfinished true, or the cars that are stuck are invisible")
     turns = turns_of(net, junctions)
-    lights = runfiles.light_states(run_dir) if any(k["tl"] for ks in turns.values() for k in ks) else {}
-    seen, last_pass, begin = measure(net, runfiles.frames(run_dir), lights, driven, turns)
+    controlled = any(k["tl"] for ks in turns.values() for k in ks)
+    lights = runfiles.light_states(run_dir) if controlled else {}
+    for name in ["vehroutes.xml", "fcd.xml"] + (["tls_states.xml"] if controlled else []):
+        options = runfiles.options_used(runfiles.find(run_dir, name))
+        if options.get("seed", used["seed"]) != used["seed"] or options.get("random") == "true":
+            raise Missing(f"{name} does not match seed {seed} in summary.xml")
+    routes = {v: edges for v, (_, edges) in cars.items() if edges}
+    routes.update(driven)
+
+    def recorded():
+        for t, frame in runfiles.checked_frames(run_dir, steps, 1):
+            for v in frame:
+                if not routes.get(v) or v not in driven:
+                    raise Missing(f"no route for recorded car {v}")
+                if cars[v][0] > t:
+                    raise Missing(f"car {v} recorded before its scheduled departure")
+            yield t, frame
+
+    seen, last_pass, begin = measure(net, recorded(), lights, routes, turns)
     if begin is None:
         raise Missing("the position file is empty")
     end = steps[-1]["time"]          # demand is counted over the part of the run that was recorded
-    demand = collections.Counter()
+    demand, trips = collections.Counter(), {}
     for v, (depart, edges) in cars.items():
         edges = edges or driven.get(v, [])
-        if begin <= depart <= end:
-            demand.update(set(zip(edges, edges[1:])))
+        if steps[0]["time"] <= depart <= end:
+            if not edges:
+                raise Missing(f"unknown turn demand: no planned or driven route for due car {v}")
+            if any(e not in net.edges for e in edges):
+                raise Missing(f"unknown road on the scheduled route of {v}")
+            if len(edges) > 1:
+                trips[v] = depart, edges
+            if depart >= begin:
+                demand.update(set(zip(edges, edges[1:])))
     jammed = {j for j, t in last_pass.items() if t is None or t < end - JAM_AFTER}
-    return dict(seen=seen, demand=demand, jammed=jammed, turns=turns, teleports=int(steps[-1].get("teleports", 0)))
+    return dict(seen=seen, demand=demand, jammed=jammed, turns=turns, teleports=int(steps[-1].get("teleports", 0)),
+                seed=seed, trips=trips, times=(steps[0]["time"], begin, end, float(used.get("step-length", 1))))
 
 
 def signal_group(net, turns, turn):
@@ -299,11 +357,25 @@ def check_service(net, run_dirs, route_files, control_dirs=(), control_net=None,
         net = net if isinstance(net, Net) else Net(net)
         files = runfiles.per_run(route_files, len(run_dirs))        # arrivals may differ from seed to seed
         runs = [_one_run(net, d, r, junctions) for d, r in zip(run_dirs, files)]
+        numbers = {r["seed"] for r in runs}
+        if not runs or len(numbers) != len(runs):
+            raise Missing("need runs with distinct recorded seeds")
+        if len({r["times"] for r in runs}) != 1:
+            raise Missing("need the same recording times for each seed")
         base = []
         if control_dirs:
+            if len(control_dirs) != len(runs):
+                raise Missing("need one control run for each seed")
             base_net = net if control_net is None else Net(control_net)
             base_files = runfiles.per_run(control_routes or route_files, len(control_dirs))
             base = [_one_run(base_net, d, r, junctions) for d, r in zip(control_dirs, base_files)]
+            controls = {r["seed"]: r for r in base}
+            if controls.keys() != numbers:
+                raise Missing("control seeds must be distinct and match the runs")
+            for r in runs:
+                old = controls[r["seed"]]
+                if old["times"] != r["times"] or old["trips"] != r["trips"]:
+                    raise Missing(f"seed {r['seed']}: control must match recording times and scheduled turn trips")
     except Missing as why:
         return result("blocked turns", "INCONCLUSIVE", [str(why)])
 

@@ -48,6 +48,67 @@ def own_road(net, lane):
     return own
 
 
+def lane_paths(net):
+    """Connect every lane, including the short pieces inside a junction."""
+    onward = collections.defaultdict(set)
+    for link in net.links:
+        if not link["crossing"]:
+            path = [link["from_lane"], *link["chain"], link["to_lane"]]
+            for a, b in zip(path, path[1:]):
+                onward[a].add(b)
+    return onward
+
+
+def queue_distances(net, lane, onward):
+    """Metres from each feeder's start to this stop line."""
+    own = own_road(net, lane)
+    behind = collections.defaultdict(list)
+    for a in own:
+        for b in onward[a] & own:
+            behind[b].append(a)
+    distance = {lane: net.lanes[lane]["length"]}
+    todo = [lane]
+    while todo:
+        b = todo.pop()
+        for a in behind[b]:
+            d = net.lanes[a]["length"] + distance[b]
+            if d < distance.get(a, float("inf")):
+                distance[a] = d
+                todo.append(a)
+    return distance
+
+
+def travel(net, onward, start, old_pos, lane, pos, moved):
+    """Follow the unique lane path possible in this step."""
+    if lane == start:
+        return pos - old_pos
+    left = net.lanes[start]["length"] - old_pos
+    # Allow for the two-decimal rounding of position, speed and lane lengths.
+    if left + pos > moved + 0.05:
+        raise runfiles.Missing(f"impossible crossing distance from {start} to {lane}")
+    # A car can change lanes on the last step. Keep the last observed approach lane.
+    if lane.startswith(":") and any(k["frm"] == start.rsplit("_", 1)[0] and k["chain"][:1] == [lane]
+                                    for k in net.links):
+        return left + pos
+    todo = [(start, left, (start,), True)]
+    paths = []
+    while todo:
+        here, distance, path, known = todo.pop()
+        for nxt in onward[here]:
+            if nxt == lane:
+                if not known or abs(distance + pos - moved) <= 0.05:
+                    paths.append(path)
+            elif nxt not in path:
+                length = net.lanes.get(nxt, {}).get("length")
+                # Without a length we know only a lower bound on the path distance.
+                minimum = distance if length is None else distance + length
+                if minimum + pos <= moved + 0.05:
+                    todo.append((nxt, minimum, path + (nxt,), known and length is not None))
+    if len(paths) != 1:
+        raise runfiles.Missing(f"cannot identify one crossing path from {start} to {lane}")
+    return left + pos if len(paths[0]) == 1 else moved
+
+
 def taps_from_run(run_dir, edge, t_from=0.0, t_to=1e9, front=FRONT):
     """(facts, taps).  front=None times a car when it is first seen inside the junction (the pilots' rule)."""
     used = runfiles.options_used(runfiles.find(run_dir, "fcd.xml"))
@@ -79,44 +140,53 @@ def taps_from_run(run_dir, edge, t_from=0.0, t_to=1e9, front=FRONT):
     taps, greens, before_state = [], [], None
     others = sorted({k["li"] for k in net.links if k["tl"] == tl and k["frm"] != edge and not k["crossing"]})
     waiting_for_cross = False
-    for t, state in seen:
-        if before_state is not None and t_from <= t < t_to:
+    for label, state in seen:
+        t = round(label - step, 9)
+        if before_state is not None:
             old, new = colour(before_state[main["li"]]), colour(state[main["li"]])
             if old != new:
-                taps.append(dict(t=t - step, event=new))
-                if new == "green":
-                    greens.append(t - step)
+                taps.append(dict(t=t, event=new))
+                if new == "green" and t_from <= t < t_to:
+                    greens.append(t)
                 if new == "red":
                     waiting_for_cross = True
             if waiting_for_cross and any(colour(state[i]) == "green" and colour(before_state[i]) != "green"
                                          for i in others):
-                taps.append(dict(t=t - step, event="cross_green"))
+                taps.append(dict(t=t, event="cross_green"))
                 waiting_for_cross = False
         before_state = state
 
-    stop, exits = set(lanes), {k["to"] for k in links}
-    own = {number: own_road(net, lane_id) for lane_id, number in lanes.items()}
+    taps = [x for x in taps if t_from <= x["t"] < t_to]
+    onward = lane_paths(net)
+    own = {number: queue_distances(net, lane, onward) for lane, number in lanes.items()}
     last_seen, pending, crossed, standing = {}, {}, [], {}
     for t, cars in runfiles.positions(run_dir):
-        if t in greens:                                 # who stands in each lane at the moment it turns green
-            standing[t] = {number: {v for v, car in cars.items() if car[4] in own[number] and car[3] < SLOW}
-                           for number in own}
+        if t >= t_to + step:
+            continue
+        if t in greens:
+            standing[t] = {}
+            for number, distances in own.items():
+                queue = sorted((distances[car[4]] - car[5], v) for v, car in cars.items()
+                               if car[4] in distances and car[3] < SLOW)
+                standing[t][number] = {v for _, v in queue[:SEEN]}
         for vid, (_, _, _, speed, lane, pos) in cars.items():
             old = last_seen.get(vid)
             last_seen[vid] = (t, lane, pos)
+            # A bumper can enter before the cut while the wheels have yet to cross.
+            if t < t_from and (front is None or pos >= front):
+                pending.pop(vid, None)
+                continue
             if old is None:
                 continue
             old_t, old_lane, old_pos = old
-            # it left the stop lane: into the junction, or (a small junction, a long step) already out of it
-            inside = lane.startswith(":" + junction + "_")
-            if old_lane in stop and (inside or lane.rsplit("_", 1)[0] in exits):
+            if old_lane in lanes and lane.rsplit("_", 1)[0] != edge:
                 pending[vid] = (old_t, old_pos - net.lanes[old_lane]["length"], old_lane)
-                new_d = pos if inside else pending[vid][1] + speed * (t - old_t)
-            elif vid in pending:
-                new_d = pending[vid][1] + speed * (t - old_t) if lane != old_lane else pos
-            else:
+            if vid not in pending:
                 continue
+            if abs(t - old_t - step) > 1e-6:
+                raise runfiles.Missing(f"gap in positions at crossing of {vid} at {t}")
             start_t, d, stop_lane = pending[vid]
+            new_d = d + travel(net, onward, old_lane, old_pos, lane, pos, speed * (t - old_t))
             if front is None or new_d >= front:
                 # when the front wheels were on the line, between the two recorded moments
                 when = t if front is None else start_t + (t - start_t) * (front - d) / max(new_d - d, 1e-9)
@@ -126,17 +196,23 @@ def taps_from_run(run_dir, edge, t_from=0.0, t_to=1e9, front=FRONT):
                 pending[vid] = (t, new_d, stop_lane)
 
     # L: of the cars standing at green, the last one to cross this lane's stop line before the next green
-    crossed.sort()
+    crossed = sorted(c for c in crossed if t_from <= c[0] < t_to)
     last = set()
-    for g, next_green in zip(greens, greens[1:] + [float("inf")]):
-        for number in own:
-            waiting = standing.get(g, {}).get(number, set())
-            got = [c[1] for c in crossed if g <= c[0] < next_green and c[2] == number and c[1] in waiting]
-            if got:
-                last.add(got[-1])
-            taps.append(dict(t=g, event="queue", lane=number, value=min(len(waiting), SEEN)))
-    taps += [dict(t=when, event="car", lane=lane, big=big, last=vid in last)
-             for when, vid, lane, big in crossed if t_from <= when < t_to]
+    for g, next_green in zip(greens, greens[1:] + [t_to]):
+        if g not in standing:
+            raise runfiles.Missing(f"no position frame at green at {g}")
+        for number, waiting in standing[g].items():
+            taps.append(dict(t=g, event="queue", lane=number, value=len(waiting)))
+            final = None
+            for i, (when, vid, lane, _) in enumerate(crossed):
+                if g <= when < next_green and vid in waiting:
+                    waiting.remove(vid)  # only the first visit can belong to this queue
+                    if lane == number:
+                        final = i
+            if final is not None:
+                last.add(final)
+    taps += [dict(t=when, event="car", lane=lane, big=big, last=i in last)
+             for i, (when, vid, lane, big) in enumerate(crossed)]
 
     meta = dict(source="simulation", junction=junction, approach=edge,
                 lanes_left_out=",".join(map(str, other_lanes)) or "none")

@@ -60,8 +60,10 @@ def _run_all(net, route_files, run_dirs, control_dirs, control_net, control_rout
 
 
 def overall(results):
-    states = {r["status"] for r in results}
-    return "FAIL" if "FAIL" in states else "INCONCLUSIVE" if "INCONCLUSIVE" in states else "PASS"
+    states = {r.get("status") for r in results}
+    if "FAIL" in states:
+        return "FAIL"
+    return "PASS" if states == {"PASS"} else "INCONCLUSIVE"
 
 
 def main(argv=None):
@@ -81,6 +83,10 @@ def main(argv=None):
     start = time.time()
     try:
         if args.simulate:
+            if len(args.run_dir) > len(SEEDS):
+                raise Missing(f"--simulate has only {len(SEEDS)} seeds, give at most that many run folders")
+            if len(set(map(os.path.realpath, args.run_dir))) != len(args.run_dir):
+                raise Missing("give a different output folder for each seed")
             for d, seed, routes in zip(args.run_dir, SEEDS, runfiles.per_run(args.routes, len(args.run_dir))):
                 print(f"simulating seed {seed} into {d}", flush=True)
                 runfiles.simulate(d, args.net, routes, seed, args.end, args.teleport)

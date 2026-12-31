@@ -49,6 +49,11 @@ def find_conflicts(net):
     net = _as_net(net)
     found = []
 
+    controllers = {k["tl"] for k in net.links if k["tl"]}
+    for tl in sorted(controllers - {p["tl"] for p in net.programs}):
+        found.append(dict(severity="error", kind="missing-program", tl=tl, program=None, phase=None,
+                          links=sorted({k["li"] for k in net.links_of(tl)}),
+                          reason="controlled links have no program in this net, include any external plan"))
     for prog in net.programs:
         tl, phases = prog["tl"], prog["phases"]
         links = net.links_of(tl)

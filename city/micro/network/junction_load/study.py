@@ -26,7 +26,7 @@ LOST_S, CYCLE_S = 4.0, 120.0      # ASSUMED: 4 s lost per phase, 120 s light cyc
 SAT = 1800.0                      # ASSUMED textbook: cars per hour of green per lane
 GENTLE = dict(gap=4.0, follow=2.5, share_ring=True)      # roundabout, generous: circulating split over ring lanes
 STRICT = dict(gap=5.0, follow=3.2, share_ring=False)     # roundabout, strict: all circulating in one stream
-WINDOW_S, STEP_S = 3600.0, 300.0
+WINDOW_S = 3600.0
 MAIN_TYPES = {"highway." + t + end for t in ("motorway", "trunk", "primary", "secondary", "tertiary")
               for end in ("", "_link")}            # main roads and their slip roads (ASSUMED meaning of "main")
 SAME_PLACE = 80.0                 # ASSUMED: junction pieces this close (metres) are one place
@@ -34,13 +34,38 @@ SAME_PLACE = 80.0                 # ASSUMED: junction pieces this close (metres)
 
 # ------------------------------------------------------------------ reading
 
-def read_routes(path):
+def read_routes(path, trips=None):
+    """Read the planned paths and optionally collect the identity of each trip."""
     out = []
+    if trips is None:
+        trips = {}
     for _, el in ET.iterparse(path):
+        if el.tag in ("trip", "flow"):
+            raise ValueError(f"expected planned vehicles, found {el.tag}")
         if el.tag == "vehicle":
-            out.append((float(el.get("depart")), el.find("route").get("edges").split()))
+            name = el.get("id")
+            if not name or name in trips:
+                raise ValueError(f"missing or duplicate trip ID {name!r}")
+            depart = float(el.attrib["depart"])
+            route = el.find("route")
+            edges = route.get("edges", "").split() if route is not None else []
+            if not edges or not math.isfinite(depart) or depart < 0:
+                raise ValueError(f"missing route or invalid departure for {name}")
+            trips[name] = (depart, edges[0], edges[-1])
+            out.append((depart, edges))
             el.clear()
+    if not out:
+        raise ValueError("no planned vehicles")
     return out
+
+
+def paired_routes(planned, cleaned):
+    before, after = {}, {}
+    routes = read_routes(planned, before)
+    clean = read_routes(cleaned, after)
+    if before != after:
+        raise ValueError("detour comparison requires identical trip IDs, departures and endpoints")
+    return routes, clean
 
 
 class Map:
@@ -54,6 +79,7 @@ class Map:
             (x1, y1), (x2, y2) = e.getShape()[-2:]
             self.heading[e.getID()] = math.atan2(y2 - y1, x2 - x1)
         self.to_node = {e.getID(): e.getToNode().getID() for e in self.net.getEdges()}
+        self.connections = {(e.getID(), b.getID()) for e in self.net.getEdges() for b in e.getOutgoing()}
         self.roundabouts = []
         for _, el in ET.iterparse(__import__("gzip").open(net_path) if str(net_path).endswith(".gz") else net_path):
             if el.tag == "roundabout":
@@ -96,9 +122,12 @@ def passes(routes, times):
     """node -> list of (arrival second, road in, road out, trip starts here, trip ends here, trip number)."""
     def build(m):
         out = collections.defaultdict(list)
+        connections = getattr(m, "connections", None)
         for number, (depart, edges) in enumerate(routes):
             t = depart
             for k, (a, b) in enumerate(zip(edges, edges[1:])):
+                if connections is not None and (a, b) not in connections:
+                    raise ValueError(f"trip {number} uses a missing turn {a} to {b}")
                 t += times[a] if times else 0.0
                 out[m.to_node[a]].append((t, a, b, k == 0, k + 2 == len(edges), number))
         return out
@@ -108,13 +137,14 @@ def passes(routes, times):
 def busiest_window(rows):
     """The start of the 60 minutes in which the most cars arrive."""
     t = np.sort([r[0] for r in rows])
-    starts = np.arange(0.0, max(t[-1] - WINDOW_S, 0.0) + STEP_S, STEP_S)
-    return starts[int(np.argmax(np.searchsorted(t, starts + WINDOW_S) - np.searchsorted(t, starts)))]
+    # Sliding the start to the first arrival never loses a car. First maximum wins ties.
+    counts = np.searchsorted(t, t + WINDOW_S) - np.arange(len(t))
+    return t[np.argmax(counts)]
 
 
 def flows_at(rows, peak=False, scale=1.0, drop_local=False):
     """(road in, road out) -> cars per hour."""
-    if peak:
+    if peak and rows:
         t0 = busiest_window(rows)
         rows = [r for r in rows if t0 <= r[0] < t0 + WINDOW_S]
     if drop_local:                                   # without trips that start or end right at this junction
@@ -130,8 +160,10 @@ def build_junction(m, node_id, flows, any_lane, share=True, extra_lane=0):
     turns = m.turns(node_id)
     movements, links, left = [], [], []
     for (a, b), flow in sorted(flows.items()):
-        if flow <= 0 or (a, b) not in turns:
+        if flow <= 0:
             continue
+        if (a, b) not in turns:
+            raise ValueError(f"{node_id}: missing turn {a} to {b} for {flow} cars/h")
         lanes, idx, is_left = turns[(a, b)]
         movements.append({"from": a, "to": b, "flow": flow, "lanes": set(lanes)})
         links.append(idx)
@@ -182,14 +214,23 @@ def roundabout_results(m, passes_by_node, routes, how, peak=False, scale=1.0, dr
             continue
         if peak:
             t0 = busiest_window(rows)
-        entry_of_trip = {}                              # trip -> the road it used to get onto the ring
-        for n in nodes:
-            for r in passes_by_node.get(n, []):
-                if r[1] not in ring and r[2] in ring:
-                    entry_of_trip[r[5]] = (n, r[1])
+        # Each node's rows follow route order within a trip, even when arrival times tie.
+        sources = collections.defaultdict(collections.deque)
+        for trip in {r[5] for r in rows if r[1] in ring and r[2] in ring}:
+            entry = None
+            edges = routes[trip][1]
+            for a, b in zip(edges, edges[1:]):
+                if b not in ring:
+                    entry = None
+                elif a not in ring:
+                    entry = (m.to_node[a], a)
+                else:
+                    sources[trip, m.to_node[a]].append(entry)
         entries, ring_flow = collections.Counter(), collections.defaultdict(collections.Counter)
         for n in nodes:
             for t, a, b, first, last, trip in passes_by_node.get(n, []):
+                if a in ring and b in ring:
+                    source = sources[trip, n].popleft()
                 if peak and not t0 <= t < t0 + WINDOW_S:
                     continue
                 if drop_local and (first or last):
@@ -197,7 +238,7 @@ def roundabout_results(m, passes_by_node, routes, how, peak=False, scale=1.0, dr
                 if a not in ring and b in ring:
                     entries[(n, a)] += scale
                 elif a in ring and b in ring:           # passes in front of whoever wants in at this point
-                    ring_flow[n][entry_of_trip.get(trip)] += scale
+                    ring_flow[n][source] += scale
         served = {e: 1.0 for e in entries}              # part of each entry's cars that gets in
         for _ in range(60):
             out, new = {}, {}
@@ -247,10 +288,11 @@ def position(m, key):
     return np.mean([m.net.getNode(n).getCoord() for n in nodes], axis=0)
 
 
-def places(m, result, keys):
+def places(m, result, keys, extra=()):
     """Join junction pieces that are close together: [[keys], ...], the largest excess first in each."""
     groups = []
-    for key in sorted(keys, key=lambda k: (-result[k]["excess"], -result[k]["ratio"])):
+    order = sorted(keys, key=lambda k: (-result[k]["excess"], -result[k]["ratio"], k))
+    for key in order + sorted(extra):
         xy = position(m, key)
         for g in groups:
             if np.hypot(*(xy - g[0])) <= SAME_PLACE:
@@ -261,10 +303,16 @@ def places(m, result, keys):
     return [g[1] for g in groups]
 
 
-def summary(m, everything, routes):
+def summary(m, everything, routes, groups=None):
     """The headline numbers of one set of assumptions (junctions where main roads conflict)."""
     result = {k: v for k, v in everything.items() if v["main"]}
-    out = {"junctions": len(result), "places": len(places(m, result, result))}
+    if groups is None:
+        groups = places(m, result, result)
+    membership = collections.Counter(key for group in groups for key in group)
+    if any(membership[key] != 1 for key in result):
+        raise ValueError("each main junction must belong to exactly one place")
+    active = [set(g).intersection(result) for g in groups]
+    out = {"junctions": len(result), "places": sum(bool(g) for g in active)}
     for limit in (1.0, 1.2, 1.5):
         over = {k for k, v in result.items() if v["ratio"] > limit + 1e-9}
         nodes = {k for k in over if not k.startswith("ring")}
@@ -273,11 +321,10 @@ def summary(m, everything, routes):
                     if any(m.to_node[a] in nodes for a in edges[:-1])
                     or any(b in ring and a not in ring for ring in rings for a, b in zip(edges, edges[1:])))
         out[f"over_{limit}"] = len(over)
-        out[f"places_{limit}"] = len(places(m, result, over))
+        out[f"places_{limit}"] = sum(bool(g & over) for g in active)
         out[f"trips_{limit}"] = round(trips / len(routes), 4)
-    over = {k for k, v in result.items() if v["excess"] > 0}
     out["excess"] = round(sum(v["excess"] for v in result.values()))
-    out["excess_by_place"] = round(sum(result[g[0]]["excess"] for g in places(m, result, over)))
+    out["excess_by_place"] = round(sum(max(result[k]["excess"] for k in g) for g in active if g))
     out["excess_crossing"] = round(sum(v["excess"] for v in result.values() if v["kind"] == "crossing"))
     out["excess_merge"] = round(sum(v["excess"] for v in result.values() if v["kind"] == "merge"))
     out["excess_roundabout"] = round(sum(v["excess"] for v in result.values() if v["kind"] == "roundabout"))
@@ -295,8 +342,7 @@ def main(argv=None):
     m = Map(a.net)
     static = pickle.load(open(a.static, "rb"))           # the frozen static model's own loads and capacities
     times = dict(zip(static["ids"], static["t"]))
-    routes, clean = read_routes(a.routes), read_routes(a.noloops)
-    assert len(routes) == len(clean)
+    routes, clean = paired_routes(a.routes, a.noloops)
     base_nodes = passes(routes, times)(m)
     clean_nodes = passes(clean, times)(m)
 
@@ -322,10 +368,13 @@ def main(argv=None):
     results, table = {}, {}
     for name, (by_node, used, settings) in variants.items():
         results[name] = city(m, by_node, used, **settings)
-        table[name] = summary(m, results[name], used)
+    base = {k: r for k, r in results["generous"].items() if r["main"]}
+    all_keys = {k for result in results.values() for k, r in result.items() if r["main"]}
+    groups = places(m, base, base, all_keys - base.keys())
+    for name, (_, used, _) in variants.items():
+        table[name] = summary(m, results[name], used, groups)
         print(f"{name:45s} {table[name]}", flush=True)
 
-    base = {k: r for k, r in results["generous"].items() if r["main"]}
     # does the static model itself see a problem at these junctions?
     v, cap = dict(zip(static["ids"], static["v"])), dict(zip(static["ids"], static["cap"]))
     over = [k for k, r in base.items() if r["ratio"] > 1 and not k.startswith("ring")]
@@ -373,14 +422,14 @@ def main(argv=None):
             other = results[name].get(key)
             row[name] = round(other["ratio"], 2) if other else ""
         rows.append(row)
-    rows.sort(key=lambda x: (-x["excess"], -x["generous"]))
+    rows.sort(key=lambda x: (-base[x["key"]]["excess"], -base[x["key"]]["ratio"], x["key"]))
     for row in rows:                             # what the static model itself says about the worst road in
         if row["key"].startswith("ring"):
             roads = [e["road"] for e in base[row["key"]]["entries"].values()]
         else:
             roads = [x[1] for x in base_nodes[row["key"]]]
         row["static model worst road"] = round(max(v[e] / cap[e] for e in roads), 2)
-    number = {key: n for n, group in enumerate(places(m, base, base), 1) for key in group}
+    number = {key: n for n, group in enumerate(groups, 1) for key in group}
     for row in rows:
         row["place"] = number[row["key"]]
     with open(out / "junctions.csv", "w", newline="") as f:
