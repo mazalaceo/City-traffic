@@ -159,7 +159,7 @@ does not see these; the rectangle test in `../../checks/overlaps.py` does, and t
 `--smooth-lane-changes` turns the slide on if you want to look.
 
 ## Automatic checks (`../../checks`)
-Traffic lights, accounting, overlaps and gridlock: PASS for all three seeds. Blocked turns:
+Traffic lights, accounting, overlaps, gridlock and stuck cars: PASS for all three seeds. Blocked turns:
 INCONCLUSIVE, because east-north and east-south never build a lasting queue, so the rule cannot judge
 them (the other 7 turns with traffic pass). West-south and south-east have no cars in the model.
 

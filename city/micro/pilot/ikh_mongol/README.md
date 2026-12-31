@@ -141,7 +141,7 @@ left turns. Either the model's routes or our reading is wrong.
   In the old recording `N-W.46` waits about 30 s at the end of the north slip from 08:05:45.
 
 ## Checks (`../../checks`)
-Traffic lights, car accounting, overlaps and gridlock PASS on all three seeds. Blocked turns:
+Traffic lights, car accounting, overlaps, gridlock and stuck cars PASS on all three seeds. Blocked turns:
 INCONCLUSIVE (west-south has too few cars to judge). The check also raises an ALERT: a car from the
 north waited 340 s at the front of its lane.
 

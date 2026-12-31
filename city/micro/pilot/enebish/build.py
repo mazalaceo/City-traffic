@@ -24,7 +24,7 @@ def position(node):
 def shift_road(nodes, edges, road, meeting, metres):
     """Move a road's drawn line to the right near the point where it meets the other one.
     The moving rule (full 30 m, then fading over 30 m) is the junction-repair team's."""
-    sys.path.append(os.path.join(HERE, "..", "..", "network", "junction_repair"))
+    junction_tools()
     from repair import shifted
     edge = edges.getroot().find("edge[@id='%s']" % road)
     line = [tuple(map(float, p.split(",")[:2])) for p in edge.get("shape").split()]
@@ -117,8 +117,32 @@ def edit_files(out, without=(), two_left=False):
     links.write(os.path.join(out, "connections.con.xml"))
 
 
-def build_net(out, without=(), two_left=False):
-    edit_files(out, without, two_left)
+def junction_tools():
+    """The junction-repair team's code (read only)."""
+    folder = os.path.join(HERE, "..", "..", "network", "junction_repair")
+    if folder not in sys.path:
+        sys.path.append(folder)
+
+
+def move_waiting_spots(out, net):
+    """Move the waiting spots at our lights back, out of the way (the "Wall" rule). The team's code
+    finds the spots on the built map; we write them into the connection file and build again."""
+    junction_tools()
+    from repair import spot_patch
+    patch, skipped = spot_patch(net, [C.LIGHTS[k] for k in C.SPOT_LIGHTS], "all")
+    assert not skipped, skipped
+    spots = {(p["from"], p["fromLane"], p["to"], p["toLane"]): p["contPos"] for p in patch if p["contPos"]}
+    path = os.path.join(out, "connections.con.xml")
+    links = ET.parse(path)
+    for c in links.getroot().findall("connection"):
+        key = (c.get("from"), c.get("fromLane"), c.get("to"), c.get("toLane"))
+        if key in spots:
+            c.set("contPos", spots.pop(key))
+    assert not spots, "turns not found in our connection file: %s" % sorted(spots)
+    links.write(path)
+
+
+def netconvert(out):
     net = os.path.join(out, "corridor.net.xml")
     done = subprocess.run([pilot_sim.tool("netconvert"),
                            "--node-files", os.path.join(out, "nodes.nod.xml"),
@@ -130,6 +154,15 @@ def build_net(out, without=(), two_left=False):
                            "-o", net], check=True, capture_output=True, text=True)
     with open(os.path.join(out, "netconvert.log"), "w") as f:
         f.write(done.stderr)
+    return net
+
+
+def build_net(out, without=(), two_left=False):
+    edit_files(out, without, two_left)
+    net = netconvert(out)
+    if "spot" not in without:
+        move_waiting_spots(out, net)
+        net = netconvert(out)
     return net
 
 

@@ -2,11 +2,13 @@
 
     python3 run.py --bench DIR --out DIR [--seeds 42 43 44] [--cycle base|short|long]
                    [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE]
-                   [--without join loops shift] [--two-left-lanes] [--all-red 2]
+                   [--without join loops shift spot] [--two-left-lanes] [--all-red 2]
 
-DIR for --bench holds the frozen city files (trips_100.rou.xml, static.pkl). Teleport is off.
+DIR for --bench holds the frozen city files (trips_100.rou.xml, static.pkl, net.xml.gz).
+Teleport is off.
 """
 import argparse
+import collections
 import json
 import os
 import subprocess
@@ -23,6 +25,9 @@ import demand             # noqa: E402
 import results            # noqa: E402
 import overlaps           # noqa: E402  (shared checks)
 
+sys.path.append(os.path.join(HERE, "..", "..", "network", "working_v2"))
+import loops              # noqa: E402  (the general "leave and come back" rule, read only)
+
 sumolib = pilot_sim.sumolib
 
 
@@ -37,24 +42,50 @@ def corridor_demand(bench, times):
                       lambda a, b: (a, b) in linked)
 
 
-def repair_routes(cars, without=()):
-    """Fit the routes to the repaired map. Same cars, same first and last road, same entry second."""
+def clean_loops(cars, road_net):
+    """Take the "leave and come back" detours out of every car's way (loops.py). The straight way has
+    the same first and last road, so a car keeps where and when it enters and leaves.
+    Returns (cars, {(road before, road after): [taken out, left in]})."""
+    cache, found, out = {}, {}, []
+    for car in cars:
+        roads, taken, left = loops.remove(road_net, car["roads"], cache)
+        for k, places in enumerate((taken, left)):
+            for place in places:
+                found.setdefault(place, [0, 0])[k] += 1
+        out.append(dict(car, roads=roads))
+    return out, found
+
+
+def loops_text(road_net, found):
+    """The same, one line per place."""
+    counts = {p: taken + left for p, (taken, left) in found.items()}
+    lines = ["loops in the corridor cars' ways, by place:", "  found  taken out  left  place (where the car gets back)"]
+    for spot in loops.by_place(road_net, collections.Counter(counts)):
+        taken = sum(found[a, b][0] for a, b, _ in spot["pairs"])
+        lines.append("  %5d  %9d  %4d  %.5f,%.5f  %s" % (spot["count"], taken, spot["count"] - taken,
+                                                        spot["lat"], spot["lon"], spot["street"]))
+    lines.append("  %5d  %9d  %4d  all places" % (sum(counts.values()), sum(t for t, _ in found.values()),
+                                                  sum(left for _, left in found.values())))
+    return "\n".join(lines)
+
+
+def repair_routes(cars, road_net, without=()):
+    """Fit the routes to the repaired map. Same cars, same first and last road, same entry second.
+    Returns (cars, loops found by place)."""
     gone = set()
     if "join" not in without:
         gone |= set(C.JOINS)
     if "shift" not in without:
         gone.add(C.SHIFT_SLIVER)
-    out, loops, n = [], 0, len(C.LOOP)
+    found = {}
+    if "loops" not in without:
+        cars, found = clean_loops(cars, road_net)
+    out = []
     for car in cars:
-        roads = list(car["roads"])
-        if "loops" not in without:
-            for k in range(len(roads) - n, -1, -1):
-                if roads[k:k + n] == C.LOOP:
-                    roads[k:k + n] = C.LOOP_STRAIGHT_ON
-                    loops += 1
+        roads = car["roads"]
         assert roads[0] not in gone and roads[-1] not in gone, car["id"]
         out.append(dict(car, roads=[r for r in roads if r not in gone]))
-    return out, loops
+    return out, found
 
 
 def check_routes(net_path, cars):
@@ -110,7 +141,10 @@ def repair_facts(without, two_left):
         out.append(("Very short road pieces were taken out of the map (4 m, 0.3 m, 0.2 m)",
                     "ASSUMED", "our repair"))
     if "loops" not in without:
-        out.append(("Trips that looped off the avenue and straight back by slip roads stay on the avenue",
+        out.append(("Trips that left a road and came straight back, no quicker on an empty road, stay on it",
+                    "ASSUMED", "our repair"))
+    if "spot" not in without:
+        out.append(("At junction 1 a waiting left-turning car stands further back, out of the way",
                     "ASSUMED", "our repair"))
     if "shift" not in without:
         out.append(("Two side roads are drawn 5.5 and 7 m further from the road they merge with (a 0.7 m leftover taken out)", "ASSUMED",
@@ -124,9 +158,9 @@ def repair_facts(without, two_left):
 def warnings(res):
     """Sentences the viewer must show when the run cannot be trusted."""
     out = []
-    if res["locked_cars"]:
-        out.append(("THIS RUN LOCKS UP: %d cars did not move for 10 minutes or more. Do not read its "
-                    "queues or times as traffic." % res["locked_cars"],
+    if res["stuck_places"]:
+        out.append(("THIS RUN LOCKS UP: at %d places the front of a queue never moves again. Do not read "
+                    "its queues or times as traffic." % res["stuck_places"],
                     "ASSUMED", "a fault of the map and routes under study, see README"))
     if res["window_entered"] < 0.9 * res["window_cars"]:
         out.append(("Queues reach past the edge of the map: only %d of the %d cars due in this window "
@@ -157,21 +191,26 @@ def main(argv=None):
         C.ALL_RED = args.all_red
     net, lights = build.build(args.out, args.without, args.two_left_lanes)
     start = window_start(args.bench)
-    cars, loops = repair_routes(corridor_demand(args.bench, args.times), args.without)
+    road_net = loops.RoadNet(os.path.join(args.bench, "net.xml.gz"))     # the map the trips were made on
+    cars, found = repair_routes(corridor_demand(args.bench, args.times), road_net, args.without)
     check_routes(net, cars)
-    print("repairs switched off: %s | loop trips kept on the avenue: %d" % (args.without or "none", loops))
+    taken = sum(t for t, _ in found.values())
+    print("repairs switched off: %s" % (args.without or "none"))
+    if found:
+        print(loops_text(road_net, found))
     counts = demand.window_counts(cars, start, C.DEMAND_END, args.end)
     rows = results.capacity(net, cars, args.cycle)
     print("measured window: second %d to %d (warm-up rule)" % (start, C.DEMAND_END))
     print("corridor cars, %s travel times: %s" % (args.times, counts))
     print(results.capacity_text(rows))
+    print(results.roundabout_text(results.roundabout(net, cars)))
     if args.table_only:
         return
 
     routes = os.path.join(args.out, "trips.rou.xml")
     write_routes(cars, routes, args.end)
     out = dict(cycle=args.cycle, times=args.times, without=args.without, two_left_lanes=args.two_left_lanes,
-               all_red=C.ALL_RED, loop_trips=loops, demand=counts, capacity=rows, seeds={})
+               all_red=C.ALL_RED, loops_taken_out=taken, demand=counts, capacity=rows, seeds={})
     runs = []
     for seed in args.seeds:
         folder = os.path.join(args.out, "seed%s" % seed)
@@ -179,12 +218,16 @@ def main(argv=None):
         paths = simulate(net, lights[args.cycle], routes, folder, seed, start, args.end)
         res = results.analyse(net, cars, paths, start, C.DEMAND_END, args.end)
         res["overlaps"] = overlaps.check_overlaps(folder)["data"].get("overlaps")
+        stuck = pilot_run.run_checks.check_stuck(folder, net, [routes])      # the lock rule (see README)
+        res["stuck_status"], res["stuck_report"] = stuck["status"], stuck["lines"]
+        res["stuck_places"] = len(stuck["data"].get("groups", []))
         out["seeds"][seed] = res
         runs.append((folder, routes))
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(out, f, indent=1)
         print(seed, json.dumps({k: v for k, v in res.items()
-                                if k not in ("served", "entry_roads", "standing_each_minute")}))
+                                if k not in ("served", "entry_roads", "standing_each_minute", "stuck_report")}))
+        print("\n".join(["stuck cars: %s" % res["stuck_status"]] + res["stuck_report"]))
         if args.ubtrace and seed == args.seeds[0]:
             import export
             export.export(net, routes, paths, cars, res, seed, args.times, args.cycle, start, args.ubtrace,

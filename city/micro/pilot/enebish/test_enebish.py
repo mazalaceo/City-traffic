@@ -37,6 +37,12 @@ def program(path, light):
             return [(int(p.get("duration")), p.get("state"), p.get("name")) for p in tl.findall("phase")]
 
 
+def test_a_stuck_run_is_marked_in_the_recording():
+    res = dict(stuck_places=2, window_entered=100, window_cars=100, overlaps=0)
+    assert "LOCKS UP" in run.warnings(res)[0][0] and "2 places" in run.warnings(res)[0][0]
+    assert run.warnings(dict(res, stuck_places=0)) == []
+
+
 def test_two_lights_without_conflicting_greens(built):
     _, net, _ = built
     assert set(build.signal_links(net)) == {"J1", "J2"}
@@ -82,12 +88,9 @@ def test_repairs_change_the_map_as_declared(built, tmp_path):
     assert not roads & (set(C.JOINS) | {C.SHIFT_SLIVER})
     before = run.sumolib.net.readNet(build.build_net(str(tmp_path), without=C.REPAIRS))
     assert set(C.JOINS) | {C.SHIFT_SLIVER} <= {e.getID() for e in before.getEdges()}
-    # the loop switch still has its road: the slip can be reached across the joined weave
+    # the slip roads are still there for cars that really use them
     linked = {(a.getID(), b.getID()) for a in net.getEdges() for b in a.getOutgoing()}
-    loop = [r for r in C.LOOP if r not in C.JOINS]
-    assert set(zip(loop, loop[1:])) <= linked
-    straight = ["386643952#4-AddedOffRampEdge"] + C.LOOP_STRAIGHT_ON + ["1191585932#2"]
-    assert set(zip(straight, straight[1:])) <= linked
+    assert set(zip(SLIP, SLIP[1:])) <= linked
     # the shifted side roads are clear of the road beside them (2.8 m between lane centres)
     for side, other in (("587347974", "1191585930#1"), ("427358482#0", "-134370647#1"),
                         ("427358482#0", "134370647#1")):
@@ -110,15 +113,65 @@ def lane_gap(net, side, other):
                [side_distance(p, x) for y in b for p in along(y) for x in a])
 
 
-def test_loop_trips_stay_on_the_avenue_and_no_car_is_lost():
-    start, end = "386643952#4-AddedOffRampEdge", "1191585932#2"
-    cars = [dict(id="v1.1", enter=5.0, roads=[start] + C.LOOP + [end]),
-            dict(id="v2.1", enter=6.0, roads=[start, "587347972", "587347975#1", "-84013293"])]
-    fixed, loops = run.repair_routes(cars)
-    assert loops == 1 and [c["id"] for c in fixed] == ["v1.1", "v2.1"] and fixed[0]["enter"] == 5.0
-    assert fixed[0]["roads"] == [start] + C.LOOP_STRAIGHT_ON + [end]
-    assert fixed[1]["roads"] == cars[1]["roads"]
-    assert run.repair_routes(cars, without=("loops", "join"))[0][0]["roads"] == cars[0]["roads"]
+# The loops we know about: (first road, the pieces that loop, the roads after it, the straight way instead)
+KNOWN_LOOPS = [
+    ("386643952#4-AddedOffRampEdge", ["587347972", "587347975#1", "587347976#0", "587347973"],
+     ["1191585932#2"], ["386643952#5", "1191585932#1"]),                     # junction 1, by slip roads
+    ("356298483#0", ["198492220", "32297473"], ["356298483#2", "1527901564#2"],
+     ["356298483#1"]),                                                       # U-turn at Bayanburd
+    ("1528252073#0", ["427358482#0", "134370647#1", "696495982"], ["386644347#2-AddedOnRampEdge"],
+     ["1528252073#1", "386644347#0"]),                                       # round junction 2's light
+    ("198492224#1", ["427358483", "158516565"], ["386643952#2"], ["198492224#2", "386643952#0"]),
+]
+SLIP = ["587347972", "587347975#1", "587347973"]      # still drivable after the 4 m weave is joined
+
+
+@pytest.fixture(scope="module")
+def road_net(tmp_path_factory):
+    """The corridor map as cut from the city map, before any repair (same roads, names and turns)."""
+    out = str(tmp_path_factory.mktemp("unrepaired"))
+    return run.loops.RoadNet(build.build_net(out, without=C.REPAIRS))
+
+
+def test_known_loops_are_taken_out_and_no_car_is_lost(road_net):
+    cars = [dict(id="v%d.1" % k, enter=5.0 + k, roads=[a] + loop + b) for k, (a, loop, b, _) in
+            enumerate(KNOWN_LOOPS)]
+    cars.append(dict(id="v9.1", enter=20.0, roads=["386643952#4-AddedOffRampEdge", "587347972",
+                                                   "587347975#1", "-84013293"]))       # no loop: it turns off
+    fixed, found = run.repair_routes(cars, road_net)
+    assert [(c["id"], c["enter"]) for c in fixed] == [(c["id"], c["enter"]) for c in cars]
+    for car, (first, _, after, straight) in zip(fixed, KNOWN_LOOPS):
+        assert car["roads"] == [r for r in [first] + straight + after if r not in C.JOINS]
+    assert fixed[-1]["roads"] == cars[-1]["roads"]
+    assert sorted(found.values()) == [[1, 0]] * len(KNOWN_LOOPS)       # [taken out, left in]
+    assert "4          4     0  all places" in run.loops_text(road_net, found)
+    untouched, nothing = run.repair_routes(cars, road_net, without=("loops", "join", "shift"))
+    assert [c["roads"] for c in untouched] == [c["roads"] for c in cars] and nothing == {}
+
+
+def test_waiting_cars_stand_clear_at_junction_1(built, tmp_path):
+    """R9: after the repair no waiting spot is on another path, and the lights are the same."""
+    import waiting
+    _, net_path, lights = built
+    node = C.LIGHTS["J1"]
+    before_path, before_lights = build.build(str(tmp_path), without=("spot",))
+    assert sum(1 for r in waiting.waiting_spots(node, waiting.read(before_path)) if r["blocks"]) == 3
+    assert not [r for r in waiting.waiting_spots(node, waiting.read(net_path)) if r["blocks"]]
+    for variant in C.CYCLES:
+        for light in C.LIGHTS:
+            assert program(lights[variant], light) == program(before_lights[variant], light)
+
+
+def test_roundabout_table_reads_who_gives_way(built):
+    _, net, _ = built
+    cars = ([dict(roads=["356298483#1", "1527901564#2", "262059430"])] * 5 +
+            [dict(roads=["32297473", "1527901564#2", "262059430"])] * 2 +
+            [dict(roads=["1447107119", "1527901564#0", "1527901564#1", "1527901564#2", "262059430"])] * 3)
+    rows = {r["road"]: r for r in results.roundabout(net, cars)}
+    assert set(rows) == {"1447107119", "356298483#1", "32297473", "1543026278"}
+    assert [rows["356298483#1"][k] for k in ("lanes", "wanted_per_h", "circulating_per_h")] == [2, 5, 3]
+    assert rows["32297473"]["circulating_per_h"] == 3 + 5       # the ring and the road next to it
+    assert results.entry_capacity(0, 4.0, 2.5) == 3600 / 2.5
 
 
 def test_left_turn_variant(tmp_path):
@@ -164,7 +217,8 @@ def test_short_run_and_recording(built, tmp_path):
     res = results.analyse(net, cars, paths, 0, 300, 600)
     assert res["scheduled"] == res["entered"] == 120
     assert res["teleports"] == 0 and res["sumo_collisions"] == 0
-    for check in (run_checks.check_accounting(str(tmp_path), [routes]), run_checks.check_overlaps(str(tmp_path))):
+    for check in (run_checks.check_accounting(str(tmp_path), [routes]), run_checks.check_overlaps(str(tmp_path)),
+                  run_checks.check_stuck(str(tmp_path), net, [routes])):
         assert check["status"] == "PASS", check["lines"]
     res["overlaps"] = 0
     trace = export.export(net, routes, paths, cars, res, 42, "loaded", "base", 0, str(tmp_path / "t.json"))

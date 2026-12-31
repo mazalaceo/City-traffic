@@ -51,7 +51,8 @@ def checks_report(net, runs):
     checked_net = run_checks.Net(net)
     for folder, routes in runs:
         for r in (run_checks.check_accounting(folder, [routes]), run_checks.check_overlaps(folder),
-                  run_checks.check_gridlock(folder, checked_net, [routes])):
+                  run_checks.check_gridlock(folder, checked_net, [routes]),
+                  run_checks.check_stuck(folder, checked_net, [routes])):
             r["check"] += " [%s]" % os.path.basename(folder)
             results.append(r)
     # blocked turns needs all seeds together; each seed has its own arrivals

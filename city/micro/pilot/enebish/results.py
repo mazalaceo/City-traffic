@@ -1,13 +1,16 @@
 """Numbers from a corridor run: the hand capacity table, and what happened to the cars."""
 import collections
 import gzip
+import math
 import xml.etree.ElementTree as ET
 
 import build
 import corridor as C
 
 HEADWAYS = (1.8, 2.0, 2.4)      # seconds between cars leaving a queue, per lane. ASSUMED range
-LOCK_SECONDS = 600              # a car not moving this long = the run is locked. ASSUMED (see README)
+# Roundabout entry: (critical gap, follow-up time) in seconds, the generous and the careful end.
+# Text-book values for one circulating stream, quoted from memory: ASSUMED.
+ENTRY_GAPS = ((4.0, 2.5), (5.0, 3.2))
 
 
 def lane_groups(net_path):
@@ -47,6 +50,52 @@ def capacity_text(rows):
         name = "%s (%s)" % (C.APPROACH_NAMES[r["approach"]], r["phase"])
         lines.append("%-62s %d   %3d/%3d    %5d     %4d %4d %4d    %.2f %.2f %.2f" % (
             (name, r["lanes"], r["green_s"], r["cycle_s"], r["wanted_per_h"]) + tuple(r["can_per_h"])
+            + tuple(r["wanted_over_can"])))
+    return "\n".join(lines)
+
+
+def entry_capacity(circulating, gap, follow):
+    """Cars per hour that one lane can feed into a roundabout with `circulating` cars per hour in
+    front of it (the usual gap-acceptance formula)."""
+    return 3600 / follow * math.exp(-circulating / 3600 * (gap - follow / 2))
+
+
+def roundabout(net_path, cars):
+    """One row per road entering the roundabout: cars wanted per hour, cars per hour with right of way
+    over them (read from the map's own give-way table), and what the entry can pass."""
+    build.junction_tools()
+    import waiting                                    # junction-repair team: reads the give-way table
+    net = waiting.read(net_path)
+    pairs = collections.Counter(p for c in cars for p in zip(c["roads"], c["roads"][1:]))
+    roundabouts = build.sumolib.net.readNet(net_path).getRoundabouts()
+    ring = {e for r in roundabouts for e in r.getEdges()}
+    entries = {}
+    for node in {n for r in roundabouts for n in r.getNodes()}:
+        moves = waiting.connections_at(node, net)
+        for i, give in waiting.yields_to(node, net).items():
+            a, b = moves[i].get("from"), moves[i].get("to")
+            if a in ring or b not in ring:
+                continue
+            e = entries.setdefault(a, dict(lanes=set(), into=set(), over=set()))
+            e["lanes"].add(moves[i].get("fromLane"))
+            e["into"].add(b)
+            e["over"] |= {(moves[j].get("from"), moves[j].get("to")) for j in give if moves[j].get("from") != a}
+    rows = []
+    for road, e in sorted(entries.items()):
+        wanted = sum(pairs[road, b] for b in e["into"])
+        circulating = sum(pairs[m] for m in e["over"])
+        can = [len(e["lanes"]) * entry_capacity(circulating, g, f) for g, f in ENTRY_GAPS]
+        rows.append(dict(road=road, lanes=len(e["lanes"]), wanted_per_h=wanted, circulating_per_h=circulating,
+                         can_per_h=[round(x) for x in can], wanted_over_can=[round(wanted / x, 2) for x in can]))
+    return rows
+
+
+def roundabout_text(rows):
+    lines = ["roundabout entry".ljust(17) + "lanes  wanted/h  with right of way/h  can pass/h (gap %.1f/%.1f s .. %.1f/%.1f s)  ratio"
+             % (ENTRY_GAPS[0] + ENTRY_GAPS[1])]
+    for r in rows:
+        lines.append("%-16s %d     %5d        %5d            %5d .. %5d                 %.2f .. %.2f" % (
+            (r["road"], r["lanes"], r["wanted_per_h"], r["circulating_per_h"]) + tuple(r["can_per_h"])
             + tuple(r["wanted_over_can"])))
     return "\n".join(lines)
 
@@ -96,7 +145,7 @@ def analyse(net_path, cars, paths, start, end, sim_end):
 
     # where cars stand: the most standing cars seen on each road, one look a minute
     standing, sample = collections.Counter(), {}
-    since, longest, locked = {}, 0.0, {}
+    since, longest = {}, 0.0
     opener = gzip.open if paths["fcd"].endswith(".gz") else open
     with opener(paths["fcd"]) as f:
         for _, el in ET.iterparse(f):
@@ -109,8 +158,6 @@ def analyse(net_path, cars, paths, start, end, sim_end):
                     vid = v.get("id")
                     still[vid] = since.get(vid, t)
                     longest = max(longest, t - still[vid])
-                    if t - still[vid] >= LOCK_SECONDS:
-                        locked.setdefault(vid, (still[vid], v.get("lane")))
             since = still
             if t % 60 == 0:
                 now = collections.Counter(v.get("lane").rsplit("_", 1)[0] for v in el.findall("vehicle")
@@ -134,7 +181,6 @@ def analyse(net_path, cars, paths, start, end, sim_end):
         served=served,
         entry_roads={"%s (%s)" % k: v for k, v in sorted(edge.items(), key=lambda kv: -kv[1]["delayed"])
                      if v["delayed"]},
-        locked_cars=len(locked), longest_standstill_s=longest,
-        locked_first=[dict(car=i, since_s=t, lane=l) for i, (t, l) in sorted(locked.items(), key=lambda x: x[1])[:8]],
+        longest_standstill_s=longest,
         most_standing=dict(standing.most_common(15)),
         standing_each_minute=sample)

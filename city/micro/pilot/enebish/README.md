@@ -1,10 +1,122 @@
-# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 2, NOT verified)
+# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 3, NOT verified)
 
 About 1.3 km of one avenue with three junctions. A **corridor** is a row of junctions on one road,
 simulated together, so that a queue at one can block the next.
 
 **Nothing here is checked against the real street.** No counts, no timings and no lane arrows are
 known for these junctions. Do not quote its travel times as facts about Ulaanbaatar.
+
+## Every version tried (seed 42, base cycle, loaded arrival times)
+
+| version | what changed | outcome |
+|---|---|---|
+| 1 | the corridor as cut from the city map | LOCKS UP at second 870 (4 m weave at junction 1) |
+| 2 | R1 join short pieces, R2 one loop list, R3 shifted side roads, R4 one left lane, R7 all red 0 s | LOCKS UP at second 1640 (Bayanburd, a circle of 42 cars) |
+| 3 | R8 general loop rule instead of R2, R9 waiting spots at junction 1 | LOCKS UP: Bayanburd ring, first closed circle at second 2180, set off through the short connector at its south arm |
+
+## Version 3: rules written before its run
+
+R1, R3, R4, R5 and R7 (below) stay. No change to ring priority, lanes, demand totals or signal timings.
+
+| repair | rule | switch |
+|---|---|---|
+| R8 general loops (replaces R2) | `../../network/working_v2/loops.py` on every corridor car's way, all places at once: a way that leaves a road and rejoins it, although the straight way of up to 200 m is no slower on an EMPTY road, goes straight. Truly quicker side ways stay. Same cars, same first road and entry second, same last road | `--without loops` |
+| R9 waiting spots at junction 1 | the "Wall" rule of `../../network/junction_repair`: a waiting left-turning car stands back until it is clear of every path it gives way to. Three spots move (24.0 to 23.7 m, 21.7 to 7.9 m, 19.2 to 7.4 m into the junction). Light plan unchanged. Risk: from further back a left turner may find fewer gaps | `--without spot` |
+
+Loops found in the corridor cars' ways (all are taken out; none is a real shortcut by the rule above):
+
+| place (where the car gets back) | cars | what it is |
+|---|---|---|
+| 47.92543, 106.89694 | 1,334 | by two slip roads round junction 2's light |
+| 47.92799, 106.90525 | 1,146 | the U-turn at the south arm of Bayanburd |
+| 47.92485, 106.89407 | 880 | by two slip roads round junction 2's light, the other way |
+| 47.92328, 106.88898 | 211 | the junction 1 slip loop of version 2 |
+| 47.92359, 106.89833 and 47.92510, 106.89614 | 48 | 553 m driven instead of 57 m, and one more |
+
+**Caution on junction 2:** the "no slower on an empty road" test does not count the red light. A real driver
+might use those slip roads to avoid the light. With the rule, 2,200 more cars cross junction 2's stop lines
+(wanted over can-pass on the avenue there: now 0.79-1.05 from the south-west, 0.63-0.84 from the north-east;
+version 2: 0.40-0.54 and 0.37-0.49). Junction 1's numbers are the same as in version 2.
+
+**Roundabout hand table (before the run).** Cars of the one hour of departures. "Right of way" = cars the
+entry must give way to (read from the map's own give-way table). Capacity by the usual gap formula
+`lanes x 3600/f x exp(-q x (g - f/2)/3600)` with gap `g` and follow-up `f` from 4.0/2.5 s to 5.0/3.2 s
+(**ASSUMED**: text-book values from memory, for one circulating stream; the ring has two lanes).
+
+| entry (road id) | lanes | wanted/h | right of way/h | can pass/h | wanted over can |
+|---|---|---|---|---|---|
+| Ikh toiruu, south arm (`356298483#1`) | 2 | 4,318 | 189 | 1,882-2,493 | 1.7-2.3 |
+| Galdanboshgot street (`1447107119`) | 2 | 2,223 | 1,786 | 417-736 | 3.0-5.3 |
+| Ikh toiruu (`1543026278`) | 2 | 1,389 | 2,159 | 293-554 | 2.5-4.7 |
+| Laagan street (`32297473`) | 2 | 353 | 4,507 | 32-92 | 3.8-11 |
+
+So **standing queues are expected at all four entries**, from the demand alone. The circulating numbers are
+what the cars want; if entries are throttled, less will circulate. The entry from the south arm has almost
+nothing in front of it, and Laagan street must give way to it: cars there may wait very long without any
+map fault. The lock rule (below) is not changed for this; if it trips, the report says whether it is a
+closed circle or a starved entry.
+
+**Lock rule for version 3 (changed before its run).** The 600 s rule of versions 1 and 2 is replaced by the
+shared check `../../checks/stuck.py`: the run is *locked* if, at its end, the front car of some queue has not
+moved for 405 s or longer (3 cycles of 135 s; provisional, ASSUMED). A long wait that ended is only an alert.
+
+Run order: seed 42, base cycle. If it does not lock: seeds 43 and 44, then the short cycle and the
+empty-road times. If it does: stop and report the first cause.
+
+**Map look before the run** (no simulation):
+- `../../checks/shortlanes.py` names 5 spots where cars must change lane on a road under 15 m (the same on
+  the version 2 and version 3 maps). After R8 **no car makes any of its 8 movements** (all 8 counted: 0 cars).
+- The split before junction 2 (node `2496989353`, avenue > slip `427358482#0`): the map conversion made the
+  junction about 40 m long (the road after it is left with 8.7 m), and one avenue lane leads to BOTH lanes
+  of the slip. Inside it the two lanes are drawn about 2 m apart, and in the version 1 run cars for both slip
+  lanes queued there as ONE line (7.3 m apart across the two lanes), while the other slip lane stood empty.
+  In version 1 the line was caused by a jam further on. **Not repaired** (it would change lanes).
+
+## Result of version 3 (seed 42, base cycle, loaded arrival times): it STILL LOCKS UP
+
+**These numbers describe a fault, not Ulaanbaatar.** All repairs on, all red 0 s. Seeds 43 and 44, the short
+cycle, the empty-road times and the other variants were **not run**.
+
+| seed 42 | version 1 | version 2 | version 3 |
+|---|---|---|---|
+| first lock (second) | 870, junction 1 weave | 1640, Bayanburd | 2180, Bayanburd |
+| cars entered / finished by second 5400 | 8,467 / 6,617 | 7,339 / 5,474 | 7,777 / 5,817 |
+| waiting outside at second 5400 | 7,909 | 9,037 | 8,599 |
+| window 2700-3600: due / got in / finished | 4,128 / 1,330 / 905 | 4,128 / 1,288 / 1,023 | 4,128 / 1,110 / 895 |
+| overlapping pairs (SUMO's own list) | 795 (72) | 103 (28) | 24 (24) |
+
+**Which way out was blocked first, and by what.** Not a light further on: at second 2180 the other two exits
+(`58269091`, `262059430`) stood empty. It is the short connector at the south arm (`332726687#0`, 6 m, then
+`1475201391`, 14 m, ONE lane), used both to LEAVE the ring (to `198492220`) and to go BACK INTO it
+(to `356298483#1`), and giving way at its end to the traffic coming in from the avenue (`356298483#0`).
+1. Already at second 1500 (where the closer look starts) two cars at a time wait on it for a gap.
+2. From about second 1920 a car going back into the ring (`v87.1`, which starts its trip on the 6 m piece)
+   stands at its end: the entry ahead is full. Cars behind it cannot leave, although their road is empty.
+3. The line reaches back through `198492224#0` (its lane 5) onto the outer lane of the ring.
+4. By second 2180 the ring is full: the outer lane waits for the connector, the connector waits for the ring,
+   and inner-lane cars cannot get across to their exit. 38 cars form a closed circle; by the end 1,028 queue behind it.
+
+So: a **map matter** (the connector) together with **the ring itself**. Whether the ring locks without the
+connector has **not been tested**; by the hand table every entry asks for more than it can take.
+
+The other four queue fronts that never move came later (junction 2 from the south-west and south-east, with
+cars standing inside junction 2; a split near junction 1; the north slip road at junction 1) and were not
+examined to their cause.
+
+Checks: lights PASS, car accounting PASS, teleports 0; overlaps FAIL (24 pairs: 15 at the split before
+junction 2, 4 at `2084990198`, 3 at `4389070541`, 2 on the ring); gridlock FAIL; stuck cars FAIL; blocked turns
+INCONCLUSIVE (one seed). R9: no overlaps left at junction 1. Whether it starves the left turns there cannot
+be judged in a locked run.
+
+**Still conversion geometry in the corridor** (none checked on the street):
+- the south arm connector above; 906 trips of the city scenario START on its 6 m piece, 415 go back into the
+  ring through it, and 553 trips END on a ring piece;
+- the ring: six pieces of 10-34 m; cars can leave it only from the outer lane;
+- the exit `198492224#0`: 19 m long with 6 lanes, all fed by the one outer ring lane;
+- short roads at the roundabout with 100 km/h (`32297473`, `356298483#0`, `#1`);
+- the split before junction 2 (`2496989353`): a junction about 40 m long, one lane feeding both slip lanes;
+- `1543026278`: its third lane leads nowhere;
+- the splits `2084990198` and `4389070541`, where cars overlap.
 
 ## Rules fixed before the first run (all our own choices, so all ASSUMED)
 
@@ -29,6 +141,8 @@ The long cycle (140 s) is almost the same as the base (135 s): the published tab
 
 Each repair changes the map or the routes and can be switched off on its own. The demand keeps the same
 cars, the same entry road, the same exit road and the same entry second.
+
+(In version 3, R2 is replaced by R8 above.)
 
 | repair | rule | switch |
 |---|---|---|
@@ -84,8 +198,8 @@ cars, the same entry road, the same exit road and the same entry second.
 Version 2 locks later and elsewhere, but it is **not better overall**: fewer cars got through the run.
 
 **Overlaps left (103 pairs; the run is locked, so none of this is proof of anything):**
-- 62 inside junction 1, 60 of them one pair of turns: the left turn from the south
-  (`441135502#0` > `587347975#0`) against straight on from the north (`587347976#1` > `1191585930#1`). Both
+- 62 inside junction 1, 60 of them one pair of turns: the left turn from the north
+  (`587347976#1` > `1191585930#1`) against straight on from the south (`441135502#0` > `587347975#0`). Both
   have green together, and the waiting left turner is drawn on the other path. This is the "waiting spot"
   fault of `../../network/junction_repair`. Not repaired (not one of the declared repairs).
 - 16 and 6 at the split points `2496989353` and `2084990198` before junction 2, the rest in small groups.
@@ -133,8 +247,8 @@ We did not change demand, lanes or timings to cure any of this.
   them). No pedestrians, no buses.
 - Junction 2: the city map allows left turns from the avenue, the city model allows them too, yet no
   trip uses them. We have not found out why.
-- At the roundabout's south arm, cars make the U-turn `198492220` > `32297473` (1,126 in the run), which
-  looks like a routing fault. See the result of version 2.
+- The U-turn `198492220` > `32297473` at the roundabout's south arm (1,126 cars in the version 2 run) is
+  taken out by R8 since version 3.
 - A light on the south arm of junction 2 (in the city map) is beyond our boundary and not modelled.
 
 ## Run it
@@ -143,7 +257,7 @@ We did not change demand, lanes or timings to cure any of this.
 python3 extract.py BENCH/net.xml.gz          # only to cut the roads again (already done)
 python3 run.py --bench BENCH --out OUT --table-only
 python3 run.py --bench BENCH --out OUT --seeds 42 43 44 --checks --ubtrace OUT/corridor.ubtrace.json
-python3 run.py ... --without join loops shift   # switch repairs off (any of the three)
+python3 run.py ... --without join loops shift spot   # switch repairs off (any of the four)
 python3 run.py ... --two-left-lanes          # variant R4
 python3 run.py ... --all-red 2               # variant R7
 python3 -m pytest -q test_enebish.py         # needs no frozen files
