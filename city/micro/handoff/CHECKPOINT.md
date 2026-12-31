@@ -162,6 +162,13 @@ state files); only `junctions` (`S/dev/lanes4`) is open.
 - Map gap (`network/mapgap/FINDINGS.md`): the gap stays unexplained by a single drawing fault. SUMO lifts only the first car of a lane, so lifted cars
   are a poor yardstick between maps. The old FAIL stays. **Open for owner and adviser:** a cut-independent measure for the next map comparison.
 
+**20:40 UTC: learning, seed 42 complete.** Mean lifted cars, mornings 16-20: old map 69.2 (278, 12, 10, 35, 11), new map with building ends 53.4
+(47, 16, 14, 60, 130). Limit 86.5, so this half passes. The gate needs seed 7 too (F_s7 running, then N_s7, about 02:00 UTC): NO verdict yet. The old map's
+mean hangs on one bad morning; without lifted cars as the yardstick the new map is slower (trip 14.2 against 10.0 minutes, partly longer trips) and
+57-107 cars per morning do not finish (old map mostly 7-9). SOFTWARE TEST.
+**Junctions:** the main session took the lane over. The lane's plan, drawings and judging code are used as they are; remaining trials run from
+`/home/lane/work/junctions` (list `S/dev/junction_jobs.txt`, log `S/dev/junction_runs.log`). Seeds 49 and 50 only for repairs that pass seeds 42-44.
+
 **Decision coming for the owner and advisor (after N_s42):** the number of trips and the zone table were calibrated with trips that start on main roads.
 With trips from buildings, busy junctions get up to 50 % more cars, so the calibration no longer holds. Choices: keep main-road ends for now, or
 calibrate again with building ends on training data only. Lowering the demand by hand is not a choice.
