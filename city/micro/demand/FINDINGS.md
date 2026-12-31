@@ -1,5 +1,12 @@
 # Findings: does it matter where inside a zone a trip starts and ends?
 
+> **WARNING, 2026-12-31: made with wrong speeds.** Roads without a speed tag were driven at 100 km/h (tertiary roads 80), the map converter's
+> default, instead of the city model's written rule of 60. With the rule applied, 45,363 of 87,841 trips take another route
+> (new map, one draw, empty-road routes). Do not use the numbers below until they have been redone. See `../handoff/CHECKPOINT.md`, section 11.
+>
+> First recount, same trips and ends (one draw): Баянхошуу x Толгойт 8,661 -> 6,938, Алтай-3 8,471 -> 6,144, and the road through
+> `12236641332` 12,715 -> 1,628. That the choice of trip-end rule hardly matters was also found with the wrong speeds, and must be tested again.
+
 **In plain words.** The new map (v24, not accepted) overloads two junctions. We asked whether our rule for choosing the start and end of
 each trip causes that. Five reasonable rules, five random draws each, same 87,841 trips and same zone-to-zone table (a calibrated
 scenario, not a measured number): the two junctions still get 8,724-8,895 (Баянхошуу x Толгойт) and 8,543-8,857 (Алтай-3) cars.

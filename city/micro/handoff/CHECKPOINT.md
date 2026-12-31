@@ -127,3 +127,21 @@ The public-evidence search is done: `city/micro/evidence/` (40 facts with links;
   Two of them (`best_at_boundary`, `penalty_minutes`) touch the "minutes a driver could still save" numbers, not the number of cars lifted.
 - Junction questions the owner cannot answer (Place 1, Баянхошуу x Толгойт, Алтай-3 and the corridor lights) are recorded as UNKNOWN in
   `evidence/junction_facts.csv`. No field visit is expected.
+
+## 11. Wrong speeds in both car-by-car maps (found 2026-12-31 13:30 UTC)
+**What was wrong.** SUMO's map converter gives a road without a speed tag 100 km/h (tertiary 80). The city model corrected this long ago
+(60, `speed_limit()` in `city/scripts/build_inputs.py`, "804 wrong default speed limits"). The correction never reached the frozen
+simulation map or the new map (v24). Pieces concerned: 804 (453 km) and 4,219 (472 km). No gate looked for it.
+**Effect** (new map, one draw of 87,841 trips, empty-road routes): 45,363 trips change route.
+
+| Part | Affected? |
+|---|---|
+| City model and its exams (routes 11 %, junctions 11 %) | No: its road list already has 60 |
+| City car-by-car runs, lifted-car counts, the new-map gate, route learning | Yes: redo |
+| Junction load study, trip-end study | Yes: redo |
+| Corridor pilot (Баянбүрд - Энэбиш - Эх нялхас) | Its trips came from routes on the wrong speeds; 6 pieces drive at 100. Redo the trips |
+| Central Post and Их Монгол pilots, viewer, checks, app | The software is not affected. Their speeds must still be checked |
+
+**Next.** v25 (speeds corrected), v25b (v25 plus three lanes each way on the Толгойт - Ард Аюуш road), bench60 (the frozen map with corrected speeds,
+the new control), a gate against converter speeds, then everything marked "redo". The wrong-speed learning runs were stopped; no verdict from them.
+Quick patch used for the first look: `S/dev/speedfix/` (`fix.py`, `compare.py`).
