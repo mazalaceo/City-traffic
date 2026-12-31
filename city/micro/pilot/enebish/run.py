@@ -1,7 +1,8 @@
-"""Run the corridor. FIRST VERSION, NOT VERIFIED.
+"""Run the corridor. NOT VERIFIED.
 
     python3 run.py --bench DIR --out DIR [--seeds 42 43 44] [--cycle base|short|long]
                    [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE]
+                   [--without join loops shift] [--two-left-lanes] [--all-red 2]
 
 DIR for --bench holds the frozen city files (trips_100.rou.xml, static.pkl). Teleport is off.
 """
@@ -10,6 +11,7 @@ import json
 import os
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -24,20 +26,50 @@ import overlaps           # noqa: E402  (shared checks)
 sumolib = pilot_sim.sumolib
 
 
-def corridor_demand(net_path, bench, times):
-    """The frozen scenario's trips, cut to this corridor."""
+def corridor_demand(bench, times):
+    """The frozen scenario's trips, cut to this corridor. The cut uses the roads as extracted
+    (before any repair), so every variant has exactly the same cars."""
+    roads = {e.get("id") for e in ET.parse(os.path.join(HERE, "edges.edg.xml")).getroot().findall("edge")}
+    linked = {(c.get("from"), c.get("to"))
+              for c in ET.parse(os.path.join(HERE, "connections.con.xml")).getroot().findall("connection")}
+    trips = demand.read_trips(os.path.join(bench, "trips_100.rou.xml"))
+    return demand.cut(trips, demand.road_times(os.path.join(bench, "static.pkl"), times), roads,
+                      lambda a, b: (a, b) in linked)
+
+
+def repair_routes(cars, without=()):
+    """Fit the routes to the repaired map. Same cars, same first and last road, same entry second."""
+    gone = set()
+    if "join" not in without:
+        gone |= set(C.JOINS)
+    if "shift" not in without:
+        gone.add(C.SHIFT_SLIVER)
+    out, loops, n = [], 0, len(C.LOOP)
+    for car in cars:
+        roads = list(car["roads"])
+        if "loops" not in without:
+            for k in range(len(roads) - n, -1, -1):
+                if roads[k:k + n] == C.LOOP:
+                    roads[k:k + n] = C.LOOP_STRAIGHT_ON
+                    loops += 1
+        assert roads[0] not in gone and roads[-1] not in gone, car["id"]
+        out.append(dict(car, roads=[r for r in roads if r not in gone]))
+    return out, loops
+
+
+def check_routes(net_path, cars):
+    """Every car's next road must be reachable in the built map."""
     net = sumolib.net.readNet(net_path)
     linked = {(a.getID(), b.getID()) for a in net.getEdges() for b in a.getOutgoing()}
-    trips = demand.read_trips(os.path.join(bench, "trips_100.rou.xml"))
-    return demand.cut(trips, demand.road_times(os.path.join(bench, "static.pkl"), times),
-                      {e.getID() for e in net.getEdges()}, lambda a, b: (a, b) in linked)
+    broken = {p for c in cars for p in zip(c["roads"], c["roads"][1:]) if p not in linked}
+    assert not broken, "no way from one road to the next: %s" % sorted(broken)[:5]
 
 
-def window_start(net_path, bench):
+def window_start(bench):
     """The warm-up rule (always worked out from the LOADED times, so every variant measures the
     same window)."""
     seconds = demand.road_times(os.path.join(bench, "static.pkl"), "loaded")
-    cars = corridor_demand(net_path, bench, "loaded")
+    cars = corridor_demand(bench, "loaded")
     inside = sorted(sum(seconds[r] for r in c["roads"]) for c in cars)
     return demand.fill_time(cars, C.FILL_SHARE, inside[len(inside) // 2])
 
@@ -70,13 +102,35 @@ def simulate(net, lights, routes, out, seed, record_from, end):
     return dict({k: os.path.join(out, v) for k, v in names.items()}, stats=stats, routes=routes)
 
 
+def repair_facts(without, two_left):
+    """What was changed for THIS run, in words, for the recording."""
+    out = [("All red between phases: %d s" % C.ALL_RED, "REPORTED" if C.ALL_RED == 0 else "ASSUMED",
+            "JICA 2022 p. 117, about UB in general" if C.ALL_RED == 0 else "variant of this run")]
+    if "join" not in without:
+        out.append(("Very short road pieces were taken out of the map (4 m, 0.3 m, 0.2 m)",
+                    "ASSUMED", "our repair"))
+    if "loops" not in without:
+        out.append(("Trips that looped off the avenue and straight back by slip roads stay on the avenue",
+                    "ASSUMED", "our repair"))
+    if "shift" not in without:
+        out.append(("Two side roads are drawn 5.5 and 7 m further from the road they merge with (a 0.7 m leftover taken out)", "ASSUMED",
+                    "our repair"))
+    if two_left:
+        out.append(("Variant: two left-turn lanes on each avenue approach at junction 1", "ASSUMED",
+                    "variant of this run"))
+    return out
+
+
 def warnings(res):
     """Sentences the viewer must show when the run cannot be trusted."""
     out = []
-    if res["window_entered"] < 0.9 * res["window_cars"]:
-        out.append(("THIS RUN LOCKS UP: only %d of the %d cars due in this window could even get in. "
-                    "Do not read its queues or times as traffic." % (res["window_entered"], res["window_cars"]),
+    if res["locked_cars"]:
+        out.append(("THIS RUN LOCKS UP: %d cars did not move for 10 minutes or more. Do not read its "
+                    "queues or times as traffic." % res["locked_cars"],
                     "ASSUMED", "a fault of the map and routes under study, see README"))
+    if res["window_entered"] < 0.9 * res["window_cars"]:
+        out.append(("Queues reach past the edge of the map: only %d of the %d cars due in this window "
+                    "could get in" % (res["window_entered"], res["window_cars"]), "ASSUMED", "this run"))
     if res["overlaps"]:
         out.append(("%d pairs of cars are drawn on top of each other: a known fault" % res["overlaps"],
                     "ASSUMED", "overlap check"))
@@ -94,11 +148,18 @@ def main(argv=None):
     ap.add_argument("--checks", action="store_true", help="also run the shared automatic checks")
     ap.add_argument("--table-only", action="store_true", help="capacity table and demand, no run")
     ap.add_argument("--ubtrace", help="write the recording of the first seed to this file")
+    ap.add_argument("--without", nargs="+", default=[], choices=C.REPAIRS, help="repairs to switch off")
+    ap.add_argument("--two-left-lanes", action="store_true", help="variant of the left turn at junction 1")
+    ap.add_argument("--all-red", type=int, help="variant: seconds of all red in each phase (base: 0)")
     args = ap.parse_args(argv)
 
-    net, lights = build.build(args.out)
-    start = window_start(net, args.bench)
-    cars = corridor_demand(net, args.bench, args.times)
+    if args.all_red is not None:
+        C.ALL_RED = args.all_red
+    net, lights = build.build(args.out, args.without, args.two_left_lanes)
+    start = window_start(args.bench)
+    cars, loops = repair_routes(corridor_demand(args.bench, args.times), args.without)
+    check_routes(net, cars)
+    print("repairs switched off: %s | loop trips kept on the avenue: %d" % (args.without or "none", loops))
     counts = demand.window_counts(cars, start, C.DEMAND_END, args.end)
     rows = results.capacity(net, cars, args.cycle)
     print("measured window: second %d to %d (warm-up rule)" % (start, C.DEMAND_END))
@@ -109,7 +170,8 @@ def main(argv=None):
 
     routes = os.path.join(args.out, "trips.rou.xml")
     write_routes(cars, routes, args.end)
-    out = dict(cycle=args.cycle, times=args.times, demand=counts, capacity=rows, seeds={})
+    out = dict(cycle=args.cycle, times=args.times, without=args.without, two_left_lanes=args.two_left_lanes,
+               all_red=C.ALL_RED, loop_trips=loops, demand=counts, capacity=rows, seeds={})
     runs = []
     for seed in args.seeds:
         folder = os.path.join(args.out, "seed%s" % seed)
@@ -126,7 +188,7 @@ def main(argv=None):
         if args.ubtrace and seed == args.seeds[0]:
             import export
             export.export(net, routes, paths, cars, res, seed, args.times, args.cycle, start, args.ubtrace,
-                          warnings(res))
+                          repair_facts(args.without, args.two_left_lanes) + warnings(res))
     if args.checks:
         report = pilot_run.checks_report(net, runs)
         with open(os.path.join(args.out, "checks.txt"), "w") as f:

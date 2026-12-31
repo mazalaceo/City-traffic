@@ -15,7 +15,7 @@ import pilot_sim
 TRACE_STEP = 1.0          # seconds between recorded moments (coarser than the pilots, to keep the file small)
 
 FACTS = [
-    ("FIRST VERSION, NOT VERIFIED: nothing here is checked against the street", "ASSUMED",
+    ("NOT VERIFIED: nothing here is checked against the street", "ASSUMED",
      "no counts, timings or lane arrows are known for these junctions"),
     ("Junction 1 (Eh nyalhas) has a light", "VERIFIED", "JICA 2022 table 3.16; TCC report 2023, p.4-5"),
     ("Junction 2 is the light TCC calls Tasgany ovoo", "ASSUMED",

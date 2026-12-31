@@ -3,6 +3,7 @@
     python3 -m pytest -q test_enebish.py
 """
 import collections
+import math
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -18,6 +19,7 @@ import export                # noqa: E402
 import results               # noqa: E402
 import run                   # noqa: E402
 
+sys.path.append(os.path.join(HERE, "..", "..", "network", "junction_repair"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "checks"))
 import run_checks            # noqa: E402
 
@@ -49,8 +51,10 @@ def test_cycles_follow_the_written_rule(built):
             rows = program(path, light)
             assert sum(d for d, _, _ in rows) == C.CYCLES[variant]
             assert [d for d, _, n in rows if n.endswith("yellow")] == [C.YELLOW] * len(C.PHASES[light])
-    assert build.greens("J1", 135) == [24, 48, 48]      # lanes 2 : 4 : 4 of 120 s
-    assert build.greens("J2", 135) == [75, 50]          # lanes 6 : 4 of 125 s
+    assert build.greens([2, 4, 4], 135) == [25, 50, 51]      # lanes 2 : 4 : 4 of 126 s
+    assert build.greens([6, 4], 135) == [77, 52]             # lanes 6 : 4 of 129 s
+    for path in lights.values():                             # base: no all red (REPORTED)
+        assert not [n for light in C.LIGHTS for _, _, n in program(path, light) if n.endswith("all red")]
 
 
 def test_phase_lane_numbers_match_the_map(built):
@@ -69,6 +73,61 @@ def test_left_lane_is_left_only_at_junction_1(built):
         by_lane[l["frm"]].add(l["dir"])
     for road in (C.ROAD["j1_east_in"], C.ROAD["j1_west_in"]):
         assert by_lane[road + "_2"] == {"l"}
+
+
+def test_repairs_change_the_map_as_declared(built, tmp_path):
+    _, net_path, _ = built
+    net = run.sumolib.net.readNet(net_path)
+    roads = {e.getID() for e in net.getEdges()}
+    assert not roads & (set(C.JOINS) | {C.SHIFT_SLIVER})
+    before = run.sumolib.net.readNet(build.build_net(str(tmp_path), without=C.REPAIRS))
+    assert set(C.JOINS) | {C.SHIFT_SLIVER} <= {e.getID() for e in before.getEdges()}
+    # the loop switch still has its road: the slip can be reached across the joined weave
+    linked = {(a.getID(), b.getID()) for a in net.getEdges() for b in a.getOutgoing()}
+    loop = [r for r in C.LOOP if r not in C.JOINS]
+    assert set(zip(loop, loop[1:])) <= linked
+    straight = ["386643952#4-AddedOffRampEdge"] + C.LOOP_STRAIGHT_ON + ["1191585932#2"]
+    assert set(zip(straight, straight[1:])) <= linked
+    # the shifted side roads are clear of the road beside them (2.8 m between lane centres)
+    for side, other in (("587347974", "1191585930#1"), ("427358482#0", "-134370647#1"),
+                        ("427358482#0", "134370647#1")):
+        assert lane_gap(net, side, other) >= 2.8, (side, other)
+        assert lane_gap(before, side, other) < 2.8, (side, other)
+
+
+def lane_gap(net, side, other):
+    """Smallest sideways distance between the lane centres of two roads."""
+    from carriageway import side_distance       # the junction-repair team's measure
+    a = [[p[:2] for p in l.getShape()] for l in net.getEdge(side).getLanes()]
+    b = [[p[:2] for p in l.getShape()] for l in net.getEdge(other).getLanes()]
+
+    def along(shape):
+        for p, q in zip(shape, shape[1:]):
+            n = max(1, int(math.dist(p, q) / 0.5))
+            for i in range(n + 1):
+                yield p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n
+    return min([side_distance(p, y) for x in a for p in along(x) for y in b] +
+               [side_distance(p, x) for y in b for p in along(y) for x in a])
+
+
+def test_loop_trips_stay_on_the_avenue_and_no_car_is_lost():
+    start, end = "386643952#4-AddedOffRampEdge", "1191585932#2"
+    cars = [dict(id="v1.1", enter=5.0, roads=[start] + C.LOOP + [end]),
+            dict(id="v2.1", enter=6.0, roads=[start, "587347972", "587347975#1", "-84013293"])]
+    fixed, loops = run.repair_routes(cars)
+    assert loops == 1 and [c["id"] for c in fixed] == ["v1.1", "v2.1"] and fixed[0]["enter"] == 5.0
+    assert fixed[0]["roads"] == [start] + C.LOOP_STRAIGHT_ON + [end]
+    assert fixed[1]["roads"] == cars[1]["roads"]
+    assert run.repair_routes(cars, without=("loops", "join"))[0][0]["roads"] == cars[0]["roads"]
+
+
+def test_left_turn_variant(tmp_path):
+    net = build.build_net(str(tmp_path), two_left=True)
+    by_lane = collections.defaultdict(set)
+    for l in build.signal_links(net)["J1"][1]:
+        by_lane[l["frm"]].add(l["dir"])
+    for road in (C.ROAD["j1_east_in"], C.ROAD["j1_west_in"]):
+        assert by_lane[road + "_2"] == by_lane[road + "_1"] == {"l"} and "l" not in by_lane[road + "_0"]
 
 
 def test_trips_are_cut_and_none_is_lost():

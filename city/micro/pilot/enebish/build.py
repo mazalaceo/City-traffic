@@ -17,8 +17,75 @@ import corridor as C     # noqa: E402
 sumolib = pilot_sim.sumolib
 
 
-def edit_files(out):
-    """Copy the extracted files into `out` with our changes."""
+def position(node):
+    return float(node.get("x")), float(node.get("y"))
+
+
+def shift_road(nodes, edges, road, meeting, metres):
+    """Move a road's drawn line to the right near the point where it meets the other one.
+    The moving rule (full 30 m, then fading over 30 m) is the junction-repair team's."""
+    sys.path.append(os.path.join(HERE, "..", "..", "network", "junction_repair"))
+    from repair import shifted
+    edge = edges.getroot().find("edge[@id='%s']" % road)
+    line = [tuple(map(float, p.split(",")[:2])) for p in edge.get("shape").split()]
+    junction = position(nodes.getroot().find("node[@id='%s']" % meeting))
+    edge.set("shape", " ".join("%.2f,%.2f" % p for p in shifted(line, metres, junction)))
+
+
+def join_road(nodes, edges, links, road, keep_far_end=False):
+    """Take a short road out: its two ends become one point (halfway, or its far end), and the
+    turns lead straight across."""
+    roads, turns = edges.getroot(), links.getroot()
+    short = roads.find("edge[@id='%s']" % road)
+    a, b = short.get("from"), short.get("to")
+    points = {n.get("id"): n for n in nodes.getroot().findall("node")}
+    for e in roads.findall("edge"):                 # keep every drawn line where it was
+        if {e.get("from"), e.get("to")} & {a, b} and not e.get("shape"):
+            e.set("shape", "%.2f,%.2f %.2f,%.2f" % (position(points[e.get("from")]) + position(points[e.get("to")])))
+    for k, name in enumerate(("x", "y")):
+        middle = (position(points[a])[k] + position(points[b])[k]) / 2
+        points[a].set(name, "%.2f" % (position(points[b])[k] if keep_far_end else middle))
+    for e in roads.findall("edge"):
+        for end in ("from", "to"):
+            if e.get(end) == b:
+                e.set(end, a)
+    roads.remove(short)
+    nodes.getroot().remove(points[b])
+
+    def key(c):
+        return c.get("from"), int(c.get("fromLane")), c.get("to"), int(c.get("toLane"))
+    into = [key(c) for c in turns.findall("connection") if c.get("to") == road]
+    onward = [key(c) for c in turns.findall("connection") if c.get("from") == road]
+    across = {(x, i, y, j) for x, i, _, k in into for _, m, y, j in onward if k == m}
+    # a way that needed a lane change on the short road still has to exist: take the nearest lanes
+    for x in {c[0] for c in into}:
+        for y in {c[2] for c in onward}:
+            if not any(c[0] == x and c[2] == y for c in across):
+                _, i, j = min((abs(k - m), i, j) for x2, i, _, k in into for _, m, y2, j in onward
+                              if x2 == x and y2 == y)
+                across.add((x, i, y, j))
+    for c in turns.findall("connection"):
+        if road in (c.get("from"), c.get("to")):
+            turns.remove(c)
+    for x, i, y, j in sorted(across):
+        ET.SubElement(turns, "connection", {"from": x, "to": y, "fromLane": str(i), "toLane": str(j)})
+
+
+def two_left_lanes(links):
+    """Variant: the lane next to the leftmost one turns left too, and no longer goes straight."""
+    root = links.getroot()
+    for a, left, straight in (("j1_east_in", "j1_north_out", "j1_east_out"),
+                              ("j1_west_in", "j1_south_out", "j1_west_out")):
+        found = [c for c in root.findall("connection")
+                 if c.get("from") == C.ROAD[a] and c.get("to") == C.ROAD[straight] and c.get("fromLane") == "1"]
+        assert len(found) == 1, (a, len(found))
+        root.remove(found[0])
+        ET.SubElement(root, "connection", {"from": C.ROAD[a], "to": C.ROAD[left], "fromLane": "1", "toLane": "0"})
+
+
+def edit_files(out, without=(), two_left=False):
+    """Copy the extracted files into `out` with our changes. without = repairs switched off."""
+    edges = ET.parse(os.path.join(HERE, "edges.edg.xml"))
     nodes = ET.parse(os.path.join(HERE, "nodes.nod.xml"))
     for node in nodes.getroot().findall("node"):
         light = [k for k, v in C.LIGHTS.items() if v == node.get("id")]
@@ -29,7 +96,6 @@ def edit_files(out):
         elif node.get("type", "").startswith("traffic_light"):
             node.set("type", "priority")            # a light outside our two junctions: not modelled
             node.attrib.pop("tl", None)
-    nodes.write(os.path.join(out, "nodes.nod.xml"))
     links = ET.parse(os.path.join(HERE, "connections.con.xml"))
     root = links.getroot()
     for a, b, lane in C.REMOVE_CONNECTIONS:
@@ -37,15 +103,26 @@ def edit_files(out):
                  (C.ROAD[a], C.ROAD[b], str(lane))]
         assert len(found) == 1, (a, b, lane, len(found))
         root.remove(found[0])
+    if two_left:
+        two_left_lanes(links)
+    if "shift" not in without:
+        for road, (meeting, metres) in C.SHIFTS.items():
+            shift_road(nodes, edges, road, meeting, metres)
+        join_road(nodes, edges, links, C.SHIFT_SLIVER, keep_far_end=True)
+    if "join" not in without:
+        for road in C.JOINS:
+            join_road(nodes, edges, links, road)
+    nodes.write(os.path.join(out, "nodes.nod.xml"))
+    edges.write(os.path.join(out, "edges.edg.xml"))
     links.write(os.path.join(out, "connections.con.xml"))
 
 
-def build_net(out):
-    edit_files(out)
+def build_net(out, without=(), two_left=False):
+    edit_files(out, without, two_left)
     net = os.path.join(out, "corridor.net.xml")
     done = subprocess.run([pilot_sim.tool("netconvert"),
                            "--node-files", os.path.join(out, "nodes.nod.xml"),
-                           "--edge-files", os.path.join(HERE, "edges.edg.xml"),
+                           "--edge-files", os.path.join(out, "edges.edg.xml"),
                            "--connection-files", os.path.join(out, "connections.con.xml"),
                            "--offset.disable-normalization", "true",
                            "--no-turnarounds", "true",
@@ -84,9 +161,13 @@ def phase_moves(light, links):
     return sets
 
 
-def greens(light, cycle):
+def phase_lanes(light, links):
+    """How many stop-line lanes each phase serves (read from the map, so the variants count too)."""
+    return [len({l["frm"] for l in links if l["move"] in moves}) for moves in phase_moves(light, links)]
+
+
+def greens(lanes, cycle):
     """Green seconds of each phase: the cycle minus yellow and red, shared by lanes."""
-    lanes = C.PHASE_LANES[light]
     free = cycle - len(lanes) * (C.YELLOW + C.ALL_RED)
     out = [round(free * n / sum(lanes)) for n in lanes]
     out[-1] += free - sum(out)          # rounding remainder goes to the last phase
@@ -103,18 +184,19 @@ def write_lights(net, out):
             table = types.SimpleNamespace(PHASES=phase_moves(light, links))   # for the shared function
             tl = ET.SubElement(root, "tlLogic", id=light, type="static", programID=variant,
                                offset=str(C.OFFSET))
-            for k, green in enumerate(greens(light, cycle)):
+            for k, green in enumerate(greens(phase_lanes(light, links), cycle)):
                 colours = pilot_build.light_states(table, node, links, k)
                 for seconds, state, part in zip((green, C.YELLOW, C.ALL_RED), colours, ("", " yellow", " all red")):
-                    ET.SubElement(tl, "phase", duration=str(seconds), state=state, name="P%d%s" % (k + 1, part))
+                    if seconds > 0:                     # no row for an all red of 0 s
+                        ET.SubElement(tl, "phase", duration=str(seconds), state=state, name="P%d%s" % (k + 1, part))
         files[variant] = os.path.join(out, "lights_%s.add.xml" % variant)
         ET.ElementTree(root).write(files[variant])
     return files
 
 
-def build(out):
+def build(out, without=(), two_left=False):
     os.makedirs(out, exist_ok=True)
-    net = build_net(out)
+    net = build_net(out, without, two_left)
     return net, write_lights(net, out)
 
 

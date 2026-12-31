@@ -7,6 +7,7 @@ import build
 import corridor as C
 
 HEADWAYS = (1.8, 2.0, 2.4)      # seconds between cars leaving a queue, per lane. ASSUMED range
+LOCK_SECONDS = 600              # a car not moving this long = the run is locked. ASSUMED (see README)
 
 
 def lane_groups(net_path):
@@ -28,8 +29,10 @@ def capacity(net_path, cars, variant="base"):
     way, lane changing and blocking from downstream. `cars` is the whole hour of demand."""
     pairs = collections.Counter(p for c in cars for p in zip(c["roads"], c["roads"][1:]))
     cycle, out = C.CYCLES[variant], []
+    greens = {light: build.greens(build.phase_lanes(light, links), cycle)
+              for light, (_, links) in build.signal_links(net_path).items()}
     for (light, approach, phase), g in sorted(lane_groups(net_path).items()):
-        green = build.greens(light, cycle)[phase]
+        green = greens[light][phase]
         wanted = sum(pairs[m] for m in g["moves"])
         can = [len(g["lanes"]) * green / cycle * 3600 / h for h in HEADWAYS]
         out.append(dict(light=light, approach=approach, phase=C.PHASES[light][phase][0], lanes=len(g["lanes"]),
@@ -93,12 +96,22 @@ def analyse(net_path, cars, paths, start, end, sim_end):
 
     # where cars stand: the most standing cars seen on each road, one look a minute
     standing, sample = collections.Counter(), {}
+    since, longest, locked = {}, 0.0, {}
     opener = gzip.open if paths["fcd"].endswith(".gz") else open
     with opener(paths["fcd"]) as f:
         for _, el in ET.iterparse(f):
             if el.tag != "timestep":
                 continue
             t = float(el.get("time"))
+            still = {}                              # car -> second it last stopped
+            for v in el.findall("vehicle"):
+                if float(v.get("speed")) < 0.1:
+                    vid = v.get("id")
+                    still[vid] = since.get(vid, t)
+                    longest = max(longest, t - still[vid])
+                    if t - still[vid] >= LOCK_SECONDS:
+                        locked.setdefault(vid, (still[vid], v.get("lane")))
+            since = still
             if t % 60 == 0:
                 now = collections.Counter(v.get("lane").rsplit("_", 1)[0] for v in el.findall("vehicle")
                                           if float(v.get("speed")) < 0.1)
@@ -121,5 +134,7 @@ def analyse(net_path, cars, paths, start, end, sim_end):
         served=served,
         entry_roads={"%s (%s)" % k: v for k, v in sorted(edge.items(), key=lambda kv: -kv[1]["delayed"])
                      if v["delayed"]},
+        locked_cars=len(locked), longest_standstill_s=longest,
+        locked_first=[dict(car=i, since_s=t, lane=l) for i, (t, l) in sorted(locked.items(), key=lambda x: x[1])[:8]],
         most_standing=dict(standing.most_common(15)),
         standing_each_minute=sample)

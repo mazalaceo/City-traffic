@@ -1,6 +1,6 @@
 """Facts and choices for the corridor Bayanburd roundabout - L.Enebish avenue - Eh nyalhas junction.
 
-FIRST VERSION, NOT VERIFIED. Every number has a tag: VERIFIED (official document), MAPPED
+VERSION 2, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
 (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
 """
 
@@ -35,9 +35,26 @@ APPROACH_NAMES = {"j1_east_in": "junction 1, avenue from the west", "j1_west_in"
                   "j2_east_in": "junction 2, avenue from the south-west", "j2_west_in": "junction 2, avenue from the north-east",
                   "j2_north_in": "junction 2, from the north-west", "j2_south_in": "junction 2, from the south-east"}
 
-# A dedicated left-turn lane where there is a left arrow: we remove "straight on" from the middle
-# lane of the avenue at junction 1. ASSUMED (no lane markings are mapped).
+# A dedicated left-turn lane where there is a left arrow: we remove "straight on" from the leftmost
+# lane (next to the middle of the road) of the avenue at junction 1. ASSUMED (no lane markings are mapped).
 REMOVE_CONNECTIONS = [("j1_east_in", "j1_east_out", 2), ("j1_west_in", "j1_west_out", 2)]
+
+# ---- version 2: declared repairs, each one can be switched off (run.py --without NAME) ----------
+REPAIRS = ("join", "loops", "shift")
+# join: short pieces between two split/join points, taken out so that their two ends become one point
+JOINS = {"587347976#0": "the 4 m weave: cars would have to swap lanes in it",
+         "441122070#4": "0.32 m long: no car fits, left over from the map conversion",
+         "356298483#2": "0.20 m long: no car fits, left over from the map conversion"}
+# what the shift below leaves of this road: under 1 m, with a lane that leads nowhere. Its far end
+# stays where it is, because the shifted side road ends there.
+SHIFT_SLIVER = "1191585930#2"
+# loops: trips that leave the avenue by one slip road and come straight back by the next
+LOOP = ["587347972", "587347975#1", "587347976#0", "587347973"]
+LOOP_STRAIGHT_ON = ["386643952#5", "1191585932#1"]      # the same way, staying on the avenue
+# shift: side roads that are drawn on top of the road they merge with.
+# road: (the point where they meet, metres to the right). Metres = smallest 0.5 m step that
+# leaves 2.8 m between lane centres (measured on the built map, see the test).
+SHIFTS = {"587347974": ("2531768617", 5.5), "427358482#0": ("4265853632", 7.0)}
 
 # Phases: (name, the (from, to) pairs with green). None as "to" = every turn from that road.
 # The order at junction 1 (left arrow, then straight) is a PROPOSAL in TCC 2023 p.34: ASSUMED.
@@ -56,7 +73,8 @@ PHASE_LANES = {"J1": [2, 4, 4], "J2": [6, 4]}
 # current 06-10 cycles 130 s and 140 s -> base = their median 135 s; short = the shortest cycle in
 # any of those tables (100 s), long = the longest (140 s). Using them here is ASSUMED.
 CYCLES = {"base": 135, "short": 100, "long": 140}
-YELLOW, ALL_RED = 3, 2      # ASSUMED (same as the pilot junctions)
+YELLOW = 3                  # ASSUMED (same as the pilot junctions)
+ALL_RED = 0                 # REPORTED: JICA 2022 p. 117 says UB sets no all red. Switch: --all-red 2
 OFFSET = 0                  # ASSUMED: both lights start their first phase at second 0
 
 # ---- demand and timing ------------------------------------------------------------------------
