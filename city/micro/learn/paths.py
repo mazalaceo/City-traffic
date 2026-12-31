@@ -6,7 +6,6 @@ A car's clock decides which slice is used when it reaches each road.
 Every driver has a small personal taste: road e feels (1 + spread*u) times as long to driver d, where u is a
 fixed number between -1 and 1 worked out from (seed, d, e). Same driver, same road -> same feeling every day.
 """
-import heapq
 
 import numba as nb
 import numpy as np
@@ -15,6 +14,8 @@ import numpy as np
 @nb.njit(cache=True)
 def taste(seed, driver, edge, spread):
     """The personal factor for one driver on one road (a repeatable scramble of the three numbers)."""
+    if spread == 0.0:
+        return 1.0
     x = np.uint64(seed) * np.uint64(0x9E3779B97F4A7C15) ^ np.uint64(driver + 1) * np.uint64(0xBF58476D1CE4E5B9) \
         ^ np.uint64(edge + 1) * np.uint64(0x94D049BB133111EB)
     x ^= x >> np.uint64(30)
@@ -58,6 +59,44 @@ def route_times(flat, offsets, drivers, starts, E, T, begin, slice_s, out_start,
     return plain, felt
 
 
+# Keep each road's search data together. A mark of i+1 means queued, -(i+1) means done.
+ROAD = np.dtype([("mark", "i8"), ("came", "i8"), ("clock", "f8"), ("felt", "f8"),
+                 ("x", "f8"), ("y", "f8"), ("first", "i8"), ("last", "i8")])
+
+
+@nb.njit(inline="always")
+def push(cost, road, size, value, edge):
+    """Insert into the queue, cheapest first. Break ties by road number as in heapq."""
+    pos = size
+    while pos:
+        parent = (pos - 1) // 2
+        if (cost[parent], road[parent]) <= (value, edge):
+            break
+        cost[pos], road[pos] = cost[parent], road[parent]
+        pos = parent
+    cost[pos], road[pos] = value, edge
+
+
+@nb.njit(inline="always")
+def pop(cost, road, size):
+    """Remove the cheapest road. Move the last entry down until the order is restored."""
+    edge = road[0]
+    last = size - 1
+    value, other = cost[last], road[last]
+    pos = 0
+    while 2 * pos + 1 < last:
+        child = 2 * pos + 1
+        right = child + 1
+        if right < last and (cost[right], road[right]) < (cost[child], road[child]):
+            child = right
+        if (value, other) <= (cost[child], road[child]):
+            break
+        cost[pos], road[pos] = cost[child], road[child]
+        pos = child
+    cost[pos], road[pos] = value, other
+    return edge
+
+
 @nb.njit(cache=True)
 def shortest_paths(origins, dests, drivers, starts, E, T, begin, slice_s, out_start, arc_to, arc_uturn,
                    start_xy, end_xy, vmax, uturn_penalty, spread, seed, banned_roads, ban_uturn):
@@ -67,11 +106,15 @@ def shortest_paths(origins, dests, drivers, starts, E, T, begin, slice_s, out_st
     banned_roads[road] = True means "may not drive onto it"; ban_uturn forbids turnarounds.
     Returns (flat, offsets, plain seconds, felt seconds); an empty route means "no way found"."""
     n, n_road = len(origins), len(out_start) - 1
-    felt_to = np.zeros(n_road)          # best felt time found to the START of each road
-    clock = np.zeros(n_road)            # stopwatch time on arriving at the start of that road
-    came = np.zeros(n_road, np.int64)   # the road we came from
-    seen = np.full(n_road, -1)          # which search last wrote here (saves clearing the arrays)
-    done = np.full(n_road, -1)
+    roads = np.empty(n_road, ROAD)
+    for e in range(n_road):
+        r = roads[e]
+        r.mark = 0
+        r.x, r.y = end_xy[e, 0], end_xy[e, 1]
+        r.first, r.last = out_start[e], out_start[e + 1]
+    # Each connection can add at most one entry. Reuse the queue across searches.
+    costs = np.empty(len(arc_to) + 1)
+    edges = np.empty(len(arc_to) + 1, np.int64)
     flat = nb.typed.List.empty_list(nb.types.int64)
     offsets = np.zeros(n + 1, np.int64)
     plain, felt = np.zeros(n), np.zeros(n)
@@ -80,39 +123,45 @@ def shortest_paths(origins, dests, drivers, starts, E, T, begin, slice_s, out_st
     for i in range(n):
         o, goal, d = origins[i], dests[i], drivers[i]
         gx, gy = start_xy[goal, 0], start_xy[goal, 1]
-        felt_to[o], clock[o], seen[o], came[o] = 0.0, starts[i], i, -1
-        queue = [(0.0, o)]
+        mark = i + 1
+        origin = roads[o]
+        origin.felt, origin.clock, origin.mark, origin.came = 0.0, starts[i], mark, -1
+        costs[0], edges[0], size = 0.0, o, 1
         found = False
-        while len(queue) > 0:
-            _, e = heapq.heappop(queue)
-            if done[e] == i:
+        while size:
+            e = pop(costs, edges, size)
+            size -= 1
+            r = roads[e]
+            if r.mark == -mark:
                 continue
-            done[e] = i
+            r.mark = -mark
             if e == goal:
                 found = True
                 break
-            s = slice_of(clock[e], begin, slice_s, E.shape[0])
-            t = clock[e] + E[s, e]
-            f = felt_to[e] + E[s, e] * taste(seed, d, e, spread)
+            s = slice_of(r.clock, begin, slice_s, E.shape[0])
+            t = r.clock + E[s, e]
+            f = r.felt + E[s, e] * taste(seed, d, e, spread)
             s2 = slice_of(t, begin, slice_s, E.shape[0])
-            for a in range(out_start[e], out_start[e + 1]):
+            for a in range(r.first, r.last):
                 j = arc_to[a]
-                if done[j] == i or banned_roads[j] or (ban_uturn and arc_uturn[a]):
+                dest = roads[j]
+                if dest.mark == -mark or banned_roads[j] or (ban_uturn and arc_uturn[a]):
                     continue
                 g = f + T[s2, a] + (uturn_penalty if arc_uturn[a] else 0.0)
-                if seen[j] != i or g < felt_to[j]:
-                    felt_to[j], clock[j], came[j], seen[j] = g, t + T[s2, a], e, i
-                    guess = np.hypot(end_xy[j, 0] - gx, end_xy[j, 1] - gy) * per_metre
-                    heapq.heappush(queue, (g + guess, j))
+                if dest.mark != mark or g < dest.felt:
+                    dest.felt, dest.clock, dest.came, dest.mark = g, t + T[s2, a], e, mark
+                    guess = np.hypot(dest.x - gx, dest.y - gy) * per_metre
+                    push(costs, edges, size, g + guess, j)
+                    size += 1
         if found:
-            s = slice_of(clock[goal], begin, slice_s, E.shape[0])
-            plain[i] = clock[goal] + E[s, goal] - starts[i]
-            felt[i] = felt_to[goal] + E[s, goal] * taste(seed, d, goal, spread)
+            s = slice_of(roads[goal].clock, begin, slice_s, E.shape[0])
+            plain[i] = roads[goal].clock + E[s, goal] - starts[i]
+            felt[i] = roads[goal].felt + E[s, goal] * taste(seed, d, goal, spread)
             back = []
             e = goal
             while e >= 0:
                 back.append(e)
-                e = came[e]
+                e = roads[e].came
             for k in range(len(back) - 1, -1, -1):
                 flat.append(back[k])
         offsets[i + 1] = len(flat)

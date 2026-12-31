@@ -5,6 +5,7 @@ import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
+from xml.parsers import expat
 from pathlib import Path
 
 import numpy as np
@@ -63,7 +64,7 @@ def sumo_command(net, route_file, day_dir, begin, end, slice_s, seed, teleport_s
     day_dir = Path(day_dir)
     add = day_dir / "measure.add.xml"
     add.write_text(f'<additional><edgeData id="e" period="{slice_s}" file="edges.xml" withInternal="true" '
-                   f'excludeEmpty="true"/></additional>\n')
+                   'excludeEmpty="true" writeAttributes="sampledSeconds speed left arrived waitingTime"/></additional>\n')
     return [sumo_binary(), "-n", str(net), "-r", str(route_file), "-a", str(add),
             "--begin", str(begin), "--end", str(end), "--seed", str(seed), "--no-step-log", "true",
             "--time-to-teleport", str(teleport_s),
@@ -122,19 +123,26 @@ def read_edge_times(path, graph, begin, slice_s, n_slices, min_speed):
     driving on then cannot finish before the slice ends: its time is one slice plus the time of the next slice."""
     table = np.tile(graph.free_time, (n_slices, 1))
     blocked = np.zeros(table.shape, bool)
-    for _, el in ET.iterparse(path):
-        if el.tag == "interval":
-            s = int(round((float(el.get("begin")) - begin) / slice_s))
-            if 0 <= s < n_slices:
-                for e in el:
-                    i = graph.index.get(e.get("id"))
-                    seconds = float(e.get("sampledSeconds", 0))
-                    if i is None or seconds <= 0 or e.get("speed") is None:
-                        continue
-                    table[s, i] = graph.length[i] / max(float(e.get("speed")), min_speed)
-                    nobody_out = float(e.get("left", 0)) + float(e.get("arrived", 0)) == 0
-                    blocked[s, i] = nobody_out and float(e.get("waitingTime", 0)) > slice_s
-            el.clear()
+    s = -1
+
+    def measure(tag, attrs):
+        nonlocal s
+        if tag == "interval":
+            s = int(round((float(attrs["begin"]) - begin) / slice_s))
+        elif tag == "edge" and 0 <= s < n_slices:
+            i = graph.index.get(attrs.get("id"))
+            seconds = float(attrs.get("sampledSeconds", 0))
+            if i is None or seconds <= 0 or "speed" not in attrs:
+                return
+            table[s, i] = graph.length[i] / max(float(attrs["speed"]), min_speed)
+            nobody_out = float(attrs.get("left", 0)) + float(attrs.get("arrived", 0)) == 0
+            blocked[s, i] = nobody_out and float(attrs.get("waitingTime", 0)) > slice_s
+
+    # Each measurement goes straight into its cell, even in a long interval.
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = measure
+    with open(path, "rb") as f:
+        parser.ParseFile(f)
     # work backwards, so a road blocked for many slices adds up
     later = np.zeros(table.shape[1])
     for s in range(n_slices - 1, -1, -1):

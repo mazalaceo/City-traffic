@@ -148,12 +148,15 @@ def test_command_line_continues_and_refuses_changed_settings(two, tmp_path, caps
     (tmp_path / "cfg.json").write_text(json.dumps(dict(settings, trips=str(routed))))
     cfg, out = str(tmp_path / "cfg.json"), str(tmp_path / "out")
     run.main([cfg, "--out", out])
-    assert "NOT converged" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "Stop rule not met on day 1" in output and "converged" not in output
     assert tiny.day_lines(out)[0]["finished"] == 50
     run.main([cfg, "--out", out, "--days", "2"])
     assert [s["day"] for s in tiny.day_lines(out)] == [1, 2]
     run.main(["--report", out, out])
-    assert "spread of mean_trip_min" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "Trip min" in output and "min..max" in output and "42,42" in output
+    assert str(tiny.day_lines(out)[-1]["mean_trip_min"]) in output and "converged" not in output
     (tmp_path / "cfg.json").write_text(json.dumps(dict(settings, trips=str(routed), learn_weight=0.9)))
     with pytest.raises(SystemExit, match="other settings"):
         run.main([cfg, "--out", out])

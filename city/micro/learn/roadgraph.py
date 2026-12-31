@@ -8,7 +8,7 @@ Numbering: road edges are 0 .. n_road-1, internal edges follow them (n_road .. n
 """
 import gzip
 import math
-import xml.etree.ElementTree as ET
+from xml.parsers import expat
 
 import numpy as np
 
@@ -37,30 +37,55 @@ def point_to_line(p, line):
     return best
 
 
+def read_network(path):
+    """Keep just the car lanes and connections as the XML arrives."""
+    road, inner, conns = [], [], []
+    inner_next = {}
+    edge, lanes = None, []
+
+    def start(tag, attrs):
+        nonlocal edge
+        if tag == "edge":
+            edge = attrs
+        elif tag == "lane" and edge is not None and cars_may_use(attrs):
+            lanes.append(attrs)
+        elif tag == "connection":
+            frm, to = attrs["from"], attrs["to"]
+            fl, tl = int(attrs["fromLane"]), int(attrs["toLane"])
+            if frm.startswith(":"):
+                inner_next[(frm, fl, to)] = attrs.get("via")
+            else:
+                conns.append((frm, to, fl, tl, attrs.get("via"), attrs.get("dir")))
+
+    def end(tag):
+        nonlocal edge
+        if tag != "edge":
+            return
+        kind = edge.get("function")
+        if lanes and kind not in ("crossing", "walkingarea"):
+            row = dict(id=edge["id"], length=float(lanes[0]["length"]),
+                       speed=max(float(l["speed"]) for l in lanes), lanes={int(l["index"]) for l in lanes})
+            if kind == "internal":
+                inner.append(row)
+            else:
+                row["name"] = edge.get("name", "")
+                row["shape"] = [tuple(map(float, p.split(",")[:2])) for p in lanes[0]["shape"].split()]
+                road.append(row)
+        edge = None
+        lanes.clear()
+
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rb") as f:
+        parser.ParseFile(f)
+    return road, inner, conns, inner_next
+
+
 class RoadGraph:
     def __init__(self, path):
-        opener = gzip.open if str(path).endswith(".gz") else open
-        road, inner, conns = [], [], []                       # road = normal edges, inner = internal edges
-        with opener(path, "rb") as f:
-            for _, el in ET.iterparse(f):
-                if el.tag == "edge":
-                    kind = el.get("function", "")
-                    lanes = el.findall("lane")
-                    car_lanes = [l for l in lanes if cars_may_use(l)]
-                    if kind in ("crossing", "walkingarea") or not car_lanes:
-                        el.clear()
-                        continue
-                    shape = [tuple(map(float, p.split(",")[:2])) for p in car_lanes[0].get("shape").split()]
-                    row = dict(id=el.get("id"), name=el.get("name", ""), length=float(car_lanes[0].get("length")),
-                               speed=max(float(l.get("speed")) for l in car_lanes), shape=shape,
-                               lanes={int(l.get("index")) for l in car_lanes})
-                    (inner if kind == "internal" else road).append(row)
-                    el.clear()
-                elif el.tag == "connection":
-                    conns.append((el.get("from"), el.get("to"), int(el.get("fromLane")), int(el.get("toLane")),
-                                  el.get("via"), el.get("dir")))
-                    el.clear()
-
+        road, inner, conns, inner_next = read_network(path)
         self.n_road = len(road)
         rows = road + inner
         self.n_all = len(rows)
@@ -72,45 +97,42 @@ class RoadGraph:
         self.start_xy = np.array([r["shape"][0] for r in road])
         self.end_xy = np.array([r["shape"][-1] for r in road])
         self.vmax = float(self.speed.max())
-        self._build_connections(rows, conns)
+        self._build_connections(rows, conns, inner_next)
         self._build_opposites(road)
 
-    def _build_connections(self, rows, conns):
+    def _build_connections(self, rows, conns, inner_next):
         """For every pair of roads that connect, note which internal edges lie between them."""
         lanes_ok = {r["id"]: r["lanes"] for r in rows}
-        inner_next = {}                                        # (internal edge, lane, target road) -> next internal lane
-        for frm, to, fl, tl, via, _ in conns:
-            if frm.startswith(":"):
-                inner_next[(frm, fl, to)] = via
-        pairs = {}                                             # (road, road) -> [list of internal chains, is U-turn]
+        # Keep lane order within each pair so the sum of times rounds the same way.
+        pairs = {}  # (road, road) -> [internal edges, number of lanes, is U-turn]
         for frm, to, fl, tl, via, direction in conns:
-            if frm.startswith(":") or frm not in lanes_ok or to not in lanes_ok:
+            if frm not in lanes_ok or to not in lanes_ok:
                 continue
             if fl not in lanes_ok[frm] or tl not in lanes_ok[to]:
                 continue
-            chain, seen = [], set()
+            key = (self.index[frm], self.index[to])
+            entry = pairs.setdefault(key, [[], 0, False])
+            entry[1] += 1
+            entry[2] = entry[2] or direction == "t"
+            seen = set()
             while via and via not in seen:                     # follow the internal lanes to the other side
                 seen.add(via)
                 edge, lane = via.rsplit("_", 1)
                 if edge not in self.index:
                     break
-                chain.append(self.index[edge])
+                entry[0].append(self.index[edge])
                 via = inner_next.get((edge, int(lane), to))
-            key = (self.index[frm], self.index[to])
-            entry = pairs.setdefault(key, [[], False])
-            entry[0].append(chain)
-            entry[1] = entry[1] or direction == "t"            # "t" = turnaround
 
         keys = sorted(pairs)
         self.n_arcs = len(keys)
         self.arc_from = np.array([k[0] for k in keys], np.int64)
         self.arc_to = np.array([k[1] for k in keys], np.int64)
-        self.arc_uturn = np.array([pairs[k][1] for k in keys], np.bool_)
+        self.arc_uturn = np.array([pairs[k][2] for k in keys], np.bool_)
         self.out_start = np.searchsorted(self.arc_from, np.arange(self.n_road + 1)).astype(np.int64)
         # flat lists to average the internal times of one connection over its lanes
-        self.chain_arc = np.array([a for a, k in enumerate(keys) for c in pairs[k][0] for _ in c], np.int64)
-        self.chain_edge = np.array([e for k in keys for c in pairs[k][0] for e in c], np.int64)
-        self.arc_chains = np.array([len(pairs[k][0]) for k in keys], float)
+        self.chain_arc = np.array([a for a, k in enumerate(keys) for _ in pairs[k][0]], np.int64)
+        self.chain_edge = np.array([e for k in keys for e in pairs[k][0]], np.int64)
+        self.arc_chains = np.array([pairs[k][1] for k in keys], float)
         self.arc_set = set(keys)
 
     def _build_opposites(self, road):
@@ -118,6 +140,7 @@ class RoadGraph:
 
         Same street = same name, or SUMO's "x" / "-x" pair. Opposite = heading differs by over 150 degrees.
         Close = within 80 m (ASSUMED; covers the two halves of a divided road)."""
+        angles = [heading(r["shape"]) for r in road]
         groups = {}
         for i, r in enumerate(road):
             if r["name"]:
@@ -133,7 +156,7 @@ class RoadGraph:
             for j in candidates:
                 if j == i:
                     continue
-                turn = abs((heading(r["shape"]) - heading(road[j]["shape"]) + 180) % 360 - 180)
+                turn = abs((angles[i] - angles[j] + 180) % 360 - 180)
                 if turn > 150 and point_to_line(mid, road[j]["shape"]) < 80:
                     self.opposite[i].add(j)
                     self.opposite[j].add(i)

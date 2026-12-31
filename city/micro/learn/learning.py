@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import time
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -138,6 +139,7 @@ class Learner:
                                                                                replace=False))
         if (self.out / "state.npz").exists():
             self.load(self.out / "state.npz", same_run=True)
+            self.finish_save()
         else:
             self.day, self.summaries, self.good_days = 0, [], 0
             self.belief = np.tile(self.graph.free_time, (self.n_slices, 1))
@@ -145,7 +147,7 @@ class Learner:
             self.chosen = np.full(n, -1)
             if warm_start:
                 self.load(Path(warm_start) / "state.npz", same_run=False)
-            self.fill_missing_routes()
+            self.fill_missing_routes(empty_road=not warm_start)
 
     # ---------------------------------------------------------------- saving and loading
 
@@ -156,28 +158,52 @@ class Learner:
         meta = dict(day=self.day, good_days=self.good_days, summaries=self.summaries, begin=self.begin,
                     slice_s=self.cfg["slice_s"], map=self.map_print)
         tmp = self.out / "state.tmp.npz"
-        np.savez_compressed(tmp, meta=np.array(json.dumps(meta)), edge_ids=np.array(self.graph.ids),
-                            driver_ids=np.array(self.ids), belief=self.belief.astype(np.float64), flat=flat,
-                            lengths=lengths, per_driver=np.array([len(k) for k in self.routes]), chosen=self.chosen)
+        arrays = dict(meta=np.array(json.dumps(meta)), edge_ids=np.array(self.graph.ids),
+                      driver_ids=np.array(self.ids), belief=self.belief, flat=flat, lengths=lengths,
+                      per_driver=np.array([len(k) for k in self.routes]), chosen=self.chosen)
+        # Same NumPy archive, with the fastest level of lossless compression.
+        with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+            for name, array in arrays.items():
+                with archive.open(name + ".npy", "w", force_zip64=True) as f:
+                    np.lib.format.write_array(f, array, allow_pickle=False)
         os.replace(tmp, self.out / "state.npz")
-        with open(self.out / "days.jsonl", "w") as f:
+        self.finish_save()
+
+    def finish_save(self):
+        """Both steps can safely be repeated after a stop just after checkpoint replacement."""
+        self.write_days()
+        cutoff = self.day - self.cfg["keep_raw_days"]
+        for old in self.out.glob("day_*"):
+            number = old.name[4:]
+            if not number.isdecimal() or old.name != f"day_{int(number):03d}":
+                continue
+            if 1 <= int(number) <= cutoff and old.is_dir() and not old.is_symlink():
+                shutil.rmtree(old)
+
+    def write_days(self):
+        tmp = self.out / "days.tmp.jsonl"
+        with open(tmp, "w") as f:
             for s in self.summaries:
                 f.write(json.dumps(s) + "\n")
+        tmp.replace(self.out / "days.jsonl")
 
     def load(self, path, same_run):
         """same_run=True: continue. False: warm start, i.e. keep the drivers' memory on a changed map."""
-        z = np.load(path)
-        meta = json.loads(str(z["meta"]))
-        # a changed map (even only other speeds or lights) must not be continued with the old memory
-        if same_run and meta.get("map") != self.map_print:
-            raise ValueError("the saved run used another map file: use a new --out folder")
-        old_ids = list(z["edge_ids"])
-        flat, lengths, per_driver = z["flat"], z["lengths"], z["per_driver"]
-        old_chosen, old_belief = z["chosen"], z["belief"]
+        with np.load(path) as z:
+            meta = json.loads(str(z["meta"]))
+            old_ids = list(z["edge_ids"])
+            drivers = list(z["driver_ids"])
+            # a changed map (even only other speeds or lights) must not be continued with the old memory
+            if same_run and meta.get("map") != self.map_print:
+                raise ValueError("the saved run used another map file: use a new --out folder")
+            if same_run and (drivers != self.ids or old_ids != self.graph.ids):
+                raise ValueError("the saved run used another map or demand file")
+            flat, lengths, per_driver = z["flat"], z["lengths"], z["per_driver"]
+            old_chosen, old_belief = z["chosen"], z["belief"]
         starts = np.concatenate([[0], np.cumsum(lengths)])
         first = np.concatenate([[0], np.cumsum(per_driver)])
         remap = np.array([self.graph.index.get(e, -1) for e in old_ids])
-        old_number = {v: i for i, v in enumerate(z["driver_ids"])}
+        old_number = {v: i for i, v in enumerate(drivers)}
         belief = np.tile(self.graph.free_time, (self.n_slices, 1))
         rows = np.minimum(np.arange(self.n_slices), len(old_belief) - 1)
         known = remap >= 0
@@ -198,13 +224,11 @@ class Learner:
                         self.chosen[i] = len(self.routes[i])
                     self.routes[i].append(route)
         if same_run:
-            if list(z["driver_ids"]) != self.ids or old_ids != self.graph.ids:
-                raise ValueError("the saved run used another map or demand file")
             self.day, self.summaries, self.good_days = meta["day"], meta["summaries"], meta["good_days"]
         else:
             self.day, self.summaries, self.good_days = 0, [], 0
 
-    def fill_missing_routes(self):
+    def fill_missing_routes(self, empty_road=False):
         """Give every driver without a current route one: from the file or the fastest believed way."""
         need = np.flatnonzero(self.chosen < 0)
         if len(need) == 0:
@@ -219,9 +243,11 @@ class Learner:
                         found[i] = route
         search = np.array([i for i in need if i not in found], np.int64)
         if len(search):
-            arcs = self.graph.arc_times(self.belief)
+            # Before the first observation every slice is the same. Warm starts can differ.
+            times = self.belief[:1] if empty_road else self.belief
+            arcs = self.graph.arc_times(times)
             routes, _, _ = self.router.best(self.origin[search], self.dest[search], search, self.depart[search],
-                                            self.belief, arcs, self.cfg["taste_spread"])
+                                            times, arcs, self.cfg["taste_spread"])
             for i, r in zip(search, routes):
                 if len(r) == 0:
                     raise ValueError(f"no way from {self.drivers[i]['origin']} to {self.drivers[i]['dest']} "
@@ -316,9 +342,6 @@ class Learner:
         summary["total_s"] = round(time.time() - t0, 1)
         self.summaries.append(summary)
         self.save()
-        for old in self.out.glob("day_*"):                       # keep the disk small
-            if int(old.name[4:]) <= day - cfg["keep_raw_days"]:
-                shutil.rmtree(old)
         return summary
 
     def felt(self, known, driver, start, arcs):
@@ -333,7 +356,7 @@ class Learner:
         routes = [self.routes[i][current[i]] for i in s]
         out = {}
         for name, E, T in (("gap", self.belief, arcs), ("gap_today", today, today_arcs)):
-            _, cur = self.router.times(routes, s, start[s], E, T, 0.0)
+            plain, cur = self.router.times(routes, s, start[s], E, T, 0.0)
             _, _, best = self.router.best(self.origin[s], self.dest[s], s, start[s], E, T, 0.0)
             save = np.maximum(cur - best, 0.0)
             out[name] = round(float(save.sum() / max(cur.sum(), 1e-9)), 5)
@@ -344,7 +367,6 @@ class Learner:
                 out["can_save_minutes_share"] = round(float(cur[can].sum() / max(cur.sum(), 1e-9)), 4)
                 out["can_save_median_s"] = round(float(np.median(save[can])), 1) if can.any() else 0.0
             else:
-                plain, _ = self.router.times(routes, s, start[s], E, T, 0.0)
                 done = finished[s] & (drive[s] > 0)
                 out["estimate_over_experienced"] = \
                     round(float(np.median(plain[done] / drive[s][done])), 3) if done.any() else None

@@ -1,9 +1,8 @@
 # Learning routes over repeated days
 
-Real drivers do not know the best way on the first morning. They try a way, remember how long it took, and
-sometimes try another. This folder does the same with simulated drivers, using SUMO's car-by-car ("micro")
-simulation every day. The faster "meso" mode is not used: in our test it picked the fastest way only about
-half the time.
+ASSUMED driver behaviour. Drivers try a route, remember how long it took, and sometimes
+try another. VERIFIED in `simulate.py`. This software uses SUMO's car-by-car simulation every day.
+Every result here is a SOFTWARE TEST. No simulation has passed an exam.
 
 ## One picture
 
@@ -37,7 +36,7 @@ Words used here:
 
 ## How to run
 
-Needs SUMO 1.29 (`pip install eclipse-sumo traci`), numpy and numba. A settings file:
+VERIFIED in the learner and tests. Use SUMO 1.29, TraCI, NumPy and Numba. A settings file follows.
 
 ```json
 {"net": "roads.net.xml.gz", "trips": "trips.rou.xml", "days": 30}
@@ -59,6 +58,109 @@ new `--out` folder.
 In `run1/` you find `config.json` (every setting used), `days.jsonl` (one line of numbers per day),
 `state.npz` (the drivers' memory, so a stopped run continues from the last finished day) and the raw SUMO
 files of the latest day only.
+
+## Continuing a run and comparing seeds
+
+VERIFIED in `learning.py` and `run.py`. A *checkpoint* is the complete memory after a finished
+morning. The program writes a temporary file and replaces the old checkpoint in one operation.
+Repeat the same command with the same inputs after a stop. If SUMO was partway through a morning,
+the learner discards that attempt and drives the whole morning again with the same seed.
+It rebuilds `days.jsonl` from the checkpoint and finishes removing old raw days according to
+`keep_raw_days` even if the run already reached its limit.
+Keep input files unchanged, including any warm start needed to repeat day one. Use one writer
+per output folder. Run time can differ.
+
+VERIFIED in `run.py`. An *arm* is a set of runs with the same settings apart from seed,
+day limit and raw file retention. Give arms names to keep experiments separate.
+
+```
+python city/micro/learn/run.py --report base=base1 base=base2 change=change1 change=change2
+```
+
+With plain folder arguments the command groups matching settings and uses the first folder name.
+When names collide it shows the paths. An existing path containing `=` is treated as a folder.
+It cannot tell if different warm starts or changed file contents hide behind the same settings.
+Use explicit names for those. Each row shows the smallest and largest last-day values across
+the listed runs. A single number means the endpoints agree. Check the day range and seeds before
+comparing. On road and outside count unfinished trips. A star marks a trip-time range containing
+a lower bound. The final column counts runs whose saved flag and consecutive daily shares both
+satisfy the recorded stop rule. Only an entire row passing gets the positive label. Missing rule
+settings or gaps in the day sequence from day one give an unknown result. Repeating a folder
+counts it again. The displayed seed list lets you spot repeats.
+
+## Testing on a host without local sockets
+
+VERIFIED in `tests/inprocess.py` and `tests/sumo_calls.cpp`. TraCI normally sends commands
+to SUMO over a local connection called a socket. If the host blocks sockets, the commands
+below run the same pytest suite with SUMO's installed C++ library instead. From this folder
+use the installed SUMO package directory as `S`. No installation is needed. The small helper
+translates only the calls used by the tiny maps, whose IDs have no spaces. It sends them to
+the simulator in the Python process. It does not test the socket connection. Other mornings
+still use the normal SUMO executable. The helper is never loaded by the learner.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+mkdir -p .review
+g++ -std=c++17 -shared -fPIC -I"$S/include" tests/sumo_calls.cpp -L"$S/lib64" -lsumocpp -o .review/calls.so
+LD_LIBRARY_PATH=$S/../sumo_data/.libs:$S/lib64 python tests/inprocess.py .review/calls.so -q tests
+```
+
+VERIFIED in `tests/test_restart.py`. One test leaves partial files from a shortened run.
+Another interrupts the live simulator after a step, before closing, with rerouting active.
+Both start again from the preceding checkpoint. The tests also cover the short gap between
+replacing a checkpoint and updating the day log.
+
+## Profiling a SOFTWARE TEST
+
+ASSUMED sampling plan for the unaccepted v24 map. Set `V24` to its directory. From this folder,
+use one thread and one process at a time. Use a fresh output directory and a fresh Numba cache
+for each cold run. Numba translates the route search to machine code and can reuse that work.
+
+```
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+mkdir .measure
+python tests/profile_run.py "$V24" .measure --sample
+NUMBA_CACHE_DIR=$PWD/.measure/cache timeout 1190 python tests/profile_run.py "$V24" .measure/run
+```
+
+VERIFIED in `tests/profile_run.py`. The helper expects inline vehicle routes. It keeps every
+19th vehicle starting with the first, in file order. It runs a single morning with default
+settings and all sampled drivers. Startup includes imports and initial plans. Day time includes
+saving. Timers inside other timers overlap. CPU seconds measure work in Python's process and
+exclude the separate simulator. Add `--replay .measure/run/day_001` with a new output folder
+to measure the learner alone using the recorded files. Replay requires byte-identical plans.
+Use the same network and settings. A replay cannot test SUMO.
+
+VERIFIED in `tests/test_exact.py`. The fingerprint is a SHA-256 checksum of daily summaries
+except `sumo_s` and `total_s`, each morning's route file and the final memory arrays, including
+tomorrow's choices. A changed bit should change the checksum. Compare against the original
+program with the same inputs, seed, SUMO 1.29 and Python environment.
+For two live one-day folders, use `python tests/check_profile.py OLD NEW` to compare the
+actual data including checkpoint metadata (the saved counters and daily history), edge
+measurements and interval times. This check also requires smaller edge output.
+
+## What saves work
+
+VERIFIED in `roadgraph.py`, `paths.py`, `learning.py` and `simulate.py`.
+
+- The XML readers handle road data as it arrives. The map reader stores shapes only for ordinary
+  roads. The daily reader puts each measurement straight into the time table. SUMO still measures
+  internal edges. Only sampled seconds, speed, exits, arrivals and waiting time go into `edges.xml`
+  alongside identifiers and interval times. Other raw edge statistics are no longer available.
+- A fresh start needs only one copy of empty-road times for search. Warm starts keep every slice.
+  The A* route search explores promising roads first. A *heap* is its waiting list with the
+  cheapest road at the top. The search reuses arrays for that list and keeps each road's search
+  data together. Equal costs still favour the lower road number. Calculations keep their order.
+- The checkpoint uses faster lossless compression. It can take more space. The arrays and file
+  format remain readable with NumPy.
+
+VERIFIED defaults from SUMO 1.29 `sumo --save-template -`. The simulation step is one second,
+simulation threads default to one and mesoscopic mode is off. The learner leaves all three alone.
+ASSUMED risks for exact comparisons follow. Changing step length changes when vehicles can react
+and how their motion is calculated. More threads can change the order of work and random draws.
+Reproducibility with a fixed thread setup does not guarantee agreement with one thread.
+Mesoscopic mode moves vehicles through road segments with a different queue model. None of
+these alternatives is assumed to give identical results.
 
 ## The files
 
@@ -98,7 +200,7 @@ run the whole thing with several `seed` values and use `--report`.
 
 ## When does it stop?
 When *can save* is under 5% on 3 days in a row (and at least 8 days have passed), or at the day limit. The
-command then says plainly `converged` or `NOT converged`. Do not trust a result just because the trip time
+command gives a positive label only when the stop rule passes. Do not trust a result just because the trip time
 stopped moving: in one of our tiny tests (an added link) the numbers looked like a lasting paradox on day 10
 and were gone by day 40.
 
@@ -135,7 +237,10 @@ closer than 50 m to a junction decides from the next road (`reroute.py`).
 - A result is only as good as the map and signals under it. Runs on maps with known junction faults are
   software tests, not statements about traffic in Ulaanbaatar.
 
-## Does the learning settle? Not yet
+## Earlier observations
+
+VERIFIED as historical notes in this README at revision `308e126`. These SOFTWARE TEST results
+were recorded there. Their original output and the suggested causes are unverified in this review.
 
 On a medium test area (a software test: one seed, no traffic claim) it had not settled after 30 mornings.
 Ten more mornings were then run from the same state, changing one thing at a time. Mean of the last 5:
@@ -150,3 +255,20 @@ Ten more mornings were then run from the same state, changing one thing at a tim
 - With routes frozen, 72 % of the teleports happen at two junctions the city map draws wrongly or without its
   light: Peace Avenue x Chingis Avenue (split into two) and Enebish x Ekh Nyalkhas. Repair the map first.
 - No default was changed. The stop rule (5 % / 10 s) is under review; one driver's time varies more than that.
+
+## Review checks planned before rerunning
+
+ASSUMED pass rule for this SOFTWARE TEST. Compare revision `308e126` with the reviewed learner.
+Expect exact route files, all daily fields except `sumo_s` and `total_s`, and every saved array
+including tomorrow's choices. Require equality on the three tiny seeds and on one live v24
+morning with seed 42 and every 19th vehicle from index zero. Require the same five edge fields
+and intervals in order, with smaller edge XML. Expect lower startup and daily CPU seconds in
+fresh processes with empty Numba caches. Record elapsed time too. No prediction of SUMO speed.
+Expect the same results after interruption, including reroutes. Require the report to show
+ranges within each arm and only award a positive label when all seeds pass the full rule.
+Expect all learner tests to pass. Record any failures and test transport limitations.
+
+ASSUMED follow-up. Expect each offline replay to produce the live run's exact fingerprint and
+both live runs to agree. Compare process CPU seconds again, expecting lower startup and daily
+CPU for the reviewed code. Keep the live measurements separate. Elapsed times include waiting
+on a shared host. These tests cannot isolate the cause of time spent waiting.
