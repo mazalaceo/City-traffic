@@ -205,13 +205,42 @@ cannot prove that a sample was unchanged. The router writes departures to millis
 runs start at zero with one-second steps. A check of a shorter run still needs every selected
 departure to have become due.
 
+**Results with corrected speeds (SOFTWARE TEST, 2026-12-31).** 30 % of the trips (26,352 cars), stuck cars lifted after 300 s.
+Numbers are distinct cars lifted. A "seed" is one random draw of trips and driving.
+
+| map and trips | seed 42 | seed 7 |
+|---|---|---|
+| **frozen map (bench60), empty-road routes: the control** | **48** | **71** |
+| gate limit (1.25 x) | 60 | 88 |
+| **the MAP itself:** v25p, trips start and end where the frozen ones do | 160 (FAIL) | 152 (FAIL) |
+| v25p, trips from buildings | 1,474 (FAIL) | 1,754 (FAIL) |
+
+So v25p is **not accepted**, on both seeds. Correcting the speeds helped the frozen map a lot (205 -> 48) and the building trips little.
+
+**Why do building trips jam so much more?** Two diagnostics, each with its reading rule written before the run (seed 42 only: a direction, not
+a proof). They are never models to use (`diagnostics/`).
+
+| test on v25p, seed 42 | cars lifted | reading |
+|---|---:|---|
+| main-road trips | 160 | start of the scale (0 %) |
+| building trips, small-street part cut off at both ends (`trim.py`) | 1,432 | 97 % of the gap to 1,474 stays: joining from small streets is NOT the main cause |
+| main-road trips plus 3,139 more cars, same total kilometres as the line above (`more.py`) | 421 | 21 % of the gap to 1,432: more driving alone explains only a part |
+
+So most of it comes from WHERE the building trips drive: more cars want certain junctions, for example 47.92142, 106.90033 (2,317
+against 1,561) and 47.92402, 106.96614 (1,691 against 1,190), and left turns at lights rise 26 % while main-road kilometres rise 12 %.
+The jams of the two sets are at different places. Which set is closer to the real city is UNKNOWN: both are ASSUMED. The number of trips and
+the zone table were calibrated with trips that start on main roads, so with building ends they are no longer calibrated.
+**That is an open decision, not something to repair by lowering demand.**
+
+### Before the speed correction (historical)
+
 VERIFIED as printed in the original README at `2d4da4d`, SOFTWARE TEST only. Seed 42 had 275 against a limit of 256
 (FAIL), seed 7 had 346 against 397 (PASS). Control had 205 and 318 distinct cars.
 The following historical table and ratios count **events**, including repeats.
 
 30 % of the trips (26,352 cars), teleport after 300 s. A "seed" is one random draw of trips and driving.
 **All numbers below were measured before the speed correction** (v24 and earlier maps, and the frozen map
-with 100 / 80 km/h).  They have not been rerun on v25p, v25b or bench60.
+with 100 / 80 km/h).  Do not use them; see the table above.
 
 | map and trips | seed 42 | seed 7 |
 |---|---|---|
