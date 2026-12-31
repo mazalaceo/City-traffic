@@ -1,0 +1,290 @@
+{
+ "0": {
+  "where": [
+   47.92691,
+   106.94131
+  ],
+  "entries": [
+   {
+    "road": "58487153#6",
+    "street": "Их тойруу",
+    "lanes": 3,
+    "wanted": 895,
+    "circulating": 928,
+    "can_generous": 3031,
+    "can_strict": 1405
+   },
+   {
+    "road": "90810929",
+    "street": "",
+    "lanes": 3,
+    "wanted": 3277,
+    "circulating": 227,
+    "can_generous": 3961,
+    "can_strict": 2724
+   },
+   {
+    "road": "391670572#1",
+    "street": "Их тойруу",
+    "lanes": 3,
+    "wanted": 1446,
+    "circulating": 972,
+    "can_generous": 2980,
+    "can_strict": 1474
+   }
+  ]
+ },
+ "1": {
+  "where": [
+   47.90398,
+   106.91317
+  ],
+  "entries": [
+   {
+    "road": "108195260",
+    "street": "",
+    "lanes": 2,
+    "wanted": 851,
+    "circulating": 0,
+    "can_generous": 2880,
+    "can_strict": 2250
+   },
+   {
+    "road": "108195298",
+    "street": "",
+    "lanes": 1,
+    "wanted": 89,
+    "circulating": 516,
+    "can_generous": 1182,
+    "can_strict": 691
+   }
+  ]
+ },
+ "2": {
+  "where": [
+   47.91381,
+   106.89141
+  ],
+  "entries": [
+   {
+    "road": "1085995766",
+    "street": "Сөүлийн гудамж",
+    "lanes": 2,
+    "wanted": 908,
+    "circulating": 1021,
+    "can_generous": 2370,
+    "can_strict": 1076
+   },
+   {
+    "road": "27849981",
+    "street": "С.Амарсанаагийн гудамж",
+    "lanes": 2,
+    "wanted": 301,
+    "circulating": 143,
+    "can_generous": 2802,
+    "can_strict": 1966
+   },
+   {
+    "road": "28937453",
+    "street": "Хонхны гудамж",
+    "lanes": 2,
+    "wanted": 1354,
+    "circulating": 444,
+    "can_generous": 2431,
+    "can_strict": 1479
+   },
+   {
+    "road": "242446746",
+    "street": "Ж.Раднаабазарын гудамж",
+    "lanes": 1,
+    "wanted": 641,
+    "circulating": 1354,
+    "can_generous": 859,
+    "can_strict": 313
+   }
+  ]
+ },
+ "3": {
+  "where": [
+   47.91192,
+   106.97778
+  ],
+  "entries": [
+   {
+    "road": "66432627",
+    "street": "",
+    "lanes": 2,
+    "wanted": 1684,
+    "circulating": 1213,
+    "can_generous": 1812,
+    "can_strict": 790
+   },
+   {
+    "road": "81528731",
+    "street": "Энх тайвны өргөн чөлөө",
+    "lanes": 3,
+    "wanted": 1263,
+    "circulating": 1575,
+    "can_generous": 2367,
+    "can_strict": 1153
+   },
+   {
+    "road": "1447087274",
+    "street": "Цагдаагийн академийн өргөн чөлөө",
+    "lanes": 3,
+    "wanted": 2979,
+    "circulating": 1289,
+    "can_generous": 2640,
+    "can_strict": 1906
+   }
+  ]
+ },
+ "4": {
+  "where": [
+   47.89277,
+   106.92349
+  ],
+  "entries": [
+   {
+    "road": "1301522320",
+    "street": "",
+    "lanes": 1,
+    "wanted": 103,
+    "circulating": 0,
+    "can_generous": 1440,
+    "can_strict": 1125
+   },
+   {
+    "road": "1301522316",
+    "street": "",
+    "lanes": 1,
+    "wanted": 388,
+    "circulating": 0,
+    "can_generous": 1440,
+    "can_strict": 1125
+   }
+  ]
+ },
+ "5": {
+  "where": [
+   47.89913,
+   106.66671
+  ],
+  "entries": [
+   {
+    "road": "427307858",
+    "street": "Улаанбаатар - Дархан",
+    "lanes": 1,
+    "wanted": 169,
+    "circulating": 334,
+    "can_generous": 1268,
+    "can_strict": 821
+   },
+   {
+    "road": "764904982#1",
+    "street": "Товчооны зам",
+    "lanes": 3,
+    "wanted": 521,
+    "circulating": 0,
+    "can_generous": 4320,
+    "can_strict": 3375
+   },
+   {
+    "road": "538814451",
+    "street": "УБ - Лүн",
+    "lanes": 1,
+    "wanted": 77,
+    "circulating": 503,
+    "can_generous": 1188,
+    "can_strict": 700
+   }
+  ]
+ },
+ "6": {
+  "where": [
+   47.91261,
+   107.03688
+  ],
+  "entries": [
+   {
+    "road": "1331472297#1",
+    "street": "",
+    "lanes": 2,
+    "wanted": 339,
+    "circulating": 0,
+    "can_generous": 2880,
+    "can_strict": 2250
+   },
+   {
+    "road": "-223410682",
+    "street": "",
+    "lanes": 2,
+    "wanted": 285,
+    "circulating": 144,
+    "can_generous": 2580,
+    "can_strict": 1964
+   }
+  ]
+ },
+ "7": {
+  "where": [
+   47.92857,
+   106.90565
+  ],
+  "entries": [
+   {
+    "road": "1543026278",
+    "street": "Их тойруу",
+    "lanes": 3,
+    "wanted": 1389,
+    "circulating": 1266,
+    "can_generous": 2664,
+    "can_strict": 1318
+   },
+   {
+    "road": "356298483#2",
+    "street": "Их тойруу",
+    "lanes": 2,
+    "wanted": 4671,
+    "circulating": 132,
+    "can_generous": 2739,
+    "can_strict": 2154
+   },
+   {
+    "road": "1447107119",
+    "street": "Э.Галданбошготын гудамж",
+    "lanes": 2,
+    "wanted": 2223,
+    "circulating": 1620,
+    "can_generous": 1551,
+    "can_strict": 546
+   }
+  ]
+ },
+ "8": {
+  "where": [
+   47.8901,
+   106.93221
+  ],
+  "entries": [
+   {
+    "road": "619300018",
+    "street": "",
+    "lanes": 1,
+    "wanted": 103,
+    "circulating": 0,
+    "can_generous": 1440,
+    "can_strict": 1125
+   },
+   {
+    "road": "619300021",
+    "street": "",
+    "lanes": 2,
+    "wanted": 388,
+    "circulating": 0,
+    "can_generous": 2880,
+    "can_strict": 2250
+   }
+  ]
+ }
+}
