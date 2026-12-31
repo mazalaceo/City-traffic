@@ -53,8 +53,8 @@ async function exercise(browser, width) {
   await click("#zin");
   const camera = await page.evaluate(() => window.__city.view());
   await click("#vehicleMode");
-  assert.equal(await page.locator(".record").count(), 3);
-  assert.equal(await page.locator(".pin").count(), 3);
+  assert.equal(await page.locator(".record").count(), 6);
+  assert.equal(await page.locator(".pin").count(), 4);
   assert.match(await page.locator(".record").first().innerText(), /Ikh Mongol.*[\s\S]*SUMO 1.29.0.*100% of cars.*seed 42/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   assert(!requests.some(r => r.includes("recording-")));
@@ -104,6 +104,114 @@ async function exercise(browser, width) {
   await click("#play");
   assert.equal(await page.textContent("#play"), "Pause");
 
+  const shot = async name => {
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + "/" + name + width + ".png", scale: "css" });
+  };
+  await click("#vehicleMode");
+  await press(page.locator(".record").nth(2));
+  await viewer.locator("#jJam").waitFor();
+  assert.match(await viewer.locator("#title").innerText(), /half of the cars/);
+  await back();
+  await press(page.locator(".record").nth(3));
+  await viewer.locator("#clock", { hasText: "08:" }).waitFor();
+  assert.match(await viewer.locator("#warning").innerText(), /cars still overlap/);
+  await back();
+  await click("#compareTab");
+  assert(await page.locator("#watch").evaluate(b => b.getBoundingClientRect().bottom <= innerHeight));
+  assert(await page.locator("#choices input").nth(2).evaluate(input => {
+    const b = input.getBoundingClientRect();
+    return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === input;
+  }));
+  await shot("choose");
+  await click("#watch");
+  const panels = viewer.locator("#panels section");
+  await panels.last().waitFor();
+  assert.equal(await panels.count(), 3);
+  assert.equal(await viewer.locator("#compareClock").innerText(), "08:41:00");
+  assert.match(await viewer.locator("#warning").innerText(), /ASSUMED rules - cars still overlap at this junction/);
+  assert.equal(await viewer.locator("#warning").textContent(),
+    "UNVALIDATED DIAGNOSTIC SIMULATION - ASSUMED rules - cars still overlap at this junction");
+  assert(await panels.first().evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const boxes = await panels.evaluateAll(els => els.map(e => e.getBoundingClientRect().toJSON()));
+  assert(boxes.every(b => b.width > 280 && b.height > 140 && b.right <= width));
+  for (let i = 1; i < boxes.length; i++)
+    assert(phone ? boxes[i].y >= boxes[i-1].bottom : boxes[i].x >= boxes[i-1].right);
+  const state = () => panels.first().evaluate(() => window.__comparison.map(p =>
+    ({ t: p.view.t, scale: p.cam.s, id: p.view.selected, status: p.status.textContent })));
+  await shot("compare");
+  await press(viewer.locator("#comparePlay"));
+  await viewer.locator("#compareClock", { hasText: /08:41:0[1-9]/ }).waitFor();
+  await press(viewer.locator("#comparePlay"));
+  const playing = await state();
+  assert(playing.every(p => p.t > 0 && p.t === playing[0].t));
+  await viewer.locator("#compareTime").evaluate(el => {
+    el.value = 120;
+    el.dispatchEvent(new Event("input"));
+  });
+  assert((await state()).every(p => p.t === 120));
+  assert.equal(await viewer.locator("#compareClock").innerText(), "08:43:00");
+  await press(viewer.locator("#compareIn"));
+  const zoom = await state();
+  assert(zoom.every(p => p.scale === zoom[0].scale && p.scale > playing[0].scale));
+  await press(viewer.locator("#compareHome"));
+  const canvas = panels.first().locator("canvas");
+  const car = await canvas.evaluate(el => {
+    const maps = window.__comparison, box = el.getBoundingClientRect();
+    return maps[0].drawnCars().find(c => c.sx > 8 && c.sy > 8 && c.sx < box.width - 8 && c.sy < box.height - 8 &&
+      maps[0].carNear(c.sx, c.sy) === c.id && maps.slice(1).some(p =>
+        !p.trace.vehicles.some(v => v.id === c.id && v.start <= 120 && 120 < v.start + v.n)));
+  });
+  assert(car);
+  const position = { x: car.sx, y: car.sy };
+  if (phone) await canvas.tap({ position });
+  else await canvas.click({ position });
+  const follow = await state();
+  assert(follow.every(p => p.id === car.id && p.status.includes(car.id)));
+  assert(follow.some(p => p.status.includes("absent now")));
+  assert(follow[0].status.includes("following"));
+  await shot("follow");
+  await back();
+  await press(page.locator("#choices input").nth(2));
+  await click("#watch");
+  await panels.first().waitFor();
+  assert.equal(await panels.count(), 2);
+  await viewer.locator("#compareRate").selectOption("5");
+  await press(viewer.locator("#comparePlay"));
+  await viewer.locator("#compareClock", { hasText: /08:41:0[1-9]/ }).waitFor();
+  await press(viewer.locator("#comparePlay"));
+  const pair = await state();
+  assert(pair[0].t > 0 && pair[0].t === pair[1].t);
+  await shot("pair");
+  await back();
+  await click("#questionTab");
+  assert.equal(await page.locator(".questionPin").count(), 9);
+  await page.waitForFunction(() => [...document.querySelectorAll(".questionPin")].every(p => {
+    const b = p.getBoundingClientRect();
+    return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2) === p;
+  }));
+  await shot("pins");
+  await press(page.locator(".questionPin").first());
+  const questions = page.locator("#questions details");
+  assert.match(await questions.first().innerText(), /1,120 - 1,140/);
+  assert.match(await questions.first().innerText(), /SENSITIVE/);
+  await press(page.locator(".questionPin").nth(3));
+  assert.match(await questions.nth(3).innerText(), /CANNOT TELL/);
+  await shot("study");
+  await press(page.locator(".questionPin").nth(1));
+  assert.match(await questions.nth(1).innerText(), /Left turn ban/);
+  assert.match(await questions.nth(1).innerText(), /No comparison/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  await click("#cityMode");
+  assert.deepEqual(await page.evaluate(() => window.__city.view()), camera);
+
+  await page.goto(url("mismatch"));
+  await click("#vehicleMode");
+  await click("#compareTab");
+  await click("#watch");
+  await viewer.getByText(/Cannot compare. Different trips, departures or seed/).waitFor();
+  assert(!await viewer.locator("#comparison").isVisible());
+  await back();
+
   if (phone) {
     await page.goto(url("examples"));
     await click("#vehicleMode");
@@ -144,6 +252,8 @@ async function exercise(browser, width) {
   }
   assert.deepEqual(requests.filter(r => !r.startsWith("file:")), []);
   assert.deepEqual(errors, []);
+  console.log(width + " px · two- and three-panel playback stayed in sync, different schedules refused, " +
+              "old recordings opened, only local files requested");
   console.log(width + " px offline SOFTWARE TEST passed", lock);
   await page.close();
 }

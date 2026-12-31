@@ -34,5 +34,47 @@ window.recordings = [
     "file": "recording-3.js",
     "version": 1,
     "seconds": 1200.0
+  },
+  {
+    "place": "Place 1 · Нарны гүүр x Дунд голын гудамж (МИС)",
+    "lat": 47.90171,
+    "lon": 106.89314,
+    "run_version": "bench",
+    "share": 1,
+    "seed": 42,
+    "sumo_version": "1.29.0",
+    "rule": "Left turn gives way",
+    "schedule_sha256": "331115a67b40ee71cd4e0603cea498fd31a24ed83e0f4de43c11700c3fd84e75",
+    "file": "recording-4.js",
+    "version": 1,
+    "seconds": 480
+  },
+  {
+    "place": "Place 1 · Нарны гүүр x Дунд голын гудамж (МИС)",
+    "lat": 47.90171,
+    "lon": 106.89314,
+    "run_version": "bench",
+    "share": 1,
+    "seed": 42,
+    "sumo_version": "1.29.0",
+    "rule": "Own arrow · 10 s",
+    "schedule_sha256": "331115a67b40ee71cd4e0603cea498fd31a24ed83e0f4de43c11700c3fd84e75",
+    "file": "recording-5.js",
+    "version": 1,
+    "seconds": 480
+  },
+  {
+    "place": "Place 1 · Нарны гүүр x Дунд голын гудамж (МИС)",
+    "lat": 47.90171,
+    "lon": 106.89314,
+    "run_version": "bench",
+    "share": 1,
+    "seed": 42,
+    "sumo_version": "1.29.0",
+    "rule": "Left turn banned (postponed plan)",
+    "schedule_sha256": "331115a67b40ee71cd4e0603cea498fd31a24ed83e0f4de43c11700c3fd84e75",
+    "file": "recording-6.js",
+    "version": 1,
+    "seconds": 480
   }
 ];

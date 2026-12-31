@@ -36,8 +36,42 @@ ASSUMED display rules. The player counts a car as standing below 0.5 metres per 
 
 With events, the jump pauses at the earliest event, rounded to the nearest recorded moment. An event exactly halfway between samples goes to the later one. Pink squares mark the events. The player matches the nearest standing front bumper within one metre and follows that car's position until it moves. An unmatched point is shown at its recorded coordinates for that step only.
 
-With no events, the jump uses the first sample where any continuous stand exceeds 120 seconds. Pink squares identify the first such cars. Ties are shown together. Whether any car was locked is unknown. If neither kind of evidence exists the button stays hidden. No time before the recording is inferred. These markers do not establish a cause or replace the simulation's separate gridlock checks.
+With no events, the jump uses the first sample where any continuous stand exceeds 120 seconds. Pink squares identify the first such cars. Ties are shown together. Whether any car was locked is unknown. If neither kind of evidence exists the button stays hidden. Earlier time counts only with explicit recorded evidence in `initial_stand_s`. These markers do not establish a cause or replace the simulation's separate gridlock checks.
 
 ## Run totals
 
 VERIFIED from `pilot_results.py` and `checks/accounting.py` for the two bundled pilots. The player keeps the totals supplied with the recording. The pilot counts every scheduled trip that never entered as outside, even if its start time was after the last simulated step. The separate SUMO waiting count includes only trips due by that step. The recording shows a short part of the run, so counting the cars visible on screen will not reproduce either total.
+
+## Optional comparison fields
+
+VERIFIED from `viewer.js`, `compare.js`, `make_page.py` and the Place 1 exporter.
+A comparison uses the same ubtrace version 1 files as the single player.
+Keep these fields inside `meta`.
+
+* `schedule_sha256` is a fingerprint, a 64-character lowercase hexadecimal string
+  calculated from the whole schedule. For each car use its exact string ID, scheduled
+  departure in seconds as a Python float, first road ID and last road ID. Sort rows
+  by ID. Encode `[seed, rows]` with Python `json.dumps` using `ensure_ascii=False`
+  and `separators=(",", ":")`. Hash those UTF-8 bytes with SHA-256.
+  Include everyone, even cars that never enter. A new route between the same endpoints
+  is allowed. SHA-256 gives the same short identifier for identical input bytes.
+  UTF-8 writes the text as bytes and hexadecimal uses digits and the letters a to f.
+  The separate `trips_sha256` still describes the actual route file.
+* `rule` names the ASSUMED alternative. To compare, supply both fields above, an
+  integer `seed` and `t0` (the simulation second of the first sample). Each rule must
+  be distinct. Include the place name or both coordinates. Place, coordinates,
+  clock start, time window and sample spacing must agree.
+  These checks rely on trusted exporters. The short clip cannot reconstruct a full schedule.
+* `waiting_outside` holds one nonnegative count per step. Omit it if unknown.
+  It counts cars due but still waiting to enter. A single full-run total cannot supply it.
+* `focus_junction` selects the initial junction by ID on a comparison map.
+  `warning` supplies specific diagnostic wording for the header.
+
+An optional field on the **vehicle**, `initial_stand_s`, gives elapsed seconds already
+spent continuously standing at the first sample of the clip. Only use earlier recorded
+samples for this. Without it the clock starts at the first standing sample in the file.
+ASSUMED display rule for both players. A moving sample resets the stop. The comparison
+shows the longest current stop on any recorded road, including off-screen cars.
+It uses the same 0.5 metres per second threshold and recorded speed precision as the
+single player. The outside wait is separate. Between samples the comparison moves
+cars smoothly and keeps the current counts until the next sample.

@@ -129,8 +129,8 @@ async function test(width) {
   assert.equal(n.clockText.textContent, clock);
   assert.deepEqual(city.files, ["manifest.js"]);
   assert(n.panel.hidden && !n.catalogue.hidden);
-  assert.equal(n.records.children.length, 3);
-  assert.equal(n.pins.children.length, 3);
+  assert.equal(n.records.children.length, 6);
+  assert.equal(n.pins.children.length, 4);
   assert.match(n.records.children[0].children[1].children[0].textContent, /Pilot 3206136.*100% of cars.*seed 42/);
   const beforeZoom = n.pins.children[0].style.left;
   n.zin.onclick();
@@ -189,6 +189,90 @@ async function test(width) {
   assert.match(corridor.nodes.jumpNote.textContent, /First circle: three cars/);
   assert.equal(corridor.marks.filter(m => m.colour === "#ff72cb").length, 3);
   back();
+  n.questionTab.onclick();
+  assert.equal(n.questions.children.length, 9);
+  assert(!n.questionPins.hidden && n.pins.hidden);
+  n.compareTab.onclick();
+  n.watch.onclick();
+  const compare = await player();
+  assert.deepEqual(compare.files, ["recording-4.js", "recording-5.js", "recording-6.js"]);
+  const panels = compare.context.__comparison;
+  assert(panels, compare.nodes.loading.textContent);
+  assert.equal(panels.length, 3);
+  const check = compare.context.comparisonProblem, m = panels[0].meta;
+  const pair = diff => check([m, { ...m, rule: "Another", ...diff }]);
+  assert.equal(pair({}), "");
+  assert.match(pair({seed: 43}), /seed/);
+  assert.match(pair({schedule_sha256: undefined}), /Missing proof/);
+  assert.match(pair({schedule_sha256: "b".repeat(64)}), /Different trips/);
+  assert.match(pair({t0: 900}), /Different clocks/);
+  assert.match(pair({place: "Elsewhere"}), /Different places/);
+  assert.match(pair({step_s: 2}), /Different clocks/);
+  assert.match(pair({rule: m.rule}), /different assumed rules/);
+  assert.match(check([m]), /two or three/);
+  for (const step of [0, 231, 479, 85]) {
+    compare.nodes.compareTime.value = step;
+    compare.nodes.compareTime.oninput();
+    for (const p of panels) {
+      const cars = p.trace.vehicles.filter(c => c.start <= step && step < c.start + c.v.length);
+      const stops = cars.map(c => {
+        const k = step - c.start;
+        let j = k;
+        while (j >= 0 && c.v[j] < 5) j--;
+        return j < 0 ? k + c.initial_stand_s : k - j - 1;
+      });
+      assert.equal(p.view.t, step);
+      assert.equal(p.numbers.textContent, cars.length + " cars inside · " + p.meta.waiting_outside[step] +
+        " waiting outside · longest stop " + Math.max(0, ...stops) + " s");
+    }
+  }
+  const firstMap = panels[0];
+  const common = firstMap.drawnCars().find(c => c.inView && firstMap.carNear(c.sx, c.sy) === c.id &&
+    panels.every(p => p.trace.vehicles.some(v => v.id === c.id && v.start <= 85 && 85 < v.start + v.n)));
+  assert(common);
+  const pointOnMap = { clientX: common.sx, clientY: common.sy, pointerId: 1 };
+  firstMap.canvas.onpointerdown(pointOnMap);
+  firstMap.canvas.onpointerup(pointOnMap);
+  for (const p of panels) {
+    assert.equal(p.view.selected, common.id);
+    const c = p.drawnCars().find(v => v.id === common.id);
+    assert.equal(c.sx, width / 2);
+    assert.equal(c.sy, p.canvas.clientHeight / 2);
+  }
+  delete firstMap.meta.waiting_outside;
+  compare.nodes.compareHome.onclick();
+  assert.match(firstMap.numbers.textContent, /unknown waiting outside/);
+  back();
+  const gap = await open(new URL("gap/viewer.html?compare=recording-1.js&compare=recording-2.js", root), width);
+  const split = gap.context.__comparison;
+  assert(split, gap.nodes.loading.textContent);
+  const seek = step => {
+    gap.nodes.compareTime.value = step;
+    gap.nodes.compareTime.oninput();
+  };
+  seek(130);
+  const tapCar = (id, releaseStep) => {
+    const c = split[0].drawnCars().find(car => car.id === id);
+    const event = { clientX: c.sx, clientY: c.sy, pointerId: 1 };
+    split[0].canvas.onpointerdown(event);
+    if (releaseStep !== undefined) seek(releaseStep);
+    split[0].canvas.onpointerup(event);
+  };
+  tapCar("gap#2");
+  assert(split.every(p => p.view.selected === "gap" && p.status.textContent.includes("following")));
+  seek(122);
+  assert.match(split[0].status.textContent, /absent now/);
+  assert.match(split[1].status.textContent, /following/);
+  seek(118);
+  assert(split.every(p => p.status.textContent.includes("following")));
+  gap.nodes.compareHome.onclick();
+  // The car disappears between pressing and lifting the finger.
+  tapCar("gap", 122);
+  assert.match(split[0].status.textContent, /Car gap · absent now/);
+  assert.match(split[1].status.textContent, /Car gap · following/);
+  gap.nodes.compareHome.onclick();
+  tapCar("split#A");
+  assert(split.every(p => p.view.selected === "split#A"));
   n.cityMode.onclick();
   city.tick();
   assert.equal(n.vChange["aria-pressed"], "true");
@@ -204,6 +288,14 @@ async function test(width) {
   examples.nodes.vehicleMode.onclick();
   examples.tick();
   const records = examples.nodes.records.children;
+  examples.nodes.compareTab.onclick();
+  examples.nodes.watch.onclick();
+  assert.match(examples.nodes.problem.textContent, /two or three/);
+  for (const label of examples.nodes.choices.children.slice(0, 2)) label.children[0].checked = true;
+  examples.nodes.watch.onclick();
+  assert.match(examples.nodes.problem.textContent, /Missing proof/);
+  assert(!examples.nodes.player.open);
+  examples.nodes.listTab.onclick();
   assert.match(records[0].children[1].children[0].textContent, /Unknown run version.*25% of cars.*seed 0/);
   assert.match(records[3].children[1].children[0].textContent, /^0 · .*0\.001% of cars/);
   assert.equal(examples.nodes.pins.children.length, 0);

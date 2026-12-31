@@ -74,8 +74,22 @@ def check(trace):
     n_steps = meta.get("n_steps") if is_count(meta.get("n_steps")) else 0
     if "diagnostic" in meta and not isinstance(meta["diagnostic"], bool):
         bad.append("meta.diagnostic must be true or false")
+    if "warning" in meta and not isinstance(meta["warning"], str):
+        bad.append("meta.warning must be text")
     if "share" in meta and not (is_number(meta["share"]) and 0 <= meta["share"] <= 1):
         bad.append("meta.share must be a fraction from 0 to 1")
+    if "schedule_sha256" in meta or "rule" in meta:
+        digest = meta.get("schedule_sha256")
+        if not isinstance(digest, str) or not re.fullmatch("[a-f0-9]{64}", digest):
+            bad.append("meta.schedule_sha256 needs a full schedule fingerprint")
+        if not isinstance(meta.get("rule"), str) or not meta["rule"].strip():
+            bad.append("meta.rule needs the assumed rule")
+        if not is_count(meta.get("seed")) or meta["seed"] >= 2**53 or not is_number(meta.get("t0")):
+            bad.append("comparison needs meta.seed and meta.t0")
+    if "waiting_outside" in meta:
+        outside = meta["waiting_outside"]
+        if not isinstance(outside, list) or len(outside) != n_steps or not all(map(is_count, outside)):
+            bad.append("meta.waiting_outside needs one car count per step")
     jams = meta.get("jams", [])
     if not isinstance(jams, list):
         bad.append("meta.jams must be a list")
@@ -159,6 +173,10 @@ def check(trace):
         if not is_count(car.get("start")):
             bad.append(f'{name}: "start" must be a step number')
             continue
+        if "initial_stand_s" in car:
+            elapsed = car["initial_stand_s"]
+            if not is_number(elapsed) or elapsed < 0 or (elapsed and car["start"] != 0):
+                bad.append(f"{name}: initial_stand_s needs elapsed seconds at the start of the clip")
         missing = [c for c in COLUMNS if not isinstance(car.get(c), list)]
         if missing:
             bad.append(f'{name}: list "{missing[0]}" is missing')
@@ -176,6 +194,8 @@ def check(trace):
                 bad.append(f'{name}: list "{c}" holds something that is not a number')
                 break
         else:
+            if car.get("initial_stand_s") and car["v"] and car["v"][0] >= 5:
+                bad.append(f"{name}: initial_stand_s cannot carry a stop into a moving sample")
             if not all(is_count(value) and value < len(trace["lanes"]) for value in car["l"]):
                 bad.append(f'{name}: list "l" must hold positions in "lanes" (0 to {len(trace["lanes"]) - 1})')
             if not all(is_count(value) for value in car["s"]):
@@ -283,7 +303,7 @@ def render(title, data):
     parts = {
         "TITLE": html.escape(title),
         "INFLATE": read_text("inflate.js"),
-        "VIEWER": read_text("viewer.js"),
+        "VIEWER": read_text("compare.js") + "\n" + read_text("viewer.js"),
         "DATA": data,
     }
     # one pass, so text inside one part can never be mistaken for another placeholder

@@ -7,11 +7,11 @@ const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------ unpack the recording
 
-async function loadTrace() {
+async function loadTrace(file) {
   // A local script also works when the browser blocks file reads with fetch().
   const data = $("data");
-  if (!data.textContent.trim()) {
-    const file = new URLSearchParams(location.search).get("recording");
+  if (file || !data.textContent.trim()) {
+    data.textContent = "";
     if (!/^recording-[a-z0-9-]+\.js$/.test(file)) throw Error("Choose a recording from the city map.");
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -55,18 +55,32 @@ async function loadTrace() {
 
 let T;
 try {
-  T = await loadTrace();
+  const params = new URLSearchParams(location.search);
+  if (params.has("compare")) {
+    const files = params.getAll("compare");
+    if (files.length < 2 || files.length > 3 || new Set(files).size !== files.length)
+      throw Error("Choose two or three different recordings.");
+    // Each script writes to the same data element. Read one at a time.
+    const traces = [];
+    for (const file of files) traces.push(await loadTrace(file));
+    return compareRecordings(traces, createViewer);
+  }
+  T = await loadTrace(params.get("recording"));
 } catch (e) {
-  $("loading").textContent = "Sorry, this page could not read its recording. " + e.message;
+  $("loading").textContent = e.message.startsWith("Cannot compare") ? e.message :
+    "Sorry, this page could not read its recording. " + e.message;
   for (const id of ["controls", "zoom", "side", "clockbox"]) $(id).hidden = true;
   return;
 }
 
+createViewer(T);
+
+function createViewer(T, panel) {
 const meta = T.meta, STEP = meta.step_s, LAST = meta.n_steps - 1, cars = T.vehicles;
 
-$("title").textContent = document.title = meta.title || meta.place || "Traffic recording";
-if (meta.diagnostic) {
-  $("warning").textContent = "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.";
+if (!panel) $("title").textContent = document.title = meta.title || meta.place || "Traffic recording";
+if (!panel && meta.diagnostic) {
+  $("warning").textContent = meta.warning || "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.";
 }
 
 // ------------------------------------------------------------ roads
@@ -184,10 +198,11 @@ for (const car of cars) {
 // standing time so far (a car that was teleported carries its waiting on)
 const byId = new Map(cars.map(c => [c.id, c]));
 for (const car of cars) {
-  const base = car.id.split("#")[0];
+  // Only a flagged continuation has a synthetic suffix. IDs can contain '#'.
+  const base = car.after_teleport ? car.id.replace(/#\d+$/, "") : car.id;
   car.base = base;
   let total = 0;
-  const part = car.id.split("#")[1];
+  const part = car.after_teleport && Number(car.id.slice(base.length + 1));
   if (part) {
     const earlier = byId.get(part > 2 ? base + "#" + (part - 1) : base);
     if (earlier && earlier.waited) total = earlier.waited[earlier.waited.length - 1];
@@ -200,6 +215,7 @@ for (const car of cars) {
 }
 
 // A continuous stop starts with its first standing sample. Never bridge a gap.
+const longest = new Float64Array(meta.n_steps);
 function findJams() {
   const events = (meta.jams || []).map(e => {
     // Resolve half-step ties forward even if division rounds down (0.15 / 0.1).
@@ -209,9 +225,11 @@ function findJams() {
   let first = Infinity;
   for (const car of cars) {
     car.longStop = new Uint8Array(car.v.length);
-    let start = 0;
+    let start = -(car.initial_stand_s || 0) / STEP;
     for (let j = 0; j < car.v.length; j++) {
       if (car.v[j] / 10 >= STANDING) start = j + 1;
+      const step = car.start + j;
+      longest[step] = Math.max(longest[step], (j - start) * STEP);
       if ((j - start) * STEP > 120) {
         car.longStop[j] = 1;
         first = Math.min(first, car.start + j);
@@ -288,7 +306,7 @@ const allLinkIds = links.map(l => l.i);
 
 // where a car is at time t (in steps, may be between two steps); null if it is not on the road
 function carAt(car, t) {
-  if (t < car.start || t > car.end) return null;
+  if (t < car.start || (panel ? t >= car.end + 1 : t > car.end)) return null;
   const k = Math.floor(t) - car.start, f = t - Math.floor(t), m = Math.min(k + 1, car.x.length - 1);
   const mix = (arr) => arr[k] + (arr[m] - arr[k]) * f;
   const turn = ((car.a[m] - car.a[k]) % 360 + 540) % 360 - 180;   // turn the short way round
@@ -346,7 +364,7 @@ function queuesAt(step) {
 
 // ------------------------------------------------------------ the camera and the canvas
 
-const canvas = $("map"), ctx = canvas.getContext("2d");
+const canvas = panel || $("map"), ctx = canvas.getContext("2d");
 let W = 300, H = 300, dpr = 1;
 const cam = { x: 0, y: 0, s: 3 };       // centre of the view (metres) and pixels per metre
 const view = { t: 0, playing: false, speed: 1, colour: "speed", selected: null, follow: false, dirty: true };
@@ -541,6 +559,7 @@ const WAITS = [[0, "#e8eef0"], [30, "#ffd166"], [60, "#ff8c42"], [120, "#d7263d"
 const MOVES = { l: "#53a9ff", L: "#53a9ff", s: "#e8eef0", r: "#ffb02e", R: "#ffb02e", t: "#e07be0" };
 const UNKNOWN = "#8b969a";
 function colourOf(c) {
+  if (panel) return c.car.v[c.k] / 10 < STANDING ? "#c499ef" : "#8ddcec";
   if (view.colour === "speed") return blend(SPEEDS, c.v);
   if (view.colour === "wait") return blend(WAITS, c.car.waited[c.k] * STEP);
   return MOVES[c.car.turn] || UNKNOWN;
@@ -585,7 +604,7 @@ function drawCars(list) {
         }
       }
     }
-    if (view.selected === c.car.id) {
+    if (view.selected === (panel ? c.car.base : c.car.id)) {
       ctx.strokeStyle = style.path; ctx.lineWidth = 2.5 * px;
       ctx.strokeRect(-L - 3 * px, -width / 2 - 3 * px, L + 6 * px, width + 6 * px);
     }
@@ -617,8 +636,8 @@ function drawJams(step) {
 }
 
 function partsOf(id) {                            // a teleported car has several entries
-  const car = byId.get(id);
-  return car ? cars.filter(c => c.base === car.base) : [];
+  const base = panel ? id : byId.get(id)?.base;
+  return cars.filter(c => c.base === base);
 }
 function drawPath(t) {
   if (!view.selected) return;
@@ -641,12 +660,10 @@ function drawPath(t) {
 }
 
 function draw() {
-  const step = Math.floor(view.t + 1e-9);
+  const step = Math.floor(panel ? view.t : view.t + 1e-9);
   const list = carsAt(view.t);
-  if (view.follow) {
-    const c = list.find(c => c.car.id === view.selected);
-    if (c) [cam.x, cam.y] = centre(c);
-  }
+  const selected = view.follow && list.find(c => (panel ? c.car.base : c.car.id) === view.selected);
+  if (selected) [cam.x, cam.y] = centre(selected);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = style.ground;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -654,10 +671,11 @@ function draw() {
   ctx.setTransform(dpr * cam.s, 0, 0, -dpr * cam.s, dpr * (W / 2 - cam.x * cam.s), dpr * (H / 2 + cam.y * cam.s));
   drawRoads();
   drawLights(step);
-  drawPath(view.t);
+  if (!panel || selected) drawPath(view.t);
   drawCars(list);
-  drawJams(step);
+  if (!panel) drawJams(step);
   view.dirty = false;
+  if (panel) return { inside: list.length, longest: longest[step], present: !!selected };
   showNumbers(step, list);
 }
 
@@ -720,7 +738,7 @@ function showCar(step) {
   const rowsOfCells = [
     ["Now", here ? (part.v[k] / 10 < STANDING ? "standing" : "moving") : "not on the road at this moment"],
     ["Speed", here ? (part.v[k] / 10 * 3.6).toFixed(0) + " km/h" : "-"],
-    ["Standing time so far", seconds(waited) + " s"],
+    ["Standing time in clip so far", seconds(waited) + " s"],
     ["From", part.from ?? "not recorded"],
     ["To", part.to ?? "not recorded"],
     ["Turn at the stop line", part.turn ? TURN[part.turn] || part.turn : "not seen in the recording"],
@@ -728,7 +746,7 @@ function showCar(step) {
   if (part.after_teleport) rowsOfCells.push(["Note", "the simulator lifted this car and put it back (teleport)"]);
   table($("carTable"), rowsOfCells);
   // a short version on top of the map, so a phone user need not scroll
-  $("chipText").textContent = "Car " + part.base + ": " + rowsOfCells[1][1] + ", stood " + seconds(waited) + " s, " +
+  $("chipText").textContent = "Car " + part.base + ": " + rowsOfCells[1][1] + ", stood in clip " + seconds(waited) + " s, " +
     (part.from ?? "?") + " to " + (part.to ?? "?");
   $("follow").textContent = view.follow ? "Stop following" : "Follow";
 }
@@ -966,6 +984,23 @@ function select(id, follow = true) {
   view.selected = id; view.follow = !!id && follow;
   view.dirty = true; shownKey = "";
 }
+const jams = findJams();
+for (const e of jams) {
+  e.end = e.step;
+  while (e.car && e.end < e.car.end && e.car.v[e.end + 1 - e.car.start] / 10 < STANDING) e.end++;
+}
+
+// Comparison shares the drawing and hit testing, with one controller for all maps.
+if (panel) {
+  readStyle();
+  resize();
+  const focus = T.junctions.find(j => j.id === meta.focus_junction);
+  if (focus) fit(focus.shape, 18);
+  else home();
+  return { meta, canvas, cam, view, clockText, resize, draw, carNear,
+           tripId: id => byId.get(id).base, drawnCars: () => drawnCars };
+}
+
 function stepBy(n) { setPlaying(false); setTime(Math.round(view.t) + n); }
 
 $("play").onclick = () => setPlaying(!view.playing);
@@ -1068,11 +1103,6 @@ home();
 showLegend();
 showFacts();
 showWaiting();
-const jams = findJams();
-for (const e of jams) {
-  e.end = e.step;
-  while (e.car && e.end < e.car.end && e.car.v[e.end + 1 - e.car.start] / 10 < STANDING) e.end++;
-}
 const moments = findMoments();
 new ResizeObserver(() => { resize(); shownKey = ""; }).observe(canvas);
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { readStyle(); shownKey = ""; });
@@ -1115,4 +1145,5 @@ window.__viewer = {
   size: () => ({ W, H, dpr }),
   queuesAt,
 };
+}
 })();

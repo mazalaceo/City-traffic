@@ -94,6 +94,34 @@ li { margin: 3px 0; overflow-wrap: anywhere; }
   #side { width: 370px; flex: none; overflow-y: auto; border-left: 1px solid var(--edge); }
   #chip { display: none !important; }        /* the details are already in the column */
 }
+
+#comparison { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px;
+              height: 100%; min-height: 0; font-variant-numeric: tabular-nums; }
+#compareBar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+#compareClock { font-size: 19px; margin-right: 4px; }
+#compareTime { flex: 1; min-width: 140px; height: 30px; accent-color: var(--accent); }
+#panels { display: flex; gap: 8px; flex: 1; min-height: 0; }
+#panels section { flex: 1; min-width: 0; min-height: 0; display: grid; overflow: hidden;
+  grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: center;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; }
+#panels h2 { margin: 4px 8px; font-size: 15px; }
+#panels div { font-size: 13px; color: var(--accent); padding-right: 6px; overflow-wrap: anywhere; }
+#panels div + div { grid-column: span 2; color: var(--text); padding: 0 6px 4px; }
+#panels canvas { grid-column: span 2; min-height: 0; min-width: 0; width: 100%; height: 100%;
+                 touch-action: none; cursor: crosshair; }
+body:has(#comparison:not([hidden])) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+@media (max-width: 859px) {
+  #panels { flex-direction: column; gap: 4px; }
+  #comparison { padding: 4px; gap: 3px; min-height: 570px; }
+  #compareBar { justify-content: space-between; gap: 2px; }
+  #compareBar button, #compareBar select { padding: 0 7px; }
+  #compareTime { flex-basis: 100%; height: 23px; }
+  #panels div { font-size: 12px; }
+  #panels h2 { font-size: 14px; }
+  #comparison p { margin: 0 5px; font-size: 12px; }
+  body:has(#comparison:not([hidden])) h1 { font-size: 14px; }
+  body:has(#comparison:not([hidden])) header { gap: 2px 6px; padding: 4px 8px; }
+}
 </style>
 </head>
 <body>
@@ -102,7 +130,23 @@ li { margin: 3px 0; overflow-wrap: anywhere; }
   <h1 id="title">Vehicle simulation</h1>
   <p id="warning">Simulation output, not yet checked against video</p>
 </header>
-<main>
+<section id="comparison" hidden>
+  <div id="compareBar">
+    <b id="compareClock"></b>
+    <button id="comparePlay">Play</button>
+    <select id="compareRate" aria-label="Playback speed">
+      <option value="1">1×</option><option value="2">2×</option><option value="5">5×</option>
+    </select>
+    <button id="compareOut" aria-label="Zoom out">−</button>
+    <button id="compareIn" aria-label="Zoom in">+</button>
+    <button id="compareHome">Reset</button>
+    <input id="compareTime" type="range" min="0" step="1" value="0" aria-label="Time in all recordings">
+  </div>
+  <div id="panels"></div>
+  <p class="small">Tap a car to follow. Drag all maps together. Purple means standing
+    (below 0.5 m/s), blue moving. Longest stop counts continuous seconds inside. Striped green means give way.</p>
+</section>
+<main id="single">
   <div id="stage">
     <div id="mapwrap">
       <canvas id="map" tabindex="0" aria-label="Map of the junction with moving cars. Arrow keys move the map, plus and minus zoom, N follows the next car."></canvas>
@@ -274,6 +318,165 @@ function gunzip(data) {
 
 </script>
 <script>
+"use strict";
+
+// Always check the opened files, even if the catalogue says they match.
+function comparisonProblem(items) {
+  if (items.length < 2 || items.length > 3) return "Choose two or three recordings.";
+  const first = items[0];
+  for (const m of items) {
+    if (typeof m.schedule_sha256 !== "string" || !/^[0-9a-f]{64}$/.test(m.schedule_sha256) ||
+        !Number.isSafeInteger(m.seed) || m.seed < 0)
+      return "Missing proof of the same trips, departures and seed. Open these recordings separately.";
+    if (m.seed !== first.seed || m.schedule_sha256 !== first.schedule_sha256)
+      return "Different trips, departures or seed. Choose recordings with the same schedule and seed.";
+    if (!Number.isFinite(m.t0) || !Number.isFinite(m.step_s) || m.step_s <= 0 ||
+        !Number.isSafeInteger(m.n_steps) || m.n_steps <= 0 || typeof m.clock_start !== "string" ||
+        ["t0", "step_s", "n_steps", "clock_start"].some(k => m[k] !== first[k]))
+      return "Different clocks or recording windows. Choose the same time and sample interval.";
+    if (!m.place && !(Number.isFinite(m.lat) && Number.isFinite(m.lon)))
+      return "Missing location. Choose recordings of a known junction.";
+    if (["lat", "lon", "place"].some(k => m[k] !== first[k]))
+      return "Different places. Choose recordings of the same junction.";
+    if (typeof m.rule !== "string" || !m.rule.trim()) return "The assumed rule is missing.";
+  }
+  if (new Set(items.map(m => m.rule.trim())).size !== items.length)
+    return "Choose different assumed rules.";
+  return "";
+}
+
+function compareRecordings(traces, createViewer) {
+  const get = id => document.getElementById(id);
+  const meta = traces.map(t => t.meta);
+  const problem = comparisonProblem(meta);
+  if (problem) throw Error("Cannot compare. " + problem);
+
+  const first = meta[0], last = first.n_steps - 1;
+  get("single").hidden = true;
+  get("comparison").hidden = false;
+  get("title").textContent = "Compare · " + (first.place || "Vehicle recordings") + " · seed " + first.seed;
+  const warning = "UNVALIDATED DIAGNOSTIC SIMULATION - ASSUMED rules";
+  const notes = [...new Set(meta.map(m => m.warning).filter(Boolean))];
+  if (!notes.some(note => note.includes(warning))) notes.unshift(warning);
+  get("warning").textContent = notes.join(" · ");
+
+  const panels = traces.map(trace => {
+    const box = document.createElement("section");
+    const label = document.createElement("h2"), numbers = document.createElement("div");
+    const status = document.createElement("div"), canvas = document.createElement("canvas");
+    label.textContent = trace.meta.rule;
+    canvas.setAttribute("aria-label", trace.meta.rule + " · tap a car to follow");
+    box.append(label, status, numbers, canvas);
+    get("panels").append(box);
+    return { box, trace, canvas, numbers, status };
+  });
+  for (const p of panels) {
+    Object.assign(p, createViewer(p.trace, p.canvas));
+    p.home = { ...p.cam };
+  }
+
+  const time = get("compareTime"), play = get("comparePlay");
+  time.max = last;
+  let t = 0, selected = null, playing = false, scale = panels[0].cam.s;
+  let previous = performance.now();
+  function draw() {
+    const step = Math.floor(t);
+    const clock = panels[0].clockText(step);
+    get("compareClock").textContent = clock;
+    time.value = step;
+    time.setAttribute("aria-valuetext", clock);
+    for (const p of panels) {
+      Object.assign(p.view, { t, selected, follow: selected !== null, playing });
+      p.cam.s = scale;
+      const now = p.draw();
+      const outside = p.meta.waiting_outside?.[step];
+      p.numbers.textContent = now.inside + " cars inside · " + (outside ?? "unknown") +
+        " waiting outside · longest stop " + Number(now.longest.toFixed(3)) + " s";
+      p.status.textContent = selected === null ? "" : "Car " + selected +
+        (now.present ? " · following" : " · absent now");
+    }
+  }
+  function pause() {
+    playing = false;
+    play.textContent = "Play";
+  }
+  function reset() {
+    selected = null;
+    for (const p of panels) Object.assign(p.cam, p.home);
+    scale = panels[0].home.s;
+    draw();
+  }
+  function zoom(factor) {
+    scale = Math.min(60, Math.max(0.15, scale * factor));
+    draw();
+  }
+  get("compareHome").onclick = reset;
+  get("compareIn").onclick = () => zoom(1.5);
+  get("compareOut").onclick = () => zoom(1 / 1.5);
+  time.oninput = () => { pause(); t = Number(time.value); draw(); };
+  play.onclick = () => {
+    if (playing) pause();
+    else {
+      if (t >= last) t = 0;
+      previous = performance.now();
+      playing = true;
+      play.textContent = "Pause";
+    }
+    draw();
+  };
+
+  for (const p of panels) {
+    const canvas = p.canvas;
+    let down = null;
+    canvas.onpointerdown = e => {
+      canvas.setPointerCapture(e.pointerId);
+      // A moving car may have left the tap point by the time the finger lifts.
+      const box = canvas.getBoundingClientRect();
+      const id = p.carNear(e.clientX - box.left, e.clientY - box.top);
+      down = { x: e.clientX, y: e.clientY, moved: false, id };
+    };
+    canvas.onpointermove = e => {
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!down.moved && Math.hypot(dx, dy) < 6) return;
+      down = { x: e.clientX, y: e.clientY, moved: true };
+      selected = null;
+      for (const other of panels) {
+        other.cam.x -= dx / scale;
+        other.cam.y += dy / scale;
+      }
+      draw();
+    };
+    canvas.onpointercancel = () => { down = null; };
+    canvas.onpointerup = e => {
+      if (down && !down.moved && down.id !== null) {
+        selected = p.tripId(down.id);
+        draw();
+      }
+      down = null;
+    };
+  }
+  const observer = new ResizeObserver(() => {
+    for (const p of panels) p.resize();
+    draw();
+  });
+  for (const p of panels) observer.observe(p.canvas);
+
+  function frame(now) {
+    if (playing) {
+      const dt = Math.max(0, Math.min(0.2, (now - previous) / 1000));
+      t = Math.min(last, t + dt * Number(get("compareRate").value) / first.step_s);
+      if (t >= last) pause();
+      draw();
+    }
+    previous = now;
+    requestAnimationFrame(frame);
+  }
+  window.__comparison = panels;
+  draw();
+  requestAnimationFrame(frame);
+}
+
 // The page that shows the simulated cars. Everything drawn comes from the recording (a "ubtrace" file).
 "use strict";
 (async function () {
@@ -283,11 +486,11 @@ const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------ unpack the recording
 
-async function loadTrace() {
+async function loadTrace(file) {
   // A local script also works when the browser blocks file reads with fetch().
   const data = $("data");
-  if (!data.textContent.trim()) {
-    const file = new URLSearchParams(location.search).get("recording");
+  if (file || !data.textContent.trim()) {
+    data.textContent = "";
     if (!/^recording-[a-z0-9-]+\.js$/.test(file)) throw Error("Choose a recording from the city map.");
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -331,18 +534,32 @@ async function loadTrace() {
 
 let T;
 try {
-  T = await loadTrace();
+  const params = new URLSearchParams(location.search);
+  if (params.has("compare")) {
+    const files = params.getAll("compare");
+    if (files.length < 2 || files.length > 3 || new Set(files).size !== files.length)
+      throw Error("Choose two or three different recordings.");
+    // Each script writes to the same data element. Read one at a time.
+    const traces = [];
+    for (const file of files) traces.push(await loadTrace(file));
+    return compareRecordings(traces, createViewer);
+  }
+  T = await loadTrace(params.get("recording"));
 } catch (e) {
-  $("loading").textContent = "Sorry, this page could not read its recording. " + e.message;
+  $("loading").textContent = e.message.startsWith("Cannot compare") ? e.message :
+    "Sorry, this page could not read its recording. " + e.message;
   for (const id of ["controls", "zoom", "side", "clockbox"]) $(id).hidden = true;
   return;
 }
 
+createViewer(T);
+
+function createViewer(T, panel) {
 const meta = T.meta, STEP = meta.step_s, LAST = meta.n_steps - 1, cars = T.vehicles;
 
-$("title").textContent = document.title = meta.title || meta.place || "Traffic recording";
-if (meta.diagnostic) {
-  $("warning").textContent = "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.";
+if (!panel) $("title").textContent = document.title = meta.title || meta.place || "Traffic recording";
+if (!panel && meta.diagnostic) {
+  $("warning").textContent = meta.warning || "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.";
 }
 
 // ------------------------------------------------------------ roads
@@ -460,10 +677,11 @@ for (const car of cars) {
 // standing time so far (a car that was teleported carries its waiting on)
 const byId = new Map(cars.map(c => [c.id, c]));
 for (const car of cars) {
-  const base = car.id.split("#")[0];
+  // Only a flagged continuation has a synthetic suffix. IDs can contain '#'.
+  const base = car.after_teleport ? car.id.replace(/#\d+$/, "") : car.id;
   car.base = base;
   let total = 0;
-  const part = car.id.split("#")[1];
+  const part = car.after_teleport && Number(car.id.slice(base.length + 1));
   if (part) {
     const earlier = byId.get(part > 2 ? base + "#" + (part - 1) : base);
     if (earlier && earlier.waited) total = earlier.waited[earlier.waited.length - 1];
@@ -476,6 +694,7 @@ for (const car of cars) {
 }
 
 // A continuous stop starts with its first standing sample. Never bridge a gap.
+const longest = new Float64Array(meta.n_steps);
 function findJams() {
   const events = (meta.jams || []).map(e => {
     // Resolve half-step ties forward even if division rounds down (0.15 / 0.1).
@@ -485,9 +704,11 @@ function findJams() {
   let first = Infinity;
   for (const car of cars) {
     car.longStop = new Uint8Array(car.v.length);
-    let start = 0;
+    let start = -(car.initial_stand_s || 0) / STEP;
     for (let j = 0; j < car.v.length; j++) {
       if (car.v[j] / 10 >= STANDING) start = j + 1;
+      const step = car.start + j;
+      longest[step] = Math.max(longest[step], (j - start) * STEP);
       if ((j - start) * STEP > 120) {
         car.longStop[j] = 1;
         first = Math.min(first, car.start + j);
@@ -564,7 +785,7 @@ const allLinkIds = links.map(l => l.i);
 
 // where a car is at time t (in steps, may be between two steps); null if it is not on the road
 function carAt(car, t) {
-  if (t < car.start || t > car.end) return null;
+  if (t < car.start || (panel ? t >= car.end + 1 : t > car.end)) return null;
   const k = Math.floor(t) - car.start, f = t - Math.floor(t), m = Math.min(k + 1, car.x.length - 1);
   const mix = (arr) => arr[k] + (arr[m] - arr[k]) * f;
   const turn = ((car.a[m] - car.a[k]) % 360 + 540) % 360 - 180;   // turn the short way round
@@ -622,7 +843,7 @@ function queuesAt(step) {
 
 // ------------------------------------------------------------ the camera and the canvas
 
-const canvas = $("map"), ctx = canvas.getContext("2d");
+const canvas = panel || $("map"), ctx = canvas.getContext("2d");
 let W = 300, H = 300, dpr = 1;
 const cam = { x: 0, y: 0, s: 3 };       // centre of the view (metres) and pixels per metre
 const view = { t: 0, playing: false, speed: 1, colour: "speed", selected: null, follow: false, dirty: true };
@@ -817,6 +1038,7 @@ const WAITS = [[0, "#e8eef0"], [30, "#ffd166"], [60, "#ff8c42"], [120, "#d7263d"
 const MOVES = { l: "#53a9ff", L: "#53a9ff", s: "#e8eef0", r: "#ffb02e", R: "#ffb02e", t: "#e07be0" };
 const UNKNOWN = "#8b969a";
 function colourOf(c) {
+  if (panel) return c.car.v[c.k] / 10 < STANDING ? "#c499ef" : "#8ddcec";
   if (view.colour === "speed") return blend(SPEEDS, c.v);
   if (view.colour === "wait") return blend(WAITS, c.car.waited[c.k] * STEP);
   return MOVES[c.car.turn] || UNKNOWN;
@@ -861,7 +1083,7 @@ function drawCars(list) {
         }
       }
     }
-    if (view.selected === c.car.id) {
+    if (view.selected === (panel ? c.car.base : c.car.id)) {
       ctx.strokeStyle = style.path; ctx.lineWidth = 2.5 * px;
       ctx.strokeRect(-L - 3 * px, -width / 2 - 3 * px, L + 6 * px, width + 6 * px);
     }
@@ -893,8 +1115,8 @@ function drawJams(step) {
 }
 
 function partsOf(id) {                            // a teleported car has several entries
-  const car = byId.get(id);
-  return car ? cars.filter(c => c.base === car.base) : [];
+  const base = panel ? id : byId.get(id)?.base;
+  return cars.filter(c => c.base === base);
 }
 function drawPath(t) {
   if (!view.selected) return;
@@ -917,12 +1139,10 @@ function drawPath(t) {
 }
 
 function draw() {
-  const step = Math.floor(view.t + 1e-9);
+  const step = Math.floor(panel ? view.t : view.t + 1e-9);
   const list = carsAt(view.t);
-  if (view.follow) {
-    const c = list.find(c => c.car.id === view.selected);
-    if (c) [cam.x, cam.y] = centre(c);
-  }
+  const selected = view.follow && list.find(c => (panel ? c.car.base : c.car.id) === view.selected);
+  if (selected) [cam.x, cam.y] = centre(selected);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = style.ground;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -930,10 +1150,11 @@ function draw() {
   ctx.setTransform(dpr * cam.s, 0, 0, -dpr * cam.s, dpr * (W / 2 - cam.x * cam.s), dpr * (H / 2 + cam.y * cam.s));
   drawRoads();
   drawLights(step);
-  drawPath(view.t);
+  if (!panel || selected) drawPath(view.t);
   drawCars(list);
-  drawJams(step);
+  if (!panel) drawJams(step);
   view.dirty = false;
+  if (panel) return { inside: list.length, longest: longest[step], present: !!selected };
   showNumbers(step, list);
 }
 
@@ -996,7 +1217,7 @@ function showCar(step) {
   const rowsOfCells = [
     ["Now", here ? (part.v[k] / 10 < STANDING ? "standing" : "moving") : "not on the road at this moment"],
     ["Speed", here ? (part.v[k] / 10 * 3.6).toFixed(0) + " km/h" : "-"],
-    ["Standing time so far", seconds(waited) + " s"],
+    ["Standing time in clip so far", seconds(waited) + " s"],
     ["From", part.from ?? "not recorded"],
     ["To", part.to ?? "not recorded"],
     ["Turn at the stop line", part.turn ? TURN[part.turn] || part.turn : "not seen in the recording"],
@@ -1004,7 +1225,7 @@ function showCar(step) {
   if (part.after_teleport) rowsOfCells.push(["Note", "the simulator lifted this car and put it back (teleport)"]);
   table($("carTable"), rowsOfCells);
   // a short version on top of the map, so a phone user need not scroll
-  $("chipText").textContent = "Car " + part.base + ": " + rowsOfCells[1][1] + ", stood " + seconds(waited) + " s, " +
+  $("chipText").textContent = "Car " + part.base + ": " + rowsOfCells[1][1] + ", stood in clip " + seconds(waited) + " s, " +
     (part.from ?? "?") + " to " + (part.to ?? "?");
   $("follow").textContent = view.follow ? "Stop following" : "Follow";
 }
@@ -1242,6 +1463,23 @@ function select(id, follow = true) {
   view.selected = id; view.follow = !!id && follow;
   view.dirty = true; shownKey = "";
 }
+const jams = findJams();
+for (const e of jams) {
+  e.end = e.step;
+  while (e.car && e.end < e.car.end && e.car.v[e.end + 1 - e.car.start] / 10 < STANDING) e.end++;
+}
+
+// Comparison shares the drawing and hit testing, with one controller for all maps.
+if (panel) {
+  readStyle();
+  resize();
+  const focus = T.junctions.find(j => j.id === meta.focus_junction);
+  if (focus) fit(focus.shape, 18);
+  else home();
+  return { meta, canvas, cam, view, clockText, resize, draw, carNear,
+           tripId: id => byId.get(id).base, drawnCars: () => drawnCars };
+}
+
 function stepBy(n) { setPlaying(false); setTime(Math.round(view.t) + n); }
 
 $("play").onclick = () => setPlaying(!view.playing);
@@ -1344,11 +1582,6 @@ home();
 showLegend();
 showFacts();
 showWaiting();
-const jams = findJams();
-for (const e of jams) {
-  e.end = e.step;
-  while (e.car && e.end < e.car.end && e.car.v[e.end + 1 - e.car.start] / 10 < STANDING) e.end++;
-}
 const moments = findMoments();
 new ResizeObserver(() => { resize(); shownKey = ""; }).observe(canvas);
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { readStyle(); shownKey = ""; });
@@ -1391,6 +1624,7 @@ window.__viewer = {
   size: () => ({ W, H, dpr }),
   queuesAt,
 };
+}
 })();
 
 </script>

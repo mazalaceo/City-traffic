@@ -6,9 +6,11 @@ from the calibrated scenario of 87,841 trips an hour (its 20 settings span 71,04
 Every number below was run twice, first by the tool's builder and then by the reviewer: the tables agree digit for digit.
 **The shared checks do not pass on either drawing** (cars overlap inside junctions, some turns get too little green).
 
-No alternative is preferred here. The real rules are UNKNOWN; a rule is never chosen because traffic flows better with it.
+No alternative is preferred here. A rule is never chosen because traffic flows better with it; only evidence decides.
 
-## Place 1 (47.90171, 106.89314; Энгельсийн / Үйлдвэрийн / Дунд голын гудамж): is the left turn from road 494966350 allowed?
+## Place 1 (47.90171, 106.89314; Нарны гүүр x Дунд голын гудамж, МИС junction): how does the left turn from the bridge work?
+REPORTED (news, 2025-01-06): this turn is legal today; a planned ban was postponed. UNKNOWN: whether it has its own arrow, and the light times.
+"Not allowed" is therefore the postponed plan, kept as a what-if, not a guess about today. The bridge approach is road 494966350.
 Same 8,022 cars, 90 minutes, seeds 42, 43, 44. The range is over the seeds.
 
 | | turns left with the oncoming cars (gives way) | own arrow, 10 s | not allowed |
@@ -19,7 +21,7 @@ Same 8,022 cars, 90 minutes, seeds 42, 43, 44. The range is over the seeds.
 | mean minutes per car, waiting outside included | 11.0 - 11.2 | 12.9 - 13.0 | 9.8 - 10.0 |
 | locked for good | no | no | no |
 
-- **SENSITIVE:** almost every number changes with the rule, so nothing about this junction can be concluded before the rule is known.
+- **SENSITIVE:** almost every number changes with the rule, so nothing about this junction can be concluded before we know if there is an arrow and how long it lasts.
 - **Holds under all three:** no lock, and many cars cannot get in. That second point also depends on the trips, which are assumed.
 - The arrow takes its 10 s from the shared green. Another split would give other numbers.
 - With "not allowed", the 443 cars that wanted the turn drive to the junction south and turn round there, because this small test

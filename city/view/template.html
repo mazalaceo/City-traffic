@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ulaanbaatar rush hour</title>
-<meta name="claude:search" content="A moving map of Ulaanbaatar's weekday morning rush hour (08:00-09:00) from a computer model of the whole city: dots drive along real roads, coloured by how slow the road is. Choose a road project (a new railway bridge, a bus lane on Peace Avenue, fewer car trips, better signals) to see where traffic moves and how driving times change. It is a model, not live traffic.">
+<meta name="description" content="A moving map of Ulaanbaatar's weekday morning rush hour (08:00-09:00) from a computer model of the whole city: dots drive along real roads, coloured by how slow the road is. Choose a road project (a new railway bridge, a bus lane on Peace Avenue, fewer car trips, better signals) to see where traffic moves and how driving times change. It is a model, not live traffic.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <style>
@@ -104,6 +104,26 @@ select { max-width: 100%; }
 #modes button[aria-pressed=true] { background: var(--free); color: var(--ground); font-weight: 650; }
 #catalogue { position: absolute; top: 74px; left: 8px; width: 350px; padding: 14px;
              max-height: calc(100% - 82px); overflow: auto; }
+#tabs { display: flex; gap: 4px; position: sticky; top: 0; background: var(--ground); z-index: 1; }
+#tabs button { flex: 1; padding: 0 5px; font-size: 14px; }
+#catalogue { padding-top: 0; }
+#questions details, #choices label { display: block; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+#questions summary { font-weight: bold; cursor: pointer; }
+#questions h3 { margin: 10px 0 4px; font-size: 15px; color: var(--free); }
+#questions div { margin: 4px 0 8px; font-size: 14px; }
+#questions section { padding: 8px; margin-top: 8px; background: #1b3333; border-radius: 8px; }
+#questions section div { font-size: 13px; }
+#choices label { display: flex; align-items: center; cursor: pointer; gap: 8px; min-height: 44px; padding: 5px 0; }
+#choices input { flex-shrink: 0; height: 20px; width: 20px; accent-color: var(--free); }
+#choices small, #groupInfo { display: block; color: var(--free); }
+#action { position: sticky; bottom: 0; background: var(--ground); }
+#action #problem { margin: 0; }
+#watch { width: 100%; margin-top: 6px; background: var(--free); color: var(--ground); font-weight: bold; }
+.questionPin { position: absolute; z-index: 1; pointer-events: auto; transform: translate(-50%, -50%);
+  background: var(--free); color: var(--ground); border-radius: 50%; border: 2px solid var(--ground);
+  font-weight: bold; padding: 0; }
+.leader { position: absolute; height: 2px; background: var(--free); transform-origin: left; }
+.leader::before { content: ""; display: block; width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: white; }
 #catalogue h2 { font-size: 18px; margin: 0; }
 #catalogue p { margin: 4px 0 10px; font-size: 14px; color: #ffdf96; }
 .record { width: 100%; display: flex; align-items: center; text-align: left; gap: 12px;
@@ -112,7 +132,7 @@ select { max-width: 100%; }
 .record small { display: block; color: var(--free); margin-top: 4px; font-size: 13px; }
 .number, .pin { background: #ffdf96; color: var(--ground); border-radius: 50%; font-weight: bold; }
 .number { flex: none; width: 28px; line-height: 28px; text-align: center; }
-#pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#pins, #questionPins { position: absolute; isolation: isolate; inset: 0; overflow: hidden; pointer-events: none; }
 .pin { pointer-events: auto; position: absolute; transform: translate(-50%, -50%); border: 2px solid var(--ground);
        box-shadow: 0 0 0 2px #fff; font-size: 17px; padding: 0; }
 .pin:hover, .record:hover .number { background: white; }
@@ -124,7 +144,7 @@ select { max-width: 100%; }
 #info { top: 74px; }
 @media (max-width: 800px) {
   #modes { font-size: 14px; }
-  #catalogue { top: auto; bottom: 8px; width: calc(100% - 16px); max-height: 42%; padding: 10px; }
+  #catalogue { top: auto; bottom: 8px; width: calc(100% - 16px); max-height: 42%; padding: 0 10px; }
   #clock, #tools { top: 68px; }
   #panel { max-height: calc(100% - 144px); overflow: auto; }
   #info { top: 138px; max-height: calc(100% - 150px); overflow: auto; }
@@ -136,14 +156,33 @@ select { max-width: 100%; }
 <canvas id="map"></canvas>
 
 <div id="pins" hidden></div>
+<div id="questionPins" hidden></div>
 <nav class="card" id="modes" aria-label="Map mode">
   <button id="cityMode" aria-pressed="true">Whole city (model)</button>
   <button id="vehicleMode" aria-pressed="false">Vehicle simulation (diagnostic)</button>
 </nav>
 <section class="card" id="catalogue" hidden>
-  <h2>Recordings</h2>
-  <p>SOFTWARE TEST · Unvalidated. Jams may be artificial.</p>
+  <nav id="tabs" aria-label="Vehicle pages">
+    <button id="listTab" aria-pressed="true">Recordings</button>
+    <button id="compareTab" aria-pressed="false">Compare</button>
+    <button id="questionTab" aria-pressed="false">Unknowns</button>
+  </nav>
+  <p>SOFTWARE TEST · Unvalidated<span id="jamCaution">. Jams may be artificial.</span></p>
   <div id="records"></div>
+  <div id="picker" hidden>
+    <h2>Choose two or three ASSUMED rules</h2>
+    <small id="groupInfo"></small>
+    <div id="choices"></div>
+    <div id="action">
+      <button id="watch">Watch together</button>
+      <p role="alert" id="problem"></p>
+    </div>
+  </div>
+  <div id="questions" hidden>
+    <h2>What we do not know yet</h2>
+    <p>UNKNOWN · Tap a pin or a place. The ASSUMED studies did not pass all checks.
+    A seed fixes random choices. Ranges cover the listed seeds.</p>
+  </div>
 </section>
 <dialog id="player" aria-label="Vehicle simulation">
   <button id="return" autofocus>‹ Back to recordings</button>
@@ -758,10 +797,11 @@ window.addEventListener('resize', function () { resize(); if (browsing) fitPins(
 const get = id => document.getElementById(id);
 const records = get('records'), pins = [], player = get('player');
 let browsing = false, cityCamera;
-function openRecording(row) {
+function openRecording(row, group) {
   const frame = document.createElement('iframe');
   frame.title = row.place || 'Vehicle recording';
-  frame.src = 'viewer.html?recording=' + encodeURIComponent(row.file);
+  frame.src = group ? 'viewer.html?' + group.map(r => 'compare=' + encodeURIComponent(r.file)).join('&')
+                    : 'viewer.html?recording=' + encodeURIComponent(row.file);
   player.append(frame);
   player.showModal();
 }
@@ -776,7 +816,7 @@ for (const [i, row] of catalogue.entries()) {
   const number = document.createElement('span'), label = document.createElement('span');
   number.className = 'number';
   number.textContent = i + 1;
-  label.textContent = row.place || 'Unknown place';
+  label.textContent = row.rule ? 'ASSUMED · ' + row.rule + ' · ' + row.place : row.place || 'Unknown place';
   const info = document.createElement('small');
   const share = row.share == null ? 'unknown share' : Number((100 * row.share).toPrecision(12)) + '% of cars';
   info.textContent = [row.run_version ?? 'Unknown run version', 'SUMO ' + (row.sumo_version || 'unknown'),
@@ -796,7 +836,7 @@ for (const [i, row] of catalogue.entries()) {
     same.pin.textContent = same.numbers[0] + ' +' + (same.numbers.length - 1);
     same.pin.title = 'Recordings ' + same.numbers.join(', ');
     same.pin.setAttribute('aria-label', same.pin.title);
-    same.pin.onclick = () => same.button.focus();
+    same.pin.onclick = () => { tab('list'); same.button.focus(); };
     continue;
   }
   const pin = document.createElement('button');
@@ -810,13 +850,136 @@ for (const [i, row] of catalogue.entries()) {
 }
 if (!records.children.length) records.textContent = 'No recordings found. Copy the whole folder, including manifest.js.';
 
+// The list suggests a group. The viewer checks the actual recording files.
+const choices = [];
+const suggested = catalogue.find(row => row.schedule_sha256 &&
+  catalogue.some(other => other !== row && other.schedule_sha256 === row.schedule_sha256));
+const inGroup = row => !!suggested && row.schedule_sha256 === suggested.schedule_sha256 &&
+  row.seed === suggested.seed && row.place === suggested.place;
+get('groupInfo').textContent = suggested ?
+  (suggested.place || 'Unknown place') + ' · seed ' + suggested.seed :
+  'Recordings need the same trips, departures and seed.';
+function updateSelection() {
+  const count = choices.filter(c => c.input.checked).length;
+  get('watch').textContent = 'Watch together · ' + count + ' selected';
+  get('problem').textContent = '';
+}
+for (const [i, row] of catalogue.entries()) {
+  const label = document.createElement('label'), input = document.createElement('input');
+  const caption = document.createElement('span'), info = document.createElement('small');
+  input.type = 'checkbox';
+  input.onchange = updateSelection;
+  input.checked = inGroup(row) && choices.filter(c => c.input.checked).length < 3;
+  caption.textContent = 'Recording ' + (i + 1) + ' · ' + (row.rule || row.place || 'Unknown place');
+  info.textContent = row.rule ? row.place + ' · seed ' + row.seed : 'No schedule proof · open separately';
+  if (!inGroup(row)) caption.append(info);
+  label.append(input, caption);
+  choices.push({ input, row, label });
+}
+for (const c of choices.filter(c => inGroup(c.row))) get('choices').append(c.label);
+for (const c of choices.filter(c => !inGroup(c.row))) get('choices').append(c.label);
+updateSelection();
+get('watch').onclick = () => {
+  const group = choices.filter(c => c.input.checked).map(c => c.row);
+  const problem = get('problem');
+  problem.textContent = '';
+  if (group.length < 2 || group.length > 3) problem.textContent = 'Choose two or three recordings.';
+  else if (group.some(r => !r.schedule_sha256))
+    problem.textContent = 'Cannot compare. Missing proof of the same trips, departures and seed.';
+  else if (group.some(r => r.schedule_sha256 !== group[0].schedule_sha256 || r.seed !== group[0].seed))
+    problem.textContent = 'Cannot compare. Different trips, departures or seed.';
+  else openRecording({ place: 'Compare assumed rules' }, group);
+};
+
+const questions = /*QUESTIONS*/;
+const questionPins = [];
+function addText(parent, tag, text) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  parent.append(item);
+  return item;
+}
+function showStudy(box, study) {
+  if (!study) {
+    addText(box, 'div', 'No comparison for this question in variants/RESULTS.md.');
+    return;
+  }
+  addText(box, 'h3', 'ASSUMED · SOFTWARE TEST · variants/RESULTS.md');
+  addText(box, 'div', study.heading);
+  addText(box, 'div', study.intro);
+  for (const [i, name] of study.columns.entries()) {
+    const card = document.createElement('section');
+    addText(card, 'b', name);
+    for (const row of study.rows) addText(card, 'div', row[0] + ' · ' + row[i + 1]);
+    box.append(card);
+  }
+  for (const note of study.notes) addText(box, 'div', note);
+}
+for (const [i, place] of questions.entries()) {
+  const box = document.createElement('details');
+  const summary = addText(box, 'summary', 'Pin ' + (i + 1) + ' · ' + place.place);
+  for (const q of place.questions) {
+    addText(box, 'h3', 'UNKNOWN · ' + q.text);
+    addText(box, 'div', 'What would settle it (ASSUMED) · ' + q.settle);
+  }
+  showStudy(box, place.result);
+  get('questions').append(box);
+  const pin = addText(get('questionPins'), 'button', i + 1);
+  pin.className = 'questionPin';
+  pin.setAttribute('aria-label', summary.textContent);
+  pin.onclick = () => {
+    box.open = true;
+    summary.focus();
+    get('catalogue').scrollTop += summary.getBoundingClientRect().top -
+      get('catalogue').getBoundingClientRect().top - 55;
+  };
+  const leader = addText(get('questionPins'), 'span', '');
+  leader.className = 'leader';
+  leader.hidden = true;
+  questionPins.push({ pin, leader, x: (place.lon - META.lon0) * META.kx * 1000,
+                      y: (place.lat - META.lat0) * META.ky * 1000 });
+}
+
+let activePins = pins;
+function tab(name) {
+  for (const [key, id] of [['list', 'records'], ['compare', 'picker'], ['question', 'questions']]) {
+    get(key + 'Tab').setAttribute('aria-pressed', key === name);
+    get(id).hidden = key !== name;
+  }
+  get('catalogue').scrollTop = 0;
+  get('jamCaution').hidden = name === 'compare';
+  get('pins').hidden = name === 'question';
+  get('questionPins').hidden = name !== 'question';
+  activePins = name === 'question' ? questionPins : pins;
+  fitPins();
+}
+for (const name of ['list', 'compare', 'question']) get(name + 'Tab').onclick = () => tab(name);
+
 function positionPins() {
-  for (const p of pins) {
-    p.pin.style.left = (W / 2 + (p.x - view.cx) * view.scale) + 'px';
-    p.pin.style.top = (H / 2 - (p.y - view.cy) * view.scale) + 'px';
+  const placed = [];
+  for (const p of activePins) {
+    const x = W / 2 + (p.x - view.cx) * view.scale, y = H / 2 - (p.y - view.cy) * view.scale;
+    let dx = 0, dy = 0;
+    // Keep nearby questions tappable. A line points back to the exact location.
+    if (p.leader) {
+      let n = 0;
+      while (placed.some(q => Math.hypot(x + dx - q.x, y + dy - q.y) < 46)) {
+        const radius = 50 * (1 + Math.floor(n / 8));
+        dx = Math.sin(n * Math.PI / 4) * radius;
+        dy = Math.cos(n * Math.PI / 4) * radius;
+        n++;
+      }
+      placed.push({ x: x + dx, y: y + dy });
+      Object.assign(p.leader.style, { left: x + 'px', top: y + 'px', width: Math.hypot(dx, dy) + 'px',
+                                     transform: 'rotate(' + Math.atan2(dy, dx) + 'rad)' });
+      p.leader.hidden = !dx && !dy;
+    }
+    p.pin.style.left = (x + dx) + 'px';
+    p.pin.style.top = (y + dy) + 'px';
   }
 }
 function fitPins() {
+  const pins = activePins;
   if (!pins.length) {
     view = homeView();
     dirty = redraw = true;
@@ -825,7 +988,7 @@ function fitPins() {
   // Leave room for the catalogue, switch and zoom buttons.
   const box = get('catalogue').getBoundingClientRect();
   const left = W > 800 ? box.right + 44 : 36, right = W - 100;
-  const top = 108, bottom = (W > 800 ? H : box.top) - 40;
+  const top = activePins === questionPins ? 130 : 108, bottom = (W > 800 ? H : box.top) - 40;
   const xs = pins.map(p => p.x), ys = pins.map(p => p.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const scale = Math.max(MIN_SCALE, Math.min((right - left) / Math.max(1200, x1 - x0),
@@ -841,9 +1004,10 @@ function browse(on) {
   get('cityMode').setAttribute('aria-pressed', !on);
   get('vehicleMode').setAttribute('aria-pressed', on);
   for (const id of ['panel', 'clock', 'info', 'aboutBtn']) get(id).hidden = on;
+  get('questionPins').hidden = true;
   get('catalogue').hidden = get('pins').hidden = !on;
   get('zhome').setAttribute('aria-label', on ? 'Show all recordings' : 'Back to the whole centre');
-  if (on) { cityCamera = { ...view }; fitPins(); }
+  if (on) { cityCamera = { ...view }; tab('list'); }
   else view = cityCamera;
   dirty = redraw = true;
 }

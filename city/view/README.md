@@ -27,13 +27,13 @@ To build a **different collection**, supply one or more ubtrace files after a fr
 python3 city/view/build.py city/view/.work/my-map clip.json
 ```
 
-A ubtrace is the simulator's recording of car positions and lights. Use trusted inputs and keep the generated files together. The manifest (`manifest.js`) is a small list of recordings. The browser reads only the selected `recording-*.js` file, using a local script because browsers can block ordinary file reads. `viewer.html` is the shared player. Leave the filenames unchanged.
+A ubtrace is the simulator's recording of car positions and lights. Use trusted inputs and keep the generated files together. The manifest (`manifest.js`) is a small list of recordings. The browser reads only the selected `recording-*.js` files, using local scripts because browsers can block ordinary file reads. `viewer.html` is the shared player. Leave the filenames unchanged.
 
 Each build replaces the list. It prepares all files in a temporary folder first. If an input is missing or invalid, correct the input and rerun the command. The old copy is still there. Use a new folder to avoid leaving old files in a copy you share.
 
 ## Reading the list
 
-VERIFIED from the pilot commands and seed 42 ubtrace metadata . The included Ikh Mongol and Central Post clips use SUMO 1.29.0 and the pilot code at revision `3206136`. The **seed** fixes the simulator's random choices. **100%** means all demand from that junction's own input model. The clips cover five minutes and one minute respectively. The reported run totals cover the pilots' full runs. The map uses the locations in the recordings and the city map's conversion from latitude and longitude to metres.
+VERIFIED from the pilot commands and seed 42 ubtrace metadata. The included Ikh Mongol and Central Post clips use SUMO 1.29.0 and the pilot code at revision `3206136`. The **seed** fixes the simulator's random choices. **100%** means all demand from that junction's own input model. The clips cover five minutes and one minute respectively. The reported run totals cover the pilots' full runs. The map uses the locations in the recordings and the city map's conversion from latitude and longitude to metres.
 
 ASSUMED demand comes from model estimates. See **What is real here?** inside each recording for the original VERIFIED sources, MAPPED OpenStreetMap details, REPORTED citywide statements and ASSUMED settings. See [the recording format](../micro/viewer/README.md) for optional fields. **Recording 3, the corridor (added in review).** Half of the cars, seed 44, minutes 08:49 to 09:09. It shows a FAILURE of the
 simulation: three cars block each other inside a junction for good, and queues then fill the roads behind them. With the same map and
@@ -54,3 +54,96 @@ If Chromium cannot start, the Node logic test can also run on its own. It loads 
 ```sh
 python3 -m pytest -q -s -p no:cacheprovider city/view/test_app.py::test_node_logic
 ```
+
+## Place 1 plan before export
+
+ASSUMED selection rule. Take the middle eight minutes of the scheduled 90 minutes,
+seconds 2460 through 2939 inclusive, seed 42, in the order of variants/place.json.
+This fixes the window by the clock alone. Keep every local trip, including those
+still outside. Use the original bench requested for this SOFTWARE TEST.
+
+ASSUMED expectation. The ban should change paths. The same scheduled car may be
+inside at different times. Expect the known overlap failures described in
+variants/RESULTS.md. Apply the full variants/README.md pass rule for the study
+across all three seeds. Any failed check prevents a clean result.
+For playback require matching full schedules (IDs, endpoints, departures and seed),
+time samples and place, accurate counts at the same instant, explicit absences,
+and refusal of an unrelated pair. Playback can show a failed run.
+
+## Watch together
+
+Open **Vehicle simulation (diagnostic)**, then **Compare**. The three Place 1 rules
+are checked. Leave any two or all three checked and press **Watch together**.
+Press **Play**. The time slider pauses all recordings. The speed control and
+zoom buttons affect all maps. Drag to move them. Tap a car to centre each map
+on that same ID. A solid line follows the recorded past and a dashed line shows
+the rest of its path. **Absent now** means the ID is missing on that road map
+at this moment. The player keeps looking for it. If the simulator removed a car and later returned it
+(a teleport), the player follows its original ID again when it reappears. **Reset**
+stops following.
+
+VERIFIED from `export_place.py` and the SUMO output. Inside counts all cars
+on the recorded roads. Waiting outside is the number due but unable to enter
+at that moment. The longest stop is continuous time standing inside, including
+any recorded part before this clip. The [format notes](../micro/viewer/README.md)
+explain the fingerprint used to match schedules. The three older recordings
+lack that proof and open separately.
+
+VERIFIED from the study checks and SUMO output settings. The overlap warning
+covers the Place 1 study including its southern junction, across rules and seeds.
+An individual clip may show no overlap. Vehicle lamps were not recorded.
+VERIFIED from AGENTS.md. The old bench map has speed errors.
+
+ASSUMED. The display clock starts the run at 08:00. The middle eight minutes
+start at 08:41. The left turn from road 494966350 gives way, has its own arrow or is
+banned. A ban changes routes between fixed local trip ends. No rule is preferred.
+
+### Rebuild the clips from scratch
+
+From the project root set BENCH to the frozen bench directory. Use a fresh study
+folder. The first command after the exports runs the full local study for all
+three seeds. Keep the working directory unchanged.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 city/micro/variants/examples.py place "$BENCH" city/view/.work/place
+python3 city/micro/variants/audit.py --routing-net "$BENCH/net.xml.gz" city/view/.work/place/study
+python3 city/view/export_place.py city/view/.work/place/study city/view/.work/clips
+python3 city/view/build.py city/view --place-clips city/view/.work/clips
+python3 city/view/verify_place.py city/view/.work/place/study
+```
+
+VERIFIED from the scripts above. The audit rebuilds study inputs and checks
+the accounting. The exporter checks the saved simulator settings in the
+position and signal files against the run summary. The last command checks
+the packed recordings against the raw files one second at a time. It counts
+outside cars independently by subtracting actual starts from scheduled starts.
+It also checks the travel endpoints, car positions, speeds, carried stops,
+light states and totals. A successful file check leaves study failures in place.
+
+### What we do not know yet
+
+Choose **Unknowns**. Tap a pin or expand its place in the list. A line joins
+a crowded pin to its point. VERIFIED from `build.py`. Each build reads rows
+marked UNKNOWN in `micro/evidence/junction_facts.csv`. Questions at the same
+coordinates share a pin. The CSV uses another name for Place 1. The coordinates
+agree. MAPPED from the OpenStreetMap road cited in the CSV and the pilot
+drawing in `micro/pilot/enebish/edges.edg.xml`. Road 356298483 meets junction
+13533679509 at the merge before Баянбүрд. The build uses that link to locate
+the corridor table. The coordinates come from the CSV.
+
+ASSUMED suggestions for settling a question depend on its subject. Only
+`micro/variants/RESULTS.md` supplies the related SOFTWARE TEST tables and
+conclusions. SENSITIVE means a measurement changed across rules with separate
+ranges. CANNOT TELL means the tests do not settle the difference. A lock is
+a car or circle of cars stuck for good. Unknown street rules stay unknown.
+
+### Review plan before repeating the study
+
+ASSUMED. Repeat the same nine local runs and the same seed 42 window above.
+Expect the original study failures and inconclusive checks to recur. Keep the
+original pass rules. Separately, require the input audit to pass, the original
+recordings to agree with the fresh output, and every count and light state in
+the three clips to agree with the corresponding source second. Expect all
+viewer tests to pass, including rejection of mixed files. A software test of
+playback cannot clear a simulation failure.
