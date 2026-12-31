@@ -112,26 +112,25 @@ Hard stop 2027-01-01 10:04:27 UTC in the runner, and a second independent stop o
 If the runner died: `cd S/dev/lanes && setsid nohup python3 runner.py >> runner.log 2>&1 &`; it continues lanes and refuses to run twice.
 The public-evidence search is done: `city/micro/evidence/` (40 facts with links; suggestions not yet in the model).
 
-### Update 14:40 UTC
-| Lane | State | Input tokens (about 98 % cached) |
-|---|---|---|
-| app, tests, ends, audit, lanes | reviewed, committed | 18.4, 22.2, 15.6, 17.6, 31.2 million |
-| speed | reviewed, committed: same answers as the old code on 4,624 drivers | 20.5 |
-| fix_checks | reviewed, two faults corrected, committed | 20.5 |
-| fix_gates | junction_load and observe/measure committed. **Its `working_v2` part waits** for the map team, who changes the same files: `S/dev/lanes2/results/fix_gates/work.patch` (control.py, loadtest.py, gates.py, build.py, test_working.py, README.md, audit/test_working.py) | 17.9 |
-| variants | code read, tests pass; Place 1 and corridor studies being repeated in `S/dev/varcheck.*`; commit after that | 33.9 |
-| fix_learn | started 14:34 (`S/dev/lanes3/`): the learning rows of the audit | |
-| corridor44 | started 14:34 (`S/dev/lanes3/`): correct speeds in the corridor, alternatives, why it jams | |
+### Update 15:45 UTC
+**All finished lanes are reviewed and committed** (app, tests, ends, audit, lanes, speed, variants, fix_checks, fix_gates, fix_learn).
+Tokens so far: about 225 million, about 99 % of the input cached. The exact numbers are in `S/dev/lanes*/state.json`.
 
-- Three queues, one after the other: `lanes`, `lanes2`, `lanes3`. The first two are empty. `lanes3` works on `/home/lane/base3` (this
-  project at 1060249 plus the variants tool, again without count tables or exam data). Same limits, same cutoff, same watchdog.
-- Lane results are complete only after "step 2 completed" in `runner.log`. Do not review earlier versions.
-- Always try a lane's checks on real recordings too. The lane's own small roads did not show that a lane change inside a junction
-  stopped two checks. Comparison script: `S/dev/checkcmp/rerun.sh` (six recordings, old against new).
-- One heavy job at a time: at 13:54 two city runs beside a map build filled the memory and three programs were killed.
-- Learning must not restart before fix_learn is merged and the corrected maps pass their gates.
-- Junction questions the owner cannot answer (Place 1, Баянхошуу x Толгойт, Алтай-3 and the corridor lights) are recorded as UNKNOWN in
-  `evidence/junction_facts.csv`. No field visit is expected.
+| Running now | Where | Then |
+|---|---|---|
+| lane corridor44 | `S/dev/lanes3/` | review, run its tests with real SUMO connections, commit |
+| lanes junctions, compare_view | `S/dev/lanes4/`, base copy `/home/lane/base4` (this project at 52db160 without the 85 left-out files) | the same |
+| load tests on v25p against bench60, seeds 42 and 7, then v25b | `S/dev/load60/progress.log` | gate: cars lifted <= 1.25 x control on both seeds; put the table into working_v2/README |
+| learning, F_s42, N_s42, F_s7, N_s7, 20 mornings each, about 90 minutes a run | `S/dev/learn/v24c/` (rules in DECLARED.md, code frozen at 92d110c) | `python3 report.py F_s42 F_s7 N_s42 N_s7`, once |
+| trip-ends study on v25p | `S/dev/ends60/study.log`, tables in `S/dev/ends60/out/tables` | compare with `city/micro/demand/results`, replace, remove the warning |
+
+- First number (one seed, no verdict): v25p with trips from building doors lifts 1,474 different cars (1,774 lifts; 1,778 with the wrong speeds).
+  So the wrong speeds were not the cause of that jam.
+- Every lane shares the cutoff 2027-01-01 10:04:27 UTC and the watchdog. If a runner died, start it again in its own folder; it continues.
+- Lane results are complete only after "step 2 completed". Try a lane's code on real recordings too, not only on its own tests.
+- The disk is nearly full (about 6 GB left). Raw recordings of finished, repeated studies can go; tables and code are in git.
+- Not started: lane-continuity ranking on v25p; accepted junction repairs on the working map (after lane junctions); whole city with them.
+- Junction questions the owner cannot answer are recorded as UNKNOWN in `evidence/junction_facts.csv`. No field visit is expected.
 
 ## 11. Wrong speeds in both car-by-car maps (found 2026-12-31 13:30 UTC)
 **What was wrong.** SUMO's map converter gives a road without a speed tag 100 km/h (tertiary 80). The city model corrected this long ago
