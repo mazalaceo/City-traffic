@@ -15,9 +15,12 @@ def load(path):
 
 
 def still_inside(d, end, driving):
-    # Only decode the first and last second of a one-second run.
-    t, cars = list(runfiles.positions(d, every=max(1, end - 1)))[-1]
-    require(t == end - 1, "missing final frame")
+    # Decode the first and last samples, including runs with subsecond steps.
+    used = runfiles.options_used(d / "summary.xml")
+    step = float(used.get("step-length", 1))
+    last = end - step
+    t, cars = list(runfiles.positions(d, every=max(step, last)))[-1]
+    require(abs(t - last) < 1e-6, "missing final frame")
     require(set(cars) == driving, "last frame and unfinished trips disagree")
     return {name for name, position in cars.items() if position[4].startswith(":")}
 

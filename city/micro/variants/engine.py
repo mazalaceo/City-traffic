@@ -74,6 +74,10 @@ def check_runs(folder, run, control):
             results.setdefault(group, {})[key] = item["status"]
             if key == "overlaps":
                 results[group]["pairs"] = item["data"].get("overlaps")
+            if key == "stuck cars":
+                results[group]["fronts"] = item["data"].get("groups", [])
+            if key == "gridlock":
+                results[group]["rings"] = item["data"].get("rings", [])
             if key == "accounting":
                 results[group]["counts"] = item["data"]
     results["overall"] = checks.overall(found)

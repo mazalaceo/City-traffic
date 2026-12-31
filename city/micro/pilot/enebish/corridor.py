@@ -1,6 +1,6 @@
 """Facts and choices for the corridor Bayanburd roundabout - L.Enebish avenue - Eh nyalhas junction.
 
-VERSION 4.2, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
+VERSION 4.2s, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
 (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
 """
 
@@ -40,7 +40,7 @@ APPROACH_NAMES = {"j1_east_in": "junction 1, avenue from the west", "j1_west_in"
 REMOVE_CONNECTIONS = [("j1_east_in", "j1_east_out", 2), ("j1_west_in", "j1_west_out", 2)]
 
 # ---- declared repairs, each one can be switched off (run.py --without NAME) --------------------
-REPAIRS = ("join", "loops", "shift", "spot", "ring", "split", "ends", "paths")
+REPAIRS = ("limits", "join", "loops", "shift", "spot", "ring", "split", "ends", "paths")
 # join: short pieces between two split/join points, taken out so that their two ends become one point
 JOINS = {"587347976#0": "the 4 m weave: cars would have to swap lanes in it",
          "441122070#4": "0.32 m long: no car fits, left over from the map conversion",
@@ -90,7 +90,7 @@ MERGES = {"M1": "the avenue gives way (the converter's choice; also give way to 
 M2_LOWER = ("356298475", "11")          # Их тойруу arriving: road priority below the avenue's 12
 
 # Phases: (name, the (from, to) pairs with green). None as "to" = every turn from that road.
-# The order at junction 1 (left arrow, then straight) is a PROPOSAL in TCC 2023 p.34: ASSUMED.
+# The order at junction 1 (left arrow, then straight) is VERIFIED for 2023 (TCC p.34). Current plan unknown.
 PHASES = {
     "J1": [("avenue left arrow", [("j1_east_in", "j1_north_out"), ("j1_west_in", "j1_south_out")]),
            ("avenue straight and right", [("j1_east_in", "j1_east_out"), ("j1_east_in", "j1_south_out"),

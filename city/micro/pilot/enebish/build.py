@@ -92,9 +92,20 @@ def joined(without=()):
     return [r for r in C.JOINS if "ring" in without or r not in bayanburd.LANES]
 
 
+def correct_limits(edges):
+    """ASSUMED 60 km/h for converter defaults, as in build_inputs.speed_limit."""
+    for road in edges.findall("edge"):
+        kmh = round(float(road.get("speed")) * 3.6)
+        kind = road.get("type", "").replace("highway.", "").replace("_link", "")
+        if kmh >= 100 or (kind == "tertiary" and kmh == 80):
+            road.set("speed", "16.67")
+
+
 def edit_files(out, without=(), two_left=False, merge="M1"):
     """Copy the extracted files into `out` with our changes. without = repairs switched off."""
     edges = ET.parse(os.path.join(HERE, "edges.edg.xml"))
+    if "limits" not in without:
+        correct_limits(edges.getroot())
     nodes = ET.parse(os.path.join(HERE, "nodes.nod.xml"))
     for node in nodes.getroot().findall("node"):
         light = [k for k, v in C.LIGHTS.items() if v == node.get("id")]

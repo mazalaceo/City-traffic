@@ -2,7 +2,7 @@
 
     python3 run.py --bench DIR --out DIR [--seeds 42 43 44] [--cycle base|short|long]
                    [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE [--ubtrace-from S] [--ubtrace-seconds S]]
-                   [--without join loops shift spot ring split ends paths] [--two-left-lanes] [--merge M1|M2|M3] [--all-red 2]
+                   [--without join loops shift spot ring split ends paths limits] [--two-left-lanes] [--merge M1|M2|M3] [--all-red 2]
                    [--ordinary-ends] [--share 0.25] [--l2]
 
 DIR for --bench holds the frozen city files (trips_100.rou.xml, static.pkl, net.xml.gz).
@@ -193,6 +193,9 @@ def repair_facts(without, two_left, merge="M1", ordinary=False):
     """What was changed for THIS run, in words, for the recording."""
     out = [("All red between phases: %d s" % C.ALL_RED, "REPORTED" if C.ALL_RED == 0 else "ASSUMED",
             "JICA 2022 p. 117, about UB in general" if C.ALL_RED == 0 else "variant of this run")]
+    if "limits" not in without:
+        out.append(("Converter speed defaults replaced by 60 km/h before applying the roundabout rule",
+                    "ASSUMED", "4.2s, build_inputs.speed_limit"))
     if "join" not in without:
         out.append(("Very short road pieces were taken out of the map (4 m, 0.3 m, 0.2 m)",
                     "ASSUMED", "our repair"))

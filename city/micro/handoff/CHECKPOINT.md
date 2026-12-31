@@ -149,6 +149,12 @@ All SOFTWARE TESTS; no car-by-car map has passed an exam.
 | lane mapgap: why v25p jams more with the SAME trips | `S/dev/lanes5/`, brief `lane_briefs/mapgap.md` | review; the causes decide the next map repair |
 | learning N_s42, then F_s7, N_s7 | `S/dev/learn/v24c/progress.log` | `python3 report.py F_s42 F_s7 N_s42 N_s7`, once; judge by DECLARED.md |
 
+**17:20-18:00 UTC: all lanes stopped. The OpenAI account answers "Quota exceeded. Check your plan and billing details."** The runners are
+switched off; no other model or payment route is used. State, threads and work folders are kept, so the lanes can continue where they were:
+start `python3 runner.py` again in `S/dev/lanes3`, `lanes4`, `lanes5` (before the cutoff), after the account has credit.
+Finished before the stop: corridor44, all 36 simulations (main session finishes checks and text); mapgap, the old map's routes driven on v25p for
+seed 42 (125 lifts), seed 7 repeated by the main session; junctions, base runs of 8 places. Usage of all lanes: 307.8 M tokens, 303.2 M of them cached.
+
 **Decision coming for the owner and advisor (after N_s42):** the number of trips and the zone table were calibrated with trips that start on main roads.
 With trips from buildings, busy junctions get up to 50 % more cars, so the calibration no longer holds. Choices: keep main-road ends for now, or
 calibrate again with building ends on training data only. Lowering the demand by hand is not a choice.

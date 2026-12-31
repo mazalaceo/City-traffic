@@ -172,3 +172,8 @@ the SUMO input shifted the next driver's random speed factor from 1.07 to 0.95. 
 For the corrected synthetic comparison expect only the ban's results to change. Require
 each remaining driver to keep the full schedule's draw for the same seed. The ban must
 still show one no route and the whole comparison must remain CANNOT TELL.
+
+VERIFIED (engine.py, summary.py). Each recorded seed in checks.json now includes the queue
+fronts and gridlock rings found by the shared checks. For an unfinished trip, the measurement
+also handles a half-second simulation step by looking for the actual last sample at end minus
+the recorded step. The generic examples above still use one second.
