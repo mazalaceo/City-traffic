@@ -60,7 +60,11 @@ def test_scenarios(tmp_path):
     for light in C.LIGHTS:
         assert [t for t, s in red[light] if set(s) == {"r"}] == [2] * len(C.PHASES[light])
         assert [s for _, s in red[light] if set(s) != {"r"}] == [s for _, s in first[light]]
-    assert C.ALL_RED == 0
+    split, same = programs("split2")
+    assert base == same and split["J1"] == first["J1"]
+    greens = [s for _, s in split["J2"] if "y" not in s]
+    assert len(greens) == 3 and not any(a == b == "G" for a, b in zip(greens[1], greens[2]))
+    assert C.ALL_RED == 0 and len(C.PHASES["J2"]) == 2
 
 
 def test_last_half_step(tmp_path):

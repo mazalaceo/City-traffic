@@ -1,0 +1,255 @@
+seed,reason,detail,fallback,cars
+42,connector,568982789#2,0,890
+7,connector,568982789#2,0,872
+42,absorbed,81528735#2-AddedOnRampEdge,0,768
+7,absorbed,81528735#2-AddedOnRampEdge,0,739
+42,absorbed,1191585930#3,0,731
+7,absorbed,1191585930#3,0,699
+7,absorbed,1057540305#1,0,676
+42,absorbed,1057540305#1,0,674
+7,absorbed,1531887388#1,0,664
+42,absorbed,1531887388#1,0,630
+42,absorbed,90876392#1,0,582
+7,absorbed,90876392#1,0,575
+42,absorbed,1010649179#1,0,539
+42,absorbed,39904952#2,0,538
+7,absorbed,1010649179#1,0,537
+42,connector,1446966120#1,0,492
+7,absorbed,58475032#0,0,483
+42,absorbed,58475032#0,0,481
+7,connector,1446966120#1,0,479
+7,absorbed,39904952#2,0,443
+7,absorbed,1537784421#1,0,378
+42,absorbed,1537784421#1,0,372
+7,broken link,1085995766 429356652#2,1,295
+42,broken link,1085995766 429356652#2,1,270
+42,broken link,-242461518 -1057540305#1,1,191
+7,broken link,-242461518 -1057540305#1,1,176
+42,connector,1191585933#7,0,165
+7,absorbed,1531887388#1 81339374#2-AddedOffRampEdge,0,165
+7,connector,1191585933#7,0,159
+42,absorbed,1531887388#1 81339374#2-AddedOffRampEdge,0,156
+42,absorbed,58475032#0 1010649179#1,0,149
+7,absorbed,58475032#0 1010649179#1,0,147
+42,absorbed,81339374#2-AddedOffRampEdge,0,142
+7,absorbed,1191585930#3 58475032#0,0,126
+7,absorbed,58475032#0 39904952#2,0,125
+7,absorbed,81339374#2-AddedOffRampEdge,0,122
+42,absorbed,1191585930#3 58475032#0,0,110
+7,absorbed,429356652#1,0,96
+42,broken link,80335046#3~4 429871411#0,1,94
+42,absorbed,429356652#1,0,91
+42,absorbed,429356652#1 90876392#1,0,90
+42,absorbed,58475032#0 39904952#2,0,87
+7,broken link,80335046#3~4 429871411#0,1,86
+7,connector,-309555821#0,0,83
+7,absorbed,429356652#1 90876392#1,0,77
+7,absorbed,1394074576#0 1191585930#3,0,73
+7,absorbed,1394074576#0,0,67
+42,connector,-309555821#0,0,65
+42,broken link,1537180313#0 -1057540305#1,1,65
+42,broken link,731744138 -731744140,1,63
+42,absorbed,1394074576#0,0,61
+42,absorbed,1394074576#0 1191585930#3,0,56
+7,broken link,731744138 -731744140,1,50
+7,broken link,1537180313#0 -1057540305#1,1,46
+7,absorbed,1301522316,0,37
+42,connector,309555821#0,0,35
+7,connector,309555821#0,0,34
+42,missing end,39886950-AddedOffRampEdge 376274881#7,1,30
+42,absorbed,902923478#3-AddedOffRampEdge,0,29
+42,missing end,39886950-AddedOffRampEdge 376274881#7-AddedOnRampEdge,1,28
+7,missing end,39886950-AddedOffRampEdge 376274881#7,1,28
+42,absorbed,1301522316,0,25
+42,broken link,356036679#1 248862098#0,1,24
+7,missing end,39886950-AddedOffRampEdge 674848515#0,1,24
+7,broken link,1528135709 -1057540305#1,1,24
+42,absorbed,1394074576#0 1191585930#3 58475032#0,0,20
+42,absorbed,1531887388#1 1010649179#1,0,20
+7,absorbed,902923478#3-AddedOffRampEdge,0,20
+7,broken link,356036679#1 248862098#0,1,19
+42,absorbed,1301522317,0,18
+42,absorbed,1191585930#3 1010649179#1,0,18
+7,missing end,39886950-AddedOffRampEdge -1539813484#0,1,17
+7,missing end,39886950-AddedOffRampEdge 241658524#2,1,17
+7,absorbed,1394074576#0 1191585930#3 58475032#0,0,17
+7,missing end,39886950-AddedOffRampEdge 598688398,1,17
+42,missing end,39886950-AddedOffRampEdge 598688398,1,16
+42,missing end,39886950-AddedOffRampEdge 674848515#0,1,15
+7,absorbed,429356652#1 1191585930#3,0,15
+7,absorbed,1531887388#1 1010649179#1,0,15
+7,missing end,39886950-AddedOffRampEdge 376274881#7-AddedOnRampEdge,1,15
+42,missing end,39886950-AddedOffRampEdge 1526814848#2,1,14
+42,broken link,1528135709 -1057540305#1,1,14
+7,absorbed,1191585930#3 1010649179#1,0,14
+7,missing end,39886950-AddedOffRampEdge 441140076,1,13
+7,missing end,81339374#2-AddedOffRampEdge 942815982#0,1,13
+42,missing end,39886950-AddedOffRampEdge -1539813484#0,1,12
+7,absorbed,1301522317,0,12
+42,missing end,39886950-AddedOffRampEdge 241658524#2,1,11
+42,missing end,39886950-AddedOffRampEdge -49167393#1,1,10
+42,missing end,39886950-AddedOffRampEdge 441140076,1,10
+42,absorbed,429356652#1 1191585930#3,0,10
+7,absorbed,429356652#1 1010649179#1,0,10
+7,connector,-309555821#0 568982789#2,0,10
+7,missing end,39886950-AddedOffRampEdge -395713362#1,1,10
+7,missing end,81339374#2-AddedOffRampEdge 241658524#2,1,10
+42,connector,-309555821#0 568982789#2,0,9
+42,missing end,39886950-AddedOffRampEdge 446096326#3,1,9
+42,missing end,39886950-AddedOffRampEdge 318655162,1,9
+42,broken link,1057540305#0~1 1537180296#0,1,8
+42,missing end,39886950-AddedOffRampEdge -395713362#1,1,8
+42,missing end,81339374#2-AddedOffRampEdge 942815982#0,1,7
+42,missing end,81339374#2-AddedOffRampEdge 1010548325#2,1,7
+42,missing end,39886950-AddedOffRampEdge 81528752#3,1,7
+42,missing end,39886950-AddedOffRampEdge 356036648#0,1,7
+7,missing end,39886950-AddedOffRampEdge -49167393#1,1,7
+7,missing end,39886950-AddedOffRampEdge 446096326#3,1,7
+42,missing end,39886950-AddedOffRampEdge 122402660#0,1,6
+42,missing end,39886950-AddedOffRampEdge 39904949,1,6
+42,absorbed,429356652#1 1010649179#1,0,6
+7,missing end,39886950-AddedOffRampEdge -122402646#10,1,6
+7,missing end,39886950-AddedOffRampEdge 224228078#1,1,6
+7,missing end,39886950-AddedOffRampEdge -242446746,1,6
+7,missing end,39886950-AddedOffRampEdge 40003550#2,1,6
+42,missing end,39886950-AddedOffRampEdge -122402646#4,1,5
+42,missing end,39886950-AddedOffRampEdge 1010649176,1,5
+42,missing end,39886950-AddedOffRampEdge -122402646#10,1,5
+7,broken link,1057540305#0~1 1537180296#0,1,5
+7,missing end,39886950-AddedOffRampEdge -653884082,1,5
+7,missing end,81339374#2-AddedOffRampEdge 598688398,1,5
+7,missing end,39886950-AddedOffRampEdge -303174364#0,1,5
+7,missing end,81339374#2-AddedOffRampEdge 446096326#3,1,5
+7,missing end,39886950-AddedOffRampEdge 109266197#2,1,5
+7,missing end,39886950-AddedOffRampEdge -66432629#0,1,5
+7,absorbed,-1447418958,0,5
+42,missing end,39886950-AddedOffRampEdge -159140240#2,1,4
+42,missing end,81339374#2-AddedOffRampEdge 598688398,1,4
+42,missing end,39886950-AddedOffRampEdge -303174364#0,1,4
+42,missing end,39886950-AddedOffRampEdge -242446746,1,4
+42,missing end,39886950-AddedOffRampEdge 1510451043,1,4
+42,missing end,39886950-AddedOffRampEdge 1524363235,1,4
+42,missing end,81339374#2-AddedOffRampEdge 241658524#2,1,4
+42,missing end,81339374#2-AddedOffRampEdge 82674041#1-AddedOnRampEdge,1,4
+7,missing end,39886950-AddedOffRampEdge 122402660#0,1,4
+7,missing end,81339374#2-AddedOffRampEdge 1010548325#2,1,4
+7,missing end,39886950-AddedOffRampEdge 640065291#3,1,4
+7,missing end,81339374#2-AddedOffRampEdge 1012022553#1,1,4
+7,missing end,39886950-AddedOffRampEdge 81528752#3,1,4
+7,missing end,39886950-AddedOffRampEdge 309555821,1,4
+7,missing end,39886950-AddedOffRampEdge 1526814848#2,1,4
+7,missing end,81339374#2-AddedOffRampEdge 1010549125,1,4
+7,missing end,81339374#2-AddedOffRampEdge 188106393#1,1,4
+42,missing end,39886950-AddedOffRampEdge 1264380588,1,3
+42,missing end,39886950-AddedOffRampEdge 419610830#1,1,3
+42,missing end,39886950-AddedOffRampEdge -158632813,1,3
+42,missing end,39886950-AddedOffRampEdge 309555821,1,3
+42,missing end,39886950-AddedOffRampEdge 224228078#1,1,3
+42,missing end,39886950-AddedOffRampEdge -66432629#0,1,3
+42,missing end,81339374#2-AddedOffRampEdge 446096326#3,1,3
+42,missing end,39886950-AddedOffRampEdge -223410682,1,3
+42,missing end,81339374#2-AddedOffRampEdge 1012022553#1,1,3
+7,missing end,39886950-AddedOffRampEdge -159140240#2,1,3
+7,missing end,39886950-AddedOffRampEdge 1510451044,1,3
+7,missing end,81339374#2-AddedOffRampEdge 58481457#1,1,3
+7,missing end,39886950-AddedOffRampEdge 356036648#0,1,3
+7,missing end,39886950-AddedOffRampEdge 39904949,1,3
+7,missing end,81339374#2-AddedOffRampEdge 1447385416,1,3
+7,missing end,39886950-AddedOffRampEdge -122402646#4,1,3
+42,missing end,81339374#2-AddedOffRampEdge 40003550#2,1,2
+42,missing end,81339374#2-AddedOffRampEdge 81528752#3,1,2
+42,missing end,81339374#2-AddedOffRampEdge -38937006#2,1,2
+42,missing end,81339374#2-AddedOffRampEdge 58481457#1,1,2
+42,missing end,81339374#2-AddedOffRampEdge 902923479#0,1,2
+42,missing end,39886950-AddedOffRampEdge 1447098611,1,2
+42,absorbed,1531887388#1 39904952#2,0,2
+42,missing end,81339374#2-AddedOffRampEdge 1058760891#0,1,2
+42,missing end,39886950-AddedOffRampEdge 640065291#3,1,2
+42,missing end,39886950-AddedOffRampEdge 60272146#4,1,2
+42,missing end,39886950-AddedOffRampEdge -25483140,1,2
+42,missing end,39886950-AddedOffRampEdge 109266197#2,1,2
+42,missing end,81339374#2-AddedOffRampEdge 248862085#4,1,2
+42,missing end,39886950-AddedOffRampEdge 40003550#2,1,2
+42,missing end,81339374#2-AddedOffRampEdge 475772032,1,2
+42,missing end,39886950-AddedOffRampEdge 308938322,1,2
+42,missing end,81339374#2-AddedOffRampEdge 898538230,1,2
+42,missing end,39886950-AddedOffRampEdge 309553152,1,2
+42,absorbed,90876392#1 58475032#0,0,2
+42,missing end,81339374#2-AddedOffRampEdge -1092576136,1,2
+7,missing end,81339374#2-AddedOffRampEdge 40003550#2,1,2
+7,missing end,81339374#2-AddedOffRampEdge 902923479#0,1,2
+7,missing end,39886950-AddedOffRampEdge -158632813,1,2
+7,missing end,39886950-AddedOffRampEdge 309553152,1,2
+7,missing end,39886950-AddedOffRampEdge 318655162,1,2
+7,missing end,39886950-AddedOffRampEdge -223410682,1,2
+7,missing end,39886950-AddedOffRampEdge 1524363235,1,2
+7,absorbed,1531887388#1 39904952#2,0,2
+7,missing end,39886950-AddedOffRampEdge 889548187,1,2
+7,missing end,39886950-AddedOffRampEdge -356036654#0,1,2
+7,missing end,81339374#2-AddedOffRampEdge 122402646#0,1,2
+7,missing end,81339374#2-AddedOffRampEdge 81528752#3,1,2
+7,missing end,39886950-AddedOffRampEdge 419610830#1,1,2
+7,missing end,39886950-AddedOffRampEdge 1010649176,1,2
+7,missing end,39886950-AddedOffRampEdge -281679045#1,1,2
+7,missing end,81339374#2-AddedOffRampEdge 60272146#4,1,2
+7,missing end,81339374#2-AddedOffRampEdge -612656110#0,1,2
+42,missing end,81339374#2-AddedOffRampEdge 1526814848#2,1,1
+42,missing end,81339374#2-AddedOffRampEdge 224228078#1,1,1
+42,missing end,39886950-AddedOffRampEdge 223410684,1,1
+42,missing end,81339374#2-AddedOffRampEdge -898529087,1,1
+42,missing end,81339374#2-AddedOffRampEdge 441140076,1,1
+42,missing end,81339374#2-AddedOffRampEdge 907190883,1,1
+42,missing end,81339374#2-AddedOffRampEdge 1447385416,1,1
+42,missing end,81339374#2-AddedOffRampEdge 1446966116,1,1
+42,missing end,81339374#2-AddedOffRampEdge -1510443898,1,1
+42,missing end,39886950-AddedOffRampEdge -1510443898,1,1
+42,missing end,39886950-AddedOffRampEdge -653884082,1,1
+42,missing end,81339374#2-AddedOffRampEdge -1513906792,1,1
+42,missing end,39886950-AddedOffRampEdge 1510451044,1,1
+42,missing end,39886950-AddedOffRampEdge 446096325#0,1,1
+42,missing end,81339374#2-AddedOffRampEdge -159140240#2,1,1
+42,missing end,81339374#2-AddedOffRampEdge 122402646#0,1,1
+42,missing end,39886950-AddedOffRampEdge 889548187,1,1
+42,missing end,39886950-AddedOffRampEdge 304251695#1,1,1
+42,missing end,81339374#2-AddedOffRampEdge 1010549125,1,1
+42,absorbed,-1447418958,0,1
+42,missing end,81339374#2-AddedOffRampEdge 653884077#1,1,1
+42,missing end,81339374#2-AddedOffRampEdge 109266197#2,1,1
+42,absorbed,429356652#1 39904952#2,0,1
+42,missing end,81339374#2-AddedOffRampEdge -240790470#0,1,1
+42,missing end,39886950-AddedOffRampEdge -1012022548#1,1,1
+42,missing end,81339374#2-AddedOffRampEdge 304251695#1,1,1
+42,missing end,81339374#2-AddedOffRampEdge 223410684,1,1
+42,missing end,81339374#2-AddedOffRampEdge -1012320282,1,1
+42,missing end,39886950-AddedOffRampEdge -281679045#1,1,1
+42,missing end,81339374#2-AddedOffRampEdge 188106393#1,1,1
+7,missing end,81339374#2-AddedOffRampEdge 1463675144,1,1
+7,missing end,81339374#2-AddedOffRampEdge 1540035162#1,1,1
+7,missing end,39886950-AddedOffRampEdge 1510451043,1,1
+7,missing end,39886950-AddedOffRampEdge 1264380588,1,1
+7,missing end,39886950-AddedOffRampEdge 308938322,1,1
+7,missing end,81339374#2-AddedOffRampEdge 1446966116,1,1
+7,missing end,81339374#2-AddedOffRampEdge 82674041#1-AddedOnRampEdge,1,1
+7,missing end,81339374#2-AddedOffRampEdge 441140076,1,1
+7,missing end,81339374#2-AddedOffRampEdge 907190883,1,1
+7,missing end,81339374#2-AddedOffRampEdge -38937006#2,1,1
+7,missing end,81339374#2-AddedOffRampEdge 1058760891#0,1,1
+7,missing end,81339374#2-AddedOffRampEdge -38937006#1,1,1
+7,missing end,39886950-AddedOffRampEdge 1447098611,1,1
+7,missing end,81339374#2-AddedOffRampEdge 1510451044,1,1
+7,missing end,81339374#2-AddedOffRampEdge 1526814848#2,1,1
+7,missing end,81339374#2-AddedOffRampEdge 248862085#4,1,1
+7,missing end,81339374#2-AddedOffRampEdge 475772032,1,1
+7,missing end,39886950-AddedOffRampEdge 223410684,1,1
+7,missing end,81339374#2-AddedOffRampEdge 109266197#1,1,1
+7,missing end,81339374#2-AddedOffRampEdge 898538230,1,1
+7,missing end,81339374#2-AddedOffRampEdge -240790470#0,1,1
+7,missing end,81339374#2-AddedOffRampEdge -1513906792,1,1
+7,missing end,81339374#2-AddedOffRampEdge 764895911#1-AddedOnRampEdge,1,1
+7,missing end,39886950-AddedOffRampEdge -1510443898,1,1
+7,absorbed,1191585930#3 39904952#2,0,1
+7,missing end,81339374#2-AddedOffRampEdge -942448188,1,1
+7,missing end,81339374#2-AddedOffRampEdge 304251695#1,1,1
+7,missing end,39886950-AddedOffRampEdge 60272146#4,1,1
+7,missing end,39886950-AddedOffRampEdge 1009872258,1,1
+7,missing end,81339374#2-AddedOffRampEdge 764904982#0,1,1

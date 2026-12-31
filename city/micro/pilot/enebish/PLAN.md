@@ -21,3 +21,14 @@ pieces. M2 or M3 may separate the merge counts at 50 percent. Two seconds of all
 from green may increase waiting. The 2023 swap at J1 is already present. Compare with the
 reverse order keeping all durations to test that swap. Expect little separation at 25 percent.
 No guessing right-on-red approaches or roundabout signals.
+
+## Added after the first six cases, before its own runs: split2
+
+Why: in all four runs that lock in a circle, the first circle inside junction 2 holds a car turning left from
+a side road (three times from the south-east, once from the north-west). These left turns have only a give-way
+green in our plan. The real plan is UNKNOWN (evidence/junction_facts.csv). split2 gives the two side roads
+green one after the other, same cycle (135 s), green shared by lanes with the same rule. Nothing else changes.
+ASSUMED expectation: no circle with a side-road left-turner at 50 percent; fewer cars through the avenue,
+because the extra yellow and the split take green away; other locks (queues on the exit road) can remain.
+Same demand, drivers, seeds, checks and verdict rule. It is a question about an unknown, not a proposal, and
+it is not adopted whatever comes out.

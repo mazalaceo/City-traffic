@@ -1,4 +1,4 @@
-# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4.2, NOT verified)
+# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4.2s, NOT verified)
 
 About 1.3 km of one avenue with three junctions. A **corridor** is a row of junctions on one road,
 simulated together, so that a queue at one can block the next.
@@ -20,6 +20,56 @@ seeds say what those seeds did, no more.
 | 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule names no place at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), seed 42 only; no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit. "Passes" is the lock rule ONLY: flow falls during these runs while cars wait |
 | 4.2 | overlap repairs (step 1, **this is version 4.2**); also tried, and left switched off: no trip starts or ends on ring or short pieces (step 2) | Step 1: **LOCKS at 50 % with seed 44** (5 places, from second 3250), passes with seeds 42 and 43; passes at 25 %; overlaps 0, 1 and 3 at 25 % (seeds 42-44), 14-16 at 50 % (seeds 42, 43); flow still falls while cars wait. Step 2 was clearly worse. NOT verified |
 | 4.3 | 3 mapped lanes plus waiting places at junction 2 | **REJECTED**: locks at 50 % with all three seeds (4.2: one of three). Not in the code; the corridor stays at 4.2 |
+| 4.2s | one wrong speed corrected (100 to 60 km/h, see below). Replaces 4.2 because it corrects an error, not because of its result | 25 %: all 4,150 trips finish, no lock. 50 %: **locks with seeds 42 and 44**; 4.2 with the same trips locks with none. Overlaps remain at both loads. NOT verified |
+
+## Version 4.2s and the open questions as scenarios (31 December 2026)
+
+**SOFTWARE TEST, not traffic results. No simulation of single cars has taken an exam. Do not quote these numbers for the street.**
+Rules and expectations were written before the runs: [PLAN.md](PLAN.md). Tool: `study.py`. All numbers: `results/`.
+
+**What was wrong:** the map converter gives a road 100 km/h when the map has no speed limit. Six pieces here had that.
+Our rule for "no limit on the map" is 60 km/h (ASSUMED). Five of the six were already slowed by the roundabout
+rule, so only `134370583` really changes.
+
+Same trips and same drivers in every column, seeds 42, 43, 44, half-second steps. The trips are cut a little differently
+from the tables further down (times rounded to seconds, 8,299 trips at 50 %), so do not compare across tables.
+"Lock" = the lock check names a place or a circle. Ranges are lowest to highest of the three seeds.
+
+| 50 % of the trips | runs that lock | finished of 8,299 | minutes per trip | overlapping pairs |
+|---|---|---|---|---|
+| 4.2s (base: M1, no all-red, arrow first) | 2 of 3 | 4,968-6,905 | 16.6-20.8 | 9-14 |
+| 4.2 (old speed) | 0 of 3 | 6,831-6,865 | 17.0-17.1 | 17-27 |
+| M2 at the south merge | 1 of 3 | 4,444-7,353 | 13.6-23.0 | 15-24 |
+| M3 at the south merge | 0 of 3 | 7,218-7,293 | 14.3-14.8 | 12-25 |
+| 2 s of all-red | 1 of 3 | 6,714-6,846 | 17.0-17.7 | 14-16 |
+| straight first at junction 1 | 3 of 3 | 3,933-5,539 | 18.8-26.2 | 9-11 |
+
+At 25 % every trip finishes in every run and nothing locks. Minutes per trip: base 3.7-3.8, old speed 3.6-4.1, M2 2.4-2.5,
+M3 2.5, all-red 3.8, straight first 3.7-3.8.
+
+**What depends on an unknown rule:**
+- **Who goes first at the south merge: SENSITIVE.** Already at 25 %, where nothing locks, a trip takes about 2.5 minutes
+  when the avenue need not give way (M2, M3) and 3.7 when it must (M1). This is the clearest result here. The real rule is UNKNOWN.
+- 2 s of all-red: CANNOT TELL for every measurement that varies, at both loads.
+- Arrow or straight first at junction 1: CANNOT TELL by our rule, because the base runs differ so much among themselves. All three
+  runs lock with straight first. The arrow comes first in the 2023 report (VERIFIED for 2023), so it stays.
+- Old or new speed: no difference in how many trips finish at 25 %; CANNOT TELL at 50 %, except for overlaps.
+
+**What three seeds cannot do.** Version 4.2 locked with seed 44 in the older table and with no seed here, although only the
+departure seconds differ slightly. At 50 % this drawing is on the edge, and small chances decide which run locks. A difference
+of one or two locked runs between versions says little. This also weakens earlier choices made from three seeds.
+
+**Why it locks** (`fronts.py`; seven locked runs, all with trouble at junction 2 or right behind it):
+
+| runs | what the recording shows | kind of cause |
+|---|---|---|
+| base 42, M2 42, straight first 42 and 43 | a circle inside junction 2. The first circle always holds a **left-turner from a side road** that waits in the middle: three times from the south-east (10.5 m in), once from the north-west (8.9 m in). Avenue cars stop behind it, the lights change, and crossing cars block each other for good | our drawing and our ASSUMED light plan together; the simulator lets cars enter a junction they cannot leave |
+| base 44, all-red 44, straight first 44 | no circle. The avenue behind junction 2, towards junction 1, is full back into junction 2 | queue from further on; cause UNKNOWN |
+
+The older table of first circles pointed to the same south-east turn. Real left-turners may have their own arrow or a separate
+green; the evidence file says UNKNOWN. That question is the scenario **split2** below. No drawing repair is made.
+
+The app already shows a locked run of this corridor (version 4.2, seed 44), so no second recording was made.
 
 ## Version 4.3: rules, expectations and the pass test, written before its runs
 

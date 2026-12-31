@@ -17,7 +17,11 @@ import journeys
 import summary
 from shared import checks, read, require, runfiles, write
 
-CASES = ("base", "old", "M2", "M3", "red2", "straightFirst")
+CASES = ("base", "old", "M2", "M3", "red2", "straightFirst", "split2")
+# ASSUMED. The light plan of junction 2 is UNKNOWN. Here its side roads get green one after the other.
+SPLIT2 = [("avenue", [("j2_east_in", None), ("j2_west_in", None)]),
+          ("side road from the north-west", [("j2_north_in", None)]),
+          ("side road from the south-east", [("j2_south_in", None)])]
 LOADS = (50, 25)
 
 
@@ -45,13 +49,15 @@ def schedule(bench, out):
 
 def network(d, case):
     """Put only the active program in the net so checks see exactly what runs."""
-    old = C.ALL_RED
+    old, phases = C.ALL_RED, C.PHASES
     try:
         C.ALL_RED = 2 if case == "red2" else 0
+        if case == "split2":
+            C.PHASES = dict(phases, J2=SPLIT2)
         net, plans = run.build.build(str(d), ["limits"] if case == "old" else (),
                                      merge=case if case in C.MERGES else "M1")
     finally:
-        C.ALL_RED = old
+        C.ALL_RED, C.PHASES = old, phases
     root = read(net)
     for program in read(plans["base"]):
         light = program.get("id")
