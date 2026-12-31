@@ -62,8 +62,7 @@ def split_at_barriers(ways, barrier_nodes, new_id):
         pieces.append(current)
         pieces = [p for p in pieces if len(p) > 1]
         for k, p in enumerate(pieces):
-            out.append({"id": way["id"] if len(pieces) == 1 else f'{way["id"]}_{k}', "nodes": p,
-                        "tags": way["tags"]})
+            out.append(dict(way, id=way["id"] if len(pieces) == 1 else f'{way["id"]}_{k}', nodes=p))
     return out, cuts
 
 

@@ -1,0 +1,279 @@
+"""Quality gates for a working map.  Each gate is one small function with PASS, FAIL or INFO.
+
+    python3 gates.py --net working.net.xml.gz --bench net.xml.gz --report report.json \\
+        --osm roads.json relations.json --out DIR
+
+PASS/FAIL limits are PROVISIONAL (ASSUMED) until reviewed.  INFO means: a number to watch, no limit yet.
+Exit code 1 if any gate fails.
+"""
+import argparse
+import collections
+import json
+import math
+import os
+import re
+import sys
+
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+
+from common import KX, KY, BOX
+import signals
+import stable_ids
+import sumolib
+from roadnet import Restrictions
+
+CONNECTED_SHARE = 0.98       # share of street length from which you can reach all the rest (ASSUMED limit)
+SHORT = 15.0                 # metres: a road piece between two junctions shorter than this is suspicious (ASSUMED)
+BRIDGE = 60.0                # metres: a turn may pass over this much new road inside a junction (ASSUMED)
+# turns of the benchmark that are meant to be gone, with the reason
+ACCEPTED = {("356036679#1", "248862098#0"): "turn-back the U-turn study judged not real (47.85685, 106.78336)"}
+EDGE_OF_MAP = 300.0          # metres: a road may simply end this close to the box border (ASSUMED)
+MAIN = ("motorway", "trunk", "primary", "secondary", "tertiary")
+SMALL = ("residential", "living_street", "unclassified", "service", "road")
+
+
+def kind(edge):
+    return edge.getType().split(".")[-1]
+
+
+def is_main(edge):
+    return kind(edge).split("_link")[0] in MAIN
+
+
+def car_edges(net):
+    return stable_ids.car_edges(net)
+
+
+def car_next(edge):
+    """Road pieces a car may continue to."""
+    return [o for o, links in edge.getOutgoing().items()
+            if o.allows("passenger") and any(c.allows("passenger") for c in links)]
+
+
+def parts(net):
+    """(edges, strongly-connected label of each, weakly-connected label of each, label of the main part)."""
+    edges = car_edges(net)
+    index = {e.getID(): i for i, e in enumerate(edges)}
+    a, b = [], []
+    for e in edges:
+        for o in car_next(e):
+            if o.getID() in index:
+                a.append(index[e.getID()])
+                b.append(index[o.getID()])
+    graph = csr_matrix((np.ones(len(a)), (a, b)), shape=(len(edges), len(edges)))
+    strong = connected_components(graph, connection="strong")[1]
+    weak = connected_components(graph, connection="weak")[1]
+    return edges, strong, weak, int(np.bincount(strong).argmax())
+
+
+def connected(net):
+    edges, strong, _, core = parts(net)
+    total = sum(e.getLength() for e in edges)
+    inside = sum(e.getLength() for e, s in zip(edges, strong) if s == core)
+    return {"km": round(inside / 1000), "of km": round(total / 1000), "share": round(inside / total, 4)}
+
+
+def traps(net):
+    """Pieces joined to the main part on paper but, because of one-way rules, not both reachable and leavable."""
+    edges, strong, weak, core = parts(net)
+    core_weak = weak[int(np.argmax(strong == core))]
+    stuck = [e for e, s, w in zip(edges, strong, weak) if s != core and w == core_weak]
+    return {"pieces": len(stuck), "km": round(sum(e.getLength() for e in stuck) / 1000, 1),
+            "main road pieces": sorted(e.getID() for e in stuck if is_main(e))}
+
+
+def near_border(net, node):
+    if not net.hasGeoProj():
+        return False
+    lon, lat = net.convertXY2LonLat(*node.getCoord()[:2])
+    return min((lon - BOX[0]) * KX, (BOX[2] - lon) * KX, (lat - BOX[1]) * KY, (BOX[3] - lat) * KY) < EDGE_OF_MAP
+
+
+def dead_ends(net):
+    """Main-road pieces after which a car can only turn back (not counting the border of the map)."""
+    out = []
+    for e in car_edges(net):
+        if not is_main(e) or near_border(net, e.getToNode()):
+            continue
+        onward = [o for o in car_next(e) if o.getToNode() != e.getFromNode()]
+        if not onward:
+            out.append(e.getID())
+    return sorted(out)
+
+
+def heading(edge, at_end):
+    shape = edge.getShape()
+    (x1, y1), (x2, y2) = (shape[-2], shape[-1]) if at_end else (shape[0], shape[1])
+    n = math.hypot(x2 - x1, y2 - y1) or 1.0
+    return (x2 - x1) / n, (y2 - y1) / n
+
+
+def missing_turns(net, rules):
+    """Junctions where the drawn roads meet but a turn (not a U-turn, not banned by the map) is not there."""
+    out = {}
+    for node in net.getNodes():
+        arriving = [e for e in node.getIncoming() if e.getFunction() in ("", None) and e.allows("passenger")]
+        leaving = [e for e in node.getOutgoing() if e.getFunction() in ("", None) and e.allows("passenger")]
+        for a in arriving:
+            have = {o.getID() for o in car_next(a)}
+            for b in leaving:
+                (x1, y1), (x2, y2) = heading(a, True), heading(b, False)
+                if x1 * x2 + y1 * y2 < -0.8 or b.getToNode() == a.getFromNode() or b.getID() in have:
+                    continue
+                if rules.banned(a.getID(), b.getID(), node.getID()):
+                    continue
+                out.setdefault(node.getID(), []).append((a.getID(), b.getID()))
+    return out
+
+
+def reachable(net, start, goal, others, reach=BRIDGE):
+    """Can a car get from road piece `start` to one of the pieces in `goal`, directly or over at most `reach` metres of pieces
+    that are not another old road?  (A junction may now be drawn with an extra piece in the middle.)"""
+    todo, seen = [(start, 0.0)], {start}
+    while todo:
+        piece, far = todo.pop()
+        for o in car_next(net.getEdge(piece)):
+            name = o.getID()
+            if name in goal:
+                return True
+            length = far + o.getLength()
+            if name not in seen and name not in others and length <= reach:
+                seen.add(name)
+                todo.append((name, length))
+    return False
+
+
+def lost_turns(bench, net, found):
+    """Turns the benchmark has that the new map no longer allows (old road names).
+    Returns [(from road, to road, direction)]."""
+    lost = []
+    others = {e.getID() for e in bench.getEdges() if net.hasEdge(e.getID())}
+    for e in car_edges(bench):
+        a = e.getID()
+        if not found.get(a):
+            continue
+        start = stable_ids.expand([a], found)[-1]
+        for o, links in e.getOutgoing().items():
+            b = o.getID()
+            if not (o.allows("passenger") and any(c.allows("passenger") for c in links)):
+                continue
+            if not found.get(b) or not net.hasEdge(start) or not net.hasEdge(b):
+                continue
+            goal = {b}
+            if links[0].getDirection() != "t":             # any piece of road b will do
+                goal = set(stable_ids.expand([b], found))
+            direct = bool(goal & {x.getID() for x in car_next(net.getEdge(start))})
+            if not direct and not (links[0].getDirection() != "t" and reachable(net, start, goal, others - {a, b})):
+                lost.append((a, b, links[0].getDirection()))
+    return sorted(lost)
+
+
+def short_pieces(net):
+    """Road pieces under 15 m whose both ends are real junctions (three or more neighbours)."""
+    def busy(node):
+        return len({e.getFromNode().getID() for e in node.getIncoming()}
+                   | {e.getToNode().getID() for e in node.getOutgoing()}) >= 3
+    return sorted(e.getID() for e in car_edges(net)
+                  if e.getLength() < SHORT and busy(e.getFromNode()) and busy(e.getToNode()))
+
+
+def fast_starts(net, trips_path):
+    """Trips that start at full speed on a small street."""
+    bad = 0
+    with open(trips_path, encoding="utf-8") as f:
+        for line in f:
+            m = re.search(r'from="([^"]+)".*departSpeed="max"', line)
+            if m and net.hasEdge(m.group(1)) and kind(net.getEdge(m.group(1))) in SMALL:
+                bad += 1
+    return bad
+
+
+def gate(name, ok, value):
+    return {"gate": name, "result": "INFO" if ok is None else "PASS" if ok else "FAIL", "value": value}
+
+
+def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
+    out = []
+    c = connected(net)
+    out.append(gate("largest connected part", c["share"] >= CONNECTED_SHARE, c))
+    t, t0 = traps(net), traps(bench)
+    old_name = lambda e: e.split("~")[0]                       # '12#1~3' is a piece of old road '12#1'
+    was_trap = set(t0["main road pieces"])
+    new_main_traps = [e for e in t["main road pieces"] if bench.hasEdge(old_name(e)) and old_name(e) not in was_trap]
+    out.append(gate("one-way traps", None, {"pieces": t["pieces"], "km": t["km"],
+                                            "on main roads": len(t["main road pieces"]),
+                                            "on main roads in benchmark": len(t0["main road pieces"])}))
+    out.append(gate("no new one-way trap on an old main road", not new_main_traps,
+                    {"pieces": len(new_main_traps), "old roads": sorted({old_name(e) for e in new_main_traps})[:20]}))
+    d, d0 = dead_ends(net), dead_ends(bench)
+    new_dead = [e for e in d if bench.hasEdge(old_name(e)) and old_name(e) not in set(d0)]
+    out.append(gate("dead ends on main roads", None, {"now": len(d), "benchmark": len(d0)}))
+    out.append(gate("no new dead end on an old main road", not new_dead, new_dead[:20]))
+    lost = lost_turns(bench, net, found)
+    turns = [(a, b) for a, b, d in lost if d != "t"]
+    real = [t for t in turns if t not in ACCEPTED]
+    out.append(gate("no benchmark turn lost", not real,
+                    {"lost": len(real), "first": real[:20], "lost on purpose": [ACCEPTED[t] for t in turns if t in ACCEPTED]}))
+    out.append(gate("benchmark U-turns gone", None, {"count": len(lost) - len(turns),
+                    "why": "the converter allows turning round only where a road ends; many ends now continue"}))
+    m, m0 = missing_turns(net, rules_new), missing_turns(bench, rules_old)
+    main_nodes = lambda n, table: sum(any(n.hasEdge(a) and is_main(n.getEdge(a)) for a, _ in v) for v in table.values())
+    out.append(gate("junctions with a missing turn", None,
+                    {"now": len(m), "of which from a main road": main_nodes(net, m), "benchmark": len(m0),
+                     "benchmark from a main road": main_nodes(bench, m0)}))
+    short = short_pieces(net)
+    out.append(gate("pieces under 15 m between junctions", None,
+                    {"now": len(short), "of which main road": sum(is_main(net.getEdge(e)) for e in short),
+                     "benchmark": len(short_pieces(bench))}))
+    errors = [f for f in signals.find_conflicts(report["net"]) if f["severity"] == "error"]
+    out.append(gate("no traffic-light error", not errors,
+                    {"errors": len(errors), "refused by repair": report["light check"]["lights the repair refused"],
+                     "first": [signals.describe(f) for f in errors[:10]]}))
+    out.append(gate("no light added without evidence", report.get("lights", {}).get("still new", 0) == 0,
+                    report.get("lights", "not rebuilt")))
+    audit = report.get("light audit", {})
+    missing = audit.get("confirmed, missing, could not be added", 0)
+    out.append(gate("every confirmed light is in the map", None if not audit else missing == 0, audit))
+    out.append(gate("every trip can be driven", report["routing"]["no route"] == 0, report["routing"]))
+    ends = report["trip ends"]
+    out.append(gate("zone to zone totals unchanged", ends["zone pairs that differ"] == 0,
+                    {"trips": ends["trips"], "pairs that differ": ends["zone pairs that differ"]}))
+    wrong = ends["geography"]["start"]["new point outside its zone"] + ends["geography"]["end"]["new point outside its zone"]
+    out.append(gate("no trip end moved to another zone", wrong == 0, ends["geography"]))
+    out.append(gate("trip starts spread over streets", ends["starts after"]["different street pieces used"]
+                    > ends["starts before"]["different street pieces used"],
+                    {"before": ends["starts before"], "after": ends["starts after"]}))
+    fast = fast_starts(net, trips_path)
+    out.append(gate("no full-speed start on a small street", fast == 0, fast))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    for name in ("--net", "--bench", "--report", "--out"):
+        ap.add_argument(name, required=True)
+    ap.add_argument("--osm", nargs=2, required=True, metavar=("ROADS", "RELATIONS"))
+    args = ap.parse_args(argv)
+    net = sumolib.net.readNet(args.net)
+    bench = sumolib.net.readNet(args.bench)
+    with open(args.report, encoding="utf-8") as f:
+        report = json.load(f)
+    report["net"] = args.net
+    rules_old = Restrictions.load(args.osm[1])
+    rules_new = Restrictions.load(os.path.join(args.out, "working_relations.json"))
+    with open(os.path.join(args.out, "old_to_new.json"), encoding="utf-8") as f:
+        found = json.load(f)
+    results = all_gates(net, bench, report, rules_new, rules_old, found, os.path.join(args.out, "trips.xml"))
+    with open(os.path.join(args.out, "gates.json"), "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=1, ensure_ascii=False)
+    for r in results:
+        print(f"{r['result']:4s} {r['gate']:45s} {json.dumps(r['value'], ensure_ascii=False)[:230]}")
+    count = collections.Counter(r["result"] for r in results)
+    print(dict(count))
+    return 1 if count["FAIL"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

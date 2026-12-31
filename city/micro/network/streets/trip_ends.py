@@ -34,6 +34,7 @@ SEED = 20260101          # the seed the frozen trips were drawn with
 SNAP = 200.0             # a building uses a street at most this far away, metres (ASSUMED)
 MIN_LENGTH = 5.0         # shortest street piece a car can start on, metres (ASSUMED)
 NO_DOORS = ("motorway", "trunk", "_link")          # no building opens straight onto these (ASSUMED)
+LOCAL_STREETS = ("residential", "living_street", "unclassified", "service", "road")
 
 # --- homes: floors if the map does not say (ASSUMED) ---
 NOT_HOMES = ("garage", "garages", "industrial", "commercial", "retail", "school", "kindergarten", "hospital",
@@ -116,19 +117,26 @@ class Streets:
         self.core = {e.getID() for i, e in enumerate(edges) if label[i] == core}
 
     def doors(self):
-        """Street pieces a building may open onto: (ids, points every 10 m as a search tree)."""
-        ids, points = [], []
+        """Places a building may open onto: a point every 10 m of street.
+        Returns (street id of each point, metres along the street, the points as a search tree)."""
+        ids, where, points = [], [], []
         for e in self.edges:
             kind = e.getType()
             if e.getID() not in self.core or e.getLength() < MIN_LENGTH or any(k in kind for k in NO_DOORS):
                 continue
             shape = e.getShape()
+            drawn = sum(np.hypot(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(shape, shape[1:])) or 1.0
+            done = 0.0
             for (x1, y1), (x2, y2) in zip(shape, shape[1:]):
-                steps = max(1, int(np.hypot(x2 - x1, y2 - y1) // 10))
+                piece = np.hypot(x2 - x1, y2 - y1)
+                steps = max(1, int(piece // 10))
                 for k in range(steps + 1):
                     ids.append(e.getID())
+                    along = (done + piece * k / steps) * e.getLength() / drawn
+                    where.append(round(float(min(max(along, 0.1), e.getLength() - 0.1)), 1))
                     points.append((x1 + (x2 - x1) * k / steps, y1 + (y2 - y1) * k / steps))
-        return ids, cKDTree(points)
+                done += piece
+        return ids, where, cKDTree(points)
 
     def xy(self, lons, lats):
         return np.array([self.net.convertLonLat2XY(lon, lat) for lon, lat in zip(lons, lats)])
@@ -178,19 +186,38 @@ def read_places(path):
     return out
 
 
-def weights_by_zone(zone_xy, points_xy, values, door_ids, tree):
-    """{zone: {street: weight}}: each building goes to its nearest zone centre and nearest street."""
+def weights_by_zone(zone_xy, points_xy, values, tree):
+    """{zone: {door point: weight}}.  Each building belongs to its nearest zone centre and opens onto the
+    nearest street point that lies in the SAME zone, so no trip end changes zone."""
+    centres = cKDTree(zone_xy)
+    door_zone = centres.query(tree.data)[1]
     table = collections.defaultdict(lambda: collections.defaultdict(float))
     lost = 0.0
     if len(points_xy):
-        zone = cKDTree(zone_xy).query(points_xy)[1]
-        dist, at = tree.query(points_xy)
-        for z, d, i, v in zip(zone, dist, at, values):
-            if d <= SNAP:
-                table[int(z)][door_ids[i]] += v
+        zone = centres.query(points_xy)[1]
+        dist, at = tree.query(points_xy, k=min(40, tree.n), distance_upper_bound=SNAP)
+        dist, at = np.atleast_2d(dist), np.atleast_2d(at)
+        for z, ds, doors, v in zip(zone, dist, at, values):
+            for d, i in zip(ds, doors):
+                if d <= SNAP and door_zone[i] == z:
+                    table[int(z)][int(i)] += v
+                    break
             else:
                 lost += v
     return table, lost / max(sum(values), 1e-9)
+
+
+def spare_doors(zone_xy, tree):
+    """For a zone with no weights: the street point in that zone nearest its centre (or nearest at all)."""
+    door_zone = cKDTree(zone_xy).query(tree.data)[1]
+    out = []
+    for z, centre in enumerate(zone_xy):
+        inside = np.nonzero(door_zone == z)[0]
+        if len(inside):
+            out.append(int(inside[np.argmin(((tree.data[inside] - centre) ** 2).sum(1))]))
+        else:
+            out.append(int(tree.query(centre)[1]))
+    return out
 
 
 # ---- 4. draw ------------------------------------------------------------------------
@@ -229,6 +256,11 @@ def concentration(used, length, total_m, share=0.01):
     return cars / want, cars / max(len(used), 1), len(counts)
 
 
+def speed_at_start(street_type):
+    """A car pulling out of a small street starts from standstill (ASSUMED); on a main road as before."""
+    return "0" if street_type.split(".")[-1] in LOCAL_STREETS else "max"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     for name in ("--net", "--bench-net", "--trips", "--buildings", "--places", "--out"):
@@ -249,7 +281,7 @@ def main(argv=None):
         rows = [line.split(",") for line in f.read().splitlines()[1:]]
     streets = Streets(args.net)
     zone_xy = streets.xy([float(r[2]) for r in rows], [float(r[1]) for r in rows])
-    door_ids, tree = streets.doors()
+    door_street, door_pos, tree = streets.doors()
 
     lon, lat, area, subtype, cls, floors = read_buildings(args.buildings)
     xy = streets.xy(lon, lat)
@@ -258,37 +290,32 @@ def main(argv=None):
     places = read_places(args.places)
     use_h = [i for i, w in enumerate(home) if w > 0]
     use_w = [i for i, w in enumerate(work) if w > 0]
-    homes, lost_h = weights_by_zone(zone_xy, xy[use_h], [home[i] for i in use_h], door_ids, tree)
+    homes, lost_h = weights_by_zone(zone_xy, xy[use_h], [home[i] for i in use_h], tree)
     place_xy = streets.xy([p[0] for p in places], [p[1] for p in places])
     works, lost_w = weights_by_zone(zone_xy, np.vstack([xy[use_w], place_xy]),
-                                    [work[i] for i in use_w] + [p[2] for p in places], door_ids, tree)
-    print(f"homes: {len(use_h)} buildings, {100 * lost_h:.1f} % of floor area too far from a street")
-    print(f"destinations: {len(use_w)} buildings + {len(places)} places, {100 * lost_w:.1f} % of weight too far")
+                                    [work[i] for i in use_w] + [p[2] for p in places], tree)
+    print(f"homes: {len(use_h)} buildings, {100 * lost_h:.1f} % of floor area has no street point in reach")
+    print(f"destinations: {len(use_w)} buildings + {len(places)} places, {100 * lost_w:.1f} % of weight has none")
 
-    # fallback for a zone with nothing: the door street nearest the car's frozen start / end
-    bench = sumolib.net.readNet(args.bench_net)
-
-    def nearest(edge_id):
-        shape = bench.getEdge(edge_id).getShape()
-        lonlat = bench.convertXY2LonLat(*shape[len(shape) // 2])
-        return door_ids[tree.query(streets.net.convertLonLat2XY(*lonlat))[1]]
-
-    near = {e: nearest(e) for e in {c[2] for c in cars} | {c[3] for c in cars}}
+    spare = spare_doors(zone_xy, tree)
     rng = np.random.default_rng(SEED + 1)
-    start, empty_o = draw(origin, homes, [near[c[2]] for c in cars], rng)
-    end, empty_d = draw(dest, works, [near[c[3]] for c in cars], rng)
+    start, empty_o = draw(origin, homes, [spare[z] for z in origin], rng)
+    end, empty_d = draw(dest, works, [spare[z] for z in dest], rng)
     for i in range(len(cars)):                 # a trip may not start and end on the same street piece
         tries = 0
-        while start[i] == end[i] and tries < 20:
-            end[i] = draw([dest[i]], works, [near[cars[i][3]]], rng)[0][0]
+        while door_street[start[i]] == door_street[end[i]] and tries < 20:
+            end[i] = draw([dest[i]], works, [spare[dest[i]]], rng)[0][0]
             tries += 1
-    same = sum(a == b for a, b in zip(start, end))
+    start_st, end_st = [door_street[i] for i in start], [door_street[i] for i in end]
+    same = sum(a == b for a, b in zip(start_st, end_st))
 
     with open(os.path.join(args.out, "trips.xml"), "w", encoding="utf-8") as f:
         f.write("<routes>\n")
-        for (vid, depart, _, _), o, d, a, b in zip(cars, origin, dest, start, end):
+        for k, ((vid, depart, _, _), o, d) in enumerate(zip(cars, origin, dest)):
+            a, b = start_st[k], end_st[k]
             f.write(f'<trip id="{vid}" depart="{depart}" from="{a}" to="{b}" fromTaz="z{o}" toTaz="z{d}" '
-                    f'departLane="best" departSpeed="max"/>\n')
+                    f'departPos="{door_pos[start[k]]}" arrivalPos="{door_pos[end[k]]}" departLane="best" '
+                    f'departSpeed="{speed_at_start(streets.net.getEdge(a).getType())}"/>\n')
         f.write("</routes>\n")
 
     # ---- proof that the totals did not change ----
@@ -297,21 +324,42 @@ def main(argv=None):
         for m in re.finditer(r'fromTaz="z(\d+)" toTaz="z(\d+)"', f.read()):
             check[int(m.group(1)), int(m.group(2))] += 1
     before = collections.Counter(zip(origin.tolist(), dest.tolist()))
+    pairs_differ = len(set(before.items()) ^ set(check.items()))
     print(f"sum check: {sum(check.values())} trips written, {len(cars)} frozen; {len(before)} zone pairs; "
-          f"pairs that differ: {len(set(before.items()) ^ set(check.items()))}")
+          f"pairs that differ: {pairs_differ}")
+
+    # ---- geography check: how far did each end move, and is it still in its own zone? ----
+    bench = sumolib.net.readNet(args.bench_net)
+
+    def old_point(edge_id):
+        shape = bench.getEdge(edge_id).getShape()
+        return streets.net.convertLonLat2XY(*bench.convertXY2LonLat(*shape[len(shape) // 2]))
+
+    old = {e: old_point(e) for e in {c[2] for c in cars} | {c[3] for c in cars}}
+    centres = cKDTree(zone_xy)
+    geography = {}
+    for label, chosen, column, zones in (("start", start, 2, origin), ("end", end, 3, dest)):
+        new_xy = tree.data[chosen]
+        old_xy = np.array([old[c[column]] for c in cars])
+        moved = np.hypot(*(new_xy - old_xy).T)
+        geography[label] = {"moved median m": round(float(np.median(moved))),
+                            "moved 95 % under m": round(float(np.percentile(moved, 95))),
+                            "new point outside its zone": int((centres.query(new_xy)[1] != zones).sum()),
+                            "old point outside its zone": int((centres.query(old_xy)[1] != zones).sum())}
 
     bench_len = {e.getID(): e.getLength() for e in bench.getEdges()}
     total_m = sum(v for k, v in streets.length.items() if not k.startswith(":"))
-    report = {"trips": len(cars), "zones with no home weight": len(empty_o), "zones with no destination weight": len(empty_d),
-              "trips starting and ending on the same piece": same, "street km in the new map": round(total_m / 1000)}
-    for label, used, length in (("starts before", [c[2] for c in cars], bench_len), ("starts after", start, streets.length),
-                                ("ends before", [c[3] for c in cars], bench_len), ("ends after", end, streets.length)):
+    report = {"trips": len(cars), "zone pairs that differ": pairs_differ,
+              "zones with no home weight": len(empty_o), "zones with no destination weight": len(empty_d),
+              "trips starting and ending on the same piece": same, "street km in the new map": round(total_m / 1000),
+              "geography": geography}
+    for label, used, length in (("starts before", [c[2] for c in cars], bench_len), ("starts after", start_st, streets.length),
+                                ("ends before", [c[3] for c in cars], bench_len), ("ends after", end_st, streets.length)):
         per_m, share, n = concentration(used, length, total_m)
         report[label] = {"different street pieces used": n, "cars per metre, busiest 1 % of metres": round(per_m, 2),
                          "share of all trips there": f"{100 * share:.0f} %"}
-    kinds = collections.Counter("local" if streets.net.getEdge(a).getType().split(".")[-1] in
-                                ("residential", "living_street", "unclassified") else "main" for a in start)
-    report["starts on local / main streets"] = dict(kinds)
+    speeds = collections.Counter(speed_at_start(streets.net.getEdge(a).getType()) for a in start_st)
+    report["starts from standstill (small streets) / at speed (main)"] = [speeds["0"], speeds["max"]]
     print(json.dumps(report, indent=1))
     with open(os.path.join(args.out, "trip_ends.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=1)

@@ -63,6 +63,8 @@ def from_osm(path):
 def overture_tags(r):
     """Turn one Overture road record into OpenStreetMap-style tags."""
     tags = {"highway": r["class"]}
+    if r["subclass"] == "link":
+        tags["highway"] += "_link"
     if r["subclass"] in ("driveway", "parking_aisle", "parking_access", "alley"):
         tags["service"] = r["subclass"]
     for a in r["access_restrictions"] or []:
@@ -104,9 +106,11 @@ def overture_tags(r):
     return tags
 
 
-def from_overture(folder, main_pos, ids):
+def from_overture(folder, main_pos, ids, extra_segments=()):
     """Local streets and barrier points from Overture files.  Streets share a node only where Overture
-    has a 'connector' (a real junction); a connector at an OpenStreetMap main-road node uses that node."""
+    has a 'connector' (a real junction); a connector at an OpenStreetMap main-road node uses that node.
+    extra_segments: row numbers of main-road segments to read as well (roads missing from our download).
+    Every way remembers the OpenStreetMap way it came from ('osm_way')."""
     sys.path.append(os.environ.get("EXTRA_PYTHON_LIBS", ""))     # optional folder holding pyarrow and shapely
     import pyarrow.parquet as pq          # needs:  pip install pyarrow shapely
     import shapely
@@ -121,7 +125,7 @@ def from_overture(folder, main_pos, ids):
             main_connectors.update(c["connector_id"] for c in r["connectors"] or [])
     on_main = {}                                        # node -> place, for main junctions not in our file
     for n, r in enumerate(segments):
-        if r["subtype"] != "road" or r["class"] not in LOCAL:
+        if r["subtype"] != "road" or (r["class"] not in LOCAL and n not in extra_segments):
             continue
         g = shapely.from_wkb(r["geometry"])
         xy = shapely.get_coordinates(g)
@@ -150,7 +154,11 @@ def from_overture(folder, main_pos, ids):
                 shared[cid] = node
             pos[node] = main_pos.get(node, (float(p[0]), float(p[1])))
             nodes.append(node)
-        ways.append({"id": 10**12 + n, "nodes": nodes, "tags": overture_tags(r)})
+        way = {"id": 10**12 + n, "nodes": nodes, "tags": overture_tags(r), "segment": n}
+        record = (r.get("sources") or [{}])[0].get("record_id") or ""
+        if record.startswith("w"):
+            way["osm_way"] = int(record[1:].split("@")[0])
+        ways.append(way)
     barriers, points = {}, []
     infra = pq.read_table(os.path.join(folder, "infrastructure.parquet"),
                           columns=["subtype", "class", "geometry", "source_tags"]).to_pylist()
@@ -196,12 +204,15 @@ def place_barriers(ways, pos, points, barriers, ids, reach=1.5):
             ways[k]["nodes"].insert(i + 1, node)
 
 
-def insert_into_main(main_ways, main_pos, on_main, reach=3.0):
-    """A junction on a main road that our older download does not have: put it into the nearest main way."""
+def insert_into_main(main_ways, main_pos, on_main, reach=3.0, same=5.0):
+    """A junction on a main road that our older download does not have: put it into the nearest main way.
+    If that way already has a point within `same` metres (ASSUMED), that point IS the junction: no new point
+    is made (two points a step apart would give a road piece of almost no length and break turns).
+    Returns (number placed, ways changed, {new point number: existing point to use instead})."""
     pos = dict(main_pos)
     pos.update(on_main)
     grid = Segments(main_ways, pos)
-    add, placed = collections.defaultdict(list), 0
+    add, placed, aliases = collections.defaultdict(list), 0, {}
     for node, p in on_main.items():
         xy = p[0] * KX, p[1] * KY
         best = None
@@ -210,7 +221,15 @@ def insert_into_main(main_ways, main_pos, on_main, reach=3.0):
             dist, t = point_to_segment(xy, grid.xy(u), grid.xy(v))
             if best is None or dist < best[0]:
                 best = (dist, k, i, t)
-        if best and best[0] <= reach:
+        if not best or best[0] > max(reach, same):
+            continue
+        u, v = main_ways[best[1]]["nodes"][best[2]], main_ways[best[1]]["nodes"][best[2] + 1]
+        gap = {n: ((grid.xy(n)[0] - xy[0]) ** 2 + (grid.xy(n)[1] - xy[1]) ** 2) ** 0.5 for n in (u, v)}
+        near = min(gap, key=gap.get)
+        if gap[near] <= same:
+            aliases[node] = near
+            placed += 1
+        elif best[0] <= reach:
             add[best[1]].append((best[2], best[3], node))
             placed += 1
     changed = []
@@ -220,7 +239,15 @@ def insert_into_main(main_ways, main_pos, on_main, reach=3.0):
             nodes.insert(i + 1, node)
         changed.append(k)
         main_ways[k] = dict(main_ways[k], nodes=nodes)
-    return placed, changed
+    return placed, changed, aliases
+
+
+def use_aliases(ways, aliases):
+    """Make streets use the existing main-road points (changes the ways' node lists)."""
+    for w in ways:
+        if any(n in aliases for n in w["nodes"]):
+            nodes = [aliases.get(n, n) for n in w["nodes"]]
+            w["nodes"] = [n for k, n in enumerate(nodes) if k == 0 or n != nodes[k - 1]]
 
 
 # ---- the pipeline -------------------------------------------------------------------
@@ -347,9 +374,10 @@ def main(argv=None):
     else:
         pos, local, barriers, on_main = from_osm(args.osm_local)
     original = {w["id"]: w["nodes"] for w in main_ways}
-    placed = 0
+    placed, aliases = 0, {}
     if on_main:
-        placed, _ = insert_into_main(main_ways, main_pos, on_main)
+        placed, _, aliases = insert_into_main(main_ways, main_pos, on_main)
+        use_aliases(local, aliases)
     pos = {**pos, **main_pos, **on_main}
     main_out, use, report, questions = prepare(main_ways, pos, local, barriers, ids)
     report["main-road junctions added to main ways"] = f"{placed} of {len(on_main)}"

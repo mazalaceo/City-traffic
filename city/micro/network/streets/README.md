@@ -50,6 +50,10 @@ of building outlines. These are large downloads and are not stored in this repos
 `trip_ends.py` prints a **sum check**: the number of cars from every zone to every zone must be the same
 as in the frozen scenario. If it cannot work out a car's zones it stops.
 
+- A trip starts and ends at a building's "door": a point on the nearest street **of the same zone**.
+- A car starting on a small street starts from standstill; on a main road it starts at normal speed.
+- The report also says how far trip ends moved compared with the frozen scenario.
+
 ## Rules the street builder follows
 
 - No private or closed streets, driveways or parking aisles. A closed gate or bollard cuts the street.
