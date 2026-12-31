@@ -12,6 +12,7 @@ These programs look at a SUMO road network, or at a finished simulation, and say
 | `gridlock.py` | Is there a ring of cars each waiting for the next, so nobody can ever move? |
 | `service.py` | Is there a turn that cars need but (almost) none ever get through? |
 | `stuck.py` | Is there a car at the front of a queue that never gets going? (also two cars needing each other's lane) |
+| `choke.py` | Did a place let many cars through and later far fewer, although cars were waiting? (run by itself) |
 | `shortlanes.py` | Map only: where must cars change lane on a very short road? (run by itself, no simulation) |
 
 ## Run them
@@ -66,6 +67,34 @@ known, and how many cars are queued behind.
 
 Read the ALERT lines even on a PASS. It cannot judge cars that stopped less than one long wait before the run
 ended. If the position file starts late, it says when the car came onto its road instead.
+
+## Slow strangling
+    python3 choke.py --net NET --routes ROUTES --run-dir s42
+
+`stuck.py` sees queues that never move; `choke.py` sees queues that move far more slowly than before. It first
+finds road entries and light approaches that lost flow (ALERT at 30 % fewer cars, FAIL level at 50 % fewer for
+15 minutes; PROVISIONAL, ASSUMED). Then it follows the hold-up to its **bottleneck** (the last held-up road
+before a free one) and judges the bottleneck's own flow:
+
+| Answer | Means | Verdict |
+|---|---|---|
+| bottleneck lost flow | the bottleneck itself passes far fewer cars, with cars waiting | FAIL |
+| spillback | the bottleneck works as before; the queue behind it just got long | ALERT |
+| no way out | no free road ahead: a circle, or held up to where the cars' trips end | FAIL |
+| unclear | the bottleneck could not be judged | INCONCLUSIVE |
+
+(The last three rows are only ALERT when the loss was small.) No queue anywhere for 5 minutes: PASS, "no lasting
+queues".
+
+**The bottleneck step was added after seeing the first results.** A long road that is only filling up lets fewer
+and fewer cars *in* while the light at its end works steadily, so judging the road entry alone called a healthy
+overloaded road a fault. The same day the rule for very short roads was added (a 12 m piece cannot hold 2 waiting
+cars per lane), because without it the walk stopped one piece before a give-way. The limits did not change.
+
+Read a FAIL at a **give-way** with care: it also happens when the road it gives way to got busier.
+Falling demand does not count. It is fast when SUMO ran with `--vehroute-output.exit-times true`, else it reads
+the position file. It cannot see a place that was choked from the start, or a good level that passed before any
+queue had formed.
 
 ## Short roads (map only)
     python3 shortlanes.py NET --csv worst.csv

@@ -52,7 +52,8 @@ class Net:
             for l in e.findall("lane"):
                 shape = [tuple(float(v) for v in p.split(",")[:2]) for p in l.get("shape").split()]
                 self.lanes[l.get("id")] = dict(edge=e.get("id"), index=int(l.get("index")),
-                                               length=float(l.get("length")), shape=shape)
+                                               length=float(l.get("length")), shape=shape,
+                                               speed=float(l.get("speed", 13.89)))
 
         # junctions and their "foes" (paths that touch) and "response" (who must give way) tables
         self.junctions = {}
