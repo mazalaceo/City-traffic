@@ -30,3 +30,19 @@ reported as such. No drawing is preferred because more cars get through.
 A copy of v25p with the chosen drawing at every pair without a light (none left out because of its result). Same trips, 30 %, seeds 42 and 7. The old
 gate is unchanged: lifted cars at most 1.25 times the frozen map, both seeds. Also reported, without a limit: average delay, cars that do not finish.
 Expectation: clearly fewer lifted cars than v25p (1,474 and 1,754 different cars; the frozen map 48 and 71), but the gate still FAILS, because about 70 % of the lifts are elsewhere.
+
+## Step 4 changed, before any whole-city run of it (31 December 2026, 23:00 UTC)
+Why. The list has 22 crossings, and with everybody on the planned quickest route they carry only 17 of 1,774 and 33 of 2,138 lifts: that test would show nothing. In the
+learned mornings (`N_s42`, mornings 16-20 on v25p, seed 42) they carry 111 of 267 (`late_lifts.py`). The old gate with planned routes is not run for this change; it stays FAILED for v25p.
+
+Runs. Mornings 16-20 of the learning runs with building trips: the very same cars, routes, start times and seeds, simulated again on three maps. Drivers do not learn further.
+- `same`: v25p sent through netconvert, nothing changed. `joined` and `closed`: the drawing at every usable pair.
+- Not used: the pair with a light; the three pairs at which netconvert crashes when joining; of two pairs that share a junction the one with fewer planned cars.
+  The same pairs are used for `joined` and `closed`. `room` is left for later. The small outline difference at junction 6236477546 is accepted for `joined`.
+- First check: morning 20 on the untouched map must repeat its 130 lifts exactly.
+Seed 42 is for looking. The rule is applied to seed 42 and again to seed 7, whose mornings have not been simulated yet.
+
+Rule (ASSUMED limits), all five mornings of a seed added up, against `same`: lifts at the used crossings fall by at least 80 %; lifts elsewhere are at most
+1.25 times; cars that do not finish are not more. A drawing that meets this for both seeds is a CANDIDATE for the working map. If `joined` meets it and `closed` does not (or the
+other way round) the answer is SENSITIVE to how the crossings are really used, which is UNKNOWN. Nothing is installed before the owner and the adviser have seen it.
+Expectation: both meet it at the crossings; about a third fewer lifts in all; `closed` has slightly longer trips.
