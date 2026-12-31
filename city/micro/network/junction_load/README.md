@@ -1,9 +1,5 @@
 # Can the junctions carry the trips the city model plans?
 
-> **WARNING, 2026-12-31: made with wrong speeds.** Roads without a speed tag were driven at 100 km/h (tertiary roads 80), the map converter's
-> default, instead of the city model's written rule of 60. With the rule applied, 45,363 of 87,841 trips take another route
-> (new map, one draw, empty-road routes). Do not use the numbers below until they have been redone. See `../../handoff/CHECKPOINT.md`, section 11.
-
 The car-by-car ("microscopic") pilots get more cars than they can pass. This folder asks, for the whole
 city map: **at which junctions do the planned trips want more than any light plan could pass?**
 

@@ -134,12 +134,14 @@ The public-evidence search is done: `city/micro/evidence/` (40 facts with links;
 simulation map or the new map (v24). Pieces concerned: 804 (453 km) and 4,219 (472 km). No gate looked for it.
 **Effect** (new map, one draw of 87,841 trips, empty-road routes): 45,363 trips change route.
 
-| Part | Affected? |
+| Part | Affected? (corrected 13:45: the first version of this table wrongly listed the junction study) |
 |---|---|
 | City model and its exams (routes 11 %, junctions 11 %) | No: its road list already has 60 |
-| City car-by-car runs, lifted-car counts, the new-map gate, route learning | Yes: redo |
-| Junction load study, trip-end study | Yes: redo |
-| Corridor pilot (Баянбүрд - Энэбиш - Эх нялхас) | Its trips came from routes on the wrong speeds; 6 pieces drive at 100. Redo the trips |
+| Frozen trips and their planned routes (`trips_100.rou.xml`) | No: the city model planned them with 60 |
+| Junction load study | No: it uses those routes and the shape of the junctions, not speeds |
+| Whole-city runs with the frozen planned routes | Partly: right routes, but untagged roads were driven too fast |
+| Runs with quickest empty-road routes: control, new-map load test and its verdict, route learning, trip-end study | Yes: redo |
+| Corridor pilot (Баянбүрд - Энэбиш - Эх нялхас) | Its trips are not affected; 6 of its 91 drawn pieces drive at 100. Correct them |
 | Central Post and Их Монгол pilots, viewer, checks, app | The software is not affected. Their speeds must still be checked |
 
 **Next.** v25 (speeds corrected), v25b (v25 plus three lanes each way on the Толгойт - Ард Аюуш road), bench60 (the frozen map with corrected speeds,
