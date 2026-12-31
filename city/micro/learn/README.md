@@ -28,7 +28,9 @@ Words used here:
 - *belief*: the travel time of each road that drivers expect, built from earlier mornings.
 - *relative gap*: of all driving time, the part that could be saved if every driver took the best route at the
   believed times. 0 means nobody can do better.
-- *can save*: share of drivers who could save over 5% and over 10 seconds.
+- *can save*: share of drivers who could save over 5% and over 10 seconds. Beside it: the share of all driving
+  minutes those drivers account for (`can_save_minutes_share`) and the middle one of their possible savings in
+  seconds (`can_save_median_s`).
 - *teleport*: SUMO lifts a car that has not moved for 300 s further along its route. It is a sign of gridlock,
   not a repair; we count it.
 - *seed*: a number that fixes the simulator's dice, so a run can be repeated exactly.
@@ -129,3 +131,19 @@ closer than 50 m to a junction decides from the next road (`reroute.py`).
   route choice, because every route of a driver starts on the same road.
 - A result is only as good as the map and signals under it. Runs on maps with known junction faults are
   software tests, not statements about traffic in Ulaanbaatar.
+
+## Does the learning settle? Not yet
+
+On a medium test area (a software test: one seed, no traffic claim) it had not settled after 30 mornings.
+Ten more mornings were then run from the same state, changing one thing at a time. Mean of the last 5:
+
+| Changed | can save | gap | teleports per morning |
+|---|---|---|---|
+| nothing | 0.173 | 0.126 | 12-239 |
+| same dice every morning | 0.138 | 0.055 | 13-160 |
+| belief = plain average of all mornings | 0.129 | 0.057 | 9-122 |
+| 30 % of drivers reconsider instead of 10 % | 0.098 | 0.025 | 12-52 |
+
+- With routes frozen, 72 % of the teleports happen at two junctions the city map draws wrongly or without its
+  light: Peace Avenue x Chingis Avenue (split into two) and Enebish x Ekh Nyalkhas. Repair the map first.
+- No default was changed. The stop rule (5 % / 10 s) is under review; one driver's time varies more than that.

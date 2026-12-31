@@ -333,8 +333,11 @@ class Learner:
             save = np.maximum(cur - best, 0.0)
             out[name] = round(float(save.sum() / max(cur.sum(), 1e-9)), 5)
             if name == "gap":
-                out["can_save_share"] = round(float(np.mean(
-                    save > np.maximum(cfg["min_saving_s"], cfg["min_saving_share"] * cur))), 4)
+                can = save > np.maximum(cfg["min_saving_s"], cfg["min_saving_share"] * cur)
+                out["can_save_share"] = round(float(can.mean()), 4)
+                # the same drivers counted by the minutes they drive, and how much the typical one could save
+                out["can_save_minutes_share"] = round(float(cur[can].sum() / max(cur.sum(), 1e-9)), 4)
+                out["can_save_median_s"] = round(float(np.median(save[can])), 1) if can.any() else 0.0
             else:
                 plain, _ = self.router.times(routes, s, start[s], E, T, 0.0)
                 done = finished[s] & (drive[s] > 0)

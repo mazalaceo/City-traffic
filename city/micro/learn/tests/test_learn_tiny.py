@@ -59,6 +59,9 @@ def test_learned_split_matches_a_brute_force_scan(two):
     assert abs(means[0] - means[1]) / means.mean() <= 0.15               # both ways take about as long
     assert learner.summaries[-1]["gap"] < learner.summaries[0]["gap"] / 3
     assert abs(learner.summaries[-1]["estimate_over_experienced"] - 1) < 0.1
+    for s in learner.summaries:                  # "how many" and "by how much" agree with each other
+        assert (s["can_save_median_s"] > learner.cfg["min_saving_s"]) == (s["can_save_share"] > 0)
+        assert (s["can_save_minutes_share"] > 0) == (s["can_save_share"] > 0)
 
 
 def test_new_road_is_found_and_one_day_memory_does_not_flip_flop(two, tmp_path):
