@@ -143,8 +143,13 @@ simulation map or the new map (v24). Pieces concerned: 804 (453 km) and 4,219 (4
 | Whole-city runs with the frozen planned routes | Partly: right routes, but untagged roads were driven too fast |
 | Runs with quickest empty-road routes: control, new-map load test and its verdict, route learning, trip-end study | Yes: redo |
 | Corridor pilot (Баянбүрд - Энэбиш - Эх нялхас) | Its trips are not affected; 6 of its 91 drawn pieces drive at 100. Correct them |
-| Central Post and Их Монгол pilots, viewer, checks, app | The software is not affected. Their speeds must still be checked |
+| Central Post and Их Монгол pilots, viewer, checks, app | No: checked, every road in both pilots has 60 or 40 |
 
 **Next.** v25 (speeds corrected), v25b (v25 plus three lanes each way on the Толгойт - Ард Аюуш road), bench60 (the frozen map with corrected speeds,
 the new control), a gate against converter speeds, then everything marked "redo". The wrong-speed learning runs were stopped; no verdict from them.
 Quick patch used for the first look: `S/dev/speedfix/` (`fix.py`, `compare.py`).
+
+**Decisions (13:50).** bench60 keeps the frozen structure and changes speeds only, so the control differs in one thing. v25 is rebuilt from the source,
+because the converter had also guessed ramps on roads it took for 100 km/h. v25p = v24 with only the speeds changed, to tell the two effects apart.
+The branch of the new road towards ГССҮТ keeps the default lane count: the reports do not give it.
+The wrong-speed learning runs are stopped (`S/dev/learn/v24/STOPPED.md`); they start again from morning 1 with the same gate.
