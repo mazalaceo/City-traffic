@@ -22,8 +22,9 @@ is. It is fast and is used to choose which ideas are worth a slow vehicle simula
 
 ## Rules every part follows
 - **The benchmark is never edited.** A repair writes a new file and says what it changed.
-- **Three kinds of facts.** `VERIFIED` (with its source), `MAPPED` (from OpenStreetMap, not checked on the
-  street) and `ASSUMED` (our choice). Nothing unknown is quietly filled in.
+- **Four kinds of facts.** `VERIFIED` (with its source), `MAPPED` (from OpenStreetMap, not checked on the
+  street), `REPORTED` (an official report says it for the city in general, not for this place) and `ASSUMED`
+  (our choice). Nothing unknown is quietly filled in.
 - **No fitting by cheating.** We never cut the number of trips or raise what a road can carry to make
   traffic look better.
 - **A repair may not swap one fault for another.** Each repair runs before and after with the same trips,
@@ -40,7 +41,7 @@ the junction's own map (x = east, y = north). Everything comes from the simulato
 { "format": "ubtrace", "version": 1,
   "meta": { "title", "place", "lat", "lon", "scenario", "seed", "step_s", "t0", "n_steps",
             "clock_start": "08:00", "sumo_version", "net_sha256", "trips_sha256",
-            "facts": [ {"text", "status": "VERIFIED|MAPPED|ASSUMED", "source"} ],
+            "facts": [ {"text", "status": "VERIFIED|MAPPED|REPORTED|ASSUMED", "source"} ],
             "result": { "scheduled", "entered", "finished", "waiting_outside", "teleports", "overlaps" } },
   "lanes":     [ {"id", "edge", "index", "width", "internal": bool, "shape": [[x,y],...]} ],
   "junctions": [ {"id", "shape": [[x,y],...]} ],

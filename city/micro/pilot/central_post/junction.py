@@ -1,7 +1,8 @@
 """Facts about the junction "Tov shuudan" (Central Post Office): Peace Avenue x D.Sukhbaatar / Chinggis Ave.
 
-Every number has a tag: VERIFIED (official document), MAPPED (OpenStreetMap, not checked on the
-street) or ASSUMED (our own choice). Source of the VERIFIED facts:
+Every number has a tag: VERIFIED (official document), REPORTED (a report says it in general),
+MAPPED (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
+Source of the VERIFIED facts:
 Traffic Control Center annual report 2022, p. 42 (signal decision of 2022-05-05).
 """
 
@@ -35,7 +36,8 @@ PHASES = [
 # Phase lengths P1..P4 in seconds for the five times of day. VERIFIED. Each row is one day plan.
 PLANS = {"00-06": [35, 18, 34, 23], "06-10": [53, 17, 46, 24], "10-17": [56, 18, 41, 25],
          "17-22": [57, 18, 39, 26], "22-24": [35, 18, 34, 23]}
-YELLOW, ALL_RED = 3, 2     # ASSUMED: inside each phase length, after its green
+YELLOW = 3                 # ASSUMED: inside each phase length, after its green
+ALL_RED = 0                # REPORTED: JICA 2022 p. 117 says UB sets no all red (general statement)
 LIGHT_OFFSET = 0           # ASSUMED: P1 starts at 07:45 (real cycle position unknown)
 
 # Pedestrian crossings: (name, arm, line across the road, width). Positions MAPPED, size ASSUMED.
@@ -66,7 +68,9 @@ BUS = dict(id="bus", vClass="bus", length="12.0", width="2.5", accel="1.2", dece
 FACTS = [
     ("Light phases, their order and lengths for five times of day", "VERIFIED",
      "Traffic Control Center annual report 2022, p. 42. Newer plans are not known."),
-    ("Each phase ends with 3 s yellow and 2 s all red; cycle position at 07:45", "ASSUMED", "our choice"),
+    ("All red between phases: none (said about UB in general, not checked at this junction)", "REPORTED",
+     "JICA 2022, p. 117"),
+    ("Each phase ends with 3 s yellow; cycle position at 07:45", "ASSUMED", "our choice"),
     ("Lane counts and turn lanes at the stop lines", "MAPPED",
      "OpenStreetMap; agrees with the plan drawing. The 2022 photo cannot settle the south arm."),
     ("Lane widths, stop line positions, crossing sizes", "ASSUMED", "read roughly from the 2022 photo"),

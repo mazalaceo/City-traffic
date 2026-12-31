@@ -38,6 +38,13 @@ def run_seed(J, seed, out, net, light, flows, bus_share=0.0, end=T_TO, t_from=T_
     return cars, paths, links, res
 
 
+def set_all_red(J, seconds):
+    """Variant switch: another all red for this junction, and the fact list says so."""
+    J.ALL_RED = seconds
+    fact = ("All red between phases: %d s (variant of this run)" % seconds, "ASSUMED", "our choice")
+    J.FACTS = [fact if f[0].startswith("All red") else f for f in J.FACTS]
+
+
 def checks_report(net, runs):
     """The shared automatic checks. runs = [(run folder, route file), ...]. Returns plain text."""
     results = [run_checks.check_signals(run_checks.Net(net))]
@@ -65,6 +72,7 @@ def main(J, folder, title, scenario, description=None):
     ap.add_argument("--ubtrace", help="write the viewer file for the first seed (from 08:00)")
     ap.add_argument("--trace-minutes", type=float, default=TRACE_SECONDS / 60)
     ap.add_argument("--smooth-lane-changes", action="store_true")
+    ap.add_argument("--all-red", type=int, help="variant: seconds of all red inside each phase (base: 0)")
     ap.add_argument("--driver-set", choices=sorted(pilot_sim.DRIVER_SETS), default="default",
                     help="textbook = ASSUMED sensitivity case, off by default")
     args = ap.parse_args()
@@ -73,6 +81,11 @@ def main(J, folder, title, scenario, description=None):
         args.out = os.path.join(folder, "build")
         if driver:
             args.out = os.path.join(args.out, args.driver_set)
+        if args.all_red is not None:
+            args.out = os.path.join(args.out, "allred%d" % args.all_red)
+    if args.all_red is not None:
+        set_all_red(J, args.all_red)
+        scenario += ", variant with %d s all red" % args.all_red
     if driver:
         print("SENSITIVITY CASE (ASSUMED): driver set %s %s" % (args.driver_set, driver))
 

@@ -69,7 +69,7 @@ def test_text_from_the_recording_cannot_break_the_page():
     (lambda t: t.pop("lanes"), '"lanes" is missing'),
     (lambda t: t["meta"].update(step_s=0), "step_s"),
     (lambda t: t["meta"].update(clock_start="eight"), "clock_start"),
-    (lambda t: t["meta"]["facts"][0].update(status="SURE"), "VERIFIED, MAPPED or ASSUMED"),
+    (lambda t: t["meta"]["facts"][0].update(status="SURE"), "VERIFIED, MAPPED, REPORTED or ASSUMED"),
     (lambda t: t["vehicles"][0]["y"].pop(), 'list "y" has 2 numbers but "x" has 3'),
     (lambda t: t["vehicles"][0].update(start=9), "goes on past the last step"),
     (lambda t: t["vehicles"][0].update(l=[0, 0, 5]), 'list "l"'),

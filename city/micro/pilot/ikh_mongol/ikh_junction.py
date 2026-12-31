@@ -1,7 +1,8 @@
 """Facts about the junction "Ikh Mongol": Ikh Mongol Uls street x Niislel Khuree avenue.
 
-Every number has a tag: VERIFIED (official document), MAPPED (OpenStreetMap, not checked on the
-street) or ASSUMED (our own choice). Source of the VERIFIED facts: signal plan change decision of
+Every number has a tag: VERIFIED (official document), REPORTED (a report says it in general),
+MAPPED (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
+Source of the VERIFIED facts: signal plan change decision of
 2022-03-09 (a small, blurred picture of a table; see README for the digits that are hard to read).
 
 The roads do not run exactly north-south and east-west. "North" here is the Ikh Mongol arm going
@@ -47,7 +48,8 @@ PHASES = [
 # Phase lengths P1..P4 in seconds. VERIFIED, but the picture is blurred; see README.
 PLANS = {"00-06": [19, 31, 25, 25], "06-10": [25, 45, 35, 25], "10-17": [25, 48, 32, 25],
          "17-22": [25, 45, 35, 25], "22-24": [19, 31, 25, 25]}
-YELLOW, ALL_RED = 3, 2     # ASSUMED: inside each phase length, after its green
+YELLOW = 3                 # ASSUMED: inside each phase length, after its green
+ALL_RED = 0                # REPORTED: JICA 2022 p. 117 says UB sets no all red (general statement)
 LIGHT_OFFSET = 0           # ASSUMED: P1 starts at 07:45 (real cycle position unknown)
 
 # Pedestrian crossings: (name, arm, line across the road, width). Positions MAPPED, size ASSUMED.
@@ -80,7 +82,9 @@ FACTS = [
      "Signal plan change decision of 2022-03-09. The picture is blurred. Newer plans are not known."),
     ("Which arm of the drawing is which street (the drawing is north-up)", "ASSUMED",
      "our reading of the compass, the written reason and the slip roads"),
-    ("Each phase ends with 3 s yellow and 2 s all red; cycle position at 07:45", "ASSUMED", "our choice"),
+    ("All red between phases: none (said about UB in general, not checked at this junction)", "REPORTED",
+     "JICA 2022, p. 117"),
+    ("Each phase ends with 3 s yellow; cycle position at 07:45", "ASSUMED", "our choice"),
     ("Lane counts: west 4, east 2, north 2, south 1; two right-turn slip roads", "MAPPED",
      "OpenStreetMap, not checked on the street"),
     ("Which east and north lane turns where; slip roads give way; lane widths, stop lines", "ASSUMED",

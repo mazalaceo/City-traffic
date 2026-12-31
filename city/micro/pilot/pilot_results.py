@@ -45,6 +45,9 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
     move_of = {c[0]: c[2] for c in cars}
     arm_of_edge = {e: a for a, es in J.ARM_EDGES.items() for e in es}
     stop_lane = {l["frm"]: l["i"] for l in links}
+    link_of = {(l["frm"], l["move"]): l["i"] for l in links}     # the light of one lane and turn
+    crossed_on = collections.Counter()                          # colour -> cars, in the window
+    colours = ""
     tls = dict(read_tls(paths["tls"]))
 
     queue = {a: (0, 0.0, 0.0) for a in J.ARM_EDGES}     # longest: cars, time, metres back
@@ -58,6 +61,7 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
             continue
         state = tls.get(t)
         if state:
+            colours = state
             for lane, i in stop_lane.items():
                 if state[i] in "Gg" and last_colour.get(lane) not in ("G", "g"):
                     green_number[lane] += 1
@@ -87,6 +91,8 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
             if old in stop_lane and lane.startswith(":J_"):
                 served.add(vid)
                 crossings[old].append((t, vid in stopped, green_number[old]))
+                # the colour in force during the step in which the car went over the line
+                crossed_on[colours[link_of[old, move_of[vid]]]] += 1
             previous[vid] = lane
         for a in queue:
             if counts[a] > queue[a][0]:
@@ -147,6 +153,8 @@ def analyse(J, cars, paths, links, size, stop_xy, lane_shapes, t_from, t_to):
                   running=len(entered) - len(finished), waiting_outside=len(cars) - len(entered),
                   teleports=int(stats.find("teleports").get("total")),
                   sumo_collisions=int(stats.find("safety").get("collisions")),
+                  crossed_stop_line=sum(crossed_on.values()),
+                  crossed_on_yellow=crossed_on["y"], crossed_on_red=crossed_on["r"],
                   overlapping_pairs=len(overlap_pairs), overlaps_during_lane_change=len(clips),
                   overlaps_other=len(others),
                   longest_standstill_s=max(longest_stand.values(), default=0),

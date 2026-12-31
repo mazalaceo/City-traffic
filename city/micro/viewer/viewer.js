@@ -726,6 +726,7 @@ function showFacts() {
   };
   add("p", [meta.place, meta.scenario && "scenario: " + meta.scenario].filter(Boolean).join(" - "));
   const meaning = { VERIFIED: "checked against the source named", MAPPED: "from OpenStreetMap, not checked on the street",
+                    REPORTED: "an official report says so for the city, not for this junction",
                     ASSUMED: "our own choice" };
   for (const status of Object.keys(meaning)) {
     add("h3", status + ": " + meaning[status]);

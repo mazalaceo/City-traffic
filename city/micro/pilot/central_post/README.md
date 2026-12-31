@@ -12,6 +12,7 @@ No car-by-car simulation of ours has taken an exam yet.
 ## Run it
     python3 run.py                            # seeds 42, 43, 44: results and check report in build/
     python3 run.py --ubtrace FILE             # also write the recording the viewer shows (08:00-08:15)
+    python3 run.py --all-red 2                # variant: 2 s all red (the base has none)
     python3 run.py --smooth-lane-changes      # sliding lane changes (cars then overlap, see below)
     python3 -m pytest -q test_central_post.py # about half a minute
     python3 flows.py PATH/trips_100.rou.xml   # recount the turn flows from the city scenario
@@ -29,14 +30,16 @@ measures 08:00-09:00.
 | `../pilot_*.py` | code shared with later junctions |
 
 ## Facts
-VERIFIED = official document, MAPPED = OpenStreetMap (not checked on the street), ASSUMED = our choice.
+VERIFIED = official document, REPORTED = a report says so in general (not checked for this junction),
+MAPPED = OpenStreetMap (not checked on the street), ASSUMED = our choice.
 
 | Fact | Status | Source or reason |
 |---|---|---|
 | 4 light phases, which turns are green in each | VERIFIED | Traffic Control Center annual report 2022, p. 42 (decision of 2022-05-05) |
 | Phase lengths P1/P2/P3/P4 and cycle: 00-06 35/18/34/23=110; 06-10 53/17/46/24=140; 10-17 56/18/41/25=140; 17-22 57/18/39/26=140; 22-24 35/18/34/23=110 | VERIFIED | same |
 | People walking: P1 north and south crossings 14+16 s, P3 west and east 20+10 s, P4 west 3+17 s | VERIFIED | same |
-| Each phase ends with 3 s yellow and 2 s all red | ASSUMED | not in the document |
+| No all red between phases | REPORTED | JICA 2022 p. 117, about the city in general; not checked here (see "All red") |
+| Each phase ends with 3 s yellow | ASSUMED | not in the document |
 | Cycle starts (P1) at 07:45 | ASSUMED | real position in the cycle unknown |
 | Lanes at the stop line: west 4 (through, through, through, right), east 5 (left, left, through, through, right), south 4 (left, through, through, right), north 4 (left, through, through, right) | MAPPED | OpenStreetMap turn lanes; agrees with the plan drawing |
 | Exit lanes: west 3, east 3, north 2, south 2 | MAPPED | OpenStreetMap |
@@ -62,48 +65,77 @@ Arms are cut where the next signal is: west 260 m from the stop line (Baga Toiru
 - East: cars are queued in the median-side (left turn) lanes, yet the model sends only 13 cars an hour
   left from the east.
 
+## All red (rule written before the run)
+*All red* = a moment when every light is red, so the junction can empty before the next green.
+
+- **New base: 0 s.** JICA 2022 p. 117: "all red is not set for the signal phase. As a result, there is no
+  time to remove vehicles from the intersection". This is **REPORTED**: a general statement about the
+  city, not checked at this junction.
+- The published phase lengths do not change, so the 2 s become green: green = phase length - 3 s yellow.
+- **Variant:** `--all-red 2` (the old base, ASSUMED) stays available.
+- Seeds 42, 43, 44. Reported for both: finished, waiting outside, longest queue, overlapping cars,
+  and cars crossing the stop line on red (yellow beside it).
+- If cars overlap in the junction because nothing clears it, that is reported as a fault. It is not cured
+  by changing the all red, the demand or the drivers.
+
+Measured afterwards (3 seeds, lowest - highest, 08:00-09:00). No overlaps appeared.
+
+| | old: 2 s all red | new base: 0 s |
+|---|---|---|
+| finished | 7,281 - 7,380 | 7,404 - 7,500 |
+| waiting outside at 09:00 | 544 - 588 | 428 - 471 |
+| longest queue, cars: west / east / north / south | 60-65 / 52-54 / 164-166 / 54-64 | 59-65 / 50-52 / 160-172 / 54-64 |
+| overlapping pairs (rectangle test / SUMO's list) | 0 / 0 | 0 / 0 |
+| cars crossing the stop line on red / on yellow | 0 / 102-110 | 0 / 109-121 |
+
+"0 on red" counts the light in force in the half second in which the car went over the line. SUMO's
+default drivers do not run red lights, so this says nothing about real drivers. Without all red, SUMO's
+cars still wait for a car that is in their way inside the junction, so no overlaps does **not** show that
+a junction without all red is safe or smooth in reality.
+
 ## Results (MODEL ESTIMATE demand, 3 seeds, ranges)
 Network and lights as in the table, 07:45-09:00.
 
 | | lowest - highest of the 3 seeds |
 |---|---|
 | cars wanting to travel | 8,104 - 8,215 |
-| entered / finished | 7,560 - 7,642 / 7,281 - 7,380 |
-| still waiting outside the modelled road at 09:00 (almost all north) | 544 - 588 |
+| entered / finished | 7,676 - 7,754 / 7,404 - 7,500 |
+| still waiting outside the modelled road at 09:00 (almost all north) | 428 - 471 |
 | teleports, overlapping cars, cars standing over 5 minutes | 0, 0, 0 |
 
 Per turn, 08:00-09:00 (cars wanted / cars that crossed the stop line / mean delay of finished cars):
 
 | Turn | wanted | crossed | delay s |
 |---|---|---|---|
-| west-east | 1,703 - 1,783 | 1,676 - 1,768 | 43 - 47 |
-| east-west | 1,621 - 1,678 | 1,608 - 1,656 | 36 - 39 |
-| east-north | 193 - 232 | 192 - 233 | 15 - 17 |
-| east-south | 7 - 14 | 7 - 14 | 44 - 69 |
-| south-north | 969 - 1,022 | 977 - 1,024 | 51 - 60 |
-| south-west | 365 - 388 | 360 - 384 | 56 - 61 |
-| **north-east** | 450 - 479 | **286** | **1,150 - 1,320** |
-| **north-south** | 907 - 937 | **545 - 550** | **1,020 - 1,210** |
-| north-west | 156 - 166 | 157 - 162 | 118 - 136 |
+| west-east | 1,703 - 1,783 | 1,678 - 1,768 | 41 - 45 |
+| east-west | 1,621 - 1,678 | 1,609 - 1,656 | 34 - 36 |
+| east-north | 193 - 232 | 192 - 233 | 14 - 15 |
+| east-south | 7 - 14 | 7 - 14 | 43 - 69 |
+| south-north | 969 - 1,022 | 978 - 1,028 | 48 - 54 |
+| south-west | 365 - 388 | 360 - 386 | 51 - 55 |
+| **north-east** | 450 - 479 | **313 - 315** | **940 - 1,110** |
+| **north-south** | 907 - 937 | **608 - 617** | **770 - 960** |
+| north-west | 156 - 166 | 160 - 162 | 83 - 106 |
 
-Longest queues (cars / metres back from the stop line): west 60-65 / 147-155, east 52-54 / 184-198,
-north 164-166 / 350 (the whole modelled arm is full), south 54-64 / 184-228.
+Longest queues (cars / metres back from the stop line): west 59-65 / 140-155, east 50-52 / 176-191,
+north 160-172 / 350 (the whole modelled arm is full), south 54-64 / 177-228.
 
 ### The north arm does not fit
-The model sends about 1,500 cars an hour from the north. P4 gives them 19 s of green in 140 s. By hand
-(lanes x green share x 3600 / 2 s) that passes about 250 an hour turning left (wanted 461) and 490
-straight (wanted 908). The simulation passed 286 and about 545. The queue grows for the whole hour.
+The model sends about 1,500 cars an hour from the north. P4 gives them 21 s of green in 140 s. By hand
+(lanes x green share x 3600 / 2 s) that passes about 270 an hour turning left (wanted 461) and 540
+straight (wanted 908). The simulation passed about 315 and 610. The queue grows for the whole hour.
 Demand was **not** reduced. So the model's flows, the 2022 signal plan, or both are wrong for this arm.
 
 ### Sanity check of driver behaviour
-Queued cars crossed the stop line 1.5 s apart (median; means 1.6-2.8 s, apart from the little-used
-east right-turn lane, 2.6-4.9 s). The textbook range is about 1.8-2.4 s. So SUMO's default drivers are
-probably **too quick**, and real queues would be longer. This is a sanity check, not validation.
+Queued cars crossed the stop line 1.5 - 2 s apart (median per lane; means 1.6-2.7 s, apart from the
+little-used east right-turn lane, 4.4-5.1 s). The textbook range is about 1.8-2.4 s. So SUMO's default
+drivers are probably **too quick**, and real queues would be longer. A sanity check, not validation.
 
 ### Sensitivity: slower drivers (ASSUMED, off unless asked for)
 `python3 run.py --driver-set textbook` changes one thing: the following time `tau` goes from 1.0 to
 1.4 s, so queued cars cross about 2.0 s apart. Demand, lights and road are the same. It shows **how
 much the answer depends on this one guess**. It is not a fix and not a better estimate.
+Both columns below were run with the **old 2 s all red**; it has not been run again with 0 s.
 
 | seeds 42 43 44, 08:00-09:00 | default | textbook (ASSUMED) |
 |---|---|---|

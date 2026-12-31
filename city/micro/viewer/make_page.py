@@ -68,8 +68,8 @@ def check(trace):
         for n, fact in enumerate(meta["facts"]):
             if not isinstance(fact, dict) or not fact.get("text"):
                 bad.append(f'meta.facts[{n}] needs a "text"')
-            elif fact.get("status") not in ("VERIFIED", "MAPPED", "ASSUMED"):
-                bad.append(f'meta.facts[{n}].status must be VERIFIED, MAPPED or ASSUMED, not {fact.get("status")!r}')
+            elif fact.get("status") not in ("VERIFIED", "MAPPED", "REPORTED", "ASSUMED"):
+                bad.append(f'meta.facts[{n}].status must be VERIFIED, MAPPED, REPORTED or ASSUMED, not {fact.get("status")!r}')
     n_steps = meta.get("n_steps") if is_count(meta.get("n_steps")) else 0
 
     lane_ids = set()

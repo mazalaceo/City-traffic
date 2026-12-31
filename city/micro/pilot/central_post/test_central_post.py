@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "checks"))
 import build                      # noqa: E402
+import pilot_build                # noqa: E402
 import junction as J              # noqa: E402
 import pilot_export               # noqa: E402
 import pilot_results              # noqa: E402
@@ -140,6 +141,16 @@ def test_every_turn_gets_green(built):
             assert any(s[a["i"]] in "Gg" for _, s, _ in rows), (plan, a["move"])
 
 
+def test_no_all_red_in_base_and_variant_has_it(built, tmp_path, monkeypatch):
+    out, net, lights = built
+    assert not [n for _, _, n in read_program(lights["06-10"]) if n.endswith("all red")]
+    monkeypatch.setattr(J, "ALL_RED", 2)
+    variant = pilot_build.write_lights(J, net, str(tmp_path))["06-10"]
+    rows = read_program(variant)
+    assert [d for d, _, n in rows if n.endswith("all red")] == [2] * 4
+    assert [sum(d for d, _, n in rows if n.split()[0] == "P%d" % k) for k in (1, 2, 3, 4)] == TABLE["06-10"][0]
+
+
 def test_every_car_accounted(runs):
     for seed, (cars, paths, _, res) in runs.items():
         t = res["totals"]
@@ -147,6 +158,7 @@ def test_every_car_accounted(runs):
         assert t["scheduled"] == t["finished"] + t["running"] + t["waiting_outside"]
         assert t["entered"] == t["sumo_says"]["inserted"] and t["running"] == t["sumo_says"]["running"]
         assert t["teleports"] == 0
+        assert t["crossed_stop_line"] > 0 and t["crossed_on_red"] == 0
         folder = os.path.dirname(paths["routes"])
         assert accounting.check_accounting(folder, [paths["routes"]])["status"] == "PASS"
 

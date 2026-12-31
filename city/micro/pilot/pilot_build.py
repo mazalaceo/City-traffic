@@ -68,7 +68,7 @@ def light_states(J, node, links, phase):
 
 
 def write_lights(J, net, out):
-    """One file per day plan. Each phase = green, then yellow, then all red."""
+    """One file per day plan. Each phase = green, then yellow, then all red (if it is not 0)."""
     node, links = signal_links(J, net)
     files = {}
     for plan, lengths in J.PLANS.items():
@@ -78,9 +78,10 @@ def write_lights(J, net, out):
             rows += [(seconds - J.YELLOW - J.ALL_RED, green, "P%d" % (k + 1)),
                      (J.YELLOW, yellow, "P%d yellow" % (k + 1)),
                      (J.ALL_RED, red, "P%d all red" % (k + 1))]
+        rows = [row for row in rows if row[0] > 0]      # SUMO needs no row for a 0 s part
         path = os.path.join(out, "lights_%s.add.xml" % plan)
         with open(path, "w") as f:
-            f.write("<additional>\n  <!-- phase lengths from the decision; yellow and all red ASSUMED -->\n")
+            f.write("<additional>\n  <!-- phase lengths from the decision; yellow ASSUMED; all red: see the junction facts -->\n")
             f.write('  <tlLogic id="J" type="static" programID="plan%s" offset="%d">\n'
                     % (plan, J.LIGHT_OFFSET))
             for d, s, name in rows:

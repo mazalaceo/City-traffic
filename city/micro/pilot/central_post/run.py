@@ -4,6 +4,7 @@
     python3 run.py --out DIR --ubtrace FILE      # also write the viewer recording (first seed)
     python3 run.py --smooth-lane-changes         # lane changes slide over 3 s (cars then overlap)
     python3 run.py --bus-share 0.05      # ASSUMED: 5% of Peace Avenue through cars are buses
+    python3 run.py --all-red 2            # variant: 2 s all red (base is 0)
     python3 run.py --driver-set textbook # ASSUMED slower drivers: about 2 s per queued car
 """
 import os
