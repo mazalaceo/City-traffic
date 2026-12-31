@@ -6,6 +6,7 @@ These programs look at a SUMO road network, or at a finished simulation, and say
 ## The checks
 | File | Question it asks |
 |---|---|
+| `detectors.py` | Which actuated signal links does SUMO say lack a controlling detector? (report only) |
 | `signals.py` | Do two traffic-light greens send cars into each other? Is a turn never green? No yellow? |
 | `accounting.py` | Are any cars lost? scheduled = entered + waiting outside; entered = finished + still driving + removed |
 | `overlaps.py` | Did two cars ever cover the same ground? (also sliding sideways, which SUMO mostly misses) |
@@ -132,4 +133,174 @@ for a 38 MB file). The locked corridor run (219 MB file, not kept) takes about 1
 
 ## Tests
     python3 -m pytest -q tests
-They build tiny road networks and run SUMO, in under a minute.
+They build tiny road networks and run SUMO. Some older tests also need local sockets for TraCI.
+
+## Comparison rules written before testing
+
+ASSUMED fixtures and expectations for SOFTWARE TESTS only. No street or exam evidence.
+
+* For a queue through 5 m and 15 m roads, expect the old check to miss some
+  causes. Require the same original locked groups, queue counts and moving
+  fronts before and after. Require a downstream red, give-way, full exit or
+  circle to be identified when visible. Keep an empty or ambiguous path unknown.
+* For each synthetic fault and its control, use the same trips at seeds 42,
+  43 and 44. Require FAIL for the intended reason and PASS on the paired
+  check in every seed. Expect the junction ring to trip gridlock, the left
+  turn, merge and short road to trip stuck, and crossing priority greens to
+  trip signals. A short recording or missing evidence cannot pass.
+* Expect the actuated light warning at map load, even without trips.
+  Compare identical traffic at a tiny light with and without a controlling
+  detector. Expect green in both, with less extension when detection is
+  missing. Require agreement with SUMO's warning and recorded green seconds
+  on all three seeds before claiming this effect.
+
+## Running the micro suites
+
+From the repository root, use one worker on a shared computer.
+
+    EXTRA_PYTHON_LIBS=/opt/pylib python3 city/micro/run_tests.py -j 1
+    python3 city/micro/run_tests.py --jobs 1 --changed HEAD
+    python3 city/micro/run_tests.py -j 1 --quick
+
+ASSUMED runner choices. The default is two folders at once. Each gets a new
+Python process so files with the same name cannot replace one another.
+A folder containing `test_*.py` or `*_test.py` is a suite. A folder called
+`tests` also counts if empty. In changed mode a surviving folder whose
+last test file was deleted also counts as empty. Each file runs only in its own folder.
+The table counts pytest cases from its XML report. A collection error,
+empty folder or failed process also counts as failure. Details follow the
+table. Quick mode stops each folder at its first failure and prints shorter
+tracebacks. It still visits every selected folder.
+
+`--changed REV` compares the working tree to a local Git commit, including
+untracked files. It follows Python imports through other folders, even
+ones without tests. A nested helper selects its enclosing suite when
+one of the helper's imports changes. A change at the micro root selects everything. A
+clean selection exits successfully. Looking at import statements cannot
+discover every file opened by name, computed import or command run by
+another program. Ambiguous module names can select extra suites. Run the
+full command before accepting changes.
+
+VERIFIED dependencies from the suite READMEs and tests include SUMO 1.29,
+TraCI (a local connection to SUMO), Python packages, Node with Playwright
+(a browser controller), Chromium and ffmpeg (video software). The workflow
+installs these tools. No city build is required. The existing optional
+working map test needs `WORKING_V2_BUILD`.
+
+## Following a full exit
+
+ASSUMED rule in `stuck.py`. After the verdict is fixed, an unexplained
+front within 7.5 m of the end of its lane gets a second look. A car
+needs its length plus 2.5 m. An empty piece shorter than that cannot
+store it clear of both junctions. Follow the recorded route through such
+pieces to a standing car whose rear leaves too little space. Follow that
+car's own queue and route until its front or a circle. Stop at a choice
+of lanes, moving traffic, room for another car or missing evidence.
+The final explanation also checks the evidence for a red or give-way.
+A missing lamp state or two possible links cannot establish which lamp
+the car saw. The original decision still uses the same history.
+The explanation is an inference from the final positions. A full exit can
+be visible while the reason its last car stopped remains unknown.
+The original groups, wait limits, alerts and queue sizes stay as counted.
+
+Checked in review on two real locked corridor runs (half of the cars, seeds 44 and 42): verdicts, counts and times stayed the
+same, but the five causes that said "unknown" there still say "unknown". So this helps on streets with very short pieces, not yet there.
+
+## Actuated light warnings
+
+    python3 detectors.py NET
+    python3 detectors.py NET --log RUN/sumo.log
+
+An actuated light can vary its green time. A detector senses vehicles.
+A link is one permitted lane-to-lane movement. Its `linkIndex` is the
+position of the lamp in the light's state string, counting from zero.
+The first command asks SUMO to load the map with zero trips and stop at
+second zero. The second reads a saved warning log. Use the matching net.
+Both list the indices SUMO names in actuated link warnings and the lanes
+they serve. A question mark means the index could not be matched. Phase-only
+warnings do not identify links and are outside this list. A silent log
+cannot establish that all detectors work. This report makes no edits and
+does not affect PASS or FAIL.
+
+VERIFIED SOFTWARE TEST from `tests/test_detectors.py`, SUMO 1.29, seeds
+42, 43, 44. ASSUMED tiny junction, minimum 15 s, maximum 35 s. A west
+lane serves a straight and a right turn. With their greens split, SUMO
+warned for both links. With the two green together it did not. The first
+straight green lasted the following numbers of seconds in seed order.
+
+| Demand | Warned | No warning |
+|---|---|---|
+| Busy west lane alone | 15, 15, 15 | 35, 35, 29 |
+| Also busy opposite lane sharing the phase | 35, 35, 35 | 35, 35, 35 |
+
+The warned movement still receives green. In this program its own traffic
+could not extend it. Traffic sensed on another lane in the same phase
+could. The effect on any particular city green is unknown.
+
+## False gridlock regression tests
+
+    python3 -m pytest -q tests/test_false_gridlock.py tests/test_queued_service.py
+
+ASSUMED small streets. A regression test repeats a known fault to catch
+it coming back. Each pair keeps the same trips. Each original
+fixture lasts 450 seconds with teleporting off. The tests run all checks. Each
+named check must give FAIL for the planted fault and PASS for the control.
+The original left and merge controls must still produce INCONCLUSIVE
+for the through movement with no lasting queue. All other control checks
+must pass. The additional cases below require an overall PASS.
+
+| Planted fault | Control | Required check |
+|---|---|---|
+| Four cars held across one another's paths inside a junction | Release at 60 s | Gridlock finds the four-car ring |
+| Left turn stays red with 11 straight cars behind | Ordinary cycle | Stuck names the left-turner and counts all 11 |
+| One branch car gives way to a continuous line of cars | Branch has priority | Stuck names the branch car at a give-way |
+| Both cars must exchange lanes in 4 m | Approach lanes lead to the intended exits | Stuck finds the lane-swap lock |
+| Two crossing straight movements have priority green | Separate greens | Signals finds crossing straights |
+
+ASSUMED merge fixture in `test_false_gridlock.py`. The stream uses
+a platoon (a line of cars with regular spacing) entering at road speed
+in both versions. The lock test still requires 360 s.
+
+ASSUMED additional comparison. On each of the 30 recordings, compare
+`check_stuck` with the code before this change. Expect exactly equal statuses, counts,
+times and vehicle data after removing only group reasons and their printed
+lines. Any other difference fails. No minimum number of changed reasons
+is expected since these are different cases from the 5 m and 15 m street.
+
+## Review rules written before rerunning the comparisons
+
+ASSUMED expectations for SOFTWARE TESTS. Keep the original five pairs,
+including their trip lists and the two inconclusive blocked-turn results.
+Require each designated check to fail for the planted fault and pass on
+the control for all three seeds. Expect no other control failures.
+For the original controls require the exact overall PASS or INCONCLUSIVE
+and the actual reason for each inconclusive turn.
+
+For left and merge, also require **overall** FAIL and PASS on a second
+pair with enough queue history to judge through service. Use the same
+trips in each version, seeds 42, 43 and 44, all checks and unchanged rules.
+Before the original event, add two rushes of straight cars at the light.
+At the merge, add a temporary queue behind a scheduled loading stop
+before the continuous stream. Expect both extra queues to clear before
+the original event. Require all added vehicles to finish before that event
+and retain the original fault and control assertions. The through service
+check must actually count queued cars passing. The single left and branch
+cars remain below its demand threshold. Check those cars individually.
+
+For explanations require unchanged decisions and counts against the
+code before this change. Expect to catch a false downstream red where
+there is a choice of lanes, space or a moving car. Keep uncertain causes
+unknown. For the runner expect a changed nested module to select its own
+suite and indirect importers, and a missing last test to fail. For the
+detector experiment keep the three-seed expectations above and check
+the warning list independently against SUMO at map load.
+
+ASSUMED extra history in `test_queued_service.py`. Before the original
+450 s event, send 65 through cars at two-second intervals twice at the
+light, starting at 0 and 630 s. Begin the original event at 1080 s.
+At the merge, one car stops to load until 265 s and 12 follow it.
+Begin the original event at 360 s. No original car is dropped. These
+extra vehicles test how the blocked-turn check counts cars leaving a
+queue. Its minimum count is called the floor. An ABOVE FLOOR result
+for through traffic does not say whether the lone side car made it.
+The tests check the individual trip arrival as well.

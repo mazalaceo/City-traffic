@@ -123,6 +123,49 @@ class Road:
         found = self.links.get((lane, self.next_road(lane, route, i)[1]))
         return found[0] if found else None
 
+    def uncertain_link(self, lane, route, i, state):
+        """Report only. A missing signal sample or an ambiguous turn cannot prove red."""
+        if lane.startswith(":"):
+            return False
+        links = self.links.get((lane, self.next_road(lane, route, i)[1]), [])
+        if len(links) != 1:
+            return True
+        link = links[0]
+        if not link["tl"]:
+            return False
+        index = link["li"]
+        return state.get(link["tl"], "")[index:index + 1] not in ("G", "g", "r")
+
+    def full_exit(self, v, cars, on_lane, route, i):
+        """Look past pieces too short to store this car. Only follow a unique path."""
+        lane = cars[v]["lane"]
+        if self.net.lanes[lane]["length"] - cars[v]["pos"] > LEADER:
+            return None
+        need = self.size(v)[0] + GAP
+        if lane.startswith(":"):
+            link = self.inside.get(lane)
+            if not link or i + 1 >= len(route) or link["to"] != route[i + 1]:
+                return None
+            lane = link["from_lane"]
+        while i + 1 < len(route) and self.net.lanes[lane]["edge"] == route[i]:
+            links = self.links.get((lane, route[i + 1]), [])
+            if len(links) != 1:
+                return None
+            link = links[0]
+            # Do not look past traffic in the junction.
+            if any(u != v for part in link["chain"] for u in on_lane.get(part, ())):
+                return None
+            lane = link["to_lane"]
+            here = on_lane.get(lane, ())
+            if here:
+                tail = min(here, key=lambda u: cars[u]["pos"])
+                room = cars[tail]["pos"] - self.size(tail)[0]
+                return tail if tail != v and room < need and cars[tail]["speed"] < STANDING else None
+            if self.net.lanes[lane]["length"] >= need:
+                return None
+            i += 1
+        return None
+
     def reason(self, v, cars, route, i, blocker, state, on_lane):
         """Why the front car v stands, as far as it can be known.  on_lane = {lane: all cars on it}."""
         lane, pos = cars[v]["lane"], cars[v]["pos"]
@@ -178,6 +221,37 @@ def circle_from(v, graph, allowed):
         if u in path:
             return path[path.index(u):]
         path.append(u)
+
+
+def explain_queue(start, road, graph, cars, on_lane, routes, cursor, state, original):
+    """Extra evidence for an unknown head. Never add these links to the verdict graph."""
+    path = {}
+    v = start
+    while v not in path:
+        path[v] = len(path)
+        u = graph[v][0]
+        lane = cars[v]["lane"]
+        route, i = routes.get(v, ([],))[0], cursor.get(v, 0)
+        if u is not None and cars[u]["lane"] == lane:
+            # The ring check searches the entire path. A queue needs a close leader.
+            room = cars[u]["pos"] - road.size(u)[0] - cars[v]["pos"]
+            if room >= road.size(v)[0] + GAP or cars[u]["speed"] >= STANDING:
+                return f"way out full: queue ends at {v} (unknown)"
+        elif road.uncertain_link(lane, route, i, state):
+            return original if v == start else f"way out full: queue ends at {v} (unknown)"
+        elif u is None:
+            # The downstream car may have only just stopped. Use this same snapshot.
+            why = original if v == start else road.reason(v, cars, route, i, None, state, on_lane)
+            if not why.startswith("unknown"):
+                return f"way out full: {v} ({why})"
+            u = road.full_exit(v, cars, on_lane, route, i)
+            if u is None:
+                return original if v == start else f"way out full: queue ends at {v} ({why})"
+        elif cars[u]["speed"] >= STANDING:
+            return f"way out full: queue ends at {v} (unknown)"
+        v = u
+    circle = list(path)[path[v]:]
+    return "way out full: circle of cars " + ", ".join(circle)
 
 
 def find_stuck(net, frames, routes, size, lights, limit):
@@ -280,6 +354,12 @@ def find_stuck(net, frames, routes, size, lights, limit):
             why = "needs another lane" if any(lane_links) else "each waits for the next"
         else:
             kind, why = "front never moves", main_reason(reasons.get(head[0], {}))
+            if why in ("red", "waits on a give-way"):
+                front = head[0]
+                if road.uncertain_link(cars[front]["lane"], routes.get(front, ([],))[0], cursor.get(front, 0), state):
+                    why = "unknown"
+            elif why.startswith("unknown"):
+                why = explain_queue(head[0], road, graph, cars, on_lane, routes, cursor, state, why)
         v = min(head, key=lambda x: (anchor[x][0], x))
         since, lane = anchor[v][0], cars[v]["lane"]
         closed = max(anchor[x][0] for x in head)               # a circle exists only once its LAST car stands

@@ -45,11 +45,11 @@ def cross_roads(folder, lanes=1, name="net", control='type="traffic_light"'):
     return build(folder, nodes, edges, name=name)
 
 
-def write_routes(path, cars):
+def write_routes(path, cars, types=""):
     """cars = [(id, depart, [roads], extra text)]."""
     cars = sorted(cars, key=lambda c: c[1])
     with open(path, "w") as f:
-        f.write("<routes>\n" + "".join(
+        f.write("<routes>\n" + types + "".join(
             f'<vehicle id="{c[0]}" depart="{c[1]}" {c[3] if len(c) > 3 else ""}><route edges="{" ".join(c[2])}"/>'
             f'{c[4] if len(c) > 4 else ""}</vehicle>\n' for c in cars) + "</routes>\n")
     return str(path)
