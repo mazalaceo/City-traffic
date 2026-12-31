@@ -1,0 +1,42 @@
+place,metric,cases,ranges,means,full,verdict
+4,through,allow ban,228 to 299 / 202 to 260,228.67 to 272.67,202 to 299,CANNOT TELL
+4,outside,allow ban,14553 to 14786 / 14480 to 14645,14577.67 to 14699.0,14480 to 14786,CANNOT TELL
+4,mean_s,allow ban,1340.3 to 1368.24 / 1336.83 to 1357.33,1347.64 to 1356.95,1336.83 to 1368.24,CANNOT TELL
+4,locked,allow ban,1 / 1,1.0,1,ROBUST
+4,local_lock,allow ban,1 / 1,1.0,1,ROBUST
+4,-242461518,allow ban,20 to 54 / 13 to 50,33.67 to 42.33,13 to 54,CANNOT TELL
+4,1057540305#0,allow ban,38 to 85 / 40 to 83,60.33 to 64.0,38 to 85,CANNOT TELL
+4,1528135709,allow ban,55 to 95 / 54 to 81,68.33 to 79.0,54 to 95,CANNOT TELL
+4,1537180313#0,allow ban,81 to 107 / 50 to 80,62.67 to 91.0,50 to 107,SENSITIVE
+5,through,base reverse zipper,248 to 249 / 242 to 360 / 72 to 245,185.33 to 297.0,72 to 360,SENSITIVE
+5,outside,base reverse zipper,9121 to 9397 / 9217 to 9270 / 9187 to 10067,9240.0 to 9504.33,9121 to 10067,CANNOT TELL
+5,mean_s,base reverse zipper,1378.9 to 1409.42 / 1371.08 to 1393.14 / 1384.8 to 1503.76,1385.77 to 1428.91,1371.08 to 1503.76,CANNOT TELL
+5,locked,base reverse zipper,1 / 1 / 1,1.0,1,ROBUST
+5,local_lock,base reverse zipper,0 / 0 / 0 to 1,0.0 to 0.33,0 to 1,CANNOT TELL
+5,150152947,base reverse zipper,163 to 190 / 143 to 243 / 55 to 193,128.33 to 186.0,55 to 243,CANNOT TELL
+5,289029097~8,base reverse zipper,59 to 85 / 99 to 117 / 17 to 102,57.0 to 111.0,17 to 117,SENSITIVE
+7,through,base early late,1404 to 1776 / 1102 to 1844 / 1429 to 1706,1399.0 to 1598.0,1102 to 1844,CANNOT TELL
+7,outside,base early late,4460 to 4923 / 4408 to 5248 / 4383 to 4916,4620.33 to 4938.67,4383 to 5248,CANNOT TELL
+7,mean_s,base early late,958.67 to 1048.69 / 985.59 to 1113.25 / 960.64 to 1063.67,993.5 to 1057.7,958.67 to 1113.25,CANNOT TELL
+7,locked,base early late,1 / 1 / 1,1.0,1,ROBUST
+7,local_lock,base early late,0 / 0 / 0,0.0,0,ROBUST
+7,-40002943#1,base early late,284 to 439 / 361 to 674 / 233 to 270,250.67 to 474.67,233 to 674,SENSITIVE
+7,1447384947,base early late,545 to 671 / 250 to 529 / 558 to 664,434.33 to 626.33,250 to 671,SENSITIVE
+7,188106437#0,base early late,300 to 517 / 223 to 455 / 377 to 669,303.33 to 549.33,223 to 669,CANNOT TELL
+7,480042784#5,base early late,163 to 171 / 117 to 264 / 139 to 238,166.67 to 195.33,117 to 264,CANNOT TELL
+12,through,base mapped,513 to 926 / 565 to 993,757.33 to 783.67,513 to 993,CANNOT TELL
+12,outside,base mapped,12373 to 13378 / 12656 to 13272,12927.33 to 12948.33,12373 to 13378,CANNOT TELL
+12,mean_s,base mapped,1050.31 to 1150.88 / 1086.43 to 1153.02,1110.74 to 1115.52,1050.31 to 1153.02,CANNOT TELL
+12,locked,base mapped,1 / 1,1.0,1,ROBUST
+12,local_lock,base mapped,1 / 1,1.0,1,ROBUST
+12,-1326469952,base mapped,84 to 131 / 105 to 133,113.33 to 122.0,84 to 133,CANNOT TELL
+12,-430348648#1,base mapped,158 to 194 / 175 to 205,177.67 to 192.33,158 to 205,CANNOT TELL
+12,1057499911,base mapped,160 to 341 / 201 to 414,251.67 to 288.67,160 to 414,CANNOT TELL
+12,108195270,base mapped,53 to 68 / 68 to 72,62.0 to 70.0,53 to 72,CANNOT TELL
+12,111527413#0,base mapped,0 to 3 / 2 to 5,1.33 to 4.0,0 to 5,CANNOT TELL
+12,1326469952,base mapped,95 to 245 / 98 to 248,186.0 to 187.0,95 to 248,CANNOT TELL
+12,1527901566,base mapped,163 to 344 / 200 to 414,256.33 to 287.33,163 to 414,CANNOT TELL
+12,1537180295~2,base mapped,76 to 201 / 73 to 195,144.0 to 149.67,73 to 201,CANNOT TELL
+12,1537180317,base mapped,109 to 222 / 100 to 170,138.0 to 169.67,100 to 222,CANNOT TELL
+12,1537180318,base mapped,102 to 212 / 96 to 161,132.33 to 162.67,96 to 212,CANNOT TELL
+12,1537180319,base mapped,170 to 355 / 217 to 431,266.0 to 303.67,170 to 431,CANNOT TELL
