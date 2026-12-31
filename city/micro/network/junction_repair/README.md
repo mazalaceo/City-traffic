@@ -1,5 +1,7 @@
 # Junction repair: the places where simulated cars drive through each other
 
+**These are results on the frozen map. On the new map v25p none of the repairs is accepted yet: [RESULTS_v25p.md](RESULTS_v25p.md).**
+
 In the car-by-car simulation (SUMO), cars pass through each other about 640 times an hour. That is a
 fault: real cars cannot. 85-90 % of it happens at 11 places; a 12th place was added because cars get
 stuck there. This folder finds out why and repairs what can be repaired **on a copy** of the road
