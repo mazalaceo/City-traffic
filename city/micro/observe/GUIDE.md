@@ -52,6 +52,7 @@ shows several approaches, use only that and skip the corners. I haven't visited 
 - **Day 1 and day 2 are for building.** I use them to adjust how simulated drivers behave.
 - **Day 3 is the exam.** Film it, write down the date, position and time, and **don't send it to me or watch it for results** until I
   say the model is frozen. If I see it earlier, the exam is worthless.
+  Write its date in `measure/exam_date.txt`; the measuring tool then refuses to open that day by accident.
 
 ## Settings and what a good video looks like (see `framing.png`)
 - Phone sideways, 1080p, 30 pictures per second, no zooming, on a tripod or pressed against something solid.
@@ -62,6 +63,10 @@ shows several approaches, use only that and skip the corners. I haven't visited 
 - An hour of 1080p video is about 4 to 8 GB (rough guess). Keep the originals.
 
 **Send me the 2-minute test clip first.** I check it and tell you if the position works, before you spend an hour in the cold.
+
+## Measuring the video yourself (optional)
+Open `measure/tap.html` on a laptop, choose your video, and press a key when the light changes or a car crosses the
+line. `measure/README.md` has the 10 steps. The video stays on your computer; you only send the small table it makes.
 
 ## No video possible? Counting by hand also works
 Choose one lane. Start a stopwatch when the light turns green. Press "lap" each time a car's **front wheels** cross the

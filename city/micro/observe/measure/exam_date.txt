@@ -1,0 +1,2 @@
+# Write the date of the exam day (day 3) on its own line, like 2027-01-28.
+# measure.py then refuses every file of that date until it is opened on purpose.

@@ -11,3 +11,11 @@ council_transcripts/
 
 # measured driving times from a map provider: licence does not clearly allow publishing
 city/private/
+
+# street videos: people and number plates may be visible; this repository is public
+*.mp4
+*.mov
+*.MOV
+*.MP4
+*.webm
+*.mkv

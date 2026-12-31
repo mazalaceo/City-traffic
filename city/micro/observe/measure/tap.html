@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tap the video</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 12px auto; max-width: 1100px; padding: 0 10px; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .note { background: #eef6ee; border: 1px solid #9c9; padding: 6px 10px; border-radius: 6px; }
+  .warn { background: #fdecea; border-color: #d99; }
+  video { width: 100%; max-height: 60vh; background: #000; margin-top: 8px; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 8px 0; }
+  input, select, button { font: inherit; }
+  input[type=text] { width: 12em; }
+  input.num { width: 4em; }
+  button { margin: 2px; padding: 4px 9px; cursor: pointer; }
+  kbd { border: 1px solid #999; border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; font-size: 12px; background: #fafafa; }
+  #status { font-weight: bold; margin: 6px 0; min-height: 1.4em; }
+  canvas { width: 100%; height: 46px; border: 1px solid #ccc; cursor: pointer; display: block; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 2px 6px; text-align: left; }
+  #listbox { max-height: 300px; overflow: auto; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Tap the video</h1>
+<div class="note">Your video stays on this computer. Nothing is uploaded: this page never uses the internet.
+Your taps are saved in this browser as you go. Still, press <b>Export CSV</b> when you finish.</div>
+
+<fieldset>
+  <legend>1. Open the video</legend>
+  <input type="file" id="file" accept="video/*,.mov,.mp4,.webm,.mkv">
+  <span id="saved"></span>
+</fieldset>
+
+<div id="work" class="hidden">
+<fieldset>
+  <legend>2. About this video</legend>
+  <label>Junction <input type="text" id="junction"></label>
+  <label>Cars coming from <input type="text" id="approach" placeholder="east"></label>
+  <label>Date filmed <input type="date" id="date"></label><br>
+  <label>Phone clock shows <input type="text" id="clock" placeholder="08:00:12" style="width:7em"></label>
+  <button id="setclock">at the picture on screen now</button> <span id="clockinfo"></span><br>
+  <label><input type="checkbox" id="exam"> This is day 3 (the exam)</label>
+  <div id="examnote" class="note warn hidden">Day 3 is the exam. Do not tap it or send it until you are told the model is frozen.</div>
+</fieldset>
+
+<video id="video" controls preload="metadata"></video>
+<div id="status"></div>
+
+<div>
+  <button data-act="play">Play / pause <kbd>Space</kbd></button>
+  <button data-act="back5">-5 s <kbd>&larr;</kbd></button>
+  <button data-act="fwd5">+5 s <kbd>&rarr;</kbd></button>
+  <button data-act="frameback">one frame back <kbd>,</kbd></button>
+  <button data-act="framefwd">one frame on <kbd>.</kbd></button>
+  <button data-act="slower">slower <kbd>[</kbd></button>
+  <button data-act="faster">faster <kbd>]</kbd></button>
+  <b id="speed">1x</b>
+  <label>frames per second <select id="fps"><option>25</option><option selected>30</option><option>60</option></select></label>
+</div>
+<fieldset>
+  <legend>3. Tap. Best: pause, step to the exact picture, then press the key.</legend>
+  Light:
+  <button data-act="green">green <kbd>G</kbd></button>
+  <button data-act="yellow">yellow <kbd>Y</kbd></button>
+  <button data-act="red">red <kbd>R</kbd></button>
+  <button data-act="cross_green">other road turns green <kbd>X</kbd></button><br>
+  Front wheels cross the stop line (lane 1 = by the right-hand kerb):
+  <button data-act="car1">lane 1 <kbd>1</kbd></button><button data-act="car2">lane 2 <kbd>2</kbd></button><button data-act="car3">lane 3 <kbd>3</kbd></button><button data-act="car4">lane 4 <kbd>4</kbd></button><button data-act="car5">lane 5 <kbd>5</kbd></button><br>
+  The car you just tapped:
+  <button data-act="big">was big (bus, truck) <kbd>B</kbd></button>
+  <button data-act="last">was the last one that waited <kbd>L</kbd></button><br>
+  <button data-act="queue">cars waiting when it turned green <kbd>Q</kbd></button>
+  <button data-act="disturbed">disturbed: police, bus blocking, crash <kbd>D</kbd></button>
+  <button data-act="undo">undo <kbd>U</kbd></button>
+  <div id="queuebox" class="hidden note">
+    Cars waiting in each lane when the light turned green (leave empty if you cannot see; 20 = 20 or more):
+    <span id="queueinputs"></span>
+    <button id="queuesave">save <kbd>Enter</kbd></button> <button id="queuecancel">cancel <kbd>Esc</kbd></button>
+  </div>
+</fieldset>
+
+<canvas id="line" width="1100" height="46" title="click to jump there"></canvas>
+<div><span id="counts"></span> <label><input type="checkbox" id="all"> list all taps (else one minute around the picture)</label></div>
+<div id="listbox"><table><thead><tr><th>video time</th><th>clock</th><th>what</th><th>lane</th><th>cars</th><th>big</th><th>last</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+
+<p>
+  <button id="export">Export CSV</button>
+  <label>Import CSV (replaces the taps) <input type="file" id="import" accept=".csv,text/csv"></label>
+</p>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const video = $("video");
+const EVENTS = ["green", "yellow", "red", "cross_green", "car", "queue", "disturbed"];
+const NAMES = { green: "light GREEN", yellow: "light YELLOW", red: "light RED", cross_green: "other road green",
+                car: "car crosses", queue: "cars waiting", disturbed: "DISTURBED" };
+const COLOURS = { green: "#1a9641", yellow: "#e6a700", red: "#d7191c", cross_green: "#7b3294",
+                  car: "#2b83ba", queue: "#777", disturbed: "#000" };
+const SPEEDS = [0.1, 0.25, 0.5, 1, 1.5, 2, 4];
+let session = null, key = null, lastSave = 0;
+
+// ---------- saving in the browser ----------
+function empty() { return { meta: {}, taps: [], next: 1, undo: [], pos: 0, lastCar: null }; }
+function save() {
+  if (!key) return;
+  try { localStorage.setItem(key, JSON.stringify(session)); }
+  catch (e) { say("WARNING: the browser could not save. Press Export CSV now."); }
+}
+function listSaved() {
+  const found = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k.startsWith("tap:")) found.push(k.split(":")[1] + " (" + JSON.parse(localStorage.getItem(k)).taps.length + " taps)");
+  }
+  $("saved").textContent = found.length ? "Saved work: " + found.join(", ") + ". Open the same file to go on." : "";
+}
+
+// ---------- times ----------
+const pad = n => String(n).padStart(2, "0");
+function videoTime(t) { return Math.floor(t / 60) + ":" + (t % 60).toFixed(2).padStart(5, "0"); }
+function clockOf(t) {
+  if (session.meta.clock_at_zero === undefined) return "";
+  const s = (Number(session.meta.clock_at_zero) + t + 86400) % 86400;
+  return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + (s % 60).toFixed(2).padStart(5, "0");
+}
+function say(text) { $("status").textContent = text; }
+
+// ---------- opening a video (the file is only pointed at, never read into memory) ----------
+$("file").addEventListener("change", () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  key = "tap:" + file.name + ":" + file.size;
+  const old = localStorage.getItem(key);
+  session = old ? JSON.parse(old) : empty();
+  session.meta.video = file.name;
+  if (video.src) URL.revokeObjectURL(video.src);
+  video.src = URL.createObjectURL(file);
+  video.addEventListener("loadedmetadata", () => {
+    video.currentTime = session.pos || 0;
+    say(old ? "Welcome back: " + session.taps.length + " taps restored." : "Ready.");
+    draw();
+  }, { once: true });
+  for (const f of ["junction", "approach", "date"]) $(f).value = session.meta[f] || "";
+  $("exam").checked = session.meta.exam === "yes";
+  $("examnote").classList.toggle("hidden", !$("exam").checked);
+  $("work").classList.remove("hidden");
+  $("file").blur();
+  showClock(); save(); draw();
+});
+video.addEventListener("error", () => say("This browser cannot play this file. Try Chrome. On an iPhone, film with Settings > Camera > Formats > Most Compatible."));
+video.addEventListener("timeupdate", () => {
+  if (!session) return;
+  if (Date.now() - lastSave > 3000) { session.pos = video.currentTime; save(); lastSave = Date.now(); }
+  draw();
+});
+
+for (const f of ["junction", "approach", "date"])
+  $(f).addEventListener("input", () => { session.meta[f] = $(f).value.replace(/[\r\n,]/g, " ").trim(); save(); });
+$("exam").addEventListener("change", () => {
+  session.meta.exam = $("exam").checked ? "yes" : "no";
+  $("examnote").classList.toggle("hidden", !$("exam").checked);
+  save();
+});
+function showClock() { $("clockinfo").textContent = session.meta.clock_at_zero === undefined ? "(not set)" : "video starts at " + clockOf(0); }
+$("setclock").addEventListener("click", () => {
+  const m = $("clock").value.trim().match(/^(\d{1,2}):(\d\d):(\d\d(\.\d+)?)$/);
+  if (!m) return say("Write the time as hours:minutes:seconds, like 08:00:12");
+  session.meta.clock_at_zero = (Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) - video.currentTime).toFixed(2);
+  showClock(); save(); draw(); say("Clock set.");
+});
+
+// ---------- taps ----------
+function add(taps) {
+  const ids = taps.map(t => { t.id = session.next++; session.taps.push(t); return t.id; });
+  session.undo.push(ids);
+  session.taps.sort((a, b) => a.t - b.t);
+  session.pos = video.currentTime;
+  save(); draw();
+}
+function tap(event, lane) {
+  const t = { t: Math.round(video.currentTime * 1000) / 1000, event: event };
+  if (lane) t.lane = lane;
+  add([t]);
+  if (event === "car") session.lastCar = t.id;
+  save();
+  say(NAMES[event] + (lane ? " lane " + lane : "") + " at " + videoTime(t.t));
+}
+function flag(name) {
+  const car = session.taps.find(x => x.id === session.lastCar);
+  if (!car) return say("Tap a car first.");
+  car[name] = !car[name];
+  save(); draw();
+  say((car[name] ? "Marked: " : "Mark removed: ") + (name === "big" ? "big vehicle" : "last one that waited") + " (lane " + car.lane + ")");
+}
+function undo() {
+  const ids = session.undo.pop();
+  if (!ids) return say("Nothing to undo.");
+  const gone = session.taps.filter(x => ids.includes(x.id));
+  session.taps = session.taps.filter(x => !ids.includes(x.id));
+  save(); draw();
+  say(gone.length ? "Undone: " + NAMES[gone[0].event] + " at " + videoTime(gone[0].t) : "Undone.");
+}
+
+// ---------- cars waiting when the light turned green ----------
+function greenBefore(t) { return [...session.taps].reverse().find(x => x.event === "green" && x.t <= t + 0.05); }
+function openQueue() {
+  if (!greenBefore(video.currentTime)) return say("Tap green first, then Q.");
+  video.pause();
+  $("queuebox").classList.remove("hidden");
+  $("queueinputs").innerHTML = [1, 2, 3, 4, 5].map(l => ' lane ' + l + ' <input class="num" type="number" min="0" max="20" id="q' + l + '">').join("");
+  $("q1").focus();
+}
+function closeQueue() { $("queuebox").classList.add("hidden"); document.activeElement.blur(); }
+function saveQueue() {
+  const green = greenBefore(video.currentTime), taps = [];
+  for (let l = 1; l <= 5; l++) {
+    const v = $("q" + l).value;
+    if (v === "") continue;
+    session.taps = session.taps.filter(x => !(x.event === "queue" && x.lane === l && x.t === green.t));
+    taps.push({ t: green.t, event: "queue", lane: l, value: Math.max(0, Math.min(20, Math.round(Number(v)))) });
+  }
+  closeQueue();
+  if (taps.length) { add(taps); say("Waiting cars saved for the green at " + videoTime(green.t)); }
+}
+$("queuesave").addEventListener("click", saveQueue);
+$("queuecancel").addEventListener("click", closeQueue);
+
+// ---------- keys and buttons ----------
+function seek(seconds) { video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + seconds)); }
+function speed(step) {
+  let i = SPEEDS.indexOf(video.playbackRate);
+  i = Math.max(0, Math.min(SPEEDS.length - 1, (i < 0 ? 3 : i) + step));
+  video.playbackRate = SPEEDS[i];
+  $("speed").textContent = SPEEDS[i] + "x";
+}
+function act(name) {
+  if (!session) return;
+  if (name === "play") video.paused ? video.play() : video.pause();
+  else if (name === "back5") seek(-5);
+  else if (name === "fwd5") seek(5);
+  else if (name === "frameback") { video.pause(); seek(-1 / Number($("fps").value)); }
+  else if (name === "framefwd") { video.pause(); seek(1 / Number($("fps").value)); }
+  else if (name === "slower") speed(-1);
+  else if (name === "faster") speed(1);
+  else if (name.startsWith("car")) tap("car", Number(name.slice(3)));
+  else if (name === "big" || name === "last") flag(name);
+  else if (name === "queue") openQueue();
+  else if (name === "undo") undo();
+  else tap(name);
+}
+document.querySelectorAll("button[data-act]").forEach(b =>
+  b.addEventListener("click", () => { b.blur(); act(b.dataset.act); }));
+
+// e.code is the place of the key, so the keys work with any keyboard language
+const KEYS = { Space: "play", ArrowLeft: "back5", ArrowRight: "fwd5", Comma: "frameback", Period: "framefwd",
+  BracketLeft: "slower", BracketRight: "faster", KeyG: "green", KeyY: "yellow", KeyR: "red", KeyX: "cross_green",
+  KeyB: "big", KeyL: "last", KeyQ: "queue", KeyD: "disturbed", KeyU: "undo", Backspace: "undo" };
+for (let n = 1; n <= 5; n++) { KEYS["Digit" + n] = "car" + n; KEYS["Numpad" + n] = "car" + n; }
+const MOVING = ["back5", "fwd5", "frameback", "framefwd"];          // these may repeat while held
+document.addEventListener("keydown", e => {
+  if (!session || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!$("queuebox").classList.contains("hidden")) {
+    if (e.code === "Enter" || e.code === "NumpadEnter") { e.preventDefault(); saveQueue(); }
+    if (e.code === "Escape") closeQueue();
+    return;
+  }
+  const el = e.target;
+  if (el.tagName === "SELECT" || el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type !== "checkbox" && el.type !== "file")) return;
+  const name = KEYS[e.code];
+  if (!name) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.repeat && !MOVING.includes(name)) return;
+  act(name);
+}, true);
+
+// ---------- the timeline and the list ----------
+const line = $("line");
+line.addEventListener("click", e => { if (video.duration) video.currentTime = e.offsetX / line.clientWidth * video.duration; });
+function draw() {
+  if (!session) return;
+  const g = line.getContext("2d"), w = line.width, length = video.duration || 1;
+  g.clearRect(0, 0, w, 46);
+  for (const x of session.taps) {
+    g.fillStyle = COLOURS[x.event];
+    g.fillRect(x.t / length * w, x.event === "car" ? 24 : 4, 2, 18);
+  }
+  g.fillStyle = "#000";
+  g.fillRect(video.currentTime / length * w - 1, 0, 2, 46);
+  const n = name => session.taps.filter(x => x.event === name).length;
+  $("counts").textContent = n("green") + " greens, " + n("car") + " cars. Picture at " + videoTime(video.currentTime) + " " + clockOf(video.currentTime) + ".";
+  // do not rebuild the list while someone is typing or choosing in it
+  if ($("list").contains(document.activeElement)) return;
+  const show = $("all").checked ? session.taps : session.taps.filter(x => Math.abs(x.t - video.currentTime) <= 30);
+  $("list").innerHTML = show.map(x =>
+    '<tr data-id="' + x.id + '"><td><a href="#" data-go="1">' + videoTime(x.t) + '</a></td><td>' + clockOf(x.t) + '</td>' +
+    '<td><select data-f="event">' + EVENTS.map(v => '<option value="' + v + '"' + (v === x.event ? " selected" : "") + '>' + NAMES[v] + "</option>").join("") + '</select></td>' +
+    '<td>' + (x.event === "car" || x.event === "queue" ? '<input class="num" type="number" min="1" max="5" data-f="lane" value="' + (x.lane || 1) + '">' : "") + '</td>' +
+    '<td>' + (x.event === "queue" ? '<input class="num" type="number" min="0" max="20" data-f="value" value="' + x.value + '">' : "") + '</td>' +
+    '<td>' + (x.event === "car" ? '<input type="checkbox" data-f="big"' + (x.big ? " checked" : "") + ">" : "") + '</td>' +
+    '<td>' + (x.event === "car" ? '<input type="checkbox" data-f="last"' + (x.last ? " checked" : "") + ">" : "") + '</td>' +
+    '<td><button data-do="now">move to picture</button><button data-do="del">delete</button></td></tr>').join("");
+}
+$("all").addEventListener("change", () => { $("all").blur(); draw(); });
+const tapOf = el => session.taps.find(x => x.id === Number(el.closest("tr").dataset.id));
+$("list").addEventListener("click", e => {
+  if (e.target.dataset.go) { e.preventDefault(); video.pause(); video.currentTime = tapOf(e.target).t; return; }
+  const what = e.target.dataset.do;
+  if (!what) return;
+  const x = tapOf(e.target);
+  e.target.blur();
+  if (what === "del") { session.taps = session.taps.filter(y => y !== x); say("Deleted."); }
+  else { x.t = Math.round(video.currentTime * 1000) / 1000; session.taps.sort((a, b) => a.t - b.t); say("Moved."); }
+  save(); draw();
+});
+$("list").addEventListener("change", e => {
+  const f = e.target.dataset.f, x = tapOf(e.target);
+  if (e.target.type === "checkbox") x[f] = e.target.checked;
+  else if (f === "event") { x.event = e.target.value; if ((x.event === "car" || x.event === "queue") && !x.lane) x.lane = 1; if (x.event === "queue" && x.value === undefined) x.value = 0; }
+  else x[f] = Number(e.target.value);
+  e.target.blur(); save(); draw(); say("Changed.");
+});
+
+// ---------- the CSV ----------
+function csv() {
+  const out = [];
+  for (const k of ["junction", "approach", "date", "video", "clock_at_zero", "exam"])
+    if (session.meta[k] !== undefined && session.meta[k] !== "") out.push("# " + k + ": " + session.meta[k]);
+  out.push("time_s,clock,event,lane,value,big,last");
+  for (const x of session.taps) {
+    const lane = x.event === "car" || x.event === "queue" ? x.lane : "";
+    out.push([x.t.toFixed(3), clockOf(x.t), x.event, lane, x.event === "queue" ? x.value : "",
+              x.event === "car" && x.big ? 1 : "", x.event === "car" && x.last ? 1 : ""].join(","));
+  }
+  return out.join("\n") + "\n";
+}
+$("export").addEventListener("click", () => {
+  const a = document.createElement("a");
+  const parts = [session.meta.exam === "yes" ? "day3" : "", session.meta.date, session.meta.junction, session.meta.approach];
+  a.download = (parts.filter(Boolean).join("_") || "taps").replace(/[\\/:*?"<>|\s]+/g, "-") + ".csv";
+  a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" }));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("export").blur();
+  say("Saved " + a.download + " to your downloads.");
+});
+$("import").addEventListener("change", async () => {
+  const file = $("import").files[0];
+  if (!file) return;
+  const meta = {}, taps = [];
+  let columns = null;
+  for (const raw of (await file.text()).replace(/^\uFEFF/, "").split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    if (raw.startsWith("#")) { const i = raw.indexOf(":"); meta[raw.slice(1, i).trim()] = raw.slice(i + 1).trim(); continue; }
+    const cells = raw.split(",");
+    if (!columns) { columns = cells; continue; }
+    const row = Object.fromEntries(columns.map((c, i) => [c, cells[i] || ""]));
+    if (!EVENTS.includes(row.event) || !isFinite(Number(row.time_s))) { say("This is not a CSV from this page. Nothing changed."); return; }
+    const x = { id: taps.length + 1, t: Number(row.time_s), event: row.event };
+    if (row.lane) x.lane = Number(row.lane);
+    if (row.value !== "") x.value = Number(row.value);
+    x.big = row.big === "1"; x.last = row.last === "1";
+    taps.push(x);
+  }
+  $("import").value = ""; $("import").blur();
+  if (session.taps.length && !confirm("Replace your " + session.taps.length + " taps with the " + taps.length + " in the file?")) return;
+  meta.video = session.meta.video;
+  session = Object.assign(empty(), { meta: meta, taps: taps, next: taps.length + 1 });
+  for (const f of ["junction", "approach", "date"]) $(f).value = meta[f] || "";
+  $("exam").checked = meta.exam === "yes";
+  $("examnote").classList.toggle("hidden", !$("exam").checked);
+  showClock(); save(); draw(); say("Imported " + taps.length + " taps.");
+});
+
+listSaved();
+</script>
+</body>
+</html>
