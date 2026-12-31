@@ -11,6 +11,8 @@ These programs look at a SUMO road network, or at a finished simulation, and say
 | `overlaps.py` | Did two cars ever cover the same ground? (also sliding sideways, which SUMO mostly misses) |
 | `gridlock.py` | Is there a ring of cars each waiting for the next, so nobody can ever move? |
 | `service.py` | Is there a turn that cars need but (almost) none ever get through? |
+| `stuck.py` | Is there a car at the front of a queue that never gets going? (also two cars needing each other's lane) |
+| `shortlanes.py` | Map only: where must cars change lane on a very short road? (run by itself, no simulation) |
 
 ## Run them
     python3 run_checks.py --net NET --routes ROUTES --run-dir s42 --run-dir s43 --run-dir s44 --simulate
@@ -51,6 +53,27 @@ INCONCLUSIVE, not FAIL, because those positions were never recorded. This cannot
 more than 1 s apart, a car's true path inside a curve, a car that SUMO moved a whole lane at once, or a car
 in its first or last step. Touching by less than 5 cm is ignored (ASSUMED).
 
+## The stuck-car check
+A long queue that still moves is a **result**. A queue whose front never moves is a **fault** (FAIL).
+A car "stands" while it has not moved on by 2 m. A **long** wait is 3 signal cycles and at least 300 s
+(PROVISIONAL, ASSUMED numbers, like all in `stuck.py`). At the end of the run each long-standing car is followed
+to the front of its queue. The report names the **first** such place: time, cars, the reason if it can be
+known, and how many cars are queued behind.
+- **lane-swap lock**: cars side by side, each needing the other's lane. The ring check (`gridlock.py`) cannot see it.
+- **front never moves**: needs another lane / waits on a give-way / way out full / red / unknown.
+- **ALERT, not a fault**: a long wait at the front that ended (for example many minutes on a give-way green), and
+  cars stuck behind a front that does still move, very slowly.
+
+Read the ALERT lines even on a PASS. It cannot judge cars that stopped less than one long wait before the run
+ended. If the position file starts late, it says when the car came onto its road instead.
+
+## Short roads (map only)
+    python3 shortlanes.py NET --csv worst.csv
+
+Lists short roads (under 15 m, ASSUMED) where the lane-to-lane connections force a lane change, ranked by changes
+per metre, with coordinates. They are places to **look at**, not proven faults. U-turns are left out. It does not
+see a car that must pick its lane early because the next road is very short; `stuck.py` does.
+
 ## What a run folder must hold
 `runfiles.sumo_options()` gives the SUMO options that write all of it. If something is missing, the check that
 needs it says INCONCLUSIVE. If you start SUMO yourself, the positions need
@@ -70,9 +93,10 @@ need `write-unfinished true`.
 - Made for one junction or a corridor, not the whole city (the position file would be huge).
 
 ## Cost
-Central Post Office, one seed, one recorded hour at 0.5 s steps (about 7,600 cars), measured on this busy
-shared machine: the position file is 23 MB compressed, the overlap check takes about 17 s and the gridlock
-check about 15 s.
+Measured on a busy shared machine. On two jammed runs (600 m around a junction, one hour, 1 s steps, about
+1.8 million car positions) all checks together take 20-25 s; the stuck check is about 5 s of that. The position
+file is read once and kept in memory for the other checks if it is under 80 MB packed (about 0.7 GB of memory
+for a 38 MB file). The locked corridor run (219 MB file, not kept) takes about 1.5 minutes before the stuck check.
 
 ## Tests
     python3 -m pytest -q tests

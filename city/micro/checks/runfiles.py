@@ -3,6 +3,8 @@
 One run folder holds: summary.xml, tripinfo.xml, vehroutes.xml, collisions.xml, fcd.xml.gz (where every car is,
 every second), tls_states.xml (what every light shows, every second) and sumo.log.
 """
+import gzip
+import html
 import os
 import re
 import subprocess
@@ -96,20 +98,79 @@ def driven_routes(run_dir):
     return out
 
 
+KEEP_BYTES = 80e6      # position files up to this size (packed) are kept in memory after one reading
+_kept = {}             # the last one read: (file, size, time changed) -> [(second, cars)]
+
+
+def positions(run_dir, every=None, need_pos=True):
+    """Yield (second, {car id: (x, y, angle, speed, lane, pos)}) from the position file.
+
+    SUMO writes one car per line, so the lines are cut at the quote marks. This is several times faster than a
+    general XML reader, and the steps we do not want (every=10: keep one in 10 s) are not even taken apart."""
+    path = find(run_dir, "fcd.xml")
+    stat = os.stat(path)
+    key = (os.path.abspath(path), stat.st_size, stat.st_mtime_ns)
+    if key in _kept:
+        for t, cars in _kept[key]:
+            if every is None or abs(t / every - round(t / every)) <= 1e-6:
+                if need_pos and cars and next(iter(cars.values()))[5] is None:
+                    raise Missing("the position file needs --fcd-output.attributes x,y,angle,speed,pos,lane")
+                yield t, cars
+        return
+    # several checks read the same file one after the other: keep the whole of it, unless it is very big
+    keep = [] if every is None and stat.st_size <= KEEP_BYTES else None
+    needed = ["id", "x", "y", "angle", "speed", "lane"] + (["pos"] if need_pos else [])
+    order, t, cars, closed = None, None, None, False
+    try:
+        with open_text(path) as f:
+            for line in f:
+                if cars is not None and "<vehicle " in line:
+                    part = line.split('"')
+                    if order is None or len(part) != order[0]:       # learn which attribute is where
+                        names = [p.split()[-1].rstrip("=") for p in part[:-1:2]]
+                        at = {name: 2 * i + 1 for i, name in enumerate(names)}
+                        if any(n not in at for n in needed):
+                            raise Missing("the position file needs --fcd-output.attributes x,y,angle,speed,pos,lane")
+                        order = (len(part), at["id"], at["x"], at["y"], at["angle"], at["speed"], at["lane"],
+                                 at.get("pos"))
+                    _, i, x, y, a, s, l, p = order
+                    if "&" in line:
+                        part = [html.unescape(q) for q in part]
+                    cars[part[i]] = (float(part[x]), float(part[y]), float(part[a]), float(part[s]), part[l],
+                                     None if p is None else float(part[p]))
+                elif "<timestep " in line:
+                    t = float(line.split('"')[1])
+                    wanted = every is None or abs(t / every - round(t / every)) <= 1e-6
+                    cars = {} if wanted else None
+                    if wanted and line.rstrip().endswith("/>"):       # an empty step
+                        if keep is not None:
+                            keep.append((t, cars))
+                        yield t, cars
+                        cars = None
+                elif "</timestep>" in line:
+                    if cars is not None:
+                        if keep is not None:
+                            keep.append((t, cars))
+                        yield t, cars
+                    cars = None
+                elif "</fcd-export>" in line:
+                    closed = True
+    except (EOFError, gzip.BadGzipFile):
+        closed = False
+    if not closed:
+        raise Missing(f"{path} is incomplete (was the run stopped half way?)")
+    if keep is not None:
+        _kept.clear()                                # one file at a time
+        _kept[key] = keep
+
+
 def frames(run_dir, every=1):
     """Yield (second, {car id: where it is}) from the position file, one look every `every` seconds.
 
     Runs with shorter steps (say 0.5 s) work too: the in-between steps are skipped."""
-    for el in rows(find(run_dir, "fcd.xml"), "timestep"):
-        t = float(el.get("time"))
-        if abs(t / every - round(t / every)) > 1e-6:
-            continue
-        try:
-            yield t, {v.get("id"): dict(lane=v.get("lane"), pos=float(v.get("pos")), speed=float(v.get("speed")),
-                                        x=float(v.get("x")), y=float(v.get("y")), angle=float(v.get("angle")))
-                      for v in el.findall("vehicle")}
-        except TypeError:
-            raise Missing("the position file needs --fcd-output.attributes x,y,angle,speed,pos,lane")
+    for t, cars in positions(run_dir, every):
+        yield t, {v: {"lane": c[4], "pos": c[5], "speed": c[3], "x": c[0], "y": c[1], "angle": c[2]}
+                  for v, c in cars.items()}
 
 
 def light_states(run_dir):

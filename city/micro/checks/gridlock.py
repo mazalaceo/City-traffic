@@ -6,6 +6,7 @@ by.  A ring that lasts 300 s and is still there at the end is a fault.
 
 Blind spot: a car waiting to change lane next to a car in another lane is not linked to it.
 """
+import bisect
 import math
 
 import runfiles
@@ -69,6 +70,9 @@ class Paths:
     def __init__(self, net):
         self.net = net
         self.shapes = {}
+        self.memory, self.joined = {}, {}    # see covered()
+        self.now, self.answers = None, {}    # see hits_on()
+        self.distances = {}                  # lane -> how far along it each of its points is
         self.onward = {}                     # (lane, next road) -> lanes through the junction and out
         self.by_road = {}                    # (road, next road) -> the same, from any lane of the road
         self.through = {}                    # internal lane -> lanes after it
@@ -91,6 +95,32 @@ class Paths:
         if lane not in self.shapes:
             self.shapes[lane] = along(self.net.lanes[lane]["shape"])
         return self.shapes[lane]
+
+    def covered(self, way, car):
+        """Numbers of the points along `way` (a row of lanes) that this car's body covers.  Remembered."""
+        key = (way, car["x"], car["y"], car["angle"])
+        if key not in self.memory:
+            pts = body(car)
+            left, right = min(p for p, _ in pts) - HALF_WIDTHS, max(p for p, _ in pts) + HALF_WIDTHS
+            low, high = min(q for _, q in pts) - HALF_WIDTHS, max(q for _, q in pts) + HALF_WIDTHS
+            if way not in self.joined:
+                self.joined[way] = [(x, y) for lane in way for _, x, y in self.points(lane)]
+            self.memory[key] = [n for n, (x, y) in enumerate(self.joined[way])
+                                if left <= x <= right and low <= y <= high
+                                and any(math.hypot(x - p, y - q) < HALF_WIDTHS for p, q in pts)]
+        return self.memory[key]
+
+    def hits_on(self, way, junction, look, cars, standing_on):
+        """[(point number, rank, car)] of all standing cars on this way, in order along it.
+
+        Every car queued on the same way asks the same question, so the answer is kept for this one look."""
+        if standing_on is not self.now:
+            self.now, self.answers = standing_on, {}
+        if (way, junction) not in self.answers:
+            others = [u for lane in look for u in standing_on.get(lane, ())]
+            self.answers[(way, junction)] = sorted(
+                (n, rank, u) for rank, u in enumerate(others) for n in self.covered(way, cars[u]))
+        return self.answers[(way, junction)]
 
     def ahead(self, car, route, i):
         """(lanes on the way through the next junction, the lane the car wants to leave by, road number)."""
@@ -116,15 +146,15 @@ class Paths:
                 junction = junction_of_lane(lane)
                 break
         look = set(way) | self.near.get(junction, set())
-        others = [(u, body(cars[u])) for lane in look for u in standing_on.get(lane, ()) if u != v]
-        if others:
-            for n, lane in enumerate(way):
-                for s, x, y in self.points(lane):
-                    if n == 0 and s < car["pos"]:
-                        continue
-                    for u, pts in others:
-                        if any(math.hypot(x - p, y - q) < HALF_WIDTHS for p, q in pts):
-                            return u
+        # the first point of the way, from the car's own place on, that another standing car covers
+        hits = self.hits_on(tuple(way), junction, look, cars, standing_on)
+        if hits:
+            if way[0] not in self.distances:
+                self.distances[way[0]] = [s for s, _, _ in self.points(way[0])]
+            start = bisect.bisect_left(self.distances[way[0]], car["pos"])
+            for k in range(bisect.bisect_left(hits, (start,)), len(hits)):
+                if hits[k][2] != v:
+                    return hits[k][2]
         # nothing on the way: is the road out full?  Short pieces are followed until there is room for one car
         room, lane = 0.0, leave_by
         for _ in range(8):

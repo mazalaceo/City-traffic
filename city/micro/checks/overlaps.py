@@ -74,8 +74,10 @@ def _stayed_apart(a0, b0, a1, b1, turned):
     return False
 
 
-def _near_pairs(spots):
-    """spots = {id: (x, y, reach)}.  Pairs closer than their two reaches, found with a grid of squares."""
+def _near_pairs(spots, still=()):
+    """spots = {id: (x, y, reach)}.  Pairs closer than their two reaches, found with a grid of squares.
+
+    Pairs of two cars that are both in `still` are left out."""
     if not spots:
         return
     side = max(15.0, 2 * max(s[2] for s in spots.values()))     # so neighbours are always in the next square
@@ -86,8 +88,11 @@ def _near_pairs(spots):
         others = []                       # half of the neighbouring squares, so each pair comes once
         for square in ((gx + 1, gy - 1), (gx + 1, gy), (gx + 1, gy + 1), (gx, gy + 1)):
             others += cells.get(square, ())
+        moving = [c for c in others if c[0] not in still]
         for i, (vid, x, y, reach) in enumerate(here):
-            for other, ox, oy, other_reach in here[i + 1:] + others:
+            later = here[i + 1:]
+            partners = [c for c in later if c[0] not in still] + moving if vid in still else later + others
+            for other, ox, oy, other_reach in partners:
                 both = reach + other_reach
                 if -both < x - ox < both and -both < y - oy < both and (x - ox) ** 2 + (y - oy) ** 2 < both ** 2:
                     yield vid, other
@@ -127,39 +132,57 @@ class Finder:
         self.changes = collections.defaultdict(list)         # car -> times it was changing lane
         self.lane, self.before, self.before_t = {}, {}, None
         self.boxes = {}                                      # car -> (where it was, its rectangle)
+        self.headings = {}                                   # (lane, x, y) -> direction of the road there
+        self.present, self.touching = {}, {}                 # cars of the step before; pairs overlapping then
 
     def step(self, t, vehicles):
         sweep = self.sweep and self.before_t is not None and t - self.before_t <= 1.01
-        boxes, spots, moves = {}, {}, {}
+        before = self.before if sweep else {}
+        boxes, spots, moves, still = {}, {}, {}, set()      # still = exactly where it was a step ago
+        lanes, known_boxes, present = self.lane, self.boxes, self.present
         for vid, v in vehicles.items():
-            old, lane = self.lane.get(vid), v[4]
-            if old and old != lane and old.rsplit("_", 1)[0] == lane.rsplit("_", 1)[0]:
-                self.changes[vid].append(t)
-            self.lane[vid] = lane
+            lane, old = v[4], lanes.get(vid)
+            if old != lane:
+                if old and old.rsplit("_", 1)[0] == lane.rsplit("_", 1)[0]:
+                    self.changes[vid].append(t)
+                lanes[vid] = lane
 
-            where, known = (v[0], v[1], v[2]), self.boxes.get(vid)
-            last_box = known[1] if known else None
-            if not known or known[0] != where:               # a standing car keeps its rectangle
-                known = self.boxes[vid] = (where, rect(*where, *self.size(vid)))
-            box = boxes[vid] = known[1]
+            x, y, angle = v[0], v[1], v[2]
+            known = known_boxes.get(vid)                     # (x, y, angle, rectangle, (middle, reach))
+            if known and known[0] == x and known[1] == y and known[2] == angle and vid in present:
+                # a standing car: everything is as it was
+                still.add(vid)
+                boxes[vid], spots[vid] = known[3], known[4]
+                u = before.get(vid)
+                if u is not None:
+                    moves[vid] = (0.0, 0.0, 0.0, 0.0, u, known[3])
+                continue
+            box = rect(x, y, angle, *self.size(vid))
+            spot = (box[0], box[1], box[6])
+            known_boxes[vid] = (x, y, angle, box, spot)
+            boxes[vid], spots[vid] = box, spot
 
-            reach = box[6]
-            u = self.before.get(vid) if sweep else None
+            u = before.get(vid)
             if u is not None:
                 move = self._move(u, v, t - self.before_t)
                 if move:
-                    moves[vid] = move + (last_box,)
-                    reach += move[0]                         # also find cars it was near a moment ago
-            spots[vid] = (box[0], box[1], reach)
+                    moves[vid] = move + (known[3] if known else None,)
+                    spots[vid] = (box[0], box[1], box[6] + move[0])  # also find cars it was near a moment ago
 
-        for a, b in _near_pairs(spots):
+        # two standing cars are as they were: if they overlapped they still do, if not they still do not
+        touching = {(a, b): d for (a, b), d in self.touching.items() if a in still and b in still}
+        for (a, b), d in touching.items():
+            self._note(self.seen, a, b, d, t, vehicles)
+        for a, b in _near_pairs(spots, still):
             d = depth(boxes[a], boxes[b])
             if d:
+                touching[(a, b)] = d
                 self._note(self.seen, a, b, d, t, vehicles)
-            elif a in moves and b in moves:
+            elif a in moves and b in moves and (moves[a][0] or moves[b][0]):      # both standing: no
                 turned = abs(moves[a][3]) + abs(moves[b][3])
                 if not _stayed_apart(moves[a][5], moves[b][5], boxes[a], boxes[b], turned):
                     self._look_between(a, b, moves, t, vehicles)
+        self.present, self.touching = vehicles, touching
         if self.sweep:
             self.before, self.before_t = vehicles, t
 
@@ -195,7 +218,10 @@ class Finder:
         for vid in pair:                     # a car pointing well off its road is in the middle of a lane change
             x, y, angle, lane = vehicles[vid][0], vehicles[vid][1], vehicles[vid][2], vehicles[vid][4]
             if not lane.startswith(":") and lane in self.shapes:
-                if abs((angle - road_heading(self.shapes[lane], x, y) + 180) % 360 - 180) > SIDEWAYS:
+                key = (lane, x, y)
+                if key not in self.headings:
+                    self.headings[key] = road_heading(self.shapes[lane], x, y)
+                if abs((angle - self.headings[key] + 180) % 360 - 180) > SIDEWAYS:
                     self.changes[vid].append(t)
 
     def _finish(self, book):
@@ -261,14 +287,8 @@ def car_sizes(run_dir, route_files):
 
 
 def recorded_steps(run_dir):
-    """Every recorded step: (second, {id: (x, y, angle, speed, lane)})."""
-    for el in runfiles.rows(runfiles.find(run_dir, "fcd.xml"), "timestep"):
-        try:
-            yield float(el.get("time")), {
-                v.get("id"): (float(v.get("x")), float(v.get("y")), float(v.get("angle")),
-                              float(v.get("speed")), v.get("lane")) for v in el.findall("vehicle")}
-        except TypeError:
-            raise Missing("the position file needs x, y, angle, speed and lane")
+    """Every recorded step: (second, {id: (x, y, angle, speed, lane, pos)})."""
+    return runfiles.positions(run_dir, need_pos=False)
 
 
 def from_positions(run_dir, route_files=None, net=None):

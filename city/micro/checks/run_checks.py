@@ -8,6 +8,7 @@ Give --run-dir three times (one per seed) for the blocked-turn rule, and --contr
 Exit code: 0 = pass, 1 = fail, 2 = inconclusive (could not decide, which is NOT a pass).
 """
 import argparse
+import gc
 import os
 import sys
 import time
@@ -21,6 +22,7 @@ from netfile import Net                           # noqa: E402
 from overlaps import check_overlaps               # noqa: E402
 from runfiles import Missing, result              # noqa: E402
 from service import check_service                 # noqa: E402
+from stuck import check_stuck                    # noqa: E402
 from signals import describe, find_conflicts, summary_lines  # noqa: E402
 
 CODE = {"PASS": 0, "FAIL": 1, "INCONCLUSIVE": 2}
@@ -36,10 +38,20 @@ def check_signals(net):
 
 def run_all(net, route_files, run_dirs, control_dirs=(), control_net=None, control_routes=None, junctions=None):
     """All checks.  Returns a list of results.  route_files: shared by all runs, or one list per run."""
+    # the checks keep millions of positions; Python's memory cleaner would keep searching them for nothing
+    gc.disable()
+    try:
+        return _run_all(net, route_files, run_dirs, control_dirs, control_net, control_routes, junctions)
+    finally:
+        gc.enable()
+
+
+def _run_all(net, route_files, run_dirs, control_dirs, control_net, control_routes, junctions):
     net = net if isinstance(net, Net) else Net(net)
     results = [check_signals(net)]
     for d, routes in zip(run_dirs, runfiles.per_run(route_files, len(run_dirs))):
-        for r in (check_accounting(d, routes), check_overlaps(d, routes, net), check_gridlock(d, net, routes)):
+        for r in (check_accounting(d, routes), check_overlaps(d, routes, net), check_gridlock(d, net, routes),
+                  check_stuck(d, net, routes)):
             r["check"] += f" [{d}]"
             results.append(r)
     results.append(check_service(net, run_dirs, route_files, control_dirs, control_net, control_routes, junctions))

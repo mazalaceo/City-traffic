@@ -113,6 +113,12 @@ def measure(net, frames, lights, routes, turns):
             return "O"                                                      # no light: always allowed
         return state.get(k["tl"], "")[k["li"]:k["li"] + 1] or "r"
 
+    from_lane = {}                                          # (turn, lane) -> the link that starts on that lane
+    for turn, ks in turns.items():
+        for k in ks:
+            from_lane.setdefault((turn, k["from_lane"]), k)
+    lights_used = {k["tl"] for k in links if k["tl"]}
+
     first_t = previous_t = None
     for t, cars in frames:
         first_t = t if first_t is None else first_t
@@ -120,7 +126,7 @@ def measure(net, frames, lights, routes, turns):
             raise Missing("the position file must hold every car every whole second")
         previous_t = t
         state = lights.get(t, {})
-        missing = {k["tl"] for k in links if k["tl"]} - set(state)
+        missing = lights_used - set(state)
         if missing:                                         # never guess "red" for a light we did not record
             raise Missing(f"tls_states.xml has no state at second {t:.0f} for light {sorted(missing)[0]}")
         for k in links:
@@ -147,9 +153,10 @@ def measure(net, frames, lights, routes, turns):
             if edge in route[i:]:
                 i = cursor[v] = route.index(edge, i)
                 if i + 1 < len(route):
-                    ks = turns.get((edge, route[i + 1]))
+                    turn = (edge, route[i + 1])
+                    ks = turns.get(turn)
                     if ks:
-                        now_at[v] = next((k for k in ks if k["from_lane"] == lane), ks[0])
+                        now_at[v] = from_lane.get((turn, lane), ks[0])
 
         # cars that left their waiting place during the last second
         for v, (k, lane) in before.items():
@@ -168,13 +175,19 @@ def measure(net, frames, lights, routes, turns):
         before = {v: (k, cars[v]["lane"]) for v, k in now_at.items()}
 
         # queues and the greens they are given
+        line_up = {}                                        # (lane, turn) -> its cars, front car first
+        for lane, ids in on_lane.items():
+            for v in ids:
+                k = now_at.get(v)
+                if k:
+                    line_up.setdefault((lane, k["frm"], k["to"]), []).append(v)
         queued, seen = set(), set()
         for k in links:
             turn = (k["frm"], k["to"])
             if (turn, k["from_lane"]) in seen:
                 continue
             seen.add((turn, k["from_lane"]))
-            here = [v for v in on_lane.get(k["from_lane"], []) if now_at.get(v) and (now_at[v]["frm"], now_at[v]["to"]) == turn]
+            here = line_up.get((k["from_lane"],) + turn, [])
             inner = [v for v in on_lane.get(k["chain"][0], []) if now_at[v]["to"] == k["to"]] if len(k["chain"]) > 1 else []
             if not any(cars[v]["speed"] < SLOW for v in here + inner):
                 continue
