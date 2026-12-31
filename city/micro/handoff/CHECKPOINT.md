@@ -84,7 +84,9 @@ Left out on purpose: keys, licensed driving times, all count tables, report PDFs
 
 ## 7. Unresolved
 1. Place 1 (47.90171, 106.89314): 443 cars/h want the southbound left turn from Нарны гүүр into Дунд голын гудамж; about 38 pass.
-   Perhaps the turn is **not legal** now (changes 2023, December 2024, October 2025). Check the sources first.
+   Legality **CONFLICTING**: a ban on left and U-turns was announced in March 2023 (the traffic centre's report says both that it was
+   done and that traffic went back to the old way) and again for 2025-01-06; in October 2025 the state agency still
+   described many U-turns there. OpenStreetMap has no ban. So: run it both as permitted and as prohibited. Search goes on.
 2. Corridor: light and turns at Энэбиш x Хувьсгалын зам; merge at 47.92785, 106.90488; left arrow at Энэбиш x Эх нялхас.
 3. Two overloaded junctions without a mapped light: 47.92166, 106.81668 and 47.92156, 106.84668.
 4. v24: is the jam a product of empty-road routes? (running). 298 forced lane changes. Repaired v24 not yet simulated.
@@ -98,3 +100,14 @@ driver settings; teleport after 300 s in city tests, off in pilots; learning set
 1. Take in the learning result. 2. Place 1 legality, then variants (protected, permissive, prohibited with rerouting), same trips.
 3. The same for the corridor junctions and the two junctions of 7.3. 4. Junction repairs on v24, then its gates and load test.
 5. Corridor recording for the owner. 6. Trip ends: justify from data, never from flow. 7. Link the vehicle view to the older app.
+
+## 10. Implementation lanes (added 12:30 UTC)
+Exact model and effort confirmed from the service's own answer (gpt-6.3-astra, high). Everything is in `S/dev/lanes/`:
+`runner.py` (copy here: `lane_runner.py`), `runner.log`, `state.json` (status, tokens, thread of each lane), `results/<lane>/`
+(`work.patch`, `REPORT.md`, `files.txt`). Lanes work as the limited user `lane` in `/home/lane/work/<lane>`, on a copy without
+count tables or exam data, on one processor, and cannot push. Three at a time: variants, app, tests; then ends, audit, lanes, speed.
+Briefs: `lane_briefs/`. Each lane builds, then reviews itself once. A lane stops at 60 million tokens (about 98 % of them cached).
+Hard stop 2027-01-01 10:04:27 UTC in the runner, and a second independent stop one minute later (`watchdog.sh`).
+**To review a lane:** read its REPORT.md and work.patch, rerun its tests, check its key numbers, then `git apply` only its own folder.
+If the runner died: `cd S/dev/lanes && setsid nohup python3 runner.py >> runner.log 2>&1 &`; it continues lanes and refuses to run twice.
+Also running: a public-evidence search that writes `city/micro/evidence/`.
