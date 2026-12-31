@@ -111,3 +111,19 @@ Hard stop 2027-01-01 10:04:27 UTC in the runner, and a second independent stop o
 **To review a lane:** read its REPORT.md and work.patch, rerun its tests, check its key numbers, then `git apply` only its own folder.
 If the runner died: `cd S/dev/lanes && setsid nohup python3 runner.py >> runner.log 2>&1 &`; it continues lanes and refuses to run twice.
 The public-evidence search is done: `city/micro/evidence/` (40 facts with links; suggestions not yet in the model).
+
+### Update 13:30 UTC
+| Lane | State |
+|---|---|
+| app, tests, ends, audit | finished, reviewed, committed (`city/view/`, `run_tests.py` and tests, `city/micro/demand/`, `city/micro/audit/`) |
+| variants, lanes | reviewing their own work |
+| speed | building |
+| fix_checks, fix_gates | waiting for a free place; they repair the audit's findings |
+
+- The two repair lanes have their own queue, `S/dev/lanes2/` (same files, same limits, same cutoff; it counts the first queue's lanes, so
+  together never more than three run). They work on a newer copy of the project, `/home/lane/base2`, again without count tables or exam data.
+- Lane results are complete only after "step 2 completed" in `runner.log`. Do not review earlier versions.
+- The audit's findings in `city/micro/learn/` are not assigned yet: the running learning jobs and the speed lane use that folder.
+  Two of them (`best_at_boundary`, `penalty_minutes`) touch the "minutes a driver could still save" numbers, not the number of cars lifted.
+- Junction questions the owner cannot answer (Place 1, Баянхошуу x Толгойт, Алтай-3 and the corridor lights) are recorded as UNKNOWN in
+  `evidence/junction_facts.csv`. No field visit is expected.

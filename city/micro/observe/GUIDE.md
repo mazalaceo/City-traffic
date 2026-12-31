@@ -1,5 +1,9 @@
 # What I need from you, and how to record it
 
+> **Status since 2026-12-31: optional.** No visits or filming are planned and the project does not wait for them. The questions below are
+> recorded as **UNKNOWN**. We look for public sources (`../evidence/`) and otherwise run the same trips under several possible answers and
+> report which results change. If you ever happen to pass one of these places, this page still says what would help.
+
 You collect three things: **photos of the street**, **the timing of the lights**, and **video of cars leaving
 the stop line**. Computers can't guess these. Everything else I can build without you.
 
