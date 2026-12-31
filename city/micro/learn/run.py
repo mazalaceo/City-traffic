@@ -11,22 +11,38 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from learning import Learner, load_config          # noqa: E402
+from learning import Learner, describe, load_config          # noqa: E402
 
 PLACE_SETTINGS = ("days", "keep_raw_days")         # settings that may change when a run is continued
 
 
-def met_rule(days, cfg):
+def met_rule(days, cfg, details=None):
     """Check the final flag against the actual consecutive days, including the strict cutoff."""
     if not {"stop_days", "min_days", "stop_share"} <= cfg.keys():
         return None
     n = cfg["stop_days"]
     if not isinstance(n, int) or n < 1 or any(d.get("day") != i for i, d in enumerate(days, 1)):
         return None
+    shares = [d["can_save_share"] for d in days]
+    if details is not None:
+        if [r.get("day") for r in details] != [d["day"] for d in days]:
+            return None
+        for i, r in enumerate(details):
+            count, size = r.get("can_save_count"), r.get("sample_size")
+            if type(count) is not int or type(size) is not int or size <= 0 or not 0 <= count <= size:
+                return None
+            if "scheduled" in days[i] and "gap_sample" in cfg:
+                if size != min(days[i]["scheduled"], cfg["gap_sample"]):
+                    return None
+            if round(count / size, 4) != shares[i]:
+                return None
+            shares[i] = count / size
     return (len(days) >= max(n, cfg["min_days"]) and days[-1].get("converged") is True
-            and all(d["can_save_share"] < cfg["stop_share"] for d in days[-n:]))
+            and all(x < cfg["stop_share"] for x in shares[-n:]))
 
 
 def spread(values):
@@ -34,10 +50,28 @@ def spread(values):
     return str(lo) if lo == hi else f"{lo}..{hi}"
 
 
+def report_details(folder, days):
+    """Recover missing counts from the checkpoint. Never combine different mornings."""
+    path = folder / "details.jsonl"
+    details = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else None
+    state = folder / "state.npz"
+    if not state.exists():
+        return ("unversioned" if details is not None else "legacy"), details
+    with np.load(state) as archive:
+        meta = json.loads(str(archive["meta"]))
+    saved = meta.get("diagnostics")
+    if meta["summaries"] != days or (details is not None and details != saved):
+        raise ValueError(f"{folder} logs disagree with checkpoint. Resume the run to restore its logs.")
+    if "rules_version" in meta and not saved:
+        raise ValueError(f"{folder} checkpoint lacks daily counts")
+    return meta.get("rules_version", "legacy"), saved
+
+
 def report(folders):
     """One row per arm. Without a label, group by settings other than seed and run limits."""
     groups = {}
     labels = {}
+    notes = []
     for spec in folders:
         folder, label = Path(spec), ""
         if not folder.is_dir() and "=" in str(spec):
@@ -50,14 +84,18 @@ def report(folders):
         settings = folder / "config.json"
         cfg = json.loads(settings.read_text()) if settings.exists() else {}
         arm = {k: v for k, v in cfg.items() if k != "seed" and k not in PLACE_SETTINGS}
-        key = json.dumps(arm, sort_keys=True) if cfg else str(folder)
+        version, details = report_details(folder, days)
+        key = (version, json.dumps(arm, sort_keys=True) if cfg else str(folder))
         if label:
             if labels.setdefault(label, key) != key:
-                raise ValueError(f"{label} has different settings across seeds")
+                raise ValueError(f"{label} has different settings or measurement rules across seeds")
             key = ("named", label)
         if key not in groups:
             groups[key] = (label, folder, [])
-        groups[key][2].append((cfg.get("seed"), days[-1], met_rule(days, cfg)))
+        ok = met_rule(days, cfg, details)
+        groups[key][2].append((cfg.get("seed"), days[-1], ok))
+        last = details[-1] if details and details[-1].get("day") == days[-1]["day"] else None
+        notes.append(f"{folder} | rules {version} | {describe(last)}")
 
     print("SOFTWARE TEST | last completed morning per run | ranges are min..max across runs")
     table = [["Arm", "Seeds", "Days", "Trip min", "Gap", "Can save", "On road", "Outside", "Teleports", "Rule met"]]
@@ -79,6 +117,8 @@ def report(folders):
     for row in table:
         print("  ".join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip())
     print("* marks a range containing a lower bound. Gap and can save are shares.")
+    for note in notes:
+        print(note)
 
 
 def main(argv=None):
@@ -111,9 +151,12 @@ def main(argv=None):
     tmp.replace(saved)
     learner = Learner(cfg, out, warm_start=a.warm_start)
     print("SOFTWARE TEST")
+    before = learner.day
     learner.run(days=a.days)
+    if learner.day == before and learner.diagnostics:
+        print(describe(learner.diagnostics[-1]))
     last = learner.summaries[-1]
-    print("converged" if met_rule(learner.summaries, cfg) else
+    print("converged" if met_rule(learner.summaries, cfg, learner.diagnostics) else
           f"Stop rule not met on day {last['day']} (share that could still save: {last['can_save_share']})")
 
 

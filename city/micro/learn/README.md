@@ -17,8 +17,8 @@ Every result here is a SOFTWARE TEST. No simulation has passed an exam.
   |       |        mix with yesterday's belief. Each driver knows their own trip time exactly.
   |       v
   |     NIGHT      a share of drivers think again (50% after day 1, then 25%, 17% ... never below 10%):
-  |       |          look for a new best route  ->  compare with remembered ones
-  |       |          switch only if it saves more than 5% and more than 10 seconds
+  |       |          try a candidate route     ->  compare with remembered ones
+  |       |          default choice needs over 5% and over 10 felt seconds
   |       v
   +---- NEXT DAY   unless few drivers could still save meaningful time: then stop
 ```
@@ -26,13 +26,103 @@ Every result here is a SOFTWARE TEST. No simulation has passed an exam.
 Words used here:
 - *belief*: the travel time of each road that drivers expect, built from earlier mornings.
 - *relative gap*: of all driving time, the part that could be saved if every driver took the best route at the
-  believed times. 0 means nobody can do better.
+  believed times, estimated on a sample. Zero means no saving was found there.
 - *can save*: share of drivers who could save over 5% and over 10 seconds. Beside it: the share of all driving
   minutes those drivers account for (`can_save_minutes_share`) and the middle one of their possible savings in
   seconds (`can_save_median_s`).
 - *teleport*: SUMO lifts a car that has not moved for 300 s further along its route. It is a sign of gridlock,
   not a repair; we count it.
 - *seed*: a number that fixes the simulator's dice, so a run can be repeated exactly.
+
+## Reading the corrected numbers
+
+VERIFIED calculations in `learning.py`, `paths.py`, `reroute.py` and `run.py`.
+All driver behaviour and sampling rules here are ASSUMED. These are SOFTWARE TESTS.
+
+A **slice** is one block of time in a table. Start at the car's entry time, or its
+scheduled time if it never got in. Add the time on each road and through each junction,
+using the slice at entry to that piece. Exactly on a boundary, use the new slice.
+The final road also takes time. A **millisecond** is a thousandth of a second.
+Slice widths must be positive whole numbers of milliseconds. We build decimal
+boundaries in milliseconds to avoid reading 0.3 seconds as just short of three
+tenths. Road durations keep their precision. The demand writer preserves a
+departure like 0.999 seconds. SUMO still decides when the driver can enter.
+These are estimates for one unchanged morning.
+They cannot predict the queues if everybody actually switched.
+
+* **Driving seconds** follow this clock. **Felt seconds** are a score for decisions.
+  A turn can feel 30 seconds worse while taking no extra driving time. Personal likes
+  and dislikes can also change the score. The clock always advances by driving time.
+  `details.jsonl` shows both means for the same current routes and drivers under the
+  blended beliefs, as `mean_current_drive_s` and `mean_current_felt_s`. Divide seconds
+  by 60 for minutes. Neither number includes waiting outside. Actual trip minutes in
+  `mean_trip_min` include that wait and count unfinished trips so far.
+* **Gap** adds up the positive driving seconds saved by taking a faster route, then
+  divides by all current driving seconds in a fixed sample (up to 3,000 drivers by
+  default). `gap` uses beliefs after blending. `gap_today` uses this morning alone.
+  Search for these numbers ignores both turn dislikes and taste. An 11-second route
+  with a 30-second dislike versus a 10-second route gives 1/11, never 31/41.
+  The mean driving saving in `mean_drive_saving_s` is one second in this example.
+  `mean_felt_saving_s` scores the very same change at 31 seconds. Both averages
+  include zeros when no quicker route was found. The score can even be negative
+  if the quicker route is disliked. This comparison uses beliefs.
+* **Can save** uses beliefs. Count drivers who could save strictly more than both
+  10 driving seconds and 5% of their current driving time. `can_save_share` divides by
+  sample size. `can_save_minutes_share` divides those drivers' current minutes by all
+  sampled minutes. This is their share of the total before any change. The median is
+  the middle saving among qualifiers, with zero displayed when nobody qualifies.
+  These drivers need not reconsider tonight or have permission to change on the road.
+* **Stopping** compares the actual count divided by sample size with the strict
+  stop limit. Both counts are in `details.jsonl`. For example, 50/1001 qualifies and
+  50/1000 does not, even though both display as 0.0500. The checkpoint restores both
+  logs and the streak. The report can recover missing details from the checkpoint.
+  Conflicting logs stop the comparison. A sample size that disagrees with the
+  driver count and sample setting makes the stopping decision unknown. Old
+  reports without counts can only use saved shares. They cannot settle a
+  rounding dispute.
+* **Switched share** counts changes of route overnight among all drivers. The
+  default decision uses felt savings against the driver's own experience where
+  available. Even with one memory slot, compare before forgetting. In-trip changes
+  log estimated driving seconds saved as `saving_s` and the score difference as
+  `felt_saving_s`. The score can favour a route with less or even negative time saved.
+
+### How close is the route search?
+
+VERIFIED in `paths.py` and `tests/test_search.py`. ASSUMED alternatives start at the
+same time and never repeat a directed road or wait deliberately. Permission comes
+from the passenger lanes and turns, including links inside the junction. The word
+`all` includes passenger cars in either an allow list or a ban. These are map rules.
+They do not say that a car can change lanes in time under traffic.
+
+On maps with at most 64 ordinary roads the gap search checks every possible
+improvement. It keeps different arrivals even in the same slice. A slower start
+can reach a later, faster slice farther on. With nonnegative times a partial path
+already costing as much as the best complete route can stop. The number of paths
+can still multiply at every fork. The overnight choice considers the best felt
+route alongside remembered routes. If this is already today's route, the original
+fast proposal is still an option. The driver's experience of the route can differ
+from the table estimate.
+
+On larger maps both choice and gap searches are **approximate**. Each keeps only
+one arrival per road. A missed route can understate savings and make the stop
+rule pass early.
+Each day, the learner checks up to 64 drivers drawn with a fixed seed from the gap
+sample, separately for beliefs and today's times. It works backwards from the
+fast search's finish time to find the latest possible entry to each road. Allowing
+waiting in this backwards check makes the deadlines generous. It then follows paths
+forwards with the real table clock and no extra waiting, ruling out late arrivals.
+After 500,000 attempted turns per driver and table the answer is **unresolved**.
+This work limit is ASSUMED. The check measures error without changing the sample's
+plans or adjusting the gap.
+
+`gap_search` and `gap_today_search` show misses above 0.00000001 seconds among
+completed checks, the mean extra driving seconds including zeros, the largest error
+and the unresolved count. A miss measures how many seconds longer the proposed
+route takes than the quickest legal simple route for the same departure.
+This checks driving-time search only. It gives no error estimate for preference
+scores. The console and `--report` show the checks too. Missing results
+are unknown. Unresolved searches may be harder and have larger errors. Even zero
+misses cannot prove the fast search exact for the other drivers.
 
 ## How to run
 
@@ -56,6 +146,7 @@ A run can only be continued on the very same map file: if the map changed (speed
 new `--out` folder.
 
 In `run1/` you find `config.json` (every setting used), `days.jsonl` (one line of numbers per day),
+`details.jsonl` (counts, driving and felt seconds, search checks),
 `state.npz` (the drivers' memory, so a stopped run continues from the last finished day) and the raw SUMO
 files of the latest day only.
 
@@ -65,10 +156,23 @@ VERIFIED in `learning.py` and `run.py`. A *checkpoint* is the complete memory af
 morning. The program writes a temporary file and replaces the old checkpoint in one operation.
 Repeat the same command with the same inputs after a stop. If SUMO was partway through a morning,
 the learner discards that attempt and drives the whole morning again with the same seed.
-It rebuilds `days.jsonl` from the checkpoint and finishes removing old raw days according to
+It rebuilds `days.jsonl` and `details.jsonl` from the checkpoint and finishes removing old raw days according to
 `keep_raw_days` even if the run already reached its limit.
 Keep input files unchanged, including any warm start needed to repeat day one. Use one writer
 per output folder. Run time can differ.
+
+VERIFIED in `learning.py`. The current rules have version 3. A checkpoint without this
+version stops both a continuation and a warm start. Begin at morning 1 in a fresh folder.
+A warm start with this version takes the old time block containing the start of each new
+block. For example, two new half seconds beginning at 0 and 0.5 both use the old first
+second. This is an ASSUMED estimate at the new start, not an average across a wider block.
+Outside the old clock we use the nearest end block, just as for route timing.
+A continuation requires the original start, end, slice width, seed, gap sample
+setting and unchanged demand file. A checksum is a number calculated from the
+file contents. It catches a changed destination even if the driver names and
+file name stayed the same. A warm start can import a different set of drivers.
+If there are now fewer memory slots, keep the selected route if still legal,
+then other legal routes in saved order until the slots are full.
 
 VERIFIED in `run.py`. An *arm* is a set of runs with the same settings apart from seed,
 day limit and raw file retention. Give arms names to keep experiments separate.
@@ -80,7 +184,9 @@ python city/micro/learn/run.py --report base=base1 base=base2 change=change1 cha
 With plain folder arguments the command groups matching settings and uses the first folder name.
 When names collide it shows the paths. An existing path containing `=` is treated as a folder.
 It cannot tell if different warm starts or changed file contents hide behind the same settings.
-Use explicit names for those. Each row shows the smallest and largest last-day values across
+Use explicit names for those. The report separates old and new measurement
+rules even with identical settings. A shared label across versions is refused.
+Each row shows the smallest and largest last-day values across
 the listed runs. A single number means the endpoints agree. Check the day range and seeds before
 comparing. On road and outside count unfinished trips. A star marks a trip-time range containing
 a lower bound. The final column counts runs whose saved flag and consecutive daily shares both
@@ -128,16 +234,22 @@ VERIFIED in `tests/profile_run.py`. The helper expects inline vehicle routes. It
 settings and all sampled drivers. Startup includes imports and initial plans. Day time includes
 saving. Timers inside other timers overlap. CPU seconds measure work in Python's process and
 exclude the separate simulator. Add `--replay .measure/run/day_001` with a new output folder
-to measure the learner alone using the recorded files. Replay requires byte-identical plans.
+to measure the learner alone using the recorded files. Add `--check-all` to time
+checking every gap driver for search errors. This changes the number checked only. Replay requires byte-identical plans.
 Use the same network and settings. A replay cannot test SUMO.
 
 VERIFIED in `tests/test_exact.py`. The fingerprint is a SHA-256 checksum of daily summaries
 except `sumo_s` and `total_s`, each morning's route file and the final memory arrays, including
-tomorrow's choices. A changed bit should change the checksum. Compare against the original
-program with the same inputs, seed, SUMO 1.29 and Python environment.
-For two live one-day folders, use `python tests/check_profile.py OLD NEW` to compare the
-actual data including checkpoint metadata (the saved counters and daily history), edge
-measurements and interval times. This check also requires smaller edge output.
+tomorrow's choices. It excludes checkpoint metadata and the details log. Compare with
+the same inputs, seed, SUMO 1.29 and Python environment. Expect the measurements to
+differ if a repaired error affected the original run.
+
+VERIFIED in `tests/check_profile.py`. For repeated runs under the same rules,
+`compare_memory` checks arrays, checkpoint metadata (saved counters and daily history)
+and the corresponding daily logs, including the details log for these rules.
+The historical command `python tests/check_profile.py OLD NEW` also checks road
+measurements, interval times and smaller edge output. That size check applies to
+the earlier output compression change.
 
 ## What saves work
 
@@ -182,14 +294,17 @@ these alternatives is assumed to give identical results.
   A car's own unfinished trip costs the time so far plus the believed time for the rest.
 - **Route changes on the way** (`reroute_share`, 0 unless you ask): only that share of drivers (the same people
   every day), at most `reroute_max_per_trip` times, only for a saving above both limits, never by a
-  turnaround, and never back along a street driven in the last 1000 m. We enforce this ourselves through TraCI
+  turnaround, and never back along a street driven in the last 1000 m.
+  Count the position already reached on the current road and full previous road lengths,
+  including the 1000 m boundary. Looking ahead to the next turn adds no distance to history.
+  Travel estimates still use whole road times, even partway along a road. We enforce this ourselves through TraCI
   (SUMO's remote control), because SUMO's own rerouting device has no "at most N times". Every change is
   written to `reroutes.jsonl`.
 - **Departure times are fixed.** `departure_time()` in `learning.py` is the place for departure-time choice.
 
 ## Choice rule
 The default is "switch only if it saves more than x%" (`threshold`). Reasons: it can come to rest (when
-nobody can save that much, nobody moves), the same numbers are the stop rule, and a survey can ask a driver
+nobody can save that much, nobody moves), the stop rule uses the same thresholds on driving time, and a survey can ask a driver
 "how much faster must the other way be before you change?". `"choice_rule": "logit"` is also available: there
 drivers pick each route with a chance that falls with its time, so some keep moving even at rest.
 
@@ -231,7 +346,7 @@ closer than 50 m to a junction decides from the next road (`reroute.py`).
 ## Limits
 - Drivers only choose routes, not departure time, car or bus.
 - Believed road times are averages per slice; one driver's luck with a light differs from the average.
-- The route search treats times as fixed within a slice, so it is very slightly approximate.
+- Road times are fixed within each slice. The fast search can miss large improvements at boundaries.
 - Waiting outside the map (before the car can get onto its first road) is counted in trip times but not in
   route choice, because every route of a driver starts on the same road.
 - A result is only as good as the map and signals under it. Runs on maps with known junction faults are
@@ -256,7 +371,7 @@ Ten more mornings were then run from the same state, changing one thing at a tim
   light: Peace Avenue x Chingis Avenue (split into two) and Enebish x Ekh Nyalkhas. Repair the map first.
 - No default was changed. The stop rule (5 % / 10 s) is under review; one driver's time varies more than that.
 
-## Review checks planned before rerunning
+## Historical review plan before measurement repairs
 
 ASSUMED pass rule for this SOFTWARE TEST. Compare revision `308e126` with the reviewed learner.
 Expect exact route files, all daily fields except `sumo_s` and `total_s`, and every saved array

@@ -30,6 +30,9 @@ def compare_memory(before, after):
             days = (folder / "days.jsonl").read_text().splitlines()
             rows = without_clocks(json.loads(line) for line in days)
             assert json.dumps(rows, sort_keys=True) == json.dumps(a["summaries"], sort_keys=True)
+            if "diagnostics" in a:
+                details = (folder / "details.jsonl").read_text().splitlines()
+                assert [json.loads(line) for line in details] == a["diagnostics"]
 
 
 def measurements(path):

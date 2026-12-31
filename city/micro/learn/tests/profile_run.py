@@ -47,7 +47,7 @@ def replay(morning):
     return use_recording
 
 
-def profile(out, net, recording):
+def profile(out, net, recording, check_all=False):
     out.mkdir()
     start, cpu = perf_counter(), process_time()
     from test_exact import fingerprint
@@ -56,6 +56,10 @@ def profile(out, net, recording):
     from paths import Router
     from roadgraph import RoadGraph
 
+    if check_all:
+        import paths
+        paths.CHECK_DRIVERS = learning.DEFAULTS["gap_sample"]
+        print("Check every gap driver")
     if recording:
         print("REPLAY only", recording)
         simulate.run_sumo = replay(recording)
@@ -73,6 +77,7 @@ def profile(out, net, recording):
     row = learner.run_day()
     print("day", round(perf_counter() - t, 3), "CPU", round(process_time() - c, 3))
     print(row)
+    print(learning.describe(learner.diagnostics[-1]))
     for name in ["edges.xml", "tripinfo.xml", "vehroute.xml"]:
         print(name, (out / "day_001" / name).stat().st_size)
     print("digest", fingerprint(out))
@@ -84,8 +89,9 @@ if __name__ == "__main__":
     parser.add_argument("out", help="new run folder, or parent folder for --sample", type=Path)
     parser.add_argument("--sample", action="store_true")
     parser.add_argument("--replay", type=Path, help="previous day_001 folder for offline timing")
+    parser.add_argument("--check-all", action="store_true", help="time search checks for the full gap sample")
     args = parser.parse_args()
     if args.sample:
         sample(args.source / "routes.rou.xml", args.out / "sample.xml")
     else:
-        profile(args.out, args.source / "working.net.xml.gz", args.replay)
+        profile(args.out, args.source / "working.net.xml.gz", args.replay, args.check_all)

@@ -7,6 +7,8 @@ Every driver has a small personal taste: road e feels (1 + spread*u) times as lo
 fixed number between -1 and 1 worked out from (seed, d, e). Same driver, same road -> same feeling every day.
 """
 
+import heapq
+
 import numba as nb
 import numpy as np
 
@@ -28,8 +30,21 @@ def taste(seed, driver, edge, spread):
 
 
 @nb.njit(cache=True)
+def slice_start(begin, width, index):
+    """Build the boundary in SUMO milliseconds before converting to seconds."""
+    return (round(begin * 1000) + index * round(width * 1000)) / 1000.
+
+
+@nb.njit(cache=True)
 def slice_of(t, begin, slice_s, n_slices):
-    return min(max(int((t - begin) / slice_s), 0), n_slices - 1)
+    s = min(max(int((t - begin) / slice_s), 0), n_slices - 1)
+    # Decimal division can put a boundary on the wrong side, e.g. 0.3 / 0.1.
+    if slice_s != int(slice_s):
+        if s > 0 and t < slice_start(begin, slice_s, s):
+            return s - 1
+        if s + 1 < n_slices and t >= slice_start(begin, slice_s, s + 1):
+            return s + 1
+    return s
 
 
 @nb.njit(cache=True)
@@ -87,8 +102,12 @@ def pop(cost, road, size):
     while 2 * pos + 1 < last:
         child = 2 * pos + 1
         right = child + 1
-        if right < last and (cost[right], road[right]) < (cost[child], road[child]):
-            child = right
+        if right < last:
+            # Add 1 for the right child. Compare road numbers only on a tie.
+            if cost[right] == cost[child]:
+                child += int(road[right] < road[child])
+            else:
+                child += int(cost[right] < cost[child])
         if (value, other) <= (cost[child], road[child]):
             break
         cost[pos], road[pos] = cost[child], road[child]
@@ -100,7 +119,7 @@ def pop(cost, road, size):
 @nb.njit(cache=True)
 def shortest_paths(origins, dests, drivers, starts, E, T, begin, slice_s, out_start, arc_to, arc_uturn,
                    start_xy, end_xy, vmax, uturn_penalty, spread, seed, banned_roads, ban_uturn):
-    """Best route for each (origin road, destination road, start time), at the times in E and T.
+    """Fast candidate for each (origin road, destination road, start time), at the times in E and T.
 
     Method: A* search (Dijkstra's shortest path, helped by the straight-line distance to the destination).
     banned_roads[road] = True means "may not drive onto it"; ban_uturn forbids turnarounds.
@@ -171,6 +190,94 @@ def shortest_paths(origins, dests, drivers, starts, E, T, begin, slice_s, out_st
     return out, offsets, plain, felt
 
 
+# ASSUMED limits. Listing all routes can grow exponentially, even without loops.
+EXACT_ROADS = 64
+CHECK_DRIVERS = 64
+CHECK_STEPS = 500_000
+
+
+@nb.njit(cache=True)
+def last_entry(deadline, times, item, begin, width):
+    """Latest possible entry to finish by deadline, allowing a wait before entry."""
+    for s in range(slice_of(deadline, begin, width, len(times)), -1, -1):
+        t = deadline - times[s, item]
+        if s == 0 or t >= slice_start(begin, width, s):
+            if s + 1 < len(times):
+                # The slice end itself may be too late. Keep it as a safe upper bound.
+                t = min(t, slice_start(begin, width, s + 1))
+            return t
+    return -np.inf
+
+
+@nb.njit(cache=True)
+def deadlines(goal, start, limit, E, T, begin, width, incoming, order, tail):
+    """Work backwards from a known finish time. Waiting is allowed only for this bound."""
+    latest = np.full(len(incoming) - 1, -np.inf)
+    latest[goal] = last_entry(start + limit + 1e-7, E, goal, begin, width)
+    # Negative times put the latest deadline first in the queue.
+    queue = [(-latest[goal], goal)]
+    while queue:
+        neg, j = heapq.heappop(queue)
+        if -neg < latest[j]:
+            continue
+        for k in range(incoming[j], incoming[j + 1]):
+            a = order[k]
+            i = tail[a]
+            end = last_entry(-neg, T, a, begin, width)
+            t = last_entry(end, E, i, begin, width)
+            if t >= start and t > latest[i]:
+                latest[i] = t
+                heapq.heappush(queue, (-t, i))
+    return latest
+
+
+@nb.njit(cache=True)
+def enumerate_paths(origin, goal, driver, start, E, T, begin, width, first, head, uturn,
+                    penalty, spread, seed, banned, ban_uturn, latest, limit, budget):
+    """Explore simple routes. Never merge two different arrivals at a road."""
+    n = len(first) - 1
+    route = np.empty(n, np.int64)
+    next_arc = np.empty(n, np.int64)
+    clock = np.empty(n)
+    felt = np.empty(n)
+    used = np.zeros(n, np.bool_)
+    best = np.empty(0, np.int64)
+    depth = 0
+    route[0], next_arc[0], clock[0], felt[0] = origin, first[origin], start, 0.
+    used[origin] = True
+    steps = 0
+    while depth >= 0:
+        i = route[depth]
+        t = clock[depth]
+        s = slice_of(t, begin, width, len(E))
+        t += E[s, i]
+        cost = felt[depth] + E[s, i] * taste(seed, driver, i, spread)
+        if i == goal and cost < limit:
+            best = route[:depth + 1].copy()
+            limit = cost
+        a = next_arc[depth]
+        if i == goal or cost >= limit or a == first[i + 1]:
+            used[i] = False
+            depth -= 1
+            continue
+        steps += 1
+        if budget and steps > budget:
+            return best, limit, False
+        next_arc[depth] += 1
+        j = head[a]
+        if used[j] or banned[j] or (ban_uturn and uturn[a]):
+            continue
+        turn = T[slice_of(t, begin, width, len(T)), a]
+        if t + turn > latest[j]:
+            continue
+        depth += 1
+        route[depth], next_arc[depth] = j, first[j]
+        clock[depth] = t + turn
+        felt[depth] = cost + (turn + (penalty if uturn[a] else 0.))
+        used[j] = True
+    return best, limit, True
+
+
 def pack(routes):
     """List of routes -> (one long array, where each route starts)."""
     offsets = np.zeros(len(routes) + 1, np.int64)
@@ -184,6 +291,7 @@ class Router:
     """Holds the map and the settings so callers only pass what changes."""
 
     def __init__(self, graph, begin, slice_s, uturn_penalty, seed):
+        self.exact = graph.n_road <= EXACT_ROADS
         self.g, self.begin, self.slice_s = graph, float(begin), float(slice_s)
         self.uturn_penalty, self.seed = float(uturn_penalty), int(seed)
 
@@ -193,7 +301,8 @@ class Router:
         return route_times(flat, off, np.asarray(drivers, np.int64), np.asarray(starts, float), E, T, self.begin,
                            self.slice_s, g.out_start, g.arc_to, g.arc_uturn, self.uturn_penalty, float(spread), self.seed)
 
-    def best(self, origins, dests, drivers, starts, E, T, spread, banned=None, ban_uturn=False):
+    def candidate(self, origins, dests, drivers, starts, E, T, spread, banned=None, ban_uturn=False):
+        """Fast proposal for driver choice. It can miss a faster route."""
         g = self.g
         if banned is None:
             banned = np.zeros(g.n_road, np.bool_)
@@ -203,3 +312,50 @@ class Router:
             g.start_xy, g.end_xy, g.vmax, self.uturn_penalty, float(spread), self.seed, banned, bool(ban_uturn))
         routes = [flat[off[i]:off[i + 1]].copy() for i in range(len(off) - 1)]
         return routes, plain, felt
+
+    def best(self, origins, dests, drivers, starts, E, T, spread, banned=None, ban_uturn=False):
+        """Exact on small maps. Use check_sample to measure error on larger ones."""
+        g = self.g
+        if banned is None:
+            banned = np.zeros(g.n_road, np.bool_)
+        routes, plain, felt = self.candidate(origins, dests, drivers, starts, E, T, spread, banned, ban_uturn)
+        if self.exact:
+            # The fast route supplies an upper bound and breaks ties as before.
+            latest = np.full(g.n_road, np.inf)
+            for i, route in enumerate(routes):
+                if not len(route):
+                    continue
+                better, cost, _ = enumerate_paths(
+                    origins[i], dests[i], drivers[i], starts[i], E, T, self.begin, self.slice_s,
+                    g.out_start, g.arc_to, g.arc_uturn, self.uturn_penalty, float(spread), self.seed,
+                    banned, ban_uturn, latest, felt[i], 0)
+                if len(better):
+                    routes[i], felt[i] = better, cost
+                    plain[i] = self.times([better], [drivers[i]], [starts[i]], E, T, spread)[0][0]
+        return routes, plain, felt
+
+    def check_sample(self, origins, dests, drivers, starts, E, T, fast):
+        """Driving seconds lost by fast search, on a fixed sample of the gap sample."""
+        g = self.g
+        if self.exact:
+            return dict(method="exact")
+        order = np.argsort(g.arc_to)
+        incoming = np.searchsorted(g.arc_to[order], np.arange(g.n_road + 1))
+        tail = np.repeat(np.arange(g.n_road), np.diff(g.out_start))
+        banned = np.zeros(g.n_road, bool)
+        rng = np.random.default_rng([self.seed, 8])
+        sample = rng.choice(len(drivers), min(CHECK_DRIVERS, len(drivers)), replace=False)
+        errors = []
+        for i in sample:
+            latest = deadlines(dests[i], starts[i], fast[i], E, T, self.begin, self.slice_s,
+                               incoming, order, tail)
+            _, best, complete = enumerate_paths(
+                origins[i], dests[i], drivers[i], starts[i], E, T, self.begin, self.slice_s,
+                g.out_start, g.arc_to, g.arc_uturn, 0., 0., self.seed, banned, False,
+                latest, fast[i], CHECK_STEPS)
+            if complete:
+                errors.append(float(fast[i] - best))
+        return dict(method="approximate", checked=len(errors), unresolved=len(sample) - len(errors),
+                    misses=sum(x > 1e-8 for x in errors),
+                    mean_s=round(sum(errors) / len(errors), 6) if errors else None,
+                    max_s=round(max(errors), 6) if errors else None)

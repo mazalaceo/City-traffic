@@ -12,7 +12,6 @@ import learning
 import paths
 import reroute
 import simulate
-from findings import bug, check
 
 
 @pytest.fixture(scope="module")
@@ -78,40 +77,54 @@ def diamond(limit=5):
     return learner
 
 
-@bug("paths.py:88-104 discards a later arrival ahead of a large travel time drop")
 def test_best_at_boundary():
     obj = diamond()
     # Arrive at road 3 at 9, pay 100. Arrive at 10, pay 1.
     _, times, _ = obj.router.best([0], [3], [0], [0], obj.belief, np.zeros((2, 4)), 0)
     both, _ = obj.router.times([[0, 1, 3], [0, 2, 3]], [0, 0], [0, 0], obj.belief, np.zeros((2, 4)), 0)
     assert list(both) == [109, 11]
-    check(float(times[0]), 11, 109)
+    assert times[0] == 11
+    obj.belief[:, 3] = 1
+    _, times, _ = obj.router.best([0], [3], [0], [0], obj.belief, np.zeros((2, 4)), 0)
+    assert times[0] == 10
 
 
-@bug("learning.py:99-104,365-388 forgets the current route before applying the switch threshold")
 def test_one_slot():
     obj = diamond(limit=1)
     obj.belief[:, 3] = 1
     switched, _, _ = obj.choose(1, obj.chosen, np.array([0.]), np.array([11.]), np.zeros((2, 4)))
-    check(switched, 0, 1)  # 11 to 10 saves only one second
+    assert switched == 0
+    assert [list(r) for r in obj.routes[0]] == [[0, 2, 3]]
+    switched, _, _ = obj.choose(1, obj.chosen, np.array([0.]), np.array([20.]), np.zeros((2, 4)))
+    assert switched == 0  # exactly ten seconds
+    switched, _, _ = obj.choose(1, obj.chosen, np.array([0.]), np.array([21.]), np.zeros((2, 4)))
+    assert switched == 1
+    assert [list(r) for r in obj.routes[0]] == [[0, 1, 3]]
 
 
-@bug("learning.py:331-340 includes a turn penalty in reported driving minutes")
-def test_penalty_minutes():
+@pytest.mark.parametrize("penalty_arc", [1, 0, None])
+def test_penalty_minutes(penalty_arc):
     obj = diamond()
     obj.belief[:, 3] = 1
-    obj.graph.arc_uturn[1] = True
+    if penalty_arc is not None:
+        obj.graph.arc_uturn[penalty_arc] = True
     arcs = np.zeros((2, 4))
     q = obj.quality(obj.chosen, np.array([0.]), np.array([11.]), np.array([True]), arcs, obj.belief, arcs)
-    check(q["gap"], round(1 / 11, 5), round(31 / 41, 5))  # one second of eleven, penalty is preference
+    assert q["gap"] == q["gap_today"] == round(1 / 11, 5)
+    assert q["can_save_share"] == q["can_save_minutes_share"] == q["can_save_median_s"] == 0
+    assert obj.details["mean_current_felt_s"] == (41 if penalty_arc == 1 else 11)
+    assert obj.details["mean_current_drive_s"] == 11
+    assert obj.details["mean_drive_saving_s"] == 1
+    assert obj.details["mean_felt_saving_s"] == {0: -29, 1: 31, None: 1}[penalty_arc]
 
 
-@bug("learning.py:177-179 copies belief by index across different slice durations")
 def test_warm_clock(morning, tmp_path):
     obj, _ = morning
     # Two 1 s intervals become four 0.5 s intervals. Both early rows belong to second zero.
     other = learning.Learner(dict(obj.cfg, slice_s=0.5), tmp_path, warm_start=obj.out)
-    check(float(other.belief[1, 0]), float(obj.belief[0, 0]), float(obj.belief[1, 0]))
+    assert np.array_equal(other.belief, obj.belief.repeat(2, axis=0))
+    same = learning.Learner(obj.cfg, tmp_path / "same", warm_start=obj.out)
+    assert np.array_equal(same.belief, obj.belief)
 
 
 def test_reroute_draw():
@@ -120,33 +133,46 @@ def test_reroute_draw():
     assert np.array_equal(mask, reroute.eligible_drivers(10, .3, 7))
 
 
-@bug("reroute.py:35-40,118 counts the entire current road as already driven")
-def test_recent_street():
-    # Just 100 m along a 1200 m road. Road 0 is still within the last 1000 m.
-    # From road 1 we can take road 2 back or continue on slow road 3.
-    graph = SimpleNamespace(n_road=5, index={str(i): i for i in range(5)},
-                            opposite=[{2}, set(), {0}, set(), set()], length=[100, 1200, 100, 100, 100],
-                            out_start=np.array([0, 1, 3, 4, 5, 5]), arc_to=np.array([1, 2, 3, 4, 4]),
-                            arc_uturn=np.zeros(5, bool), start_xy=np.zeros((5, 2)), end_xy=np.zeros((5, 2)),
-                            vmax=10., arc_times=lambda live: np.zeros((1, 5)))
+@pytest.mark.parametrize("position", [100, 1000, 1001])
+@pytest.mark.parametrize("look_ahead", [False, True])
+def test_recent_street(position, look_ahead):
+    # The previous street stays protected through 1000 m, even when deciding from road 5.
+    # From road 1 or 5 we can take road 2 back or continue on slow road 3.
+    if look_ahead:
+        old, new = "01534", "1524"
+        lengths = [100, position + 20, 100, 100, 100, 1200]
+        starts, heads = [0, 1, 2, 3, 4, 4, 6], [1, 5, 4, 4, 2, 3]
+    else:
+        old, new = "0134", "124"
+        lengths = [100, 1200, 100, 100, 100]
+        starts, heads = [0, 1, 3, 4, 5, 5], [1, 2, 3, 4, 4]
+    n = len(lengths)
+    times = [10., 120, 10, 200, 10, 120][:n]
+    graph = SimpleNamespace(n_road=n, index={str(i): i for i in range(n)},
+                            opposite=[{2}, set(), {0}, set(), set(), set()][:n], length=lengths,
+                            out_start=np.array(starts), arc_to=np.array(heads),
+                            arc_uturn=np.zeros(n, bool), start_xy=np.zeros((n, 2)), end_xy=np.zeros((n, 2)),
+                            vmax=10., arc_times=lambda live: np.zeros((1, n)))
     vehicle = SimpleNamespace(getIDList=lambda: ["v"], getRoadID=lambda v: "1",
-                              getRouteIndex=lambda v: 1, getRoute=lambda v: list("0134"),
-                              getLanePosition=lambda v: 100, setRoute=lambda v, route: None)
+                              getRouteIndex=lambda v: 1, getRoute=lambda v: list(old),
+                              getLanePosition=lambda v: position, setRoute=lambda v, route: None)
     live = SimpleNamespace(vehicle=vehicle, edge=SimpleNamespace(getAllSubscriptionResults=dict))
     events = []
     reroute._one_check(live, None, 300, dict(learning.DEFAULTS, taste_spread=0), graph,
-                       paths.Router(graph, 0, 300, 30, 7), np.array([[10., 120, 10, 200, 10]]),
-                       list("01234"), [4], {"v"}, {"v": 0}, {}, events)
+                       paths.Router(graph, 0, 300, 30, 7), np.array([times]),
+                       list(graph.index), [4], {"v"}, {"v": 0}, {}, events)
     if events:
-        assert events[0]["new"] == list("124")
-    check([e["saving_s"] for e in events], [], [190])
+        assert events[0]["new"] == list(new)
+        assert events[0]["felt_saving_s"] == 190
+    assert [e["saving_s"] for e in events] == ([] if position <= 1000 else [190])
 
 
-@bug("roadgraph.py:18-20 misses the all-classes permission")
 @pytest.mark.parametrize("attr,allowed", [("allow", True), ("disallow", False)])
 def test_all_classes(attr, allowed):
     import roadgraph
-    check(roadgraph.cars_may_use({attr: "all"}), allowed, not allowed)
+    assert roadgraph.cars_may_use({attr: "all"}) == allowed
+    assert roadgraph.cars_may_use({attr: "passenger"}) == allowed
+    assert roadgraph.cars_may_use({attr: "bus"}) != allowed
 
 
 def test_finished_and_rerouted(tmp_path):
@@ -202,14 +228,14 @@ def test_mixed_mean(tmp_path, monkeypatch):
     print("Mixed mean minutes", s["mean_trip_min"], s["mean_drive_min"], s["mean_wait_outside_min"])
 
 
-@bug("learning.py:307,337 uses the rounded saving share to decide convergence")
-def test_stop_rounding(tmp_path, monkeypatch):
-    records = [(0, 0, 0, 30, 30)] * 50 + [(0, 0, 0, 10, 10)] * 951
+@pytest.mark.parametrize("others", [951, 950, 949])
+def test_stop_rounding(tmp_path, monkeypatch, others):
+    records = [(0, 0, 0, 30, 30)] * 50 + [(0, 0, 0, 10, 10)] * others
     s = synthetic_day(tmp_path, monkeypatch, records, slow=50)
     assert s["day"] == 8 and s["can_save_median_s"] == 20
-    assert s["gap"] == round(50 * 20 / (50 * 30 + 951 * 10), 5)
-    assert s["can_save_share"] == round(50 / 1001, 4)
-    check(s["converged"], 50 / 1001 < 0.05, False)
+    assert s["gap"] == round(50 * 20 / (50 * 30 + others * 10), 5)
+    assert s["can_save_share"] == round(50 / (50 + others), 4)
+    assert s["converged"] == (50 / (50 + others) < 0.05)
 
 
 def account_morning(morning, folder, write_waiting):

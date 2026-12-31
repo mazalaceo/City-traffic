@@ -17,6 +17,8 @@ import simulate
 from paths import Router
 from roadgraph import RoadGraph
 
+RULES_VERSION = 3
+
 # Every setting and its default. "ASSUMED" = our choice, not measured in Ulaanbaatar.
 DEFAULTS = {
     "net": None,                      # SUMO road map (required)
@@ -73,6 +75,15 @@ def load_config(source):
         raise ValueError("choice_rule must be 'threshold' or 'logit'")
     if cfg["initial_routes"] not in ("empty_road", "file"):
         raise ValueError("initial_routes must be 'empty_road' or 'file'")
+    if not 0 <= cfg["learn_weight"] <= 1:
+        raise ValueError("learn_weight must be between 0 and 1")
+    width = cfg["slice_s"]
+    if not np.isfinite(width) or width <= 0 or round(width * 1000) / 1000 != width:
+        raise ValueError("slice_s must be a positive whole number of milliseconds")
+    if any(type(cfg[k]) is not int or cfg[k] < 1 for k in ("route_set_max", "gap_sample")):
+        raise ValueError("route_set_max and gap_sample must be positive")
+    if not 0 <= cfg["taste_spread"] <= 1 or cfg["uturn_penalty_s"] < 0:
+        raise ValueError("route costs must be nonnegative")
     if cfg["departure_time_choice"]:
         raise NotImplementedError("departure-time choice is not built yet; departures are fixed")
     return cfg
@@ -106,6 +117,28 @@ def add_route(known, route, max_routes, keep, felt_of):
     return next(k for k, old in enumerate(known) if old is route)
 
 
+def describe(details):
+    """Show units and how well the fast route search did."""
+    if not details:
+        return "Search error and felt cost unknown"
+    required = {"mean_current_drive_s", "mean_current_felt_s", "can_save_count", "sample_size"}
+    if not required <= details.keys():
+        raise ValueError("Incomplete daily measurements")
+    fields = [f"current drive {details['mean_current_drive_s']:.2f} s, felt {details['mean_current_felt_s']:.2f} s",
+              f"can save {details['can_save_count']}/{details['sample_size']}"]
+    if "mean_drive_saving_s" in details:
+        fields.append(f"mean saving drive {details['mean_drive_saving_s']:.2f} s, felt {details['mean_felt_saving_s']:.2f} s")
+    for name in ("gap", "gap_today"):
+        result = details.get(name + "_search", {})
+        method = result.get("method", "unknown")
+        label = f"{name} search {method}"
+        if method == "approximate":
+            label += (f", misses {result['misses']}/{result['checked']}, unresolved {result['unresolved']}, "
+                      f"error mean/max {result['mean_s']}/{result['max_s']} s")
+        fields.append(label)
+    return " | ".join(fields)
+
+
 class Learner:
     def __init__(self, cfg, out, warm_start=None):
         self.cfg = cfg
@@ -113,6 +146,8 @@ class Learner:
         self.out.mkdir(parents=True, exist_ok=True)
         self.graph = RoadGraph(cfg["net"])
         self.map_print = hashlib.sha256(Path(cfg["net"]).read_bytes()).hexdigest()     # which map file, exactly
+        with open(cfg["trips"], "rb") as trips:
+            self.demand_print = hashlib.file_digest(trips, "sha256").hexdigest()
         self.vtypes, self.drivers = simulate.read_trips(cfg["trips"])
         if not self.drivers:
             raise ValueError("no drivers in the demand file")
@@ -121,8 +156,9 @@ class Learner:
         self.number = {v: i for i, v in enumerate(self.ids)}
         if len(self.number) != n:
             raise ValueError("two drivers have the same id")
-        missing = [d["id"] for d in self.drivers if d["origin"] not in self.graph.index
-                   or d["dest"] not in self.graph.index]
+        # Internal junction pieces have time data but cannot be trip endpoints.
+        roads = set(self.graph.ids[:self.graph.n_road])
+        missing = [d["id"] for d in self.drivers if d["origin"] not in roads or d["dest"] not in roads]
         if missing:
             raise ValueError(f"{len(missing)} drivers start or end on a road not in the map, e.g. {missing[:3]}")
         self.origin = np.array([self.graph.index[d["origin"]] for d in self.drivers])
@@ -132,11 +168,14 @@ class Learner:
         self.end = float(cfg["end_s"] if cfg["end_s"] is not None else np.ceil(self.depart.max()) + 1800)
         if self.end <= self.depart.max():
             raise ValueError("end_s is before the last departure")
-        self.n_slices = int(np.ceil((self.end - self.begin) / cfg["slice_s"]))
+        duration_ms = round(self.end * 1000) - round(self.begin * 1000)
+        width_ms = round(cfg["slice_s"] * 1000)
+        self.n_slices = (duration_ms + width_ms - 1) // width_ms
         self.router = Router(self.graph, self.begin, cfg["slice_s"], cfg["uturn_penalty_s"], cfg["seed"])
         self.eligible = reroute.eligible_drivers(n, cfg["reroute_share"], cfg["seed"])
         self.sample = np.sort(np.random.default_rng([cfg["seed"], 1]).choice(n, min(n, cfg["gap_sample"]),
                                                                                replace=False))
+        self.diagnostics = []
         if (self.out / "state.npz").exists():
             self.load(self.out / "state.npz", same_run=True)
             self.finish_save()
@@ -155,8 +194,10 @@ class Learner:
         """Everything needed to continue after this day, written in one go (no half-saved state)."""
         flat = np.concatenate([r for known in self.routes for r in known])
         lengths = np.array([len(r) for known in self.routes for r in known])
-        meta = dict(day=self.day, good_days=self.good_days, summaries=self.summaries, begin=self.begin,
-                    slice_s=self.cfg["slice_s"], map=self.map_print)
+        meta = dict(rules_version=RULES_VERSION, diagnostics=self.diagnostics,
+                    day=self.day, good_days=self.good_days, summaries=self.summaries, begin=self.begin,
+                    slice_s=self.cfg["slice_s"], end=self.end, map=self.map_print, demand=self.demand_print,
+                    seed=self.cfg["seed"], gap_sample=self.cfg["gap_sample"])
         tmp = self.out / "state.tmp.npz"
         arrays = dict(meta=np.array(json.dumps(meta)), edge_ids=np.array(self.graph.ids),
                       driver_ids=np.array(self.ids), belief=self.belief, flat=flat, lengths=lengths,
@@ -181,16 +222,26 @@ class Learner:
                 shutil.rmtree(old)
 
     def write_days(self):
-        tmp = self.out / "days.tmp.jsonl"
-        with open(tmp, "w") as f:
-            for s in self.summaries:
-                f.write(json.dumps(s) + "\n")
-        tmp.replace(self.out / "days.jsonl")
+        for name, rows in (("details", self.diagnostics), ("days", self.summaries)):
+            tmp = self.out / f"{name}.tmp.jsonl"
+            with open(tmp, "w") as f:
+                for row in rows:
+                    print(json.dumps(row), file=f)
+            tmp.replace(self.out / f"{name}.jsonl")
 
     def load(self, path, same_run):
         """same_run=True: continue. False: warm start, i.e. keep the drivers' memory on a changed map."""
         with np.load(path) as z:
             meta = json.loads(str(z["meta"]))
+            if meta.get("rules_version") != RULES_VERSION:
+                raise ValueError("incompatible saved learning rules. Start morning 1 in a new --out without --warm-start")
+            if same_run and meta["demand"] != self.demand_print:
+                raise ValueError("the saved run used another demand file")
+            if same_run and any(meta[k] != self.cfg[k] for k in ("seed", "gap_sample")):
+                raise ValueError("the saved run used different sampling settings")
+            if same_run and (self.begin != meta["begin"] or self.end != meta["end"]
+                             or self.cfg["slice_s"] != meta["slice_s"]):
+                raise ValueError("the saved run used another clock")
             old_ids = list(z["edge_ids"])
             drivers = list(z["driver_ids"])
             # a changed map (even only other speeds or lights) must not be continued with the old memory
@@ -205,7 +256,12 @@ class Learner:
         remap = np.array([self.graph.index.get(e, -1) for e in old_ids])
         old_number = {v: i for i, v in enumerate(drivers)}
         belief = np.tile(self.graph.free_time, (self.n_slices, 1))
-        rows = np.minimum(np.arange(self.n_slices), len(old_belief) - 1)
+        rows = np.arange(self.n_slices)
+        if not same_run:
+            # Read the saved slice containing each new slice's start.
+            offset_ms = round((self.begin - meta["begin"]) * 1000)
+            rows = (offset_ms + rows * round(self.cfg["slice_s"] * 1000)) // round(meta["slice_s"] * 1000)
+        rows = np.clip(rows, 0, len(old_belief) - 1)
         known = remap >= 0
         belief[:, remap[known]] = old_belief[rows][:, known]
         self.belief = belief
@@ -223,7 +279,15 @@ class Learner:
                     if k == old_chosen[j]:
                         self.chosen[i] = len(self.routes[i])
                     self.routes[i].append(route)
+            if not same_run and len(self.routes[i]) > self.cfg["route_set_max"]:
+                # Keep the selected route first, then others in saved order.
+                if self.chosen[i] >= 0:
+                    current = self.routes[i].pop(self.chosen[i])
+                    self.routes[i].insert(0, current)
+                    self.chosen[i] = 0
+                del self.routes[i][self.cfg["route_set_max"]:]
         if same_run:
+            self.diagnostics = meta["diagnostics"]
             self.day, self.summaries, self.good_days = meta["day"], meta["summaries"], meta["good_days"]
         else:
             self.day, self.summaries, self.good_days = 0, [], 0
@@ -335,7 +399,8 @@ class Learner:
             reconsider_share=round(share, 4), switched_share=round(switched / self.n, 4), new_routes=new_routes,
             routes_per_driver=round(sum(len(k) for k in self.routes) / self.n, 3),
             reroutes=len(events), **quality)
-        good = summary["can_save_share"] < cfg["stop_share"]
+        self.diagnostics.append(dict(day=day, **self.details))
+        good = self.details["can_save_count"] / self.details["sample_size"] < cfg["stop_share"]
         self.good_days = self.good_days + 1 if good else 0
         summary["converged"] = bool(self.good_days >= cfg["stop_days"] and day >= cfg["min_days"])
         summary["sumo_s"] = round(sumo_s, 1)
@@ -355,13 +420,24 @@ class Learner:
         cfg, s = self.cfg, self.sample
         routes = [self.routes[i][current[i]] for i in s]
         out = {}
+        # A separate search objective. Removing the penalty after search could miss a faster turn.
+        timer = Router(self.graph, self.router.begin, self.router.slice_s, 0, cfg["seed"])
+        self.details = dict(sample_size=len(s))
         for name, E, T in (("gap", self.belief, arcs), ("gap_today", today, today_arcs)):
-            plain, cur = self.router.times(routes, s, start[s], E, T, 0.0)
-            _, _, best = self.router.best(self.origin[s], self.dest[s], s, start[s], E, T, 0.0)
+            cur, felt = self.router.times(routes, s, start[s], E, T, cfg["taste_spread"])
+            query = self.origin[s], self.dest[s], s, start[s], E, T
+            alternatives, best, _ = timer.best(*query, 0.)
+            self.details[name + "_search"] = timer.check_sample(*query, best)
             save = np.maximum(cur - best, 0.0)
             out[name] = round(float(save.sum() / max(cur.sum(), 1e-9)), 5)
             if name == "gap":
                 can = save > np.maximum(cfg["min_saving_s"], cfg["min_saving_share"] * cur)
+                # Compare the very same alternatives in both units. Keep the current route on ties.
+                _, other_felt = self.router.times(alternatives, s, start[s], E, T, cfg["taste_spread"])
+                felt_change = np.where(save > 0, felt - other_felt, 0.)
+                self.details.update(mean_drive_saving_s=float(save.mean()), mean_felt_saving_s=float(felt_change.mean()),
+                                    can_save_count=int(can.sum()), mean_current_drive_s=float(cur.mean()),
+                                    mean_current_felt_s=float(felt.mean()))
                 out["can_save_share"] = round(float(can.mean()), 4)
                 # the same drivers counted by the minutes they drive, and how much the typical one could save
                 out["can_save_minutes_share"] = round(float(cur[can].sum() / max(cur.sum(), 1e-9)), 4)
@@ -369,7 +445,7 @@ class Learner:
             else:
                 done = finished[s] & (drive[s] > 0)
                 out["estimate_over_experienced"] = \
-                    round(float(np.median(plain[done] / drive[s][done])), 3) if done.any() else None
+                    round(float(np.median(cur[done] / drive[s][done])), 3) if done.any() else None
         out["turnback_share"] = round(float(np.mean([self.graph.turns_back(r.tolist()) for r in routes])), 4)
         return out
 
@@ -383,13 +459,21 @@ class Learner:
         driven = {i: self.routes[i][current[i]] for i in who}     # the roads each one drove today
         new_routes = 0
         if len(who):
-            found, _, _ = self.router.best(self.origin[who], self.dest[who], who, start[who], self.belief, arcs,
-                                           cfg["taste_spread"])
+            query = self.origin[who], self.dest[who], who, start[who], self.belief, arcs, cfg["taste_spread"]
+            found, _, _ = self.router.best(*query)
+            if self.router.exact:
+                # If the optimum is today's route, also consider the original proposal.
+                # Today's experience may make it worth trying.
+                proposals, _, _ = self.router.candidate(*query)
+                for k, i in enumerate(who):
+                    if np.array_equal(found[k], driven[i]):
+                        found[k] = proposals[k]
             for i, route in zip(who, found):
                 if len(route) == 0 or any(np.array_equal(route, old) for old in self.routes[i]):
                     continue
                 new_routes += 1
-                add_route(self.routes[i], route, cfg["route_set_max"], self.chosen[i],
+                # Even with one slot, keep both candidates until the decision.
+                add_route(self.routes[i], route, max(2, cfg["route_set_max"]), self.chosen[i],
                           lambda known: self.felt(known, i, start[i], arcs))
                 # forgetting a route can move the others: find today's route again
                 self.chosen[i] = next((j for j, r in enumerate(self.routes[i]) if r is driven[i]), 0)
@@ -413,6 +497,9 @@ class Learner:
                     need = max(cfg["min_saving_s"], cfg["min_saving_share"] * cost[cur])
                     if cost[cur] - cost[best] > need:
                         self.chosen[i] = best
+                if cfg["route_set_max"] == 1:
+                    self.routes[i] = [self.routes[i][self.chosen[i]]]
+                    self.chosen[i] = 0
         # "switched" compares the roads, not the position in the memory list
         switched = sum(1 for i in who if not np.array_equal(self.routes[i][self.chosen[i]], driven[i]))
         return switched, share, new_routes
@@ -427,4 +514,5 @@ class Learner:
             log(f"day {s['day']:3d}: trip {s['mean_trip_min']:.2f} min, gap {s['gap']:.3f}, can save "
                 f"{s['can_save_share']:.3f}, switched {s['switched_share']:.3f}, unfinished "
                 f"{s['unfinished_on_road'] + s['never_entered']}, teleports {s['teleports']} ({s['total_s']} s)")
+            log(describe(self.diagnostics[-1]))
         return self.summaries

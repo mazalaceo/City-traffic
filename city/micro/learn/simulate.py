@@ -48,6 +48,8 @@ def read_trips(path):
 
 def write_routes(path, vtypes, drivers, routes, edge_ids):
     """Write this morning's demand: every driver, same departure as always, with today's chosen route."""
+    if len(drivers) != len(routes):
+        raise ValueError("need one route per driver")
     with open(path, "w") as f:
         f.write("<routes>\n")
         for v in vtypes:
@@ -55,7 +57,11 @@ def write_routes(path, vtypes, drivers, routes, edge_ids):
         for d, r in zip(drivers, routes):
             extra = "".join(f' {k}="{v}"' for k, v in d["attrs"].items())
             edges = " ".join(edge_ids[e] for e in r)
-            f.write(f'  <vehicle id="{d["id"]}" depart="{d["depart"]:.2f}"{extra}><route edges="{edges}"/></vehicle>\n')
+            # Preserve the existing file format when two decimals are enough.
+            depart = f'{d["depart"]:.2f}'
+            if float(depart) != d["depart"]:
+                depart = str(d["depart"])
+            f.write(f'  <vehicle id="{d["id"]}" depart="{depart}"{extra}><route edges="{edges}"/></vehicle>\n')
         f.write("</routes>\n")
 
 

@@ -15,9 +15,10 @@ import numpy as np
 
 def cars_may_use(lane):
     """Is a normal car (SUMO class "passenger") allowed on this lane?"""
-    if lane.get("allow"):
-        return "passenger" in lane.get("allow").split()
-    return "passenger" not in (lane.get("disallow") or "").split()
+    classes = {"passenger", "all"}
+    if "allow" in lane and not classes.intersection(lane["allow"].split()):
+        return False
+    return not classes.intersection(lane.get("disallow", "").split())
 
 
 def heading(points):
@@ -49,11 +50,11 @@ def read_network(path):
             edge = attrs
         elif tag == "lane" and edge is not None and cars_may_use(attrs):
             lanes.append(attrs)
-        elif tag == "connection":
+        elif tag == "connection" and cars_may_use(attrs):
             frm, to = attrs["from"], attrs["to"]
             fl, tl = int(attrs["fromLane"]), int(attrs["toLane"])
             if frm.startswith(":"):
-                inner_next[(frm, fl, to)] = attrs.get("via")
+                inner_next[(frm, fl, to, tl)] = attrs.get("via")
             else:
                 conns.append((frm, to, fl, tl, attrs.get("via"), attrs.get("dir")))
 
@@ -110,18 +111,25 @@ class RoadGraph:
                 continue
             if fl not in lanes_ok[frm] or tl not in lanes_ok[to]:
                 continue
+            # Validate the whole lane chain before counting this way through.
+            chain = []
+            seen = set()
+            while via:
+                edge, lane = via.rsplit("_", 1)
+                link = (edge, int(lane), to, tl)
+                if (via in seen or int(lane) not in lanes_ok.get(edge, ())
+                        or link not in inner_next):
+                    break
+                seen.add(via)
+                chain.append(self.index[edge])
+                via = inner_next[link]
+            if via:
+                continue
             key = (self.index[frm], self.index[to])
             entry = pairs.setdefault(key, [[], 0, False])
+            entry[0].extend(chain)
             entry[1] += 1
-            entry[2] = entry[2] or direction == "t"
-            seen = set()
-            while via and via not in seen:                     # follow the internal lanes to the other side
-                seen.add(via)
-                edge, lane = via.rsplit("_", 1)
-                if edge not in self.index:
-                    break
-                entry[0].append(self.index[edge])
-                via = inner_next.get((edge, int(lane), to))
+            entry[2] = entry[2] or direction in ("t", "T")
 
         keys = sorted(pairs)
         self.n_arcs = len(keys)

@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+from paths import slice_of
 from simulate import sumo_binary
 
 MIN_TURN_DISTANCE_M = 50.0      # ASSUMED: closer than this to the junction, the next road can't be changed
@@ -29,14 +30,17 @@ def eligible_drivers(n, share, seed):
     return mask
 
 
-def banned_behind(graph, route, position, start, within_m):
+def banned_behind(graph, route, position, start, within_m, lane_position=None):
     """Roads that would take the car back the way it came: opposites of the roads driven lately."""
     banned = np.zeros(graph.n_road, bool)
     driven = 0.0
     for k in range(position, -1, -1):
         for j in graph.opposite[route[k]]:
             banned[j] = True
-        driven += graph.length[route[k]]
+        if k == position and lane_position is not None:
+            driven += lane_position
+        else:
+            driven += graph.length[route[k]]
         if driven > within_m:
             break
     banned[start] = False
@@ -83,7 +87,7 @@ def _one_check(traci, tc, t, cfg, graph, router, belief, ids, dest_of, eligible_
         return
     # road times as a driver would see them now: live speeds for this and the next slice, habit for later
     live = belief.copy()
-    now = min(max(int((t - router.begin) / router.slice_s), 0), len(belief) - 1)
+    now = slice_of(t, router.begin, router.slice_s, len(belief))
     speeds = traci.edge.getAllSubscriptionResults()
     for i in range(graph.n_road):
         r = speeds.get(ids[i])
@@ -103,10 +107,11 @@ def _one_check(traci, tc, t, cfg, graph, router, belief, ids, dest_of, eligible_
         position = traci.vehicle.getRouteIndex(v)
         names = traci.vehicle.getRoute(v)
         route = [graph.index[e] for e in names]
-        if position < 0 or names[position] != road or position >= len(route) - 1:
+        if position < 0 or position >= len(route) - 1 or names[position] != road:
             continue
         here = position
-        lane_left = graph.length[route[position]] - traci.vehicle.getLanePosition(v)
+        lane_position = traci.vehicle.getLanePosition(v)
+        lane_left = graph.length[route[position]] - lane_position
         if lane_left < MIN_TURN_DISTANCE_M:
             here = position + 1                            # too late for this junction: decide from the next road
         if here >= len(route) - 1:
@@ -114,9 +119,9 @@ def _one_check(traci, tc, t, cfg, graph, router, belief, ids, dest_of, eligible_
         rest = np.array(route[here:], np.int64)
         d = driver_number[v]
         when = t if here == position else t + lane_left / 10.0   # ASSUMED 10 m/s to the junction
-        _, felt = router.times([rest], [d], [when], live, arcs, cfg["taste_spread"])
-        banned = banned_behind(graph, route, here, route[here], cfg["reroute_no_turnback_m"])
-        new, _, new_felt = router.best([route[here]], [dest_of[d]], [d], [when], live, arcs, cfg["taste_spread"],
+        plain, felt = router.times([rest], [d], [when], live, arcs, cfg["taste_spread"])
+        banned = banned_behind(graph, route, position, route[here], cfg["reroute_no_turnback_m"], lane_position)
+        new, new_plain, new_felt = router.best([route[here]], [dest_of[d]], [d], [when], live, arcs, cfg["taste_spread"],
                                        banned=banned, ban_uturn=True)
         new = new[0]
         if len(new) == 0 or np.array_equal(new, rest):
@@ -130,5 +135,7 @@ def _one_check(traci, tc, t, cfg, graph, router, belief, ids, dest_of, eligible_
         except traci.exceptions.TraCIException:
             continue                                       # SUMO refused (no lane leads there): keep the route
         count[v] = count.get(v, 0) + 1
-        events.append(dict(t=t, vehicle=v, road=road, saving_s=round(float(saving), 1), number=count[v],
+        events.append(dict(t=t, vehicle=v, road=road, number=count[v],
+                           saving_s=round(float(plain[0] - new_plain[0]), 1),
+                           felt_saving_s=round(float(saving), 1),
                            old=[ids[e] for e in route[position:]], new=full))
