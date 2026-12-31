@@ -128,3 +128,16 @@ def test_joining_two_map_points_gives_one_junction(street):
     net = sumolib.net.readNet(str(out))
     assert net.hasNode("cluster_2_5") and not net.hasNode("2") and not net.hasNode("5")
     assert not net.hasEdge("16")  # the short road between them is now inside the junction
+
+
+def test_rebuild_does_not_overwrite_the_old_runs_files(street):
+    """The old run may have written a list of joined junctions; a rebuild must leave that file alone."""
+    d = street["dir"]
+    keep = d / "their_joins.nod.xml"
+    keep.write_text("theirs")
+    options = build.options_of(street["net"])
+    groups = {g.tag: g for g in options}
+    groups["output"].append(build.ET.Element("junctions.join-output", value=str(keep)))
+    build.build(options, street["osm"], d / "again.net.xml")
+    assert keep.read_text() == "theirs"
+    assert (d / "again.net.xml").exists()

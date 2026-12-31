@@ -63,11 +63,26 @@ def distance(p, shape):
     return best
 
 
+_grouped = {}
+
+
+def grouped_by_junction(cons):
+    """{junction: its own movements}, worked out once per net (searching all of them each time is too slow for a city)."""
+    if id(cons) not in _grouped or _grouped[id(cons)][0] is not cons:
+        groups = {}
+        for c in cons:
+            via = c.get("via", "")
+            if via and not c.get("from").startswith(":"):
+                groups.setdefault(via[1:].rsplit("_", 2)[0], []).append(c)
+        _grouped[id(cons)] = (cons, groups)
+    return _grouped[id(cons)][1]
+
+
 def connections_at(node, net):
     """The junction's own movements, in the order of SUMO's right-of-way table."""
     lanes, cons, nxt, nodes = net[:4]
     order = nodes[node].get("incLanes").split()
-    mine = [c for c in cons if not c.get("from").startswith(":") and c.get("via", "").startswith(f":{node}_")]
+    mine = list(grouped_by_junction(cons).get(node, []))
     mine.sort(key=lambda c: (order.index(f"{c.get('from')}_{c.get('fromLane')}"), int(c.get("via").split("_")[-2]),
                              int(c.get("via").split("_")[-1])))
     return mine
