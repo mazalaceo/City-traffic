@@ -159,6 +159,16 @@ def test_command_line_continues_and_refuses_changed_settings(two, tmp_path, caps
         run.main([cfg, "--out", out])
 
 
+def test_a_changed_map_is_not_continued(tmp_path):
+    """Same road names, other speeds: the old travel-time memory must not be reused by accident."""
+    net, trips = tiny.build(tmp_path, "two", TWO, lights=LIGHT), tiny.demand(tmp_path, seconds=60)
+    tiny.learn(tmp_path, "run", net, trips, 1)
+    slower = [(name, a, b, dict(extra, speed=8)) for name, a, b, extra in TWO]
+    assert tiny.build(tmp_path, "two", slower, lights=LIGHT) == net          # rebuilt under the same name
+    with pytest.raises(ValueError, match="another map file"):
+        tiny.learn(tmp_path, "run", net, trips, 2)
+
+
 def test_braess_shortcut(tmp_path):
     """Braess' puzzle: does an extra link make everyone's trip longer? Reported, not forced."""
     nodes = {"a": (0, 0), "o": (200, 0), "p": (450, 150), "A": (600, 200), "B": (600, -200),

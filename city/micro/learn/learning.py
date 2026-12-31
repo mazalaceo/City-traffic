@@ -2,6 +2,7 @@
 
 See README.md for the picture and the list of ASSUMED settings.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -110,6 +111,7 @@ class Learner:
         self.out = Path(out)
         self.out.mkdir(parents=True, exist_ok=True)
         self.graph = RoadGraph(cfg["net"])
+        self.map_print = hashlib.sha256(Path(cfg["net"]).read_bytes()).hexdigest()     # which map file, exactly
         self.vtypes, self.drivers = simulate.read_trips(cfg["trips"])
         if not self.drivers:
             raise ValueError("no drivers in the demand file")
@@ -152,7 +154,7 @@ class Learner:
         flat = np.concatenate([r for known in self.routes for r in known])
         lengths = np.array([len(r) for known in self.routes for r in known])
         meta = dict(day=self.day, good_days=self.good_days, summaries=self.summaries, begin=self.begin,
-                    slice_s=self.cfg["slice_s"])
+                    slice_s=self.cfg["slice_s"], map=self.map_print)
         tmp = self.out / "state.tmp.npz"
         np.savez_compressed(tmp, meta=np.array(json.dumps(meta)), edge_ids=np.array(self.graph.ids),
                             driver_ids=np.array(self.ids), belief=self.belief.astype(np.float64), flat=flat,
@@ -166,6 +168,9 @@ class Learner:
         """same_run=True: continue. False: warm start, i.e. keep the drivers' memory on a changed map."""
         z = np.load(path)
         meta = json.loads(str(z["meta"]))
+        # a changed map (even only other speeds or lights) must not be continued with the old memory
+        if same_run and meta.get("map") != self.map_print:
+            raise ValueError("the saved run used another map file: use a new --out folder")
         old_ids = list(z["edge_ids"])
         flat, lengths, per_driver = z["flat"], z["lengths"], z["per_driver"]
         old_chosen, old_belief = z["chosen"], z["belief"]

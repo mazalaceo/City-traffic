@@ -53,6 +53,9 @@ python -m pytest city/micro/learn/tests -q                     # the tests (abou
 `--warm-start` is how you try a new or closed road: the drivers keep what they learned, forget routes that can
 no longer be driven, and find the new road over the following days.
 
+A run can only be continued on the very same map file: if the map changed (speeds, lights, anything), use a
+new `--out` folder.
+
 In `run1/` you find `config.json` (every setting used), `days.jsonl` (one line of numbers per day),
 `state.npz` (the drivers' memory, so a stopped run continues from the last finished day) and the raw SUMO
 files of the latest day only.
