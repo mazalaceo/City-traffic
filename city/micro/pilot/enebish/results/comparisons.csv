@@ -59,6 +59,18 @@ load,case,metric,base,alternative,means,combined,verdict
 50,straightFirst,mean_s,998.61 to 1250.2,1126.13 to 1572.31,1087.68 to 1367.04,998.61 to 1572.31,CANNOT TELL
 50,straightFirst,locked,0 to 1,1,0.67 to 1,0 to 1,CANNOT TELL
 50,straightFirst,pairs,9 to 14,9 to 11,10 to 10.67,9 to 14,CANNOT TELL
+50,split2,through 1475201391,62 to 81,73 to 81,74.67 to 78.33,62 to 81,CANNOT TELL
+50,split2,through 356298475,388 to 454,454,432 to 454,388 to 454,CANNOT TELL
+50,split2,through 356298483#0,385 to 828,582 to 828,679.67 to 739.67,385 to 828,CANNOT TELL
+50,split2,turn 386643952#5 to 24994381,336 to 459,416 to 449,416.33 to 437.33,336 to 459,CANNOT TELL
+50,split2,turn 134370647#2 to 386643952#0,98 to 164,144 to 234,139.67 to 204,98 to 234,CANNOT TELL
+50,split2,entered,6739 to 8005,7084 to 7798,7547.33 to 7550,6739 to 8005,CANNOT TELL
+50,split2,finished,4968 to 6905,5767 to 6875,6245.67 to 6490.33,4968 to 6905,CANNOT TELL
+50,split2,outside,294 to 1560,501 to 1215,749 to 751.67,294 to 1560,CANNOT TELL
+50,split2,wait_s,6366013.0 to 9285430.0,6715499.5 to 8052022.0,7170795.67 to 7388439.0,6366013.0 to 9285430.0,CANNOT TELL
+50,split2,mean_s,998.61 to 1250.2,1037.5 to 1138.99,1075.14 to 1087.68,998.61 to 1250.2,CANNOT TELL
+50,split2,locked,0 to 1,0 to 1,0.33 to 0.67,0 to 1,CANNOT TELL
+50,split2,pairs,9 to 14,10 to 21,10.67 to 14,9 to 21,CANNOT TELL
 25,old,through 1475201391,34,34,34,34,ROBUST
 25,old,through 356298475,218,218,218,218,ROBUST
 25,old,through 356298483#0,770,770,770,770,ROBUST
@@ -119,3 +131,15 @@ load,case,metric,base,alternative,means,combined,verdict
 25,straightFirst,mean_s,219.01 to 227.28,220.14 to 226.82,223.24 to 223.56,219.01 to 227.28,CANNOT TELL
 25,straightFirst,locked,0,0,0,0,ROBUST
 25,straightFirst,pairs,0 to 2,0 to 1,0.33 to 1,0 to 2,CANNOT TELL
+25,split2,through 1475201391,34,34,34,34,ROBUST
+25,split2,through 356298475,218,218,218,218,ROBUST
+25,split2,through 356298483#0,770,770,770,770,ROBUST
+25,split2,turn 386643952#5 to 24994381,333,333,333,333,ROBUST
+25,split2,turn 134370647#2 to 386643952#0,117,117,117,117,ROBUST
+25,split2,entered,4150,4150,4150,4150,ROBUST
+25,split2,finished,4150,4150,4150,4150,ROBUST
+25,split2,outside,0,0,0,0,ROBUST
+25,split2,wait_s,317021.0 to 353725.0,301111.0 to 387372.5,338132.67 to 341512.67,301111.0 to 387372.5,CANNOT TELL
+25,split2,mean_s,219.01 to 227.28,210.74 to 233.92,221.97 to 223.56,210.74 to 233.92,CANNOT TELL
+25,split2,locked,0,0,0,0,ROBUST
+25,split2,pairs,0 to 2,2,1 to 2,0 to 2,CANNOT TELL

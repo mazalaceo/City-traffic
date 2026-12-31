@@ -155,6 +155,13 @@ start `python3 runner.py` again in `S/dev/lanes3`, `lanes4`, `lanes5` (before th
 Finished before the stop: corridor44, all 36 simulations (main session finishes checks and text); mapgap, the old map's routes driven on v25p for
 seed 42 (125 lifts), seed 7 repeated by the main session; junctions, base runs of 8 places. Usage of all lanes: 307.8 M tokens, 303.2 M of them cached.
 
+**19:05 UTC: two of the three stopped lanes are finished by the main session.** Do not restart corridor44 and mapgap (marked done in their
+state files); only `junctions` (`S/dev/lanes4`) is open.
+- Corridor 4.2s (`pilot/enebish/README.md`): 42 runs with split2. All trips finish at 25 %; at 50 % runs lock by chance, in or behind junction 2.
+  Only "who goes first at the south merge" is SENSITIVE without locks (25 %: about 2.5 or 3.7 minutes per trip).
+- Map gap (`network/mapgap/FINDINGS.md`): the gap stays unexplained by a single drawing fault. SUMO lifts only the first car of a lane, so lifted cars
+  are a poor yardstick between maps. The old FAIL stays. **Open for owner and adviser:** a cut-independent measure for the next map comparison.
+
 **Decision coming for the owner and advisor (after N_s42):** the number of trips and the zone table were calibrated with trips that start on main roads.
 With trips from buildings, busy junctions get up to 50 % more cars, so the calibration no longer holds. Choices: keep main-road ends for now, or
 calibrate again with building ends on training data only. Lowering the demand by hand is not a choice.

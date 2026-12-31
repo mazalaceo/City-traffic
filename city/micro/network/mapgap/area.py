@@ -19,28 +19,35 @@ RUNS = {"control": OLD, "translated": NEW}
 
 
 def near(path):
-    """Roads with both ends within RADIUS of the junction, as {road: (to, lanes, length)}."""
+    """Roads with at least one end within RADIUS of the junction, as {road: (from, to)}."""
     at, roads = {}, {}
     for el in elements(path):
         if el.tag == "junction" and not el.get("id").startswith(":"):
             at[el.get("id")] = float(el.get("x")), float(el.get("y"))
         if el.tag == "edge" and el.get("to"):
-            roads[el.get("id")] = (el.get("from"), el.get("to"), len(el.findall("lane")), float(el[0].get("length")))
+            roads[el.get("id")] = el.get("from"), el.get("to")
     x, y = at[CENTRE]
     close = {k for k, (a, b) in at.items() if (a - x) ** 2 + (b - y) ** 2 < RADIUS ** 2}
-    return {k: v[1:] for k, v in roads.items() if v[0] in close and v[1] in close}
+    return {k for k, v in roads.items() if close & set(v)}, set(roads)
 
 
-def record(case, seed):
+def chosen():
+    """The same whole roads on both maps: a road counts when either map has a piece of it near the junction."""
+    found = {case: near(path) for case, path in RUNS.items()}
+    names = {parent(e) for close, _ in found.values() for e in close}
+    return {case: {e for e in every if parent(e) in names} for case, (_, every) in found.items()}
+
+
+def record(case, seed, roads):
     out = WORK / f"area_{case}_s{seed}"
     out.mkdir(exist_ok=True)
-    (out / "edges.txt").write_text("\n".join("edge:" + e for e in near(RUNS[case])))
+    (out / "edges.txt").write_text("\n".join("edge:" + e for e in sorted(roads)))
     subprocess.run(["sumo", "-n", RUNS[case], "-r", folder(case, seed) / "routes.rou.xml", "--threads", "1",
                     "--seed", str(seed), "--time-to-teleport", "300", "-e", str(END), "--no-step-log",
                     "--log", out / "sumo.log", "--fcd-output", out / "fcd.xml.gz",
                     "--fcd-output.filter-edges.input-file", out / "edges.txt", "--device.fcd.begin", str(BEGIN),
                     "--device.fcd.period", str(PERIOD), "--fcd-output.attributes", "speed,pos,lane"],
-                   check=True, stdout=subprocess.DEVNULL)
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def frames(path):
@@ -52,9 +59,8 @@ def frames(path):
                 el.clear()
 
 
-def read(case, seed):
+def read(case, seed, roads):
     """Per road and 5 minutes: mean number of standing cars, on whole roads of the frozen map (pieces added up)."""
-    roads = near(RUNS[case])
     queue, passed, seen = defaultdict(Counter), defaultdict(set), Counter()
     for t, cars in frames(WORK / f"area_{case}_s{seed}" / "fcd.xml.gz"):
         k = int(t // 300) * 300
@@ -65,16 +71,16 @@ def read(case, seed):
                 passed[parent(road), k].add(car)
                 if speed < STANDING:
                     queue[parent(road)][k] += 1
-    return {(r, k): (n / seen[k], len(passed[r, k])) for r, c in queue.items() for k, n in c.items()}
+    return {(r, k): (n / seen[k], len(passed[r, k])) for (r, k) in passed for n in [queue[r][k]]}
 
 
 if __name__ == "__main__":
     seed = sys.argv[2]
     if sys.argv[1] == "record":
-        for case in RUNS:
-            record(case, seed)
+        for case, roads in chosen().items():
+            record(case, seed, roads)
     else:
-        both = {case: read(case, seed) for case in RUNS}
+        both = {case: read(case, seed, roads) for case, roads in chosen().items()}
         keys = sorted(set(both["control"]) | set(both["translated"]))
         write(f"area_s{seed}.csv", [dict(road=r, second=k, **{f"{c}_{what}": round(both[c].get((r, k), (0, 0))[i], 1)
                                                              for c in RUNS for i, what in enumerate(("standing", "cars"))})

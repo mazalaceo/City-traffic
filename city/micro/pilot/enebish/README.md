@@ -43,6 +43,7 @@ from the tables further down (times rounded to seconds, 8,299 trips at 50 %), so
 | M3 at the south merge | 0 of 3 | 7,218-7,293 | 14.3-14.8 | 12-25 |
 | 2 s of all-red | 1 of 3 | 6,714-6,846 | 17.0-17.7 | 14-16 |
 | straight first at junction 1 | 3 of 3 | 3,933-5,539 | 18.8-26.2 | 9-11 |
+| split2: side roads of junction 2 get green one after the other | 1 of 3 | 5,767-6,875 | 17.3-19.0 | 10-21 |
 
 At 25 % every trip finishes in every run and nothing locks. Minutes per trip: base 3.7-3.8, old speed 3.6-4.1, M2 2.4-2.5,
 M3 2.5, all-red 3.8, straight first 3.7-3.8.
@@ -67,7 +68,13 @@ of one or two locked runs between versions says little. This also weakens earlie
 | base 44, all-red 44, straight first 44 | no circle. The avenue behind junction 2, towards junction 1, is full back into junction 2 | queue from further on; cause UNKNOWN |
 
 The older table of first circles pointed to the same south-east turn. Real left-turners may have their own arrow or a separate
-green; the evidence file says UNKNOWN. That question is the scenario **split2** below. No drawing repair is made.
+green; the evidence file says UNKNOWN. No drawing repair is made.
+
+**split2, run afterwards to test this explanation** (rule and expectation in PLAN.md): the side roads of junction 2 get green one after the other, so
+their left-turners never face each other. Our expectation was only partly right. No first circle holds a left-turner any more, but seed 43 still locks:
+six straight-ahead cars, from both roads, stand in a circle inside the junction, set off by an avenue car that could not leave in its green. Every
+measurement is CANNOT TELL. So left-turners start some locks, but the deeper problem is that cars are inside junction 2 when the light changes.
+That a real driver would do the same is not shown. split2 is not adopted.
 
 The app already shows a locked run of this corridor (version 4.2, seed 44), so no second recording was made.
 

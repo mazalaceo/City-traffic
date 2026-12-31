@@ -73,3 +73,12 @@ def test_stop_clock_resets_on_movement():
               for t in range(301)]
     stopped, here = long_stops(frames, {}, "a")
     assert here == stopped == {"front": (0, "a~1_0")}
+
+
+def test_stand_ends_when_the_car_moves_and_knows_the_first():
+    from stands import stands
+    pictures = [(t, [("first", "a_0", 90, 0), ("second", "a_0", 80 if t < 20 else 82, 0)]) for t in range(0, 40, 5)]
+    pictures.append((40, []))
+    found = stands(pictures)
+    assert ("a", 40, True) in found                     # the first car stood all the time
+    assert ("a", 20, False) in found and len(found) == 3    # the second moved 2 m at second 20: two stands
