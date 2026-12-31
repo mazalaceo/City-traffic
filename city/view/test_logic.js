@@ -1,0 +1,257 @@
+// Run the built scripts with Node. The stand-ins below record drawing calls,
+// but only the separate browser test can verify pixels, sizes and touch.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const { pathToFileURL, fileURLToPath } = require("node:url");
+
+async function open(url, width, unzip = DecompressionStream) {
+  const height = width === 390 ? 844 : 800;
+  const read = u => fs.readFileSync(fileURLToPath(u), "utf8");
+  const html = read(url);
+  const strokes = [], marks = [], files = [];
+  const noop = () => {};
+  const pen = new Proxy({
+    arc(x, y) { this.centre = [x, y]; },
+    rect(x, y, w, h) { this.centre = [x + w / 2, y + h / 2]; },
+    stroke() {
+      strokes.push(this.strokeStyle);
+      if (["#ff72cb", "#ffdf46"].includes(this.strokeStyle)) {
+        marks.push({ colour: this.strokeStyle, centre: this.centre });
+      }
+    },
+    measureText(text) { return { width: text.length * 8 }; }
+  }, { get: (target, key) => target[key] ?? noop });
+
+  function element(tagName) {
+    const classes = new Set();
+    return {
+      tagName, style: {}, children: [], textContent: "", clientWidth: width, clientHeight: height,
+      classList: {
+        add: name => classes.add(name), remove: name => classes.delete(name),
+        toggle: (name, on) => on ? classes.add(name) : classes.delete(name),
+        contains: name => classes.has(name)
+      },
+      setAttribute(k, v) { this[k] = String(v); },
+      addEventListener(k, fn) { this["on" + k] = fn; },
+      append(...args) { this.children.push(...args); },
+      appendChild(child) { this.append(child); return child; },
+      insertRow() { return this.appendChild(element("tr")); },
+      focus: noop, scrollIntoView: noop, setPointerCapture: noop,
+      getContext: () => pen,
+      getBoundingClientRect() { return { width, height: this.clientHeight, left: 0, top: 0 }; }
+    };
+  }
+  const nodes = {};
+  for (const [, tag, id, attrs] of html.matchAll(/<(\w+) [^>]*?\bid="([^"]+)"([^>]*)>/g)) {
+    nodes[id] = element(tag);
+    if (id === "map" && url.pathname.endsWith("viewer.html")) nodes[id].clientHeight = 450;
+    nodes[id].hidden = attrs.includes("hidden");
+    if (id === "warning") nodes[id].textContent = html.match(/<p id="warning">([^<]+)/)[1];
+  }
+  const get = id => nodes[id];
+  if (nodes.catalogue) nodes.catalogue.getBoundingClientRect = () => ({ top: 490, right: 358 });
+  if (nodes.player) {
+    const dialog = nodes.player;
+    dialog.showModal = () => { assert(!dialog.open); dialog.open = true; };
+    dialog.close = () => { assert(dialog.open); dialog.open = false; dialog.onclose(); };
+    dialog.querySelector = tag => {
+      const frame = dialog.children.find(child => child.tagName === tag);
+      frame.remove = () => dialog.children.splice(dialog.children.indexOf(frame), 1);
+      return frame;
+    };
+  }
+  const document = { createElement: element, getElementById: get, addEventListener: noop, createTextNode: String };
+  let now = 0;
+  const context = vm.createContext({
+    document, location: url, innerWidth: width, innerHeight: height, addEventListener: noop,
+    performance: { now: () => now }, atob, TextDecoder, URLSearchParams, Blob, Response, DecompressionStream: unzip,
+    Path2D: class { moveTo() {} lineTo() {} closePath() {} }, ResizeObserver: class { observe() {} },
+    matchMedia: () => ({ addEventListener: noop }), getComputedStyle: () => ({ getPropertyValue: () => "" }),
+    requestAnimationFrame(fn) { context.frame = fn; }
+  });
+  context.window = context;
+  function load(src) {
+    const file = new URL(src, url);
+    assert.equal(file.protocol, "file:");
+    files.push(src);
+    vm.runInContext(read(file), context);
+  }
+  document.head = { append(script) {
+    if (fs.existsSync(new URL(script.src, url))) { load(script.src); script.onload(); }
+    else script.onerror();
+  } };
+  for (const [, attrs, body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (attrs.includes('id="data"')) nodes.data.textContent = body;
+    else if (attrs.includes("src=")) load(attrs.match(/src="([^"]+)"/)[1]);
+    else await vm.runInContext(body, context);
+  }
+  return { nodes, context, strokes, marks, files, tick: () => context.frame(now += 100) };
+}
+
+async function test(width) {
+  const root = pathToFileURL(process.argv[2] + "/");
+  const city = await open(new URL("pilots/index.html", root), width);
+  const n = city.nodes;
+  city.tick();
+  assert(n.project.children.length > 1);
+  n.play.onclick();
+  assert.equal(n.play.textContent, "Play");
+  n.aboutBtn.onclick();
+  assert(n.aboutBack.classList.contains("show"));
+  n.aboutClose.onclick();
+  assert(!n.aboutBack.classList.contains("show"));
+  const hidden = n.details.hidden;
+  n.more.onclick();
+  assert.equal(n.details.hidden, !hidden);
+  n.more.onclick();
+  n.project.value = "1";
+  n.project.onchange();
+  n.vChange.onclick();
+  n.zin.onclick();
+  city.tick();
+  const camera = JSON.stringify(city.context.__city.view());
+  const road = city.context.__city.busiest();
+  const tap = { type: "pointerup", pointerId: 1, pointerType: width === 390 ? "touch" : "mouse",
+                clientX: road.x, clientY: road.y };
+  n.map.onpointerdown(tap);
+  n.map.onpointerup(tap);
+  assert.match(n.infoBody.children[1].textContent, /Cars per hour/);
+  assert(n.info.classList.contains("show"));
+  n.infoX.onclick();
+  assert(!n.info.classList.contains("show"));
+  n.speed.onchange({target: {value: "300"}});
+  n.play.onclick();
+  city.tick();
+  const clock = n.clockText.textContent;
+  n.vehicleMode.onclick();
+  for (let i = 0; i < 5; i++) city.tick();
+  assert.equal(n.clockText.textContent, clock);
+  assert.deepEqual(city.files, ["manifest.js"]);
+  assert(n.panel.hidden && !n.catalogue.hidden);
+  assert.equal(n.records.children.length, 3);
+  assert.equal(n.pins.children.length, 3);
+  assert.match(n.records.children[0].children[1].children[0].textContent, /Pilot 3206136.*100% of cars.*seed 42/);
+  const beforeZoom = n.pins.children[0].style.left;
+  n.zin.onclick();
+  city.tick();
+  assert.notEqual(n.pins.children[0].style.left, beforeZoom);
+  n.zhome.onclick();
+  city.tick();
+  assert.equal(n.pins.children[0].style.left, beforeZoom);
+  for (const pin of n.pins.children) {
+    const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
+    assert(x > 22 && x < width - 22 && y > 70 && y < (width === 390 ? 490 : 800));
+  }
+  n.pins.children[0].onclick();
+  const player = async () => open(new URL(n.player.children.at(-1).src, new URL("pilots/", root)), width);
+  const back = () => {
+    assert(n.player.open);
+    n.return.onclick();
+    assert(!n.player.open && !n.player.children.some(el => el.tagName === "iframe"));
+  };
+  const ikh = await player();
+  assert.deepEqual(ikh.files, ["recording-1.js"]);
+  assert(!ikh.nodes.jJam.hidden);
+  assert.match(ikh.nodes.jamKey.textContent, /No lock events/);
+  assert.equal(ikh.nodes.warning.textContent, "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.");
+  ikh.nodes.jJam.onclick();
+  ikh.tick();
+  const v = ikh.context.__viewer;
+  assert.equal(v.view.t, 241);
+  assert(!v.view.playing);
+  const first = v.drawnCars().filter(c => c.longStop);
+  const marked = first.length;
+  assert.equal(marked, 33);
+  assert(first.every(c => c.inView && c.sy > 64));
+  assert(marked > 1 && ikh.strokes.includes("#ffdf46") && ikh.strokes.includes("#ff72cb"));
+  for (const colour of ["#ff72cb", "#ffdf46"]) {
+    const centres = ikh.marks.filter(m => m.colour === colour).map(m => m.centre);
+    assert.deepEqual(centres, Array.from(first, c => [c.sx, c.sy]));
+  }
+  back();
+  n.records.children[1].onclick();
+  const post = await player();
+  assert.match(post.nodes.title.textContent, /Central Post/);
+  assert(post.nodes.jJam.hidden);
+  assert.deepEqual(post.files, ["recording-2.js"]);
+  assert.equal(post.nodes.warning.textContent, ikh.nodes.warning.textContent);
+  assert.match(post.nodes.waiting.textContent, /461 cars/);
+  back();
+  // The corridor brings its own lock events: the first circle has three cars.
+  n.records.children[2].onclick();
+  const corridor = await player();
+  assert.match(corridor.nodes.title.textContent, /half of the cars/);
+  assert.equal(corridor.nodes.warning.textContent, ikh.nodes.warning.textContent);
+  corridor.nodes.jJam.onclick();
+  corridor.tick();
+  assert.equal(corridor.context.__viewer.view.t, 477);
+  assert.match(corridor.nodes.jumpNote.textContent, /First circle: three cars/);
+  assert.equal(corridor.marks.filter(m => m.colour === "#ff72cb").length, 3);
+  back();
+  n.cityMode.onclick();
+  city.tick();
+  assert.equal(n.vChange["aria-pressed"], "true");
+  assert.equal(JSON.stringify(city.context.__city.view()), camera);
+  assert(!n.panel.hidden && n.catalogue.hidden);
+  assert.equal(n.project.value, "1");
+  for (let i = 0; i < 3; i++) city.tick();
+  assert.notEqual(n.clockText.textContent, clock);
+  n.vCars.onclick();
+  assert.equal(n.vCars["aria-pressed"], "true");
+
+  const examples = await open(new URL("examples/index.html", root), width);
+  examples.nodes.vehicleMode.onclick();
+  examples.tick();
+  const records = examples.nodes.records.children;
+  assert.match(records[0].children[1].children[0].textContent, /Unknown run version.*25% of cars.*seed 0/);
+  assert.match(records[3].children[1].children[0].textContent, /^0 · .*0\.001% of cars/);
+  assert.equal(examples.nodes.pins.children.length, 0);
+  const homeScale = examples.context.__city.view().scale;
+  examples.nodes.zin.onclick();
+  assert(examples.context.__city.view().scale > homeScale);
+  examples.nodes.zhome.onclick();
+  assert.equal(examples.context.__city.view().scale, homeScale);
+
+  const example = i => open(new URL("examples/viewer.html?recording=recording-" + i + ".js", root), width);
+  const auto = await example(1);
+  auto.nodes.jJam.onclick();
+  assert.equal(auto.nodes.warning.textContent, ikh.nodes.warning.textContent);
+  const a = auto.context.__viewer;
+  assert.equal(a.view.t, 244);
+  for (const [step, expected] of [[243, ""], [244, "long"], [246, ""]]) {
+    a.setStep(step);
+    assert.equal(a.drawnCars().filter(c => c.longStop).map(c => c.id).join(), expected);
+  }
+  const events = await example(2);
+  events.nodes.jJam.onclick();
+  events.tick();
+  assert.equal(events.context.__viewer.view.t, 5);
+  assert.equal(events.context.__viewer.view.selected, "long");
+  assert.match(events.nodes.jumpNote.textContent, /ASSUMED <first>/);
+  assert(events.strokes.includes("#ff72cb") && !events.strokes.includes("#ffdf46"));
+  events.marks.length = 0;
+  events.context.__viewer.setStep(246);
+  assert(!events.marks.some(m => m.colour === "#ff72cb"));
+  assert.match((await example(3)).nodes.loading.textContent, /Missing recording-3.js/);
+  const point = await example(4);
+  point.nodes.jJam.onclick();
+  point.tick();
+  const u = point.context.__viewer;
+  assert.equal(u.view.t, 2);
+  assert.equal(u.view.selected, null);
+  assert.deepEqual(point.marks, [{ colour: "#ff72cb", centre: [width / 2, 450 / 2 + 32] }]);
+  point.marks.length = 0;
+  u.setStep(3);
+  assert.equal(point.marks.length, 0);
+  const old = await open(new URL("standalone.html", root), width);
+  assert(old.context.__viewer && !old.nodes.jJam.hidden);
+  assert.equal(old.nodes.warning.textContent, "Simulation output, not yet checked against video");
+  assert.equal(point.nodes.warning.textContent, old.nodes.warning.textContent);
+  const fallback = await open(new URL("standalone.html", root), width, null);
+  fallback.nodes.jJam.onclick();
+  assert.equal(fallback.context.__viewer.view.t, 244);
+  console.log(width + " px Node logic passed, first jump at step 241 with " + marked + " marked cars");
+}
+
+test(390).then(() => test(1280)).catch(e => { console.error(e); process.exitCode = 1; });

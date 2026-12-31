@@ -282,6 +282,7 @@ def find_stuck(net, frames, routes, size, lights, limit):
             kind, why = "front never moves", main_reason(reasons.get(head[0], {}))
         v = min(head, key=lambda x: (anchor[x][0], x))
         since, lane = anchor[v][0], cars[v]["lane"]
+        closed = max(anchor[x][0] for x in head)               # a circle exists only once its LAST car stands
         on_road = None
         if since == first:                                     # already standing when the recording began
             roads, times, depart = routes.get(v, ([], [], 0))
@@ -290,7 +291,8 @@ def find_stuck(net, frames, routes, size, lights, limit):
         link = road.link_of(lane, routes.get(v, ([],))[0], cursor.get(v, 0))
         green, greens = green_seconds(lights, link, since, t) if link and link["tl"] else (None, None)
         groups.append(dict(kind=kind, reason=why, cars=sorted(head), lane=lane, pos=cars[v]["pos"],
-                           x=cars[v]["x"], y=cars[v]["y"], since=since, on_road_since=on_road, seconds=t - since,
+                           x=cars[v]["x"], y=cars[v]["y"], since=since, closed=closed,
+                           on_road_since=on_road, seconds=t - since,
                            queued=len(queued), green_s=green, greens=greens))
     groups.sort(key=lambda g: (g["since"], g["on_road_since"] or 0, -g["queued"]))
     return dict(groups=groups, ended=sorted(ended, key=lambda e: -e["seconds"]), queue=queue, first=first, last=t,
@@ -303,6 +305,8 @@ def describe(g):
     if g["on_road_since"] is not None:
         since = (f"already when the recording began at {g['since']:g} (the car came onto this road at second "
                  f"{g['on_road_since']:g})")
+    if len(g["cars"]) > 1:
+        since += f" (its first car; the circle closed at second {g['closed']:g})"
     green = "" if g["green_s"] is None else f", its light was green {g['greens']} times meanwhile"
     return (f"{g['kind'].upper()} at {place_of(g['lane'])} (lane {g['lane']}, x {g['x']:.0f}, y {g['y']:.0f}): "
             f"cars {', '.join(g['cars'][:4])}{' ...' if len(g['cars']) > 4 else ''}, standing {since}; "

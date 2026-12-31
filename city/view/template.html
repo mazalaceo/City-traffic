@@ -95,10 +95,59 @@ select { max-width: 100%; }
   #panel label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+/* Map mode and recording catalogue */
+[hidden] { display: none !important; }
+#modes { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: flex;
+         width: min(440px, 100% - 16px); padding: 3px; background: var(--ground); }
+#modes button { flex: 1; line-height: 1.2; border-color: transparent; background: transparent; padding: 2px 6px; }
+#modes button:last-child { flex: 1.55; }
+#modes button[aria-pressed=true] { background: var(--free); color: var(--ground); font-weight: 650; }
+#catalogue { position: absolute; top: 74px; left: 8px; width: 350px; padding: 14px;
+             max-height: calc(100% - 82px); overflow: auto; }
+#catalogue h2 { font-size: 18px; margin: 0; }
+#catalogue p { margin: 4px 0 10px; font-size: 14px; color: #ffdf96; }
+.record { width: 100%; display: flex; align-items: center; text-align: left; gap: 12px;
+          padding: 10px; margin-top: 8px; background: #1b3333; overflow-wrap: anywhere; }
+.record::after { content: "›"; margin-left: auto; font-size: 24px; }
+.record small { display: block; color: var(--free); margin-top: 4px; font-size: 13px; }
+.number, .pin { background: #ffdf96; color: var(--ground); border-radius: 50%; font-weight: bold; }
+.number { flex: none; width: 28px; line-height: 28px; text-align: center; }
+#pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pin { pointer-events: auto; position: absolute; transform: translate(-50%, -50%); border: 2px solid var(--ground);
+       box-shadow: 0 0 0 2px #fff; font-size: 17px; padding: 0; }
+.pin:hover, .record:hover .number { background: white; }
+#player { background: var(--ground); color: var(--text); border: none; padding: 0; margin: 0;
+          width: 100%; height: 100%; max-width: none; max-height: none; }
+#player[open] { display: flex; flex-direction: column; }
+#player button { align-self: start; margin: 4px 8px; }
+#player iframe { flex: 1; min-height: 0; width: 100%; border: none; }
+#info { top: 74px; }
+@media (max-width: 800px) {
+  #modes { font-size: 14px; }
+  #catalogue { top: auto; bottom: 8px; width: calc(100% - 16px); max-height: 42%; padding: 10px; }
+  #clock, #tools { top: 68px; }
+  #panel { max-height: calc(100% - 144px); overflow: auto; }
+  #info { top: 138px; max-height: calc(100% - 150px); overflow: auto; }
+}
+@media (min-width: 641px) and (max-width: 800px) { #panel { top: 138px; } }
 </style>
 </head>
 <body>
 <canvas id="map"></canvas>
+
+<div id="pins" hidden></div>
+<nav class="card" id="modes" aria-label="Map mode">
+  <button id="cityMode" aria-pressed="true">Whole city (model)</button>
+  <button id="vehicleMode" aria-pressed="false">Vehicle simulation (diagnostic)</button>
+</nav>
+<section class="card" id="catalogue" hidden>
+  <h2>Recordings</h2>
+  <p>SOFTWARE TEST · Unvalidated. Jams may be artificial.</p>
+  <div id="records"></div>
+</section>
+<dialog id="player" aria-label="Vehicle simulation">
+  <button id="return" autofocus>‹ Back to recordings</button>
+</dialog>
 
 <div id="clock" class="card"><b id="clockText">08:00</b><span>typical weekday</span></div>
 
@@ -163,6 +212,7 @@ select { max-width: 100%; }
   <button id="aboutClose">Close</button>
 </div></div>
 
+<script src="manifest.js"></script>
 <!--DATA-->
 
 <script>
@@ -372,10 +422,10 @@ function drawRoads() {
   g.clearRect(0, 0, W, H);
   g.lineCap = 'round'; g.lineJoin = 'round';
   var groups = {}, i, key;
-  var showChange = mode === 'change' && cur !== today;
+  var showChange = !browsing && mode === 'change' && cur !== today;
   var x0 = view.cx - W / 2 / view.scale - 50, x1 = view.cx + W / 2 / view.scale + 50;
   var y0 = view.cy - H / 2 / view.scale - 50, y1 = view.cy + H / 2 / view.scale + 50;
-  for (i = 0; i < net.n; i++) {                                   // group roads that look the same, then draw each group in one go
+  for (i = 0; i < (browsing ? net.n0 : net.n); i++) {           // group roads that look the same, then draw each group in one go
     if (net.bx1[i] < x0 || net.bx0[i] > x1 || net.by1[i] < y0 || net.by0[i] > y1) continue;
     var step = roadStep[i];
     var strong = showChange ? Math.abs(step - (NC - 1) / 2) / ((NC - 1) / 2) : 0;   // 0..1 how much it changed
@@ -386,7 +436,7 @@ function drawRoads() {
   keys.forEach(function (k) {
     var parts = k.split(':'), lanes = +parts[0], step = +parts[1], extra = parts[2] === '1' ? 1.5 : 0;
     var w = laneWidth(lanes) + extra;
-    g.strokeStyle = showChange ? changeColour[step] : roadColour[step];
+    g.strokeStyle = browsing ? '#496565' : showChange ? changeColour[step] : roadColour[step];
     g.lineWidth = w;
     g.beginPath();
     groups[k].forEach(function (i) {
@@ -396,6 +446,7 @@ function drawRoads() {
     });
     g.stroke();
   });
+  if (browsing) { dirty = false; return; }
   // the project itself: white. A new road is drawn solid; changed existing roads (lanes, signals) as a thin white edge.
   var many = cur.touched.length > 200;
   g.strokeStyle = many ? 'rgba(255,255,255,0.45)' : '#ffffff';
@@ -492,14 +543,17 @@ function frame(now) {
     view.scale = Math.exp(Math.log(tween.from.scale) + (Math.log(tween.to.scale) - Math.log(tween.from.scale)) * e);
     dirty = redraw = true; if (k >= 1) tween = null;
   }
-  if (playing) { simT = (simT + dt * speed) % HOUR; redraw = true; }
+  if (playing && !browsing) { simT = (simT + dt * speed) % HOUR; redraw = true; }
   if (redraw) {
     if (dirty) drawRoads();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(layer, 0, 0, W, H);
-    if (selected >= 0) highlightSelected();
-    drawDots();
+    if (browsing) positionPins();
+    else {
+      if (selected >= 0) highlightSelected();
+      drawDots();
+    }
     drawLabels();
     updateClock();
     redraw = false;
@@ -635,7 +689,9 @@ document.getElementById('vCars').addEventListener('click', function () { setMode
 document.getElementById('vChange').addEventListener('click', function () { setMode('change'); });
 document.getElementById('zin').addEventListener('click', function () { zoomAt(1.6, W / 2, H / 2); });
 document.getElementById('zout').addEventListener('click', function () { zoomAt(1 / 1.6, W / 2, H / 2); });
-document.getElementById('zhome').addEventListener('click', function () { flyTo(homeView()); });
+document.getElementById('zhome').addEventListener('click', function () {
+  if (browsing) fitPins(); else flyTo(homeView());
+});
 document.getElementById('zoomProject').addEventListener('click', function () { if (cur.zoom) flyToBox(cur.zoom); });
 document.getElementById('infoX').addEventListener('click', function () { showInfo(-1); });
 var details = document.getElementById('details'), more = document.getElementById('more');
@@ -648,6 +704,7 @@ document.getElementById('aboutBtn').addEventListener('click', function () { show
 document.getElementById('aboutClose').addEventListener('click', function () { showAbout(false); });
 aboutBack.addEventListener('click', function (e) { if (e.target === aboutBack) showAbout(false); });
 document.addEventListener('keydown', function (e) {
+  if (player.open) return;
   if (e.key === 'Escape') { showAbout(false); showInfo(-1); }
   else if (e.key === '+' || e.key === '=') zoomAt(1.4, W / 2, H / 2);
   else if (e.key === '-') zoomAt(1 / 1.4, W / 2, H / 2);
@@ -683,7 +740,7 @@ function endPointer(e) {
   delete pointers[e.pointerId];
   if (pcount() < 2) pinchDist = 0;
   if (pcount() === 0) canvas.classList.remove('dragging');
-  if (wasTap && e.type === 'pointerup') {
+  if (!browsing && wasTap && e.type === 'pointerup') {
     var r = canvas.getBoundingClientRect();
     showInfo(pickRoad(e.clientX - r.left, e.clientY - r.top, e.pointerType === 'touch' ? 22 : 12));
   }
@@ -695,7 +752,103 @@ canvas.addEventListener('wheel', function (e) {
   zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), e.clientX - r.left, e.clientY - r.top);
 }, { passive: false });
 canvas.addEventListener('dblclick', function (e) { var r = canvas.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
-window.addEventListener('resize', resize);
+window.addEventListener('resize', function () { resize(); if (browsing) fitPins(); });
+
+// The catalogue uses the same metres and camera as the city landmarks.
+const get = id => document.getElementById(id);
+const records = get('records'), pins = [], player = get('player');
+let browsing = false, cityCamera;
+function openRecording(row) {
+  const frame = document.createElement('iframe');
+  frame.title = row.place || 'Vehicle recording';
+  frame.src = 'viewer.html?recording=' + encodeURIComponent(row.file);
+  player.append(frame);
+  player.showModal();
+}
+get('return').onclick = () => player.close();
+player.onclose = () => player.querySelector('iframe').remove();
+
+const catalogue = Array.isArray(window.recordings) ? window.recordings : [];
+for (const [i, row] of catalogue.entries()) {
+  if (!row || typeof row.file !== 'string') continue;
+  const button = document.createElement('button');
+  button.className = 'record';
+  const number = document.createElement('span'), label = document.createElement('span');
+  number.className = 'number';
+  number.textContent = i + 1;
+  label.textContent = row.place || 'Unknown place';
+  const info = document.createElement('small');
+  const share = row.share == null ? 'unknown share' : Number((100 * row.share).toPrecision(12)) + '% of cars';
+  info.textContent = [row.run_version ?? 'Unknown run version', 'SUMO ' + (row.sumo_version || 'unknown'),
+                      'ubtrace v' + row.version, share, 'seed ' + (row.seed ?? 'unknown'), row.seconds + ' s'].join(' · ');
+  label.append(info);
+  button.append(number, label);
+  button.onclick = () => openRecording(row);
+  records.append(button);
+  if (!Number.isFinite(row.lon) || !Number.isFinite(row.lat)) {
+    info.append(' · location unknown');
+    continue;
+  }
+  const x = (row.lon - META.lon0) * META.kx * 1000, y = (row.lat - META.lat0) * META.ky * 1000;
+  const same = pins.find(p => p.x === x && p.y === y);
+  if (same) {
+    same.numbers.push(i + 1);
+    same.pin.textContent = same.numbers[0] + ' +' + (same.numbers.length - 1);
+    same.pin.title = 'Recordings ' + same.numbers.join(', ');
+    same.pin.setAttribute('aria-label', same.pin.title);
+    same.pin.onclick = () => same.button.focus();
+    continue;
+  }
+  const pin = document.createElement('button');
+  pin.className = 'pin';
+  pin.title = (row.place || 'Unknown place') + ' · ' + info.textContent;
+  pin.setAttribute('aria-label', 'Open recording ' + (i + 1) + ' · ' + (row.place || 'Unknown place'));
+  pin.textContent = i + 1;
+  pin.onclick = button.onclick;
+  get('pins').append(pin);
+  pins.push({ pin, button, x, y, numbers: [i + 1] });
+}
+if (!records.children.length) records.textContent = 'No recordings found. Copy the whole folder, including manifest.js.';
+
+function positionPins() {
+  for (const p of pins) {
+    p.pin.style.left = (W / 2 + (p.x - view.cx) * view.scale) + 'px';
+    p.pin.style.top = (H / 2 - (p.y - view.cy) * view.scale) + 'px';
+  }
+}
+function fitPins() {
+  if (!pins.length) {
+    view = homeView();
+    dirty = redraw = true;
+    return;
+  }
+  // Leave room for the catalogue, switch and zoom buttons.
+  const box = get('catalogue').getBoundingClientRect();
+  const left = W > 800 ? box.right + 44 : 36, right = W - 100;
+  const top = 108, bottom = (W > 800 ? H : box.top) - 40;
+  const xs = pins.map(p => p.x), ys = pins.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const scale = Math.max(MIN_SCALE, Math.min((right - left) / Math.max(1200, x1 - x0),
+                                            (bottom - top) / Math.max(1200, y1 - y0)));
+  view = { scale, cx: (x0 + x1) / 2 + (W - left - right) / (2 * scale),
+                  cy: (y0 + y1) / 2 - (H - top - bottom) / (2 * scale) };
+  dirty = redraw = true;
+}
+function browse(on) {
+  if (on === browsing) return;
+  browsing = on;
+  tween = null;
+  get('cityMode').setAttribute('aria-pressed', !on);
+  get('vehicleMode').setAttribute('aria-pressed', on);
+  for (const id of ['panel', 'clock', 'info', 'aboutBtn']) get(id).hidden = on;
+  get('catalogue').hidden = get('pins').hidden = !on;
+  get('zhome').setAttribute('aria-label', on ? 'Show all recordings' : 'Back to the whole centre');
+  if (on) { cityCamera = { ...view }; fitPins(); }
+  else view = cityCamera;
+  dirty = redraw = true;
+}
+get('cityMode').onclick = () => browse(false);
+get('vehicleMode').onclick = () => browse(true);
 
 // go
 if (window.innerWidth < 700) { details.hidden = true; more.setAttribute('aria-expanded', 'false'); }   // phone: start with the map clear

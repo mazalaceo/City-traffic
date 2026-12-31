@@ -1,7 +1,7 @@
 """Run the corridor. NOT VERIFIED.
 
     python3 run.py --bench DIR --out DIR [--seeds 42 43 44] [--cycle base|short|long]
-                   [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE]
+                   [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE [--ubtrace-from S] [--ubtrace-seconds S]]
                    [--without join loops shift spot ring split ends paths] [--two-left-lanes] [--merge M1|M2|M3] [--all-red 2]
                    [--ordinary-ends] [--share 0.25] [--l2]
 
@@ -258,6 +258,8 @@ def main(argv=None):
     ap.add_argument("--checks", action="store_true", help="also run the shared automatic checks")
     ap.add_argument("--table-only", action="store_true", help="capacity table and demand, no run")
     ap.add_argument("--ubtrace", help="write the recording of the first seed to this file")
+    ap.add_argument("--ubtrace-from", type=float, help="simulation second where the recording starts (default: the measured window)")
+    ap.add_argument("--ubtrace-seconds", type=float, default=C.TRACE_SECONDS, help="length of the recording")
     ap.add_argument("--without", nargs="+", default=[], choices=C.REPAIRS, help="repairs to switch off")
     ap.add_argument("--two-left-lanes", action="store_true", help="variant of the left turn at junction 1")
     ap.add_argument("--merge", default="M1", choices=sorted(C.MERGES),
@@ -334,9 +336,10 @@ def main(argv=None):
         print("\n".join(["stuck cars: %s" % res["stuck_status"]] + res["stuck_report"]))
         if args.ubtrace and seed == args.seeds[0]:
             import export
-            export.export(net, routes, paths, cars, res, seed, args.times, args.cycle, start, args.ubtrace,
+            export.export(net, routes, paths, cars, res, seed, args.times, args.cycle,
+                          start if args.ubtrace_from is None else args.ubtrace_from, args.ubtrace,
                           repair_facts(args.without, args.two_left_lanes, args.merge, args.ordinary_ends)
-                          + warnings(res), args.share, args.l2)
+                          + warnings(res), args.share, args.l2, args.ubtrace_seconds)
     if args.checks:
         report = pilot_run.checks_report(net, runs)
         with open(os.path.join(args.out, "checks.txt"), "w") as f:

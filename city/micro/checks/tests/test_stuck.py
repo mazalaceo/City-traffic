@@ -39,6 +39,25 @@ def test_side_by_side_lane_swap_lock_fails(tmp_path):
     assert check_gridlock(folder, net, routes)["status"] == "PASS"          # the ring check cannot see it
 
 
+def test_a_circle_closes_when_its_last_car_stops(tmp_path, monkeypatch):
+    """Car b stands 3 m further back until second 100: until then there is no closed circle, only waiting cars."""
+    net = swap_network(tmp_path)
+    queue = [(f"l{i}", 10 + 4 * i, ["p", "mid", "x"]) for i in range(20)]
+    folder, routes = run(tmp_path, net, [("a", 0, ["p", "mid", "y"]), ("b", 0, ["q", "mid", "x"])] + queue, 600)
+    real = runfiles.frames
+
+    def frames(*args):
+        for t, cars in real(*args):
+            if "b" in cars and t < 100:
+                cars["b"] = dict(cars["b"], pos=cars["b"]["pos"] - 3)
+            yield t, cars
+    monkeypatch.setattr(runfiles, "frames", frames)
+    r = stuck.check_stuck(folder, net, routes)
+    first = r["data"]["groups"][0]
+    assert first["since"] < 60 and first["closed"] == 100
+    assert "the circle closed at second 100" in "\n".join(r["lines"])
+
+
 def test_one_car_changing_lane_passes(tmp_path):
     net = swap_network(tmp_path)
     folder, routes = run(tmp_path, net, [("a", 0, ["p", "mid", "y"]), ("b", 0, ["q", "mid", "y"])])

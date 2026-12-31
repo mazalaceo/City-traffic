@@ -8,7 +8,20 @@ const $ = id => document.getElementById(id);
 // ------------------------------------------------------------ unpack the recording
 
 async function loadTrace() {
-  const text = atob($("data").textContent.trim());
+  // A local script also works when the browser blocks file reads with fetch().
+  const data = $("data");
+  if (!data.textContent.trim()) {
+    const file = new URLSearchParams(location.search).get("recording");
+    if (!/^recording-[a-z0-9-]+\.js$/.test(file)) throw Error("Choose a recording from the city map.");
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = file;
+      script.onload = resolve;
+      script.onerror = () => reject(Error("Missing " + file + ". Copy the whole folder and try again."));
+      document.head.append(script);
+    });
+  }
+  const text = atob(data.textContent.trim());
   const packed = new Uint8Array(text.length);
   for (let i = 0; i < text.length; i++) packed[i] = text.charCodeAt(i);
   let buffer;
@@ -44,11 +57,17 @@ let T;
 try {
   T = await loadTrace();
 } catch (e) {
-  $("loading").textContent = "Sorry, this page could not read its recording: " + e.message;
-  throw e;
+  $("loading").textContent = "Sorry, this page could not read its recording. " + e.message;
+  for (const id of ["controls", "zoom", "side", "clockbox"]) $(id).hidden = true;
+  return;
 }
 
 const meta = T.meta, STEP = meta.step_s, LAST = meta.n_steps - 1, cars = T.vehicles;
+
+$("title").textContent = document.title = meta.title || meta.place || "Traffic recording";
+if (meta.diagnostic) {
+  $("warning").textContent = "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.";
+}
 
 // ------------------------------------------------------------ roads
 
@@ -180,6 +199,42 @@ for (const car of cars) {
   }
 }
 
+// A continuous stop starts with its first standing sample. Never bridge a gap.
+function findJams() {
+  const events = (meta.jams || []).map(e => {
+    // Resolve half-step ties forward even if division rounds down (0.15 / 0.1).
+    const index = e.second / STEP;
+    return { ...e, step: Math.round(index + index * Number.EPSILON) };
+  });
+  let first = Infinity;
+  for (const car of cars) {
+    car.longStop = new Uint8Array(car.v.length);
+    let start = 0;
+    for (let j = 0; j < car.v.length; j++) {
+      if (car.v[j] / 10 >= STANDING) start = j + 1;
+      if ((j - start) * STEP > 120) {
+        car.longStop[j] = 1;
+        first = Math.min(first, car.start + j);
+      }
+    }
+  }
+  if (!events.length) {
+    if (!Number.isFinite(first)) return [];
+    return carsAt(first).filter(c => c.car.longStop[c.k]).map(c => ({
+      step: first, x: c.x, y: c.y, car: c.car, reason: "First continuous stop over two minutes. Lock unknown."
+    }));
+  }
+  // Match a supplied point to a standing front bumper within one metre.
+  for (const e of events) {
+    let best = 1;
+    for (const c of carsAt(e.step)) {
+      const distance = Math.hypot(c.x - e.x, c.y - e.y);
+      if (c.v < STANDING && distance <= best) { best = distance; e.car = c.car; }
+    }
+  }
+  return events.sort((a, b) => a.second - b.second);
+}
+
 // how many different cars have driven past a stop line by each step
 const throughAt = new Uint32Array(meta.n_steps);
 {
@@ -300,13 +355,14 @@ const toScreen = (x, y) => [(x - cam.x) * cam.s + W / 2, H / 2 - (y - cam.y) * c
 const toWorld = (sx, sy) => [(sx - W / 2) / cam.s + cam.x, cam.y - (sy - H / 2) / cam.s];
 const clampScale = s => Math.max(0.15, Math.min(60, s));
 
-function fit(points, margin) {          // show all these points, with some room around them
+function fit(points, margin, top = 0) {          // show all these points, with some room around them
   if (!points.length) return;
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
   const x0 = Math.min(...xs) - margin, x1 = Math.max(...xs) + margin;
   const y0 = Math.min(...ys) - margin, y1 = Math.max(...ys) + margin;
   cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2;
-  cam.s = clampScale(Math.min(W / (x1 - x0), H / (y1 - y0)));
+  cam.s = clampScale(Math.min(W / (x1 - x0), (H - top) / (y1 - y0)));
+  cam.y += top / (2 * cam.s);
   view.dirty = true;
 }
 const allPoints = lanes.flatMap(l => l.shape);
@@ -502,7 +558,7 @@ function drawCars(list) {
     if (sx < -L * cam.s || sy < -L * cam.s || sx > W + L * cam.s || sy > H + L * cam.s) continue;
     const fill = colourOf(c);
     const [fx, fy] = toScreen(c.x, c.y);
-    drawnCars.push({ id: c.car.id, x: c.x, y: c.y, a: c.a, fill, sx, sy, fx, fy,
+    drawnCars.push({ id: c.car.id, x: c.x, y: c.y, a: c.a, fill, sx, sy, fx, fy, longStop: !!c.car.longStop[c.k],
                      inView: sx >= 0 && sy >= 0 && sx <= W && sy <= H });
     ctx.save();
     ctx.translate(c.x, c.y);
@@ -535,6 +591,29 @@ function drawCars(list) {
     }
     ctx.restore();
   }
+}
+
+// Draw on top of the cars, in screen pixels so marks survive zooming out.
+function drawJams(step) {
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const radius = Math.max(2.5, Math.min(5, 1.5 * cam.s));
+  const side = 1.7 * radius;
+  const ring = (x, y, locked) => {
+    ctx.beginPath();
+    if (locked) ctx.rect(x - side, y - side, 2 * side, 2 * side);
+    else ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.strokeStyle = "#142128"; ctx.lineWidth = radius; ctx.stroke();
+    ctx.strokeStyle = locked ? "#ff72cb" : "#ffdf46"; ctx.lineWidth = radius / 2; ctx.stroke();
+  };
+  for (const c of drawnCars) if (c.longStop) ring(c.sx, c.sy, false);
+  for (const e of jams) {
+    if (step < e.step || step > e.end) continue;
+    const c = drawnCars.find(c => c.id === e.car?.id);
+    if (c) ring(c.sx, c.sy, true);
+    else if (!e.car) ring(...toScreen(e.x, e.y), true);
+  }
+  ctx.restore();
 }
 
 function partsOf(id) {                            // a teleported car has several entries
@@ -577,6 +656,7 @@ function draw() {
   drawLights(step);
   drawPath(view.t);
   drawCars(list);
+  drawJams(step);
   view.dirty = false;
   showNumbers(step, list);
 }
@@ -712,8 +792,8 @@ function showLegend() {
 function showWaiting() {
   const waiting = meta.result && meta.result.waiting_outside;
   $("waiting").hidden = !waiting;
-  $("waiting").textContent = `Note: at the end of this run ${waiting} cars were still waiting to get onto the roads. ` +
-    "They are not drawn, so more cars were held back than the picture shows.";
+  $("waiting").textContent = `The recording counts ${waiting} cars outside at the end of the full run. ` +
+    "This total can include trips scheduled after the last simulation step.";
 }
 
 function showFacts() {
@@ -740,9 +820,9 @@ function showFacts() {
   }
   const r = meta.result || {};
   const names = { scheduled: "cars scheduled", entered: "cars that got onto the road", finished: "cars that finished their trip",
-                  waiting_outside: "cars still waiting to get in", teleports: "teleports (cars the simulator lifted away)",
+                  waiting_outside: "cars counted outside", teleports: "teleports (cars the simulator lifted away)",
                   overlaps: "overlaps (cars on top of each other)" };
-  add("h3", "Totals the recording reports for this run");
+  add("h3", "SOFTWARE TEST · totals reported for the full run");
   const ul = add("ul", "");
   for (const [k, name] of Object.entries(names)) if (r[k] !== undefined) add("li", name + ": " + r[k], ul);
   add("h3", "How this page draws it");
@@ -752,7 +832,7 @@ function showFacts() {
     "Between two recorded moments (" + STEP + " s apart) car movement is filled in with straight steps.",
     "Pedestrians and pedestrian lights are not shown.",
     "Brake lights and indicators appear only when you are zoomed in enough to see them.",
-    "The simulator is SUMO " + (meta.sumo_version && meta.sumo_version !== "unknown" ? meta.sumo_version : "(version not recorded)") + ", random seed " + meta.seed + ".",
+    "The simulator is SUMO " + (meta.sumo_version && meta.sumo_version !== "unknown" ? meta.sumo_version : "(version not recorded)") + ", random seed " + (meta.seed ?? "unknown") + ".",
   ]) add("li", text, how);
 }
 
@@ -781,6 +861,19 @@ function findMoments() {
     if (count > worst.count) worst = { count, step, a };
   }));
   const found = {};
+  if (jams.length) {
+    const first = jams.filter(e => e.step === jams[0].step);
+    $("jamKey").hidden = false;
+    $("jamKey").textContent = "Yellow ring · standing continuously for over 2 minutes (ASSUMED). " +
+      (meta.jams?.length ? "Pink square · lock event supplied in the recording." :
+        "Pink square · first long stop. No lock events supplied. A long stop alone cannot prove gridlock.");
+    found.jJam = () => {
+      const why = [...new Set(first.map(e => e.reason))].join(" ");
+      goTo(first[0].step, first.length === 1 && first[0].car ? first[0].car.id : null,
+           clockText(first[0].step) + " (+" + Number((first[0].step * STEP).toFixed(3)) + " s) · " + why);
+      fit(first.map(e => [e.x, e.y]), 18, 64);  // keep the first markers below the clock
+    };
+  }
   if (worst.step !== undefined) found.jQueue = () => {
     const q = queuesAt(worst.step)[worst.a];
     goTo(worst.step, null, `${clockText(worst.step)}: ${q.count} standing cars on the approach ` +
@@ -975,6 +1068,11 @@ home();
 showLegend();
 showFacts();
 showWaiting();
+const jams = findJams();
+for (const e of jams) {
+  e.end = e.step;
+  while (e.car && e.end < e.car.end && e.car.v[e.end + 1 - e.car.start] / 10 < STANDING) e.end++;
+}
 const moments = findMoments();
 new ResizeObserver(() => { resize(); shownKey = ""; }).observe(canvas);
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { readStyle(); shownKey = ""; });

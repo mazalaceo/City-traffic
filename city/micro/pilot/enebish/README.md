@@ -210,7 +210,8 @@ patched further here: the trips of the new city map are to replace them once tha
 Lights and car accounting pass, no teleports. Overlaps still FAIL wherever the count is not 0.
 
 **The drawing repair fixes overlaps, not the strangling.** With seeds 42 and 43 cars got in and finished about
-as in 4.1. **With seed 44 the corridor locks**: first a circle inside junction 2 from second 3250.
+as in 4.1. **With seed 44 the corridor locks**: first a circle inside junction 2: its first car stands from second 3250,
+and the circle closes about second 3420 when its third car stops too.
 **The new trip ends make it clearly worse**, as expected: the Galdanboshgot ring entry becomes the choke
 (about 100 cars standing on it from second 2700; up to 450-600 cars waiting by the strangling check).
 
@@ -708,7 +709,7 @@ We did not change demand, lanes or timings to cure any of this.
 ```
 python3 extract.py BENCH/net.xml.gz          # only to cut the roads again (already done)
 python3 run.py --bench BENCH --out OUT --table-only
-python3 run.py --bench BENCH --out OUT --seeds 42 43 44 --checks --ubtrace OUT/corridor.ubtrace.json
+python3 run.py --bench BENCH --out OUT --seeds 42 43 44 --checks --ubtrace OUT/corridor.ubtrace.json   # --ubtrace-from SECOND --ubtrace-seconds LENGTH pick another part
 python3 run.py ... --without ring split ends   # switch repairs off (join loops shift spot ring split ends paths)
 python3 run.py ... --merge M3                  # scenario: who goes first at the south merge (M1, M2, M3)
 python3 run.py ... --ordinary-ends             # what-if: no trip starts or ends on ring or short pieces

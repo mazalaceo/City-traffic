@@ -38,7 +38,9 @@ def small():
 def test_sample_survives_packing_exactly(trace):
     assert trace["vehicles"], "the simulation made no cars"
     assert make_page.check(trace) == []
-    assert make_page.unpack(make_page.pack(trace)) == trace
+    restored = make_page.unpack(make_page.pack(trace))
+    assert restored == trace
+    assert make_page.check(restored) == []
 
 
 def test_awkward_numbers_survive_exactly():
@@ -92,3 +94,33 @@ def test_command_line(tmp_path, capsys):
     source.write_text("{ not json", encoding="utf-8")
     assert make_page.main(["x", str(source), str(target)]) == 1
     assert "not valid JSON (line 1" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("field, value", [
+    ("diagnostic", "false"), ("share", 25), ("jams", {}),
+    ("jams", [{"second": 5, "x": 1, "y": 2, "reason": "outside the clip"}]),
+    ("jams", [{"second": 1, "x": "1", "y": 2, "reason": "invalid point"}]),
+    ("jams", [{"second": 1, "x": 1, "y": 2, "reason": ""}]),
+])
+def test_optional_metadata_errors(field, value):
+    t = small()
+    t["meta"][field] = value
+    with pytest.raises(make_page.TraceError, match=field):
+        make_page.build_page(t)
+
+
+def test_optional_metadata_survives_packing():
+    t = small()
+    t["meta"].update(diagnostic=True, share=0.25, run_version="v1",
+                     jams=[dict(second=1.5, x=1, y=2, reason="ASSUMED example")])
+    assert make_page.check(t) == []
+    assert make_page.unpack(make_page.pack(t)) == t
+
+
+def test_jam_at_exact_decimal_end():
+    t = small()
+    event = dict(second=2.1, x=1, y=2, reason="ASSUMED final sample")
+    t["meta"].update(n_steps=4, step_s=0.7, jams=[event])
+    assert make_page.check(t) == []
+    event["second"] = 2.100001
+    assert any("within the recording" in problem for problem in make_page.check(t))

@@ -58,10 +58,11 @@ def light_phases(now, t0, n_steps):
     return out
 
 
-def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_path, warnings=(), share=1.0, l2=False):
+def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_path, warnings=(), share=1.0, l2=False,
+           seconds=C.TRACE_SECONDS):
     """warnings = extra sentences about THIS run, shown with the facts."""
     lights = read_lights(paths["tls"])                  # the run may end before the full length
-    n_steps = min(int(round(C.TRACE_SECONDS / TRACE_STEP)), int((max(lights) - t0) / TRACE_STEP) + 1)
+    n_steps = min(int(round(seconds / TRACE_STEP)), int((max(lights) - t0) / TRACE_STEP) + 1)
     links, shift = [], 0
     for light, (node, mine) in build.signal_links(net_path).items():
         links += [dict(l, i=l["i"] + shift) for l in mine]

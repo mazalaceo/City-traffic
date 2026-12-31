@@ -16,6 +16,7 @@ import os
 import re
 import struct
 import sys
+from decimal import Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COLUMNS = ["x", "y", "a", "v", "l", "s"]  # the six numbers recorded for each car at each step
@@ -71,6 +72,23 @@ def check(trace):
             elif fact.get("status") not in ("VERIFIED", "MAPPED", "REPORTED", "ASSUMED"):
                 bad.append(f'meta.facts[{n}].status must be VERIFIED, MAPPED, REPORTED or ASSUMED, not {fact.get("status")!r}')
     n_steps = meta.get("n_steps") if is_count(meta.get("n_steps")) else 0
+    if "diagnostic" in meta and not isinstance(meta["diagnostic"], bool):
+        bad.append("meta.diagnostic must be true or false")
+    if "share" in meta and not (is_number(meta["share"]) and 0 <= meta["share"] <= 1):
+        bad.append("meta.share must be a fraction from 0 to 1")
+    jams = meta.get("jams", [])
+    if not isinstance(jams, list):
+        bad.append("meta.jams must be a list")
+    else:
+        # Compare recorded decimal times exactly, including the last sample.
+        step = Decimal(str(meta["step_s"])) if is_number(meta.get("step_s")) else Decimal(0)
+        end = (n_steps - 1) * step
+        for i, event in enumerate(jams):
+            if not (isinstance(event, dict) and all(is_number(event.get(k)) for k in ("second", "x", "y"))
+                    and isinstance(event.get("reason"), str) and event["reason"].strip()):
+                bad.append(f"meta.jams[{i}] needs second, x, y and a reason")
+            elif not 0 <= Decimal(str(event["second"])) <= end:
+                bad.append(f"meta.jams[{i}].second must be within the recording")
 
     lane_ids = set()
     for n, lane in enumerate(trace["lanes"]):
@@ -229,7 +247,8 @@ def unpack(packed):
             for _ in range(car["n"]):
                 if column["scale"]:
                     last += numbers[k]
-                    out.append(last / column["scale"])
+                    # Lane indices and signal bits must stay whole numbers.
+                    out.append(last if column["scale"] == 1 else last / column["scale"])
                 else:
                     out.append(numbers[k])
                 k += 1
@@ -246,17 +265,26 @@ def read_text(name):
         return f.read()
 
 
-def build_page(trace):
+def checked_data(trace):
     problems = check(trace)
     if problems:
         more = "" if len(problems) <= MAX_PROBLEMS else "\n  ... and more"
         raise TraceError("\n  " + "\n  ".join(problems[:MAX_PROBLEMS]) + more)
-    title = str(trace["meta"].get("title") or "Traffic recording")
+    return base64.b64encode(pack(trace)).decode("ascii")
+
+
+def build_page(trace):
+    data = checked_data(trace)
+    return render(str(trace["meta"].get("title") or "Traffic recording"), data)
+
+
+def render(title, data):
+    """The shared viewer loads its data on demand. Standalone pages include it."""
     parts = {
         "TITLE": html.escape(title),
         "INFLATE": read_text("inflate.js"),
         "VIEWER": read_text("viewer.js"),
-        "DATA": base64.b64encode(pack(trace)).decode("ascii"),
+        "DATA": data,
     }
     # one pass, so text inside one part can never be mistaken for another placeholder
     return re.sub(r"\{\{(TITLE|INFLATE|VIEWER|DATA)\}\}", lambda m: parts[m.group(1)], read_text("template.html"))

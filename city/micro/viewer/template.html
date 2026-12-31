@@ -24,7 +24,7 @@
 [hidden] { display: none !important; }
 html, body { margin: 0; background: var(--page); color: var(--text); }
 body { font: 15px/1.45 var(--font); -webkit-text-size-adjust: 100%; }
-h1 { font-size: 17px; margin: 0; }
+h1 { overflow-wrap: anywhere; font-size: 17px; margin: 0; max-height: 3em; overflow: auto; }
 h2 { font-size: 16px; margin: 0 0 6px; }
 h3 { font-size: 14px; margin: 10px 0 4px; }
 p { margin: 4px 0; }
@@ -42,7 +42,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-vi
   { outline: 3px solid var(--accent); outline-offset: 1px; }
 
 main { display: flex; flex-direction: column; }
-#mapwrap { position: relative; height: 58vh; height: 58svh; min-height: 300px; background: var(--ground); }
+#mapwrap { position: relative; height: 58vh; height: 58svh; min-height: 300px; background: var(--ground);
+           scroll-margin-top: 8rem; } /* keep the clock below the sticky warning after a jump */
 #map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #clockbox { position: absolute; left: 8px; top: 8px; background: var(--panel); border: 1px solid var(--edge);
             border-radius: 10px; padding: 4px 10px; pointer-events: none; }
@@ -62,6 +63,8 @@ main { display: flex; flex-direction: column; }
 .row label { display: flex; gap: 4px; align-items: center; }
 #play { min-width: 76px; }
 #time { width: 100%; height: 32px; accent-color: var(--accent); margin: 2px 0; }
+#jJam { background: var(--warn-bg); color: var(--warn-text); font-weight: bold; }
+#jumpNote { overflow-wrap: anywhere; }
 #jumpNote:empty { display: none; }
 #legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
 .key { display: inline-flex; align-items: center; gap: 5px; }
@@ -73,6 +76,8 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 th, td { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--edge); vertical-align: top; }
 th { font-size: 13px; color: var(--soft); font-weight: 600; }
 td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+#carTable td { white-space: normal; }
+#carTable td, #chipText, #carName, #facts, #queues td:first-child { overflow-wrap: anywhere; }
 #strip { display: block; width: 100%; }
 summary { cursor: pointer; font-weight: 600; font-size: 16px; }
 ul { margin: 4px 0; padding-left: 18px; }
@@ -85,6 +90,7 @@ li { margin: 3px 0; overflow-wrap: anywhere; }
   main { flex: 1; flex-direction: row; min-height: 0; }
   #stage { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
   #mapwrap { flex: 1; height: auto; min-height: 200px; }
+  #controls { overflow-y: auto; }
   #side { width: 370px; flex: none; overflow-y: auto; border-left: 1px solid var(--edge); }
   #chip { display: none !important; }        /* the details are already in the column */
 }
@@ -92,6 +98,7 @@ li { margin: 3px 0; overflow-wrap: anywhere; }
 </head>
 <body>
 <header>
+  <strong class="small">SOFTWARE TEST</strong>
   <h1 id="title">{{TITLE}}</h1>
   <p id="warning">Simulation output, not yet checked against video</p>
 </header>
@@ -127,12 +134,14 @@ li { margin: 3px 0; overflow-wrap: anywhere; }
       <input id="time" type="range" min="0" value="0" step="1" aria-label="Time in the recording">
       <div class="row" id="jumps">
         <span class="small">Show me:</span>
+        <button id="jJam" hidden>Jump to the first jam</button>
         <button id="jQueue" hidden>Longest queue</button>
         <button id="jLane" hidden>A lane change</button>
         <button id="jGive" hidden>Waiting on give-way green</button>
         <button id="jRed" hidden>First car after red</button>
       </div>
       <p id="jumpNote" class="small" aria-live="polite"></p>
+      <p class="small" id="jamKey" hidden></p>
       <div id="legend"></div>
     </div>
   </div>
