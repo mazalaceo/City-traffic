@@ -54,8 +54,20 @@ To follow an old route on the new map use `stable_ids.translate`: not every old 
 
 ## Junction repairs (another folder) go on top
 
-`../junction_repair/repair.py` rebuilds a net from its map file. Give it `DIR/raw.net.xml.gz` and
-`DIR/working.osm.xml`, then run `build.py` again with `--start-from repaired.net.xml.gz`.
+`../junction_repair/repair.py` rebuilds a net from its map file. Keep the whole build folder DIR where
+it is: the net's settings name files in it (`working.osm.xml`, `bench_joins.nod.xml`).
+
+```
+cd ../junction_repair
+python3 repair.py --bench DIR/raw.net.xml.gz --osm DIR/working.osm.xml --out REP/repaired.net.xml.gz
+cd ../working_v2
+mkdir NEW && cp DIR/working_relations.json NEW/          # the turn rules, which the gates read
+python3 build.py ...same inputs as above... --start-from REP/repaired.net.xml.gz --out NEW
+```
+
+This was run on the default build.  The finished repaired net is **not** interchangeable with DIR:
+799 of the 87,841 trips come out with another start or end road, and two pieces of one street (way
+159140240) get other names.  So do not drive DIR's route files on it; use the ones in NEW.
 
 ## Tests
 
@@ -73,15 +85,15 @@ scrap between them, and a scrap can lock a simulated road solid. The steps again
    past another junction or over a bridge or tunnel. Near a traffic light the street is moved 25 m away.
 2. Old junctions on a short main road keep the shape they have in the benchmark.
 3. A new main-road piece under 5 m is taken into one junction (never two lights, never wider than 40 m).
-4. The same for small-street pieces under 5 m, but no junction on a main road is touched.
-   `--no-small-joins` skips it. It takes small-street scraps from 5,522 to 1,414, but it has not reduced
-   teleports in the load test, and 10 more junctions have a missing turn (76 instead of 66).
+4. Off unless asked (`--small-joins`): the same for small-street pieces under 5 m, but no junction on a
+   main road is touched.  It took small-street scraps from 5,522 to 1,414, but did not reduce teleports in
+   the load test, and 13 more junctions had a missing turn (76 instead of 63).
 5. Off unless asked (`--lane-paths`): let a car drift into the lane it needs while crossing the junction
    before a short road. It clears most forced lane changes, but teleported more cars in the 30 % test
    (2354 and 2481 with it, 1778 and 1586 without).
 
 Gates: new main-road scraps PASS only because 7 pieces are **named exceptions**, each with its reason
-(`NAMED_SCRAPS` in `gates.py`). The forced lane change gate **FAILS**: 294 movements, all listed in
+(`NAMED_SCRAPS` in `gates.py`). The forced lane change gate **FAILS**: 298 movements, all listed in
 `forced_lane_changes.csv`.
 
 ## What is ASSUMED (not on the map)
@@ -118,14 +130,62 @@ python3 control.py --test OUT --bench-net net.xml.gz --bench-trips trips_100.rou
 | frozen map, its planned routes | 149 | not run |
 | **frozen map, empty-road routes (the control)** | **213** | **337** |
 | gate limit | 266 | 421 |
-| new map without lane paths or small joins | 1778 (FAIL) | 1586 (FAIL) |
-| new map as built now (with small joins) | 1855 (FAIL) | 2397 (FAIL) |
-| test: new map, trips start and end where the frozen ones do | 294 | not run |
+| **the MAP itself:** new map (default build), trips start and end where the frozen ones do | 294 (FAIL) | 379 (under the limit) |
+| new map (default build), trips from building doors (*) | 1778 (FAIL) | 1586 (FAIL) |
+| the same with `--small-joins` | 1855 (FAIL) | 2397 (FAIL) |
 | test: building doors, each end moved to the nearest main road | 3570 | not run |
 
-The last two rows: WHERE trips start and end matters far more than the side streets themselves.  The
-frozen ends give almost the control's result on the new map; the building-door places do not, with or
-without side streets.
+(*) Measured with the routes made on the `--lane-paths` version of the map: 75 (seed 42) and 73 (seed 7)
+of the 26,352 routes are not the same as the default build's.
+
+On the frozen ends the new map teleports 1.38 and 1.12 times as many cars as the control: one draw over
+the limit, one under.  So **the map itself does not pass yet**.  WHERE trips start and end matters far
+more than the side streets themselves: with building-door places the count is about five to eight times
+the control's.
+
+## Two junctions where the queues start
+
+With building-door trips, 33 % of the queue heads in a recorded 30 % run were at the first junction and
+12 % at the second.  Neither has a light in either map.  Nothing was changed at them.
+
+| | 47.92166, 106.81668 (`1477527671`) | 47.92156, 106.84668 (`cluster_13055593319_7983519700`) |
+|---|---|---|
+| known (MAPPED) | two primary roads cross: Толгойтын гудамж, 3 lanes each way, and Баянхошууны гудамж, 2 each way | a primary road (two one-way halves of 2 lanes) crosses Алтай-3 (tertiary, 1 lane each way) and a small unpaved street (1 lane, ASSUMED) |
+| unknown | is there a light (a marker on a TCC map 11 m away leans yes; the 2022 report's two new lights on Толгойтын were not located); who gives way really; painted turn lanes | is there a light (no signal and no document found); who gives way really; painted turn lanes |
+| who gives way in our map | Баянхошууны, to Толгойтын. **The converter chose:** no give-way, stop or signal tag, and both roads are primary | Алтай-3 and the small street, to the primary road. **The converter chose**, from the road classes in the map; no tag |
+
+Cars in the hour, full scenario (all 87,841 trips, default build), against what each kind of control
+could pass.  "Give-way" is the usual gap formula for one arm: first number with drivers accepting a 4 s
+gap and following at 2.5 s, second with 5 s and 3.2 s (all ASSUMED); it is kind to the arm (any lane for
+any turn) but assumes all the wanted main-road cars really pass.
+
+| arm (lanes) | wanted (of them left) | gives way | give-way could pass |
+|---|---|---|---|
+| **first junction** | | | |
+| from the west, Толгойтын (3) | 3029 (18) | left turn only | all / all |
+| from the east, Толгойтын (3) | 2499 (322) | left turn only | 2280 / 1311 |
+| from the north, Баянхошууны (2) | 1812 (1374) | yes | 78 / 26 |
+| from the south, Баянхошууны (2) | 1369 (234) | yes | 83 / 26 |
+| **second junction** | | | |
+| from the west, primary (2) | 5076 (258) | left turn only | 3194 / 2904 |
+| from the east, primary (2) | 1406 (58) | left turn only | 1050 / 407 |
+| from the north, Алтай-3 (1) | 705 (516) | yes | 14 / 3 |
+| from the south, Алтай-3 (1) | 1282 (1114) | yes | 12 / 3 |
+| from the east, small street (1) | 27 (1) | yes | 22 / 6 |
+
+A simple light (`../junction_load/capacity.py`: one green per group of turns that do not cross; 1,800 cars
+an hour per lane, 120 s cycle, 4 s lost per phase, all ASSUMED).  "Load" above 1 means more cars want to
+pass than can.  "Kindest": any lane for any turn, no time lost.  "Drawn": the map's lanes, with lost time.
+
+| | first junction: load, cars an hour not served | second junction |
+|---|---|---|
+| default build, kindest / drawn (8,709 and 8,496 cars) | 1.08, 379 / 1.44, 1509 | 2.11, 3304 / 2.53, 3904 |
+| frozen map, empty-road routes (7,603 and 6,555) | 0.92, 0 / 1.28, 561 | 1.60, 1630 / 1.84, 2110 |
+| frozen map, its planned routes (6,149 and 3,636) | 0.76, 0 / 0.98, 0 | 0.73, 0 / 0.84, 0 |
+
+So with empty-road routes neither a give-way junction nor a simple light can carry what is asked of the
+second junction, on either map; only the planned routes of the frozen map fit under a light.  The trips
+themselves are ASSUMED, not counted.
 
 ## What this map cannot tell you
 

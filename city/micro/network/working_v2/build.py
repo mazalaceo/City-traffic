@@ -352,7 +352,8 @@ def clean_up(args, bench, osm, raw, junctions, planned, unset, attach, report):
             attach = [n for n in attach if str(n) not in points]
         convert_again()
     how["small-street junction joins"] = []
-    for _ in range(0 if args.no_small_joins else 3):          # the same rule for small-street scraps
+    # off unless asked (--small-joins): fewer small scraps, but no fewer teleports and more missing turns
+    for _ in range(3 if args.small_joins else 0):             # the same rule for small-street scraps
         net = sumolib.net.readNet(raw)
         groups = list(merged.values()) + [j.get("nodes").split() for j in ET.parse(
             os.path.join(args.out, "auto_joins.nod.xml")).getroot().iter("join")]
@@ -495,7 +496,7 @@ def main(argv=None):
     ap.add_argument("--evidence", help="folder with signals37_v2.csv (traffic-light evidence)")
     ap.add_argument("--start-from", help="a repaired copy of raw.net.xml.gz: skip steps 1-3")
     ap.add_argument("--lane-paths", action="store_true", help="add lane paths against forced lane changes (see README)")
-    ap.add_argument("--no-small-joins", action="store_true", help="leave the small-street scraps")
+    ap.add_argument("--small-joins", action="store_true", help="also join small-street scraps (see README)")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     if os.path.realpath(args.out) == os.path.realpath(os.path.dirname(os.path.abspath(args.bench))):
@@ -507,6 +508,9 @@ def main(argv=None):
 
     if args.start_from:
         raw = args.start_from
+        # the light check still runs on the repaired net, so that its quality gate means something
+        left, gone = lights.compare_lights(bench, sumolib.net.readNet(raw), planned)
+        report["lights"] = {"still new": len(left), "benchmark lights lost": len(gone)}
     else:
         print("1 streets", flush=True)
         junctions = bench_junctions(args, bench, report)
