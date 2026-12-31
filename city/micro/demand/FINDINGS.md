@@ -1,43 +1,42 @@
 # Findings: does it matter where inside a zone a trip starts and ends?
 
-> **WARNING, 2026-12-31: made with wrong speeds.** Roads without a speed tag were driven at 100 km/h (tertiary roads 80), the map converter's
-> default, instead of the city model's written rule of 60. With the rule applied, 45,363 of 87,841 trips take another route
-> (new map, one draw, empty-road routes). Do not use the numbers below until they have been redone. See `../handoff/CHECKPOINT.md`, section 11.
->
-> First recount, same trips and ends (one draw): Баянхошуу x Толгойт 8,661 -> 6,938, Алтай-3 8,471 -> 6,144, and the road through
-> `12236641332` 12,715 -> 1,628. That the choice of trip-end rule hardly matters was also found with the wrong speeds, and must be tested again.
+> **Redone on 2026-12-31 with corrected speeds (map v25p, not accepted).** The first version let cars drive 100 km/h on roads without a
+> speed tag. The rule is 60 (ASSUMED). The old numbers were 8,724-8,895 and 8,543-8,857 at the two watched junctions. Do not use them.
 
-**In plain words.** The new map (v24, not accepted) overloads two junctions. We asked whether our rule for choosing the start and end of
-each trip causes that. Five reasonable rules, five random draws each, same 87,841 trips and same zone-to-zone table (a calibrated
-scenario, not a measured number): the two junctions still get 8,724-8,895 (Баянхошуу x Толгойт) and 8,543-8,857 (Алтай-3) cars.
-So the choice between these building-based rules does NOT explain the overload. What remains: everybody takes the same quickest
-empty-road route (these counts exaggerate for that reason), the zone table, or the map. The rules stay as they are; none was chosen.
-The frozen map's rule (all ends on about 440 main-road pieces) was not one of the five, and behaved differently in simulation.
+**In plain words.** A new map overloads two junctions. We asked whether our rule for choosing the start and end of each trip causes
+that. Five reasonable rules, five random draws each, same 87,841 trips and same zone-to-zone table (a calibrated scenario, not a measured
+number): Баянхошуу x Толгойт gets 6,936-7,122 cars and Алтай-3 gets 6,049-6,387. So the choice between these building-based rules
+does NOT explain the load there. All 20 busiest junctions also passed. What remains: everybody takes the same quickest empty-road
+route (these counts exaggerate for that reason), the zone table, or the map. None of the rules was chosen as "true".
+The frozen map's rule (all ends on about 440 main-road pieces) was not one of the five and behaves very differently: see `../network/working_v2/README.md`.
 At most junctions with few cars the choice does matter.
 
-**Checked in review.** The study was rerun: all eight result files identical, 17 tests pass. Two draws were also routed with SUMO's own
-planner. Cars wanting each junction, planner against this study:
+**Corrected speeds mattered more than any trip-end rule:** the watched junctions lost about 20 % and 28 % of their cars, and the busiest places moved
+from one short stretch west of the centre to junctions across the centre.
 
-| Junction | reference, seed 42 | difference |
-|---|---|---|
-| Баянхошуу x Толгойт `1477527671` | 8,661 / 8,747 | -1 % |
-| Алтай-3 `cluster_13055593319_7983519700` | 8,471 / 8,579 | -1 % |
-| `456720805` | 13,936 / 13,594 | +3 % |
-| `12236641332` | 12,715 / 12,352 | +3 % |
-| `10290795597` | 5,893 / 5,615 | +5 % |
+## Checked with SUMO's own planner
 
-The second draw (footprint rule, seed 42) gave the same picture: -1 % at the first two, +3 to +5 % at the others.
+The same 8,785 trips (every tenth) went through both planners (`planner_check.py`). Our route was never slower than SUMO's.
 
-The rest of this page is the lane's own report.
+| SUMO's planner | same route as ours | difference at the 20 busiest and 2 watched junctions |
+|---|---:|---|
+| default: 1.5 s extra for each turn that must give way | 6,828 (78 %) | -4.7 to +12.5 % |
+| without that extra | 8,455 (96 %) | 19 of 22 within 0.4 %; the others +1.1, +3.6 and +5.6 % |
 
-## Trip ends on v24
+So the two planners agree, and the 1.5 s extra explains nearly all of the gap. Nobody measured 1.5 s here: it is SUMO's default (ASSUMED).
+It moves up to 12.5 % of the cars at single busy junctions, more than the trip-end rule does. **The simulations use it, this study does not.**
+Both watched junctions barely react to it (-0.6 and +0.2 %).
 
-**SOFTWARE TEST only.** No simulation, field validation, exam or acceptance of v24.
+The rest of this page is the detailed report, with its numbers brought up to date.
+
+## Trip ends on v25p
+
+**SOFTWARE TEST only.** No simulation, field validation, exam or acceptance of the map.
 
 **VERIFIED from [junctions.csv](results/junctions.csv) and
 [draws.csv](results/draws.csv)**. All 20 busiest SUMO junctions
 passed the predeclared sensitivity test. Both junctions highlighted in
-working_v2 passed too. The highest-ranked failure was 73rd
+working_v2 passed too. The highest-ranked failure was 33rd
 ([all_used.csv.gz](results/all_used.csv.gz)). Counts are
 sensitive in many other locations. No rule is selected by its junction loads.
 
@@ -88,7 +87,7 @@ journeys, with no arrival-hour cutoff.
 VERIFIED files under [city/micro/demand](.). README.md audits
 the old rule, gives evidence, explains terms and documents the inputs and
 outputs. weights.py imports the original weight functions. streets.py reads
-v24 lane shapes and passenger turns. study.py checks the frozen join, draws
+the map's lane shapes and passenger turns. study.py checks the frozen join, draws
 positions and enforces the checks. audit.py checks connector membership,
 ordered pair totals, unchanged sides and fallback locations. routing.py and paths.cpp find and verify
 static routes. study.py and summarize.py produce the eight result files. review.py prints
@@ -96,11 +95,11 @@ the evidence behind the findings and compares raw draws. test_demand.py
 covers the checks and published totals. .gitignore excludes scratch data and
 the compiled helper. No inputs changed.
 
-VERIFIED from bench/trips_100.rou.xml, v24/trips.xml and the completed
+VERIFIED from bench/trips_100.rou.xml, v25p/trips.xml (the same trips as v24) and the completed
 draws in checks.csv. All 87,841 IDs joined
 once with identical seconds. Each corrected draw preserved every car's
 ordered pair. All 22,500 pair totals matched, including 14,394 nonempty pairs.
-The study expanded all 2,196,025 routes and checked 211,660,751 successive
+The study expanded all 2,196,025 routes and checked 207,203,853 successive
 street pairs against the original passenger turn graph. No failed
 routes, prohibited street matches, drawn junction intrusions or changed zones
 were found in the generated draws. The screen removed 54 otherwise eligible street pieces
@@ -117,46 +116,40 @@ five seeds for any single rule. The detailed CSV gives all individual draws.
 
 | Rank | SUMO node | All draws | Rule means | Largest seed span | Total span / mean |
 |---:|---|---:|---:|---:|---:|
-| 1 | `456720805` | 13503–13832 | 13579.6–13788.6 | 165 | 2.41% |
-| 2 | `cluster_456720803_947443903` | 13113–13426 | 13139.8–13367.2 | 122 | 2.37% |
-| 3 | `5119427552` | 12370–12719 | 12393.8–12672.8 | 128 | 2.79% |
-| 4 | `10701136736` | 12325–12660 | 12349.2–12607.0 | 120 | 2.69% |
-| 5 | `10701158379` | 12298–12642 | 12323.4–12584.4 | 127 | 2.76% |
-| 6 | `12236641332` | 12249–12602 | 12296.6–12543.0 | 145 | 2.85% |
-| 7 | `1882685655` | 12215–12519 | 12257.2–12478.0 | 155 | 2.46% |
-| 8 | `9869155946` | 12210–12549 | 12247.6–12480.2 | 157 | 2.74% |
-| 9 | `5119431425` | 12182–12515 | 12226.8–12441.2 | 152 | 2.7% |
-| 10 | `10701136748` | 12184–12487 | 12223.0–12429.0 | 149 | 2.46% |
-| 11 | `3104984882` | 12156–12459 | 12197.0–12403.8 | 146 | 2.46% |
-| 12 | `11434300975` | 12091–12370 | 12130.0–12328.2 | 151 | 2.28% |
-| 13 | `2442338351` | 12037–12352 | 12103.4–12302.8 | 148 | 2.58% |
-| 14 | `6540812310` | 12030–12340 | 12079.4–12278.6 | 164 | 2.54% |
-| 15 | `6540812317` | 12022–12324 | 12069.8–12269.4 | 151 | 2.48% |
-| 16 | `13852084725` | 12017–12317 | 12064.8–12264.2 | 150 | 2.46% |
-| 17 | `1882685818` | 12014–12302 | 12059.8–12254.4 | 156 | 2.37% |
-| 18 | `4516510968` | 12009–12307 | 12056.2–12250.4 | 150 | 2.45% |
-| 19 | `2498139780` | 11971–12282 | 12033.0–12234.0 | 146 | 2.56% |
-| 20 | `2498151050` | 11960–12263 | 12019.6–12214.4 | 151 | 2.5% |
-| 46 | `1477527671` | 8724–8895 | 8755.4–8843.6 | 98 | 1.95% |
-| 48 | `cluster_13055593319_7983519700` | 8543–8857 | 8564.4–8839.2 | 76 | 3.62% |
+| 1 | `cluster_4265853627_4265853628` | 10927–11141 | 10991.6–11103.4 | 147 | 1.94% |
+| 2 | `cluster_1054352912_3911981611` | 9962–10740 | 10055.2–10586.0 | 234 | 7.48% |
+| 3 | `cluster_2086224568_280742184` | 9327–9659 | 9419.0–9596.0 | 250 | 3.49% |
+| 4 | `cluster_1055337678_1055337687_305119842_8047231656` | 8829–9188 | 8872.8–9137.6 | 123 | 3.97% |
+| 5 | `cluster_5525610365_5525610369_5525610370_5525610374` | 8346–8726 | 8419.4–8687.6 | 147 | 4.45% |
+| 6 | `cluster_2533599357_3279696277_4088707925_947444119` | 8209–8416 | 8260.0–8356.4 | 115 | 2.49% |
+| 7 | `cluster_5525614585_5525614589_5525614594_8049360653` | 8033–8404 | 8110.8–8344.2 | 136 | 4.53% |
+| 8 | `cluster_1054352981_1054353105_200777167_6518964489_#2more` | 7942–8374 | 8005.8–8318.2 | 169 | 5.28% |
+| 9 | `cluster_13131463703_13830563348_2083723203_2083723205_#1more` | 8053–8193 | 8079.8–8149.6 | 92 | 1.72% |
+| 10 | `cluster_318126753_804743254_804743279_804743361` | 7784–8028 | 7852.8–7944.6 | 160 | 3.08% |
+| 11 | `cluster_1270396026_2513512815` | 7627–7889 | 7686.2–7833.8 | 194 | 3.38% |
+| 12 | `cluster_1712421366_5472989220` | 7485–7794 | 7569.8–7700.2 | 217 | 4.05% |
+| 13 | `cluster_1268520278_2499240117_8420542693` | 7332–7655 | 7378.6–7579.6 | 169 | 4.3% |
+| 14 | `cluster_13131426177_2087847371` | 7308–7431 | 7377.0–7383.8 | 123 | 1.67% |
+| 15 | `cluster_13131426197_14108944894_14108944895_14108971943_#5more` | 7232–7453 | 7290.2–7431.0 | 110 | 3.0% |
+| 16 | `3913061711` | 7146–7520 | 7236.6–7417.8 | 181 | 5.08% |
+| 17 | `cluster_13276245896_13276245897_14131069069_5541811327` | 7150–7436 | 7239.0–7376.8 | 160 | 3.93% |
+| 18 | `200778676` | 7026–7343 | 7091.0–7305.6 | 153 | 4.4% |
+| 19 | `cluster_2500456403_4205711089` | 7071–7323 | 7123.6–7230.2 | 228 | 3.51% |
+| 20 | `cluster_305119856_3973275895` | 6870–7161 | 6912.8–7123.6 | 122 | 4.12% |
+| 21 | `1477527671` | 6936–7122 | 6996.6–7054.8 | 136 | 2.65% |
+| 59 | `cluster_13055593319_7983519700` | 6049–6387 | 6094.6–6338.0 | 112 | 5.45% |
 
-VERIFIED from junctions.csv. Ranks 1–20 lie between longitudes 106.87628
-and 106.890869, along a short corridor. A car can cross several of these
-nodes. My expectation of some failures in the top 20 was wrong. The two
-watched nodes (46 and 48) still attract thousands of cars in all cases.
-At rank 48 the footprint mean is 8,839.2 against the reference's 8,564.4.
-That 274.8-car shift exceeds the largest within-rule span of 76 even though
-the count passes. Robust by this definition does not mean identical.
+VERIFIED from junctions.csv. A car can cross several of these nodes. My expectation
+of some failures in the top 20 was wrong. The two watched nodes are now ranks 21 and 59.
+Robust by this definition does not mean identical. At rank 2 the rule means differ by 531 cars,
+more than the largest within-rule span of 234.
 
-VERIFIED supplemental scan after seeing the corridor, same criterion,
-[all_used.csv.gz](results/all_used.csv.gz).
-Of 38,260 nodes used at least once, 2,097 passed and 36,163 failed.
-31,670 failures averaged fewer than 100 cars. Small denominators and
+VERIFIED supplemental scan, same criterion, [all_used.csv.gz](results/all_used.csv.gz).
+Of 38,274 nodes used at least once, 2,038 passed and 36,236 failed.
+31,697 failures averaged fewer than 100 cars. Small denominators and
 random variation matter. A failure cannot by itself establish a rule effect.
-At rank 73, `10290795597` spans 5,407–6,070 (11.73%). Its footprint and
-residential means differ by 516.2 cars (5,472.0 versus 5,988.2), against
-a maximum seed span of 130. Ranks 74 and 75 also fail. Zero-use nodes were
-left unclassified.
+The first failures are rank 33, `6236425319`, spanning 6,308–6,984 (10.18%), and rank 58,
+`cluster_1653176526_8049208694`, spanning 5,897–6,522 (10.05%). Zero-use nodes were left unclassified.
 
 ## Where the ends moved
 

@@ -1,6 +1,7 @@
 # Where within a zone could trips begin and end?
 
-Offline SOFTWARE TEST only. v24 is unaccepted. No simulation or exam here.
+Offline SOFTWARE TEST only. The results use v25p: v24 with speeds corrected, same trips, same streets.
+Where this page says v24, the streets are identical. To repeat it, put the v25p map in the v24 place of DATA. The map is unaccepted. No simulation or exam here.
 [PLAN.md](PLAN.md) gives the expectations and the pass rule. See
 [FINDINGS.md](FINDINGS.md) for findings. No choice depends on relieving congestion.
 
