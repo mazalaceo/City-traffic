@@ -1,0 +1,8 @@
+[
+  {"name":"give_way", "kind":"permissive", "turn":["n_in","e_out"]},
+  {"name":"arrow", "kind":"protected", "turn":["n_in","e_out"], "seconds":10},
+  {"name":"ban", "kind":"prohibited", "turn":["n_in","e_out"]},
+  {"name":"left_lane", "kind":"lanes", "from":"n_in", "links":[[0,"w_out",0],[0,"s_out",0],[1,"e_out",1]]},
+  {"name":"red0", "kind":"timing", "greens":[31,43], "all_red":0, "cycle":80},
+  {"name":"red2", "kind":"timing", "greens":[29,41], "all_red":2, "cycle":80}
+]

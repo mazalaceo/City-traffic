@@ -1,0 +1,5 @@
+[
+  {"name":"M1", "kind":"base"},
+  {"name":"M2", "kind":"merge", "yield":"356298475"},
+  {"name":"M3", "kind":"merge", "zipper":true}
+]

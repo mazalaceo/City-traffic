@@ -1,0 +1,5 @@
+[
+  {"name":"permissive", "kind":"permissive", "turn":["494966350", "-49167393#2"]},
+  {"name":"protected", "kind":"protected", "turn":["494966350", "-49167393#2"], "seconds":10},
+  {"name":"prohibited", "kind":"prohibited", "turn":["494966350", "-49167393#2"]}
+]
