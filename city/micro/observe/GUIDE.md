@@ -76,8 +76,8 @@ stop line, until the queue is gone. Repeat for 20 greens. Send me the lap times.
 The simulated corridor is paused until we know these facts. Most useful first. Film from the pavement, at rush hour if
 you can. A left turn "with an arrow" means the left-turners get their own green arrow while the oncoming cars have red.
 
-1. **Энэбиш avenue x Хувьсгалын зам, 47.92525, 106.89597.** Film the lights for 12 minutes, with the signal in view.
-   Do left-turners get an arrow? Where do they wait inside the junction? How many lanes does each side have?
+1. **Энэбиш avenue x Хувьсгалын зам, 47.92525, 106.89597.** First: is there a working traffic light at all? (Our map has
+   one, but we found no other evidence.) If yes, film it for 12 minutes with the signal in view. Do left-turners get an arrow? Where do they wait inside the junction? How many lanes does each side have?
 2. **Энэбиш x Эх нялхас, 47.92338, 106.88974.** Film the lights for 12 minutes. How long is the left arrow for cars
    coming from Баянбүрд?
 3. **Where Энэбиш avenue and Их тойруу join before Баянбүрд, 47.92785, 106.90488** (`maps/merge_question.png`).
