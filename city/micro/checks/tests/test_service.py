@@ -1,7 +1,8 @@
 import pytest
 
 import runfiles
-from conftest import cross_roads, flow, set_program, write_routes
+import service
+from conftest import build, cross_roads, flow, set_program, write_routes
 from netfile import Net
 from service import check_service, judge
 
@@ -122,3 +123,24 @@ def test_a_light_that_was_not_recorded_gives_no_answer(tmp_path):
     path.write_text(path.read_text().replace('id="C"', 'id="other"'))
     r = check_service(net, dirs, routes)
     assert r["status"] == "INCONCLUSIVE" and "no state" in r["lines"][0]
+
+
+# ---------------- counting cars where two junctions are close together --------------------------------
+
+def test_a_car_already_inside_the_next_junction_is_counted(tmp_path):
+    """in -> junction A -> 14 m road -> junction B: one second later the car can be inside B."""
+    nodes = dict(w=(0, 0), A=(100, 0), B=(125, 0), e=(250, 0), s=(100, -80), t=(125, -80))
+    net = Net(build(tmp_path, nodes, [("in", "w", "A", 1), ("short", "A", "B", 1), ("out", "B", "e", 1),
+                                      ("sa", "s", "A", 1), ("sb", "t", "B", 1)]))
+    turns = service.turns_of(net, ["A"])
+    inside_b = service.turns_of(net, ["B"])[("short", "out")][0]["chain"][0]
+    assert net.lanes["short_0"]["length"] < service.ONE_SECOND
+
+    def counted(lane):
+        frames = [(0.0, {"car": dict(lane="in_0", pos=net.lanes["in_0"]["length"] - 1, speed=0.0)}),
+                  (1.0, {"car": dict(lane=lane, pos=1.0, speed=13.9)})]
+        return service.measure(net, frames, {}, {"car": ["in", "short", "out"]}, turns)[0][("in", "short")]["through"]
+
+    assert counted("short_0") == 1 and counted(inside_b) == 1 and counted("in_0") == 0
+    net.lanes["short_0"]["length"] = 300.0             # too far for one second: it was lifted there (teleport)
+    assert counted(inside_b) == 0

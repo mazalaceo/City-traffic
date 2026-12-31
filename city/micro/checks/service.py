@@ -31,6 +31,9 @@ JAM_AFTER = 600         # s: no car at all through the junction this long at the
 SEEDS = 3
 
 
+ONE_SECOND = 40.0     # m; a next road shorter than this can be crossed within one second (ASSUMED)
+
+
 def upper(n):
     """One-sided 95 % upper limit of a count of n cars (Poisson), found by halving."""
     def chance(m):
@@ -166,6 +169,9 @@ def measure(net, frames, lights, routes, turns):
             if new in wait_lanes[id(k)]:
                 continue
             gone_on = new in k["chain"] or (not new.startswith(":") and net.lanes[new]["edge"] == k["to"])
+            if not gone_on and net.lanes[k["to_lane"]]["length"] < ONE_SECOND:      # already past a short road
+                gone_on = (not new.startswith(f":{k['junction']}_") if new.startswith(":")
+                           else net.lanes[new]["edge"] != k["frm"])
             if gone_on:
                 turn = (k["frm"], k["to"])
                 out[turn]["through"] += 1

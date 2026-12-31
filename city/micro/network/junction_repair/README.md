@@ -45,7 +45,7 @@ in an hour, lowest - highest of the seeds.
 | 7 | J + light | 341 -> 5 | 2080-2117 -> 1843-1977 | five | Passes the list, **not included**: invented light starves the main road |
 | 12 | J, J + 2022 plan | stuck cars in 4 of 5 seeds -> none | 247-887 -> 1625-2101 | five | Passes the list, **not included**: service cannot be judged |
 | 3 | J + same light | 1035 -> 0 | 2130-4303 -> 4197-4232 | 42-44 | Fails: one new pair (48 events) |
-| 4 | J | stuck car in every seed -> none | 72-515 -> 2699-2887 | 42-44 | Fails: one new pair (2 events), one U-turn starved |
+| 4 | J | stuck car in every seed -> none | 72-515 -> 2699-2887 | 42-44 | Fails: one new pair (2 events) |
 | 5 | J, zipper | 28 -> 0 to 7 | | 42-44 | Fails |
 | 9 | W | 69 -> 71 | | 42-44 | Fails: nothing changed |
 
@@ -87,9 +87,11 @@ is withdrawn. Tried: W, Wall, J, JW, JWall, JL, JLWall, JL1.
 jam starts **inside this junction**: the map draws it as two halves with road pieces 0.2 m long between them.
 A car on such a piece cannot change to the only lane that leads on, so it stands for ever and the others queue
 behind it. Joining all the points (J4, or J4L with the old light phases) removes the jam and serves at least 5
-times as many cars. Still not accepted: J4 has a new pair (2 events) in the junction, J4L has one (2 events) at a
-junction further on, and in both the U-turn on Peace Avenue gets about 7 of 55 cars (as built 4; we do not know
-if this U-turn is legal). Also tried: S, W (the copy jams either way).
+times as many cars. Still not accepted: J4 has a new pair (2 events) in the junction, and J4L has one (2 events)
+at another light about 630 m away, which gets almost no traffic as long as this junction jams. Watch: the
+U-turn on Peace Avenue gets only 0-4 of 55 cars in an hour (as built none; we do not know if this U-turn is
+legal). Also tried: S, W (the copy jams either way), J4L plus waiting spots (no spot needs moving, so it is
+the same as J4L).
 
 **5. 47.92695, 106.94155 - a merge, no light mapped.** Two roads with 5 lanes together are squeezed into 3 at
 one point, after a 0.2 m road piece. Zipper merging (Z, ASSUMED driver rule): overlaps 28 -> 7, not enough.
@@ -134,7 +136,7 @@ the left turn from the west (9 cars an hour), green with a give-way (ASSUMED). T
 so 670 west-to-east cars that looped through them now pass the light. `checks/signals.py` finds nothing wrong
 with the light in the copy, J12 or J12P.
 
-Variants tried per place: 1: 4, 2: 3, 3: 8, 4: 4, 5: 3, 6: 2, 7: 2, 8: 2, 9: 1, 10: 1, 11: 2, 12: 2.
+Variants tried per place: 1: 4, 2: 3, 3: 8, 4: 5, 5: 3, 6: 2, 7: 2, 8: 2, 9: 1, 10: 1, 11: 2, 12: 2.
 
 ## Separating the two directions along the whole road (S2, not accepted yet)
 
@@ -148,8 +150,13 @@ directions over the whole stretch.
   where cars are visibly on top of each other. Bridges and tunnels are not counted as sharing ground.
 - Test at places 1 and 2 (one seed): strict pairs on roads that are not lane changes fell from 2431 to 13
   (place 1) and 3681 to 38 (place 2).
-- Not accepted: at place 1 one approach carried 17 % fewer cars in 2 seeds of 3 (cause not found); at place 2
-  a small new pair appeared (3 events).
+- Not accepted: at place 1 one approach carried 17 % fewer cars (seeds 42-44); at place 2 a small new pair
+  appeared (3 events).
+- The cause at place 1 (approach 494966350): 443 cars an hour want to turn left, one lane leads there and the
+  light (invented by SUMO, ASSUMED) lets about 38 through. The queue fills that lane in both copies. Sometimes a
+  left-turner stops in the other lane to wait for a gap, and then that lane stops too. This happened in 2 of 9
+  seeds with S2 and 0 of 9 without it: too few to say whether S2 causes it. The thing to fix is the left turn,
+  not the drawing.
 
 ## Close carriageways, and lane counts
 
