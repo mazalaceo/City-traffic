@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>{{TITLE}}</title>
+<style>
+/* colours: dark by default, light if the device asks for it */
+:root {
+  --page: #10201f; --panel: #182c2b; --edge: #3a5152; --text: #eef5f3; --soft: #b7c9c7; --accent: #8fd6e6;
+  --warn-bg: #4a3608; --warn-text: #ffe3a1;
+  --ground: #132524; --road: #3b4447; --paint: #e8eef0; --centre: #e6c558; --path: #ffffff;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --page: #eef1f0; --panel: #ffffff; --edge: #b9c6c5; --text: #132322; --soft: #475c5a; --accent: #0b6f86;
+    --warn-bg: #ffe9b0; --warn-text: #4a3300;
+    --ground: #d9e0dc; --road: #5d676b; --paint: #ffffff; --centre: #ffd95c; --path: #000000;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--page); color: var(--text); }
+body { font: 15px/1.45 var(--font); -webkit-text-size-adjust: 100%; }
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 6px; }
+h3 { font-size: 14px; margin: 10px 0 4px; }
+p { margin: 4px 0; }
+.small { font-size: 13px; color: var(--soft); }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--edge);
+         display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 10px; }
+#warning { margin: 0; background: var(--warn-bg); color: var(--warn-text); padding: 2px 8px; border-radius: 6px;
+           font-weight: 600; font-size: 13px; }
+
+button, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--edge);
+                 border-radius: 8px; min-height: 40px; min-width: 40px; padding: 0 10px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible, summary:focus-visible
+  { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+main { display: flex; flex-direction: column; }
+#mapwrap { position: relative; height: 58vh; height: 58svh; min-height: 300px; background: var(--ground); }
+#map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#clockbox { position: absolute; left: 8px; top: 8px; background: var(--panel); border: 1px solid var(--edge);
+            border-radius: 10px; padding: 4px 10px; pointer-events: none; }
+#clock { display: block; font-size: 24px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#lightsin { font-size: 13px; color: var(--soft); }
+#zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#zoom button { min-width: 72px; }
+#chip { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center;
+        justify-content: space-between; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px;
+        padding: 4px 4px 4px 10px; font-size: 14px; max-width: 520px; font-variant-numeric: tabular-nums; }
+@media (max-width: 500px) { #zoom button { min-width: 44px; padding: 0 6px; font-size: 13px; } }
+#loading { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; background: var(--panel);
+           border: 1px solid var(--edge); border-radius: 8px; padding: 8px 10px; }
+
+#controls, #side { padding: 8px 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+.row label { display: flex; gap: 4px; align-items: center; }
+#play { min-width: 76px; }
+#time { width: 100%; height: 32px; accent-color: var(--accent); margin: 2px 0; }
+#jumpNote:empty { display: none; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.key { display: inline-flex; align-items: center; gap: 5px; }
+.key i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; border: 1px solid #000; }
+
+#side > * { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 10px 12px;
+            margin: 0 0 8px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--edge); vertical-align: top; }
+th { font-size: 13px; color: var(--soft); font-weight: 600; }
+td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+#strip { display: block; width: 100%; }
+summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+ul { margin: 4px 0; padding-left: 18px; }
+li { margin: 3px 0; overflow-wrap: anywhere; }
+.lamp { display: inline-block; width: 22px; height: 9px; margin-right: 4px; border: 1px solid #000; }
+
+/* laptop: map on the left filling the screen, numbers in a column on the right */
+@media (min-width: 860px) {
+  body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  main { flex: 1; flex-direction: row; min-height: 0; }
+  #stage { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+  #mapwrap { flex: 1; height: auto; min-height: 200px; }
+  #side { width: 370px; flex: none; overflow-y: auto; border-left: 1px solid var(--edge); }
+  #chip { display: none !important; }        /* the details are already in the column */
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">{{TITLE}}</h1>
+  <p id="warning">Simulation output, not yet checked against video</p>
+</header>
+<main>
+  <div id="stage">
+    <div id="mapwrap">
+      <canvas id="map" tabindex="0" aria-label="Map of the junction with moving cars. Arrow keys move the map, plus and minus zoom, N follows the next car."></canvas>
+      <div id="clockbox"><b id="clock">--:--:--</b><span id="lightsin"></span></div>
+      <div id="zoom">
+        <button id="zin" aria-label="Zoom in">+</button>
+        <button id="zout" aria-label="Zoom out">&minus;</button>
+        <button id="zhome">Junction</button>
+        <button id="zall">All roads</button>
+      </div>
+      <div id="chip" hidden><span id="chipText"></span><button id="chipStop" aria-label="Close car details">Close</button></div>
+      <p id="loading" role="status">Loading the recording...</p>
+    </div>
+    <div id="controls">
+      <div class="row">
+        <button id="play">Play</button>
+        <button id="back" aria-label="Back one step">Step back</button>
+        <button id="fwd" aria-label="Forward one step">Step on</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option>
+            <option value="5">5x</option><option value="10">10x</option>
+          </select></label>
+        <label>Colour
+          <select id="colour">
+            <option value="speed">speed</option><option value="move">turn</option><option value="wait">waiting time</option>
+          </select></label>
+      </div>
+      <input id="time" type="range" min="0" value="0" step="1" aria-label="Time in the recording">
+      <div class="row" id="jumps">
+        <span class="small">Show me:</span>
+        <button id="jQueue" hidden>Longest queue</button>
+        <button id="jLane" hidden>A lane change</button>
+        <button id="jGive" hidden>Waiting on give-way green</button>
+        <button id="jRed" hidden>First car after red</button>
+      </div>
+      <p id="jumpNote" class="small" aria-live="polite"></p>
+      <div id="legend"></div>
+    </div>
+  </div>
+  <div id="side">
+    <section id="car" hidden>
+      <h2 id="carName"></h2>
+      <table id="carTable"></table>
+      <div class="row"><button id="follow">Follow</button><button id="close">Close</button></div>
+      <p class="small">Line on the map: solid = where it has been, dashed = where it goes later in the recording.</p>
+    </section>
+    <section>
+      <h2>Right now</h2>
+      <table id="now"></table>
+      <h3>Queue on each approach</h3>
+      <table id="queues"></table>
+      <p id="waiting" hidden></p>
+      <p class="small">A car is "standing" when it moves slower than 0.5 m/s (under 2 km/h). The queue of an approach is
+        every standing car on the roads that lead to its stop line (cars already past a stop line, inside that
+        junction, are not counted).
+        "Reaches" is the distance along the road from the stop line to the back of the last of them.
+        Standing cars need not be in one unbroken line.
+        A "+" means the queue fills the whole recorded road and may go back further.</p>
+    </section>
+    <section>
+      <h2>Traffic lights</h2>
+      <canvas id="strip" role="img"></canvas>
+      <p class="small">
+        <span class="lamp" style="background:#23e06a"></span>G green, goes first<br>
+        <span class="lamp" style="background:linear-gradient(90deg,#23e06a 20%,#0d3a1f 20% 40%,#23e06a 40% 60%,#0d3a1f 60% 80%,#23e06a 80%)"></span>g green, but must give way<br>
+        <span class="lamp" style="background:#ffc21a"></span>y yellow &nbsp;
+        <span class="lamp" style="background:#ff3b30"></span>r red</p>
+    </section>
+    <details open id="real">
+      <summary>What is real here?</summary>
+      <div id="facts"></div>
+    </details>
+    <details>
+      <summary>How to use</summary>
+      <ul>
+        <li>Drag to move the map. Scroll or pinch to zoom.</li>
+        <li>Tap a car to follow it.</li>
+        <li>Keys: space = play or pause; left and right = one step; plus and minus = zoom; N = follow the next car;
+          Esc = stop following. When the map is selected, the arrow keys move it.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+<script type="application/octet-stream" id="data">{{DATA}}</script>
+<script>
+{{INFLATE}}
+</script>
+<script>
+{{VIEWER}}
+</script>
+</body>
+</html>

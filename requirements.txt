@@ -14,3 +14,7 @@ matplotlib      # draws the result maps and charts (also used by the corridor mo
 rasterio        # reads the WorldPop population grid (a .tif map file)
 scikit-learn    # groups the population squares into 150 neighbourhoods (k-means)
 pyproj          # converts map coordinates; sumolib needs it for this (named in build_inputs.py's header)
+
+# --- individual-vehicle simulation (city/micro/) ---
+# also uses eclipse-sumo, traci, sumolib, numpy and numba from above
+pytest          # runs the automatic tests
