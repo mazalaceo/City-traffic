@@ -56,9 +56,10 @@ const compareData = page => page.evaluate(trace => {
 }, T);
 
 // the colour of the canvas at a screen point
+// pixel number 336 covers 336 up to 337, so round DOWN: rounding up reads the neighbour, on the edge of a stripe
 const pixel = (page, x, y) => page.evaluate(([x, y]) => {
   const canvas = document.getElementById("map"), dpr = window.__viewer.size().dpr;
-  return Array.from(canvas.getContext("2d").getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data.slice(0, 3));
+  return Array.from(canvas.getContext("2d").getImageData(Math.floor(x * dpr), Math.floor(y * dpr), 1, 1).data.slice(0, 3));
 }, [x, y]);
 const rgb = hex => [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16));
 const near = (a, b, tol) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
