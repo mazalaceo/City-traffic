@@ -1,0 +1,100 @@
+# Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
+
+For a **fresh architect session** with no memory of the earlier work. Read `/CLAUDE.md` first (roles and rules), then
+`city/micro/ARCHITECTURE.md`, then this file. The owner is learning to code: explain everything in plain words.
+
+Label of every micro result: SOFTWARE TEST, not traffic. Exam of the older static model (`city/results/exam.txt`): routes
+11 % median error (10/10), junctions 11 % (5/6 within 35 %). **No vehicle simulation has ever taken an exam.**
+87,841 trips/h is a calibrated scenario (20 kept settings: 71,049-112,736), never "measured".
+
+## 1. Where the code is
+- Repository `mazalaceo/city-traffic`, branch `ccr-fc32bb1c-r7iib7` (it is also the default branch, so no pull request).
+- Last development commit before this file: `9a9b703`. Uncommitted work at that moment: **none**.
+- S = `/tmp/claude-0/s/745594638849/scratchpad` is the container's work folder (42 GB). It is NOT saved by GitHub and
+  disappears with the container. What matters of it is in the bundle (section 4).
+
+## 2. Running when this was written (leave them alone)
+Route learning, frozen map (F) against new map v24 (N), 26,352 trips, 20 mornings each, in `S/dev/learn/v24`:
+
+| run | process then | state then |
+|---|---|---|
+| F_s42 | 498 | morning 16 of 20: 52 teleports |
+| N_s42 | 499 | morning 4: teleports 1764, 1075, 385, 258 |
+| N_s7 | 845 | morning 2: 1721, 1257 |
+| F_s7 | 846 waits, then starts after F_s42 | - |
+
+The learning agent watches them and writes the result. A stopped run continues from its last finished morning:
+start the same command again. The gate and expectations were written first (`DECLARED.md` here): mean teleports of mornings
+16-20, N <= 1.25 x F for seed 42 AND 7. If N fails, one diagnosis run D_s42. Do not change either.
+
+## 3. Commands
+```
+pip install eclipse-sumo==1.29.0 traci==1.29.0 sumolib==1.29.0 numpy numba pytest       # Python 3.13
+export S=/tmp/claude-0/s/745594638849/scratchpad      # scripts contain this path: unpack the bundle there
+cd $S/dev/learn/v24 && python3 prepare.py && python3 drive.py N_s42 20      # learning run (arms F_ N_ D_, seeds 42 7)
+sh city/micro/handoff/build24.sh --evidence $S/diag2/evidence             # rebuild map v24 (needs pyarrow and shapely)
+cd city/micro/pilot/enebish && python3 run.py --help                       # corridor (README there: every version)
+cd city/micro/viewer && python3 make_page.py --help                        # recording -> web page with moving cars
+cd $S/diag2/bench && sha256sum -c SHA256SUMS                               # the frozen benchmark is unchanged
+```
+Tests (each folder: `python3 -m pytest -q`), run for this checkpoint: checks 96, streets 26, working_v2 24 (1 skipped),
+observe 24, viewer 18, learn 17, ikh_mongol 12, junction_load 12, central_post 11, junction_repair 9, enebish 28.
+**277 passed, 1 skipped, 0 failed.** With `WORKING_V2_BUILD=v24` one test fails as it should (forced lane changes).
+
+## 4. The bundle (large files, given to the owner, not in this public repository)
+Unpack in S: `tar -xJf ub_checkpoint_partN.tar.xz`.
+1 = frozen benchmark, road download, light evidence, all scratch scripts and small results. 2 = map v24.
+3 = buildings and Overture map files (only to rebuild v24 from nothing).
+```
+5866e2b32db1943956c8249fe044d9d8b39128893c0543b373964a7f56d89294  ub_checkpoint_part1.tar.xz
+927bfcf091afb90ba927c26f4ebbbf3ee16bf43c71c11f61636321f0c1588ffa  ub_checkpoint_part2.tar.xz
+0e36271f9807b47a554dcdb70d5f0b528ba2056c2e19246a366566d7235a6202  ub_checkpoint_part3.tar.xz
+v24 inside part 2:
+4adc61cce3797689890a457a8f67bf37bf16e94267620263b76e921d03fe0031  working.net.xml.gz
+65b9b1e365277dfc51db5e178e664b52e64d5381c6b123b2018ea08e469645fb  raw.net.xml.gz
+7e47ba77ce204104a6147449437612d761cad64d0c2d46c03ff2d884cd762dd4  trips.xml
+60e93d48218399da75488eb29af23ef818697fafda9f89f5eee600606f09cf27  working.osm.xml
+```
+Left out on purpose: keys, licensed driving times, all count tables, report PDFs and pictures, council transcripts.
+
+## 5. State of each part
+| part | state |
+|---|---|
+| `checks/` | works: lights, accounting, overlaps, gridlock, stuck, choke, blocked turns. Limits provisional |
+| `viewer/`, `observe/measure` | work: moving cars; measuring from video (no video yet) |
+| pilots central_post, ikh_mongol | run; lights partly assumed; not verified |
+| corridor `pilot/enebish` 4.2 | **unreliable**: at 50 % of the cars locks with seed 44, not with 42, 43. 4.3 rejected |
+| `network/junction_repair` | places 1, 2, 6, 8, 10, 11 accepted; 3, 4, 5, 7, 9 open; 12 candidate |
+| `network/working_v2` v24 | **not accepted**: roads alone 294/379 teleports, limits 266/421 (seeds 42/7); with building-door trips 1,778/1,586 |
+| `network/junction_load` | 8 of 345 places over capacity even on the generous reading |
+| `learn/` | works; comparison running; stop rule not approved, never write "converged" |
+
+## 6. Decisions in force
+- Board and owner approved: pilot first; static model for screening, SUMO for vehicles; one road map; repeated-day learning.
+- Never cut demand, raise capacity, or choose an assumption because traffic flows better. Pass rules are written before runs.
+- A corridor version passes only with three seeds. Lane paths and small-street joins are off. Trip ends stay at buildings.
+- Owner cannot answer junction questions or visit: they are **UNKNOWN**, including Баянхошуу x Толгойт and Алтай-3.
+  Test plausible alternatives with the same trips and report what the conclusions depend on.
+- The corridor may be shown while it jams, labelled as an unvalidated diagnostic simulation.
+- The advisor runs the board; the main session never starts `./council`.
+- Sealed: `city/data/junction_counts.csv`, `data/traffic_counts.csv`, `city/private/`; six historical junctions are restricted.
+- The owner allowed GPT-6.3 Astra (high effort) implementation lanes through the OpenAI key until **2027-01-01 10:04 UTC**
+  (18:04 Ulaanbaatar). Exactly that model or none; no other billing. The key is a protected network secret for
+  `api.openai.com`: programs send requests without it and the proxy adds it. Lane work is a draft until the architect reviews it.
+
+## 7. Unresolved
+1. Place 1 (47.90171, 106.89314): 443 cars/h want the southbound left turn from Нарны гүүр into Дунд голын гудамж; about 38 pass.
+   Perhaps the turn is **not legal** now (changes 2023, December 2024, October 2025). Check the sources first.
+2. Corridor: light and turns at Энэбиш x Хувьсгалын зам; merge at 47.92785, 106.90488; left arrow at Энэбиш x Эх нялхас.
+3. Two overloaded junctions without a mapped light: 47.92166, 106.81668 and 47.92156, 106.84668.
+4. v24: is the jam a product of empty-road routes? (running). 298 forced lane changes. Repaired v24 not yet simulated.
+5. 12.2 km of street where the two directions are drawn too close. 6. The junction count table is still in the public repository.
+
+## 8. Main assumptions
+Light plans except where a report gives them; all-red 0 s (JICA found none, historical, provisional); lanes at short pieces;
+driver settings; teleport after 300 s in city tests, off in pilots; learning settings (table in `learn/README.md`).
+
+## 9. Next steps
+1. Take in the learning result. 2. Place 1 legality, then variants (protected, permissive, prohibited with rerouting), same trips.
+3. The same for the corridor junctions and the two junctions of 7.3. 4. Junction repairs on v24, then its gates and load test.
+5. Corridor recording for the owner. 6. Trip ends: justify from data, never from flow. 7. Link the vehicle view to the older app.
