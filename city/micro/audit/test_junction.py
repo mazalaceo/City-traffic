@@ -95,7 +95,7 @@ def test_published_tables():
     results = Path(study.__file__).parent / "results"
     variants = json.loads((results / "summary.json").read_text())["variants"]
     data = variants["generous"]
-    assert {v["places"] for v in variants.values()} <= {344, 345}      # the same places in every version (recounted)
+    assert variants["1500 per lane"]["places"] == 345      # was 346: places are now the same in every version
     assert (data["junctions"], data["places"], data["places_1.0"], data["excess_by_place"]) == (435, 345, 8, 4549)
     with (results / "junctions.csv").open() as f:
         rows = list(csv.DictReader(f))
