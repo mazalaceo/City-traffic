@@ -84,9 +84,9 @@ Left out on purpose: keys, licensed driving times, all count tables, report PDFs
 
 ## 7. Unresolved
 1. Place 1 (47.90171, 106.89314): 443 cars/h want the southbound left turn from Нарны гүүр into Дунд голын гудамж; about 38 pass.
-   Legality **CONFLICTING**: a ban on left and U-turns was announced in March 2023 (the traffic centre's report says both that it was
-   done and that traffic went back to the old way) and again for 2025-01-06; in October 2025 the state agency still
-   described many U-turns there. OpenStreetMap has no ban. So: run it both as permitted and as prohibited. Search goes on.
+   Legality settled as far as public sources go: **allowed, medium confidence**. The ban due 2025-01-06 was postponed that day with no
+   new date and none was found later (`city/micro/evidence/`). Whether it has an arrow is UNKNOWN. Still run it as arrow, give-way and
+   banned, because a missing announcement is no proof.
 2. Corridor: light and turns at Энэбиш x Хувьсгалын зам; merge at 47.92785, 106.90488; left arrow at Энэбиш x Эх нялхас.
 3. Two overloaded junctions without a mapped light: 47.92166, 106.81668 and 47.92156, 106.84668.
 4. v24: is the jam a product of empty-road routes? (running). 298 forced lane changes. Repaired v24 not yet simulated.
@@ -110,4 +110,4 @@ Briefs: `lane_briefs/`. Each lane builds, then reviews itself once. A lane stops
 Hard stop 2027-01-01 10:04:27 UTC in the runner, and a second independent stop one minute later (`watchdog.sh`).
 **To review a lane:** read its REPORT.md and work.patch, rerun its tests, check its key numbers, then `git apply` only its own folder.
 If the runner died: `cd S/dev/lanes && setsid nohup python3 runner.py >> runner.log 2>&1 &`; it continues lanes and refuses to run twice.
-Also running: a public-evidence search that writes `city/micro/evidence/`.
+The public-evidence search is done: `city/micro/evidence/` (40 facts with links; suggestions not yet in the model).
