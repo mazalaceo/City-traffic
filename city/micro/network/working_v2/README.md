@@ -227,7 +227,8 @@ a proof). They are never models to use (`diagnostics/`).
 | main-road trips plus 3,139 more cars, same total kilometres as the line above (`more.py`) | 421 | 21 % of the gap to 1,432: more driving alone explains only a part |
 
 So most of it comes from WHERE the building trips drive: more cars want certain junctions, for example 47.92142, 106.90033 (2,317
-against 1,561) and 47.92402, 106.96614 (1,691 against 1,190), and left turns at lights rise 26 % while main-road kilometres rise 12 %.
+against 1,561) and 47.92402, 106.96614 (1,691 against 1,190), and left turns at lights rise 26 % while main-road kilometres rise 10.5-12 %
+(it depends on how distance is measured; where the extra distance comes from: `../detours/FINDINGS.md`).
 The jams of the two sets are at different places. Which set is closer to the real city is UNKNOWN: both are ASSUMED. The number of trips and
 the zone table were calibrated with trips that start on main roads, so with building ends they are no longer calibrated.
 **That is an open decision, not something to repair by lowering demand.**
