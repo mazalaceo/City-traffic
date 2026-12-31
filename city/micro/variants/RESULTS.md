@@ -8,7 +8,7 @@ Every number below was run twice, first by the tool's builder and then by the re
 
 No alternative is preferred here. The real rules are UNKNOWN; a rule is never chosen because traffic flows better with it.
 
-## Place 1 (47.9216, 106.8167; Баянхошуу x Толгойт side): is the left turn from road 494966350 allowed?
+## Place 1 (47.90171, 106.89314; Энгельсийн / Үйлдвэрийн / Дунд голын гудамж): is the left turn from road 494966350 allowed?
 Same 8,022 cars, 90 minutes, seeds 42, 43, 44. The range is over the seeds.
 
 | | turns left with the oncoming cars (gives way) | own arrow, 10 s | not allowed |
@@ -22,7 +22,8 @@ Same 8,022 cars, 90 minutes, seeds 42, 43, 44. The range is over the seeds.
 - **SENSITIVE:** almost every number changes with the rule, so nothing about this junction can be concluded before the rule is known.
 - **Holds under all three:** no lock, and many cars cannot get in. That second point also depends on the trips, which are assumed.
 - The arrow takes its 10 s from the shared green. Another split would give other numbers.
-- With "not allowed", 443 cars drive to the junction south and turn round there. Whether that is possible in reality is UNKNOWN.
+- With "not allowed", the 443 cars that wanted the turn drive to the junction south and turn round there, because this small test
+  copy keeps their start and end fixed. In the whole city 51 of them would avoid the area. Whether the U-turn is allowed is UNKNOWN.
 
 ## Corridor, where the slip road joins the avenue (junction 13533679509): who gives way?
 Pilot drawing 4.2 (six pieces still at a wrong 100 km/h), seeds 42, 43, 44.
