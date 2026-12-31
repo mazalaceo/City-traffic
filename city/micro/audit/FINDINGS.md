@@ -3,7 +3,7 @@
 **Status for checks — VERIFIED by the named tests below.** 11 REPAIRED and 12 REFUSES. All 23 are ordinary passing cases, including waiting_records and the two ASSUMED definitions. The review also tested conflicting records and changes of place. The xfail description below refers to the original audit for these rows. Other areas unchanged.
 First check of a published decision: the new-map gate counts lift events, not cars; counted as cars both verdicts stay the same.
 
-**Status for working_v2, junction_load and observe/measure** — 21 REPAIRED and 7 REFUSES, reviewed. **The working_v2 repairs are not merged yet**: its rows below say what the waiting code does, and the tests here still show the old behaviour. VERIFIED by 93 passing cases in the three audit files. The strict xfail description and line numbers below refer to the original audit. All 28 findings here now have ordinary tests.
+**Status for working_v2, junction_load and observe/measure** — 21 REPAIRED and 7 REFUSES, reviewed. VERIFIED by 93 passing cases in the three audit files. The strict xfail description and line numbers below refer to the original audit. All 28 findings here now have ordinary tests.
 VERIFIED as printed in the working map README at `2d4da4d`. The two frozen-end decisions are unchanged when comparing distinct cars. The repaired gate shows both units.
 
 **CONFIRMED** means VERIFIED behavior of the named code on an ASSUMED case.

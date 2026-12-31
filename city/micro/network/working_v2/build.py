@@ -36,6 +36,7 @@ import local_streets
 import loops
 import merge
 import signals
+import speeds
 import stable_ids
 import sumolib
 from street_rules import blocks_cars, why_not_for_cars
@@ -67,6 +68,50 @@ def main_tags(tags):
         t["maxspeed"] = str(MAIN_SPEED[kind])
         notes.append(f"speed ASSUMED {t['maxspeed']}")
     return t, "; ".join(notes)
+
+
+def speed_rule(ways, pos, changes, report):
+    """Frozen main roads with no speed limit on the map get the ASSUMED 60 (see speeds.py)."""
+    changed = speeds.add_assumed(ways)
+    for w in changed:
+        lon, lat = pos[w["nodes"][0]]
+        changes.append({"what": "speed limit written on a frozen main road", "way": w["id"],
+                        "name": w["tags"].get("name", ""), "km": "", "lat": round(lat, 5), "lon": round(lon, 5),
+                        "source": "rule of the city model (build_inputs.py)",
+                        "reason": f"no limit on the map: {speeds.ASSUMED_KMH} km/h ASSUMED"})
+    report["speed limits"] = {"frozen ways given the ASSUMED 60": len(changed)}
+
+
+def reported_lanes(path, ways, pos, changes, report):
+    """Lane counts from reports, listed in a file (none without --reported-lanes).  A row with no lane
+    count is only a note.  With `up_to_node`, the count holds from the start of the way to that point; the
+    rest of the way keeps its tag and becomes a way of its own (our number: 2000000000000 + the old one)."""
+    if not path:
+        return ways
+    with open(path, encoding="utf-8") as f:
+        rows = {int(r["way"]): r for r in csv.DictReader(f) if r["lanes"]}
+    out, done = [], set()
+    for w in ways:
+        row = rows.get(w["id"])
+        if not row:
+            out.append(w)
+            continue
+        first, rest = w, None
+        if row["up_to_node"]:
+            cut = w["nodes"].index(int(row["up_to_node"]))
+            first, rest = dict(w, nodes=w["nodes"][:cut + 1]), dict(w, id=2000000000000 + w["id"],
+                                                                   nodes=w["nodes"][cut:])
+        lon, lat = pos[w["nodes"][0]]
+        changes.append({"what": "lanes set from a report", "way": w["id"], "name": w["tags"].get("name", ""),
+                        "km": "", "lat": round(lat, 5), "lon": round(lon, 5), "source": row["source"],
+                        "reason": f"{row['label']}: {w['tags'].get('lanes', 'no tag')} -> {row['lanes']} lanes"})
+        first["tags"] = dict(w["tags"], lanes=row["lanes"])
+        out += [first, rest] if rest else [first]
+        done.add(w["id"])
+    if set(rows) - done:
+        raise SystemExit(f"reported lanes: ways not in the map: {sorted(set(rows) - done)}")
+    report["lanes from reports"] = {"ways changed": len(done), "file": os.path.basename(path)}
+    return out
 
 
 def fix_relations(relations, frozen_ids, extra, pos_nodes):
@@ -166,6 +211,8 @@ def street_step(args, junctions, signalled, changes, report):
                              "turn restrictions moved onto added roads": applied,
                              "turn restrictions that still cannot be applied": len(lost)})
 
+    speed_rule(frozen_out, pos, changes, report)
+    frozen_out = reported_lanes(args.reported_lanes, frozen_out, pos, changes, report)
     frozen_nodes = {e["id"]: e for e in frozen if e["type"] == "node"}
     ways = frozen_out + [dict(w, id=number(w["id"])) for w in extra_out]
     ways += [dict(w, id=number(w["id"])) for w in map(local_streets.for_netconvert, use)]
@@ -444,6 +491,8 @@ def light_audit(args, net, bench, planned, findings, changes, report):
         w.writeheader()
         w.writerows(rows)
     report["light audit"] = dict(collections.Counter(r["group"] for r in rows))
+    if any(r["group"].startswith("confirmed,") for r in rows):
+        report["light audit"].setdefault("confirmed, missing, could not be added", 0)
     for r in rows:
         changes.append({"what": "light audit: " + r["group"], "way": "", "name": r["place"], "km": "",
                         "lat": r["lat"], "lon": r["lon"], "source": r["source"] or "no document",
@@ -496,6 +545,7 @@ def main(argv=None):
     ap.add_argument("--evidence", help="folder with signals37_v2.csv (traffic-light evidence)")
     ap.add_argument("--start-from", help="a repaired copy of raw.net.xml.gz: skip steps 1-3")
     ap.add_argument("--lane-paths", action="store_true", help="add lane paths against forced lane changes (see README)")
+    ap.add_argument("--reported-lanes", help="a file of lane counts from reports (reported_lanes.csv)")
     ap.add_argument("--small-joins", action="store_true", help="also join small-street scraps (see README)")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)

@@ -1,18 +1,18 @@
-"""Quality gates for a working map.  Each gate is one small function with PASS, FAIL or INFO.
+"""Quality gates for a working map.  Each gate is one small function with PASS, FAIL, INCONCLUSIVE or INFO.
 
     python3 gates.py --net working.net.xml.gz --bench net.xml.gz --report report.json \\
         --osm roads.json relations.json --out DIR
 
 PASS/FAIL limits are PROVISIONAL (ASSUMED) until reviewed.  INFO means: a number to watch, no limit yet.
-Exit code 1 if any gate fails.
+Exit code 1 if any gate fails or is inconclusive.
 """
 import argparse
 import collections
 import json
 import math
 import os
-import re
 import sys
+import xml.etree.ElementTree as ET
 
 import numpy as np
 from scipy.sparse import csr_matrix
@@ -22,6 +22,7 @@ from common import KX, KY, BOX
 import netfile
 import shortlanes
 import signals
+import speeds
 import stable_ids
 import sumolib
 from roadnet import Restrictions
@@ -84,7 +85,8 @@ def connected(net):
     edges, strong, _, core = parts(net)
     total = sum(e.getLength() for e in edges)
     inside = sum(e.getLength() for e, s in zip(edges, strong) if s == core)
-    return {"km": round(inside / 1000), "of km": round(total / 1000), "share": round(inside / total, 4)}
+    return {"km": round(inside / 1000), "of km": round(total / 1000), "share": round(inside / total, 4),
+            "unrounded share": inside / total}
 
 
 def traps(net):
@@ -143,7 +145,7 @@ def missing_turns(net, rules):
 def reachable(net, start, goal, others, reach=BRIDGE):
     """Can a car get from road piece `start` to one of the pieces in `goal`, directly or over at most `reach` metres of pieces
     that are not another old road?  (A junction may now be drawn with an extra piece in the middle.)"""
-    todo, seen = [(start, 0.0)], {start}
+    todo, best = [(start, 0.0)], {start: 0.0}
     while todo:
         piece, far = todo.pop()
         for o in car_next(net.getEdge(piece)):
@@ -151,27 +153,33 @@ def reachable(net, start, goal, others, reach=BRIDGE):
             if name in goal:
                 return True
             length = far + o.getLength()
-            if name not in seen and name not in others and length <= reach:
-                seen.add(name)
+            if name not in others and length <= reach and length < best.get(name, math.inf):
+                best[name] = length
                 todo.append((name, length))
     return False
 
 
-def lost_turns(bench, net, found):
+def unmapped(bench, net, found):
+    return {e.getID() for e in car_edges(bench)
+            if not found.get(e.getID()) or any(not net.hasEdge(p) for p in stable_ids.expand([e.getID()], found))}
+
+
+def lost_turns(bench, net, found, missing=None):
     """Turns the benchmark has that the new map no longer allows (old road names).
     Returns [(from road, to road, direction)]."""
     lost = []
+    if missing is None:
+        missing = unmapped(bench, net, found)
     others = {e.getID() for e in bench.getEdges() if net.hasEdge(e.getID())}
     for e in car_edges(bench):
         a = e.getID()
-        if not found.get(a):
-            continue
-        start = stable_ids.expand([a], found)[-1]
+        start = stable_ids.expand([a], found)[-1] if a not in missing else None
         for o, links in e.getOutgoing().items():
             b = o.getID()
             if not (o.allows("passenger") and any(c.allows("passenger") for c in links)):
                 continue
-            if not found.get(b) or not net.hasEdge(start) or not net.hasEdge(b):
+            if a in missing or b in missing:
+                lost.append((a, b, links[0].getDirection()))
                 continue
             goal = {b}
             if links[0].getDirection() != "t":             # any piece of road b will do
@@ -180,6 +188,40 @@ def lost_turns(bench, net, found):
             if not direct and not (links[0].getDirection() != "t" and reachable(net, start, goal, others - {a, b})):
                 lost.append((a, b, links[0].getDirection()))
     return sorted(lost)
+
+
+def lost_across(bench, net, found, missing):
+    """Some old roads have no name in the new map, mostly scraps of a few metres that became part of a junction.
+    So drive THROUGH them: if the old map led from road a over such scraps to road b, can a car still get from
+    a to b?  Returns ([(a, b, scraps between)] lost, scraps that no such drive tests)."""
+    # crossing a new piece shorter than SCRAP is still crossing the junction, whatever its name is
+    others = {e.getID() for e in bench.getEdges()
+              if net.hasEdge(e.getID()) and net.getEdge(e.getID()).getLength() >= SCRAP} - set(missing)
+    lost, tested = [], set()
+    for e in car_edges(bench):
+        a = e.getID()
+        if a in missing:
+            continue
+        todo, seen = [(e, ())], set()
+        while todo:
+            road, path = todo.pop()
+            for o, links in road.getOutgoing().items():
+                b = o.getID()
+                if (links[0].getDirection() == "t" or b in seen or not o.allows("passenger")
+                        or not any(c.allows("passenger") for c in links)):
+                    continue
+                if b in missing:
+                    seen.add(b)
+                    todo.append((o, path + (b,)))
+                elif path and o.getToNode() != e.getFromNode():          # not simply back again
+                    tested.update(path)
+                    goal = set(stable_ids.expand([b], found))
+                    # any piece of road a will do: a slip road may leave before its last piece
+                    if not any(reachable(net, p, goal, others - {a, b}) for p in stable_ids.expand([a], found)):
+                        lost.append((a, b, path))
+    # a scrap that led nowhere in the old map had no drive to lose
+    on = {m for m in missing if any(o.allows("passenger") for o in bench.getEdge(m).getOutgoing())}
+    return sorted(lost), sorted(on - tested)
 
 
 def base(name):
@@ -297,15 +339,85 @@ def new_forced_changes(net, bench, net_path, bench_path):
     return [f for f in forced_changes(net_path) if not forced_before(net, f, places)]
 
 
+def trip_counts(net, path):
+    """Check the fields written by trip_ends.py before counting starts."""
+    ids, starts, bad, zones = set(), set(), 0, True
+    root = ET.parse(path).getroot()
+    if root.find("vehicle") is not None or root.find("flow") is not None:
+        raise ValueError("expected trips only, found vehicle or flow")
+    for trip in root.findall("trip"):
+        name = trip.get("id")
+        if not name or name in ids:
+            raise ValueError(f"missing or duplicate trip ID {name!r}")
+        ids.add(name)
+        a, b = trip.get("from"), trip.get("to")
+        if not net.hasEdge(a) or not net.hasEdge(b):
+            raise ValueError(f"unknown trip end for {name}: {a} to {b}")
+        starts.add(a)
+        if not trip.get("fromTaz") or not trip.get("toTaz"):
+            zones = False
+        speed = trip.get("departSpeed")
+        if speed not in ("max", "0"):
+            raise ValueError(f"missing or unexpected departSpeed for {name}")
+        if speed == "max" and kind(net.getEdge(a)) in SMALL:
+            bad += 1
+    if not ids:
+        raise ValueError("no trips")
+    return len(ids), bad, zones, len(starts)
+
+
 def fast_starts(net, trips_path):
-    """Trips that start at full speed on a small street."""
-    bad = 0
-    with open(trips_path, encoding="utf-8") as f:
-        for line in f:
-            m = re.search(r'from="([^"]+)".*departSpeed="max"', line)
-            if m and net.hasEdge(m.group(1)) and kind(net.getEdge(m.group(1))) in SMALL:
-                bad += 1
-    return bad
+    return trip_counts(net, trips_path)[1]
+
+
+def inconclusive(name, reason):
+    return {"gate": name, "result": "INCONCLUSIVE", "value": reason}
+
+
+def trip_gates(net, report, path):
+    routing, ends = report.get("routing") or {}, report.get("trip ends") or {}
+    reason = None
+    try:
+        n, fast, zones, starts = trip_counts(net, path)
+        totals = [ends.get("trips"), routing.get("trips"), routing.get("routed"), routing.get("no route")]
+        if any(type(x) is not int or x < 0 for x in totals):
+            reason = "missing or invalid trip counts"
+        elif ends["trips"] != n or routing["trips"] != n:
+            reason = "trip counts differ between XML, routing and trip ends"
+        elif routing.get("routed") != n or routing.get("no route") != 0:
+            reason = "routing does not cover all trips"
+    except (ValueError, OSError, ET.ParseError) as error:
+        reason = str(error)
+        fast, zones, starts = None, False, None
+
+    def check(name, counts, value, need_zones=False):
+        # Missing records cannot erase a known failure.
+        if any(type(x) is int and x > 0 for x in counts):
+            return gate(name, False, value)
+        if reason or any(type(x) is not int or x != 0 for x in counts):
+            return inconclusive(name, reason or "missing or invalid count")
+        if need_zones and not zones:
+            return inconclusive(name, "missing trip zone IDs")
+        return gate(name, True, value)
+
+    pairs = ends.get("zone pairs that differ")
+    geo = ends.get("geography") or {}
+    outside = [(geo.get(side) or {}).get("new point outside its zone") for side in ("start", "end")]
+    before, after = ends.get("starts before") or {}, ends.get("starts after") or {}
+    key = "different street pieces used"
+    name = "trip starts spread over streets"
+    if type(before.get(key)) is not int or type(after.get(key)) is not int:
+        spread = inconclusive(name, "missing start counts")
+    elif after[key] > before[key] and (reason or before[key] < 1 or after[key] != starts):
+        spread = inconclusive(name, reason or "start counts disagree with trips")
+    else:
+        spread = gate(name, after[key] > before[key], {"before": before, "after": after})
+
+    return [check("every trip can be driven", [routing.get("no route")], routing),
+            check("zone to zone totals unchanged", [pairs],
+                  {"trips": ends.get("trips"), "pairs that differ": pairs}, need_zones=True),
+            check("no trip end moved to another zone", outside, geo, need_zones=True),
+            spread, check("no full-speed start on a small street", [fast], fast)]
 
 
 def gate(name, ok, value):
@@ -315,7 +427,7 @@ def gate(name, ok, value):
 def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
     out = []
     c = connected(net)
-    out.append(gate("largest connected part", c["share"] >= CONNECTED_SHARE, c))
+    out.append(gate("largest connected part", c["unrounded share"] >= CONNECTED_SHARE, c))
     t, t0 = traps(net), traps(bench)
     old_name = lambda e: e.split("~")[0]                       # '12#1~3' is a piece of old road '12#1'
     was_trap = set(t0["main road pieces"])
@@ -329,12 +441,19 @@ def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
     new_dead = [e for e in d if bench.hasEdge(old_name(e)) and old_name(e) not in set(d0)]
     out.append(gate("dead ends on main roads", None, {"now": len(d), "benchmark": len(d0)}))
     out.append(gate("no new dead end on an old main road", not new_dead, new_dead[:20]))
-    lost = lost_turns(bench, net, found)
-    turns = [(a, b) for a, b, d in lost if d != "t"]
+    missing = unmapped(bench, net, found)
+    lost = lost_turns(bench, net, found, missing)
+    known = [(a, b, d) for a, b, d in lost if a not in missing and b not in missing]
+    turns = [(a, b) for a, b, d in known if d != "t"]
     real = [t for t in turns if t not in ACCEPTED]
-    out.append(gate("no benchmark turn lost", not real,
-                    {"lost": len(real), "first": real[:20], "lost on purpose": [ACCEPTED[t] for t in turns if t in ACCEPTED]}))
-    out.append(gate("benchmark U-turns gone", None, {"count": len(lost) - len(turns),
+    across, untested = lost_across(bench, net, found, missing)
+    real += [(a, b) for a, b, _ in across]
+    value = {"roads without a new name": len(missing), "of these not tested by driving across": untested,
+             "lost across them": across, "lost": len(real), "first": real[:20],
+             "lost on purpose": [ACCEPTED[t] for t in turns if t in ACCEPTED]}
+    name = "no benchmark turn lost"
+    out.append(inconclusive(name, value) if untested and not real else gate(name, not real, value))
+    out.append(gate("benchmark U-turns gone", None, {"count": len(known) - len(turns),
                     "why": "the converter allows turning round only where a road ends; many ends now continue"}))
     m, m0 = missing_turns(net, rules_new), missing_turns(bench, rules_old)
     main_nodes = lambda n, table: sum(any(n.hasEdge(a) and is_main(n.getEdge(a)) for a, _ in v) for v in table.values())
@@ -362,22 +481,20 @@ def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
     out.append(gate("no traffic-light error", not errors,
                     {"errors": len(errors), "refused by repair": report["light check"]["lights the repair refused"],
                      "first": [signals.describe(f) for f in errors[:10]]}))
-    out.append(gate("no light added without evidence", report.get("lights", {}).get("still new", 0) == 0,
-                    report.get("lights", "not rebuilt")))
-    audit = report.get("light audit", {})
-    missing = audit.get("confirmed, missing, could not be added", 0)
-    out.append(gate("every confirmed light is in the map", None if not audit else missing == 0, audit))
-    out.append(gate("every trip can be driven", report["routing"]["no route"] == 0, report["routing"]))
-    ends = report["trip ends"]
-    out.append(gate("zone to zone totals unchanged", ends["zone pairs that differ"] == 0,
-                    {"trips": ends["trips"], "pairs that differ": ends["zone pairs that differ"]}))
-    wrong = ends["geography"]["start"]["new point outside its zone"] + ends["geography"]["end"]["new point outside its zone"]
-    out.append(gate("no trip end moved to another zone", wrong == 0, ends["geography"]))
-    out.append(gate("trip starts spread over streets", ends["starts after"]["different street pieces used"]
-                    > ends["starts before"]["different street pieces used"],
-                    {"before": ends["starts before"], "after": ends["starts after"]}))
-    fast = fast_starts(net, trips_path)
-    out.append(gate("no full-speed start on a small street", fast == 0, fast))
+    bad, differs = speeds.check(net, report.get("way tags", {}), found)
+    out.append(gate("no main road keeps a converter default speed", not bad, speeds.summary(bad, differs)))
+    name = "no light added without evidence"
+    lights = report.get("lights") or {}
+    added = lights.get("still new")
+    if type(added) is int and added >= 0:
+        out.append(gate(name, added == 0, lights))
+    else:
+        out.append(inconclusive(name, "missing count of unsupported lights"))
+    audit = report.get("light audit") or {}
+    missing = audit.get("confirmed, missing, could not be added")
+    measured = type(missing) is int and missing >= 0
+    out.append(gate("every confirmed light is in the map", missing == 0 if measured else None, audit))
+    out.extend(trip_gates(net, report, trips_path))
     return out
 
 
@@ -400,6 +517,7 @@ def main(argv=None):
     with open(args.report, encoding="utf-8") as f:
         report = json.load(f)
     report["net"], report["bench"] = args.net, args.bench
+    report["way tags"] = speeds.way_tags(args.net, args.osm[0])
     rules_old = Restrictions.load(args.osm[1])
     rules_new = Restrictions.load(os.path.join(args.out, "working_relations.json"))
     with open(os.path.join(args.out, "old_to_new.json"), encoding="utf-8") as f:
@@ -412,7 +530,7 @@ def main(argv=None):
         print(f"{r['result']:4s} {r['gate']:45s} {json.dumps(r['value'], ensure_ascii=False)[:230]}")
     count = collections.Counter(r["result"] for r in results)
     print(dict(count))
-    return 1 if count["FAIL"] else 0
+    return 1 if count["FAIL"] or count["INCONCLUSIVE"] else 0
 
 
 if __name__ == "__main__":

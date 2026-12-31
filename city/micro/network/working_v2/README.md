@@ -42,6 +42,13 @@ To follow an old route on the new map use `stable_ids.translate`: not every old 
 |---|---|
 | `diagnose.py` | why was a main road missing from the download? |
 | `loops.py` | finds "leave and come back" loops in routes. `build.py` takes out those that are no quicker on an empty road; real shortcuts (slip lanes) stay. Run it again on any new route file. |
+| `speeds.py` | the 60 km/h rule for roads with no limit on the map, and its quality gate |
+| `speed_patch.py` | corrects only the speeds of a finished map, keeping its structure (see below) |
+| `replan.py` | plans the same trips again on another map |
+| `widen.py` | gives listed ways more lanes on a finished map (v25b) |
+| `compare_maps.py` | every lane, junction and light difference between two builds, with its cause |
+| `ramp_list.py` | the lanes ramp guessing added, and whether the map supports each place |
+| `reported_lanes.csv` | lane counts taken from reports, used only with `--reported-lanes` |
 | `merge.py` | before conversion: street ends a few metres apart on a main road become one junction |
 | `cleanup.py` | after conversion: keep old junction shapes, join new scraps, add lane paths |
 | `gates.py` | the quality checks (run by `build.py`; limits are provisional, ASSUMED) |
@@ -51,6 +58,58 @@ To follow an old route on the new map use `stable_ids.translate`: not every old 
 | `lights.py`, `stable_ids.py`, `common.py` | shared code |
 
 `asked_places.csv` holds a few questions written by hand after the turn study.
+
+## Speeds
+
+SUMO's converter gives a main road with no speed limit on the map 100 km/h (tertiary 80).  Up to v24 the
+frozen map's roads kept that, which was wrong.  The city model's written rule is 60 (ASSUMED).  As written,
+the rule covers `tertiary_link` but leaves primary, secondary and trunk **links at 80**.  Main roads that the
+build ADDS keep their own documented speeds (motorway 80, primary and secondary 60, **tertiary 50**): the
+two rules differ.
+
+The map to work with is **v25p**: v24 with only the speeds corrected.  `bench60`, the control, is the frozen
+map corrected the same way.  Roads, lanes, junctions, turns and the order of light stages stay as they were.
+
+```
+python3 speed_patch.py --net net.xml.gz --roads roads.json [--old-to-new old_to_new.json] --out NEW.net.xml.gz
+python3 replan.py --net NEW.net.xml.gz --trips trips_100.rou.xml --out trips_100.rou.xml      # quickest routes
+python3 replan.py --net NEW.net.xml.gz --trips trips.xml --out routes.rou.xml --like-build    # as build.py
+```
+
+- At six lights netconvert would also drop a separate left-turn stage at 60 km/h.  The patch does not: it
+  only shortens their yellow and gives the seconds to the green before.
+- v24 has four junctions shaped by hand in earlier steps that netconvert redraws on loading.  They keep
+  their shapes and their old right of way; only their speeds change.
+
+Gates of v25p and of v25b (2026-12-31): **13 PASS, 7 INFO, 1 FAIL**.  The FAIL is the known one: 298 forced lane
+changes on short roads, the frozen map has 68.  "Every confirmed light" is INFO because v24's report was written
+before the build counted the lights that could not be added.
+
+**Building again from source with the new speeds is NOT USABLE yet** (the unfinished "v25").  The converter
+guesses ramps from speed (79 km/h or more), so at 60 it guesses none, and at least one turn that the map
+draws is lost (slip road 898538239 no longer joins the trunk road).  `compare_maps.py` lists the
+differences.  `build.py` already writes the rule, so do not use a build made with it until the needed
+ramps are named to the converter (`ramps.set`).
+
+`ramp_list.py` lists the lanes ramp guessing added in v24 (compare the same conversion with guessing off):
+95 places have a slip road or a merge / slight-turn tag on the map, 15 have nothing (2,285 lane metres).
+None is changed.
+
+## Lane counts from reports (v25b)
+
+v25b is v25p plus 3 lanes each way on the Толгойт - Ард Аюуш road (REPORTED: six lanes, 25 m, 3.9 km,
+open by 2025-10-31: ikon.mn/n/3j9z, times.mn/be5).
+
+```
+python3 widen.py --net v25p.net.xml.gz --lanes reported_lanes.csv --old-to-new old_to_new.json \
+    --osm working.osm.xml --out v25b.net.xml.gz
+```
+
+The same turns stay; netconvert shares out the lane links again so that no new lane leads nowhere.  After
+the split, and on the branch with a bridge (ways 1531887385-87), lane counts stay as they were: ASSUMED,
+UNKNOWN (a ramp towards ГССҮТ was reported due between spring and July 2026; whether it is finished is
+UNKNOWN).  Two crossroads on this road were to get lights (zindaa.mn/59y5, 2026-04-20) but the places are
+not named: no light was added, they are UNKNOWN.
 
 ## Junction repairs (another folder) go on top
 
@@ -68,6 +127,14 @@ python3 build.py ...same inputs as above... --start-from REP/repaired.net.xml.gz
 This was run on the default build.  The finished repaired net is **not** interchangeable with DIR:
 799 of the 87,841 trips come out with another start or end road, and two pieces of one street (way
 159140240) get other names.  So do not drive DIR's route files on it; use the ones in NEW.
+
+## Turns over scraps without a new name
+
+36 roads of the frozen map (480 m, nearly all shorter than 5 m) have no name in the new map: they became part of a
+junction.  Turns to and from them cannot be compared by name.  The gate therefore drives **across** them: when the old
+map led from road a over such scraps to road b, a car must still get from a to b within 60 m of new road
+(`lost_across` in `gates.py`).  In v25p and v25b none of these drives is lost.  A scrap that cannot be tested this
+way gives INCONCLUSIVE, not PASS.
 
 ## Tests
 
@@ -89,7 +156,7 @@ scrap between them, and a scrap can lock a simulated road solid. The steps again
    main road is touched.  It took small-street scraps from 5,522 to 1,414, but did not reduce teleports in
    the load test, and 13 more junctions had a missing turn (76 instead of 63).
 5. Off unless asked (`--lane-paths`): let a car drift into the lane it needs while crossing the junction
-   before a short road. It clears most forced lane changes, but teleported more cars in the 30 % test
+   before a short road. It clears most forced lane changes, but recorded more lift events in the historical 30 % test
    (2354 and 2481 with it, 1778 and 1586 without).
 
 Gates: new main-road scraps PASS only because 7 pieces are **named exceptions**, each with its reason
@@ -123,10 +190,28 @@ python3 control.py --test OUT --bench-net net.xml.gz --bench-trips trips_100.rou
 **Teleport gate (PROVISIONAL, ASSUMED):** with 30 % of the trips the new map may not teleport more than
 1.25 times as many cars as the frozen map with the same trips and quickest empty-road routes.
 
-The code compares lift EVENTS; one car can be lifted twice. Counted as distinct cars the verdicts are the same: seed 42: 275 against a
-limit of 256 (FAIL), seed 7: 346 against 397 (OK). Control: 205 and 318 distinct cars.
+VERIFIED in `control.py` and `loadtest.py`. One car can be lifted twice. The gate compares distinct car IDs.
+The two gate keys ending in `teleports` now count cars. The keys ending in `events` and the top-level
+`teleports` count lifts. Place ranks and clusters use distinct cars, reasons count events. An event without
+a known location still counts in the run. Only collision warnings count, excluding lift messages and totals.
+
+Keep the sample XML, report, SUMO log and statistics together. The control checks IDs and departures,
+replays the seed, duration, lift and collision settings (including recording mode), and checks coverage
+including cars waiting outside. All selected cars must be due for comparison. Missing or inconsistent
+evidence gives INCONCLUSIVE and a nonzero exit. Use separate output folders for the two runs.
+The control refuses to overwrite the test log. New reports include a SHA-256 checksum, a short
+value calculated from the sample file. A different value means the file changed. Older reports
+cannot prove that a sample was unchanged. The router writes departures to milliseconds. These
+runs start at zero with one-second steps. A check of a shorter run still needs every selected
+departure to have become due.
+
+VERIFIED as printed in the original README at `2d4da4d`, SOFTWARE TEST only. Seed 42 had 275 against a limit of 256
+(FAIL), seed 7 had 346 against 397 (PASS). Control had 205 and 318 distinct cars.
+The following historical table and ratios count **events**, including repeats.
 
 30 % of the trips (26,352 cars), teleport after 300 s. A "seed" is one random draw of trips and driving.
+**All numbers below were measured before the speed correction** (v24 and earlier maps, and the frozen map
+with 100 / 80 km/h).  They have not been rerun on v25p, v25b or bench60.
 
 | map and trips | seed 42 | seed 7 |
 |---|---|---|
@@ -141,7 +226,7 @@ limit of 256 (FAIL), seed 7: 346 against 397 (OK). Control: 205 and 318 distinct
 (*) Measured with the routes made on the `--lane-paths` version of the map: 75 (seed 42) and 73 (seed 7)
 of the 26,352 routes are not the same as the default build's.
 
-On the frozen ends the new map teleports 1.38 and 1.12 times as many cars as the control: one draw over
+On the frozen ends the historical lift event ratios were 1.38 and 1.12 against the control, one draw over
 the limit, one under.  So **the map itself does not pass yet**.  WHERE trips start and end matters far
 more than the side streets themselves: with building-door places the count is about five to eight times
 the control's.
@@ -195,3 +280,17 @@ themselves are ASSUMED, not counted.
 - Nothing here says how accurate the traffic simulation is. No pass mark was checked.
 - The missing roads come from an older copy of OpenStreetMap than the download, so very new changes
   may not be in them.
+
+
+## Reading the build checks
+
+VERIFIED in `gates.py` and `build.py`. The connected length share is tested before rounding.
+The turn check retries shorter paths within the same 60 m allowance. Missing road translations are
+listed separately and block a pass. Trip checks need positive, matching XML and report counts,
+known endpoints and the explicit start speeds written by the trip builder. Zone checks also need
+the start and end zone IDs. The file must contain individual trips without a mixture of routed
+vehicles or flows. A flow describes a series of vehicles. An increase in distinct starts must match
+the count of different starting roads in the XML. A recorded fault still fails.
+A missing unsupported-light count or incomplete trip evidence gives INCONCLUSIVE, which stops a
+clean exit. An optional confirmed-light audit without a count gives INFO. An audit with confirmed entries now
+writes a zero explicitly when it found no missing lights.

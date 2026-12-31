@@ -13,12 +13,15 @@ lifted away before the check can see them.
 import argparse
 import collections
 import csv
+import hashlib
 import json
+import math
 import os
 import random
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 from common import KX, KY, SUMO_HOME
 import runfiles
@@ -32,17 +35,49 @@ SAME_PLACE = 60.0          # metres: teleports this close are one place (ASSUMED
 SHORT = 15.0               # metres: a very short piece of road (ASSUMED)
 NEW_WORK = 30.0            # metres: this close to a change of ours (ASSUMED)
 
-TELEPORTED = re.compile(r"Teleporting vehicle '([^']+)'; (waited too long \((\w[\w ]*)\)|.*?)[,;].*?lane='([^']+)'")
+TELEPORTED = re.compile(r"Teleporting vehicle '([^']+)'; (.*)")
+
+
+def vehicles(root):
+    """One vehicle per trip, in file order."""
+    if root.find("flow") is not None or root.find("trip") is not None:
+        raise ValueError("expected routed vehicles, found flow or trip")
+    cars = {}
+    for car in root.findall("vehicle"):
+        name = car.get("id")
+        if not name or name in cars:
+            raise ValueError(f"missing or duplicate vehicle ID {name!r}")
+        cars[name] = car
+    return cars
+
+
+def departures(path):
+    cars = vehicles(ET.parse(path).getroot())
+    times = {}
+    for name, car in cars.items():
+        t = float(car.attrib["depart"])
+        if not math.isfinite(t) or t < 0:
+            raise ValueError(f"invalid departure for {name}")
+        times[name] = t
+    return times
+
+
+def sample_digest(path):
+    """Identify the exact sample used for this run."""
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def sample(routes, out, share=SHARE, seed=SEED):
-    """Copy a random share of the vehicles to `out`; returns how many."""
-    with open(routes, encoding="utf-8") as f:
-        text = f.read()
-    cars = re.findall(r"    <vehicle .*?</vehicle>\n", text, re.S)
-    keep = set(random.Random(seed).sample(range(len(cars)), round(share * len(cars))))
-    with open(out, "w", encoding="utf-8") as f:
-        f.write("<routes>\n" + "".join(c for k, c in enumerate(cars) if k in keep) + "</routes>\n")
+    """Keep definitions and a seeded sample in original departure order."""
+    tree = ET.parse(routes)
+    root = tree.getroot()
+    cars = vehicles(root)
+    keep = set(random.Random(seed).sample(list(cars), round(share * len(cars))))
+    root[:] = [el for el in root if el.tag != "vehicle" or el.get("id") in keep]
+    tree.write(out, encoding="utf-8")
+    if set(departures(out)) != keep:
+        raise ValueError("sample does not match selected vehicles")
     return len(keep)
 
 
@@ -66,12 +101,48 @@ def read_log(path):
     jumps, crashes = [], 0
     with open(path, encoding="utf-8") as f:
         for line in f:
-            if "collision" in line.lower() and "Teleporting" not in line:
+            if line.lstrip().startswith("Warning:") and "Teleporting" not in line and re.search(
+                    r"\bcollision\b", line, re.I):
                 crashes += 1
             m = TELEPORTED.search(line)
             if m:
-                jumps.append((m.group(1), m.group(3) or "collision", m.group(4)))
+                wait = re.match(r"waited too long \(([^)]+)\)", m[2])
+                lane = re.search(r"lane='([^']+)'", m[2])
+                reason = wait[1] if wait else "collision" if "collision" in m[2].lower() else "unknown"
+                jumps.append((m[1], reason, lane[1] if lane else ""))
     return jumps, crashes
+
+
+def car_count(jumps):
+    return len({car for car, _, _ in jumps})
+
+
+def evidence(stats, jumps, times, seed, end, teleport):
+    """Check the actual SUMO run, including cars waiting to enter."""
+    options = runfiles.options_used(str(stats))
+    if float(options.get("begin", 0)) != 0 or float(options.get("step-length", 1)) != 1:
+        raise ValueError("SUMO clock differs from the control clock")
+    if (int(options["seed"]), float(options["end"]), float(options["time-to-teleport"])) != (seed, end, teleport):
+        raise ValueError("SUMO seed, end or teleport setting differs")
+    collision = (options.get("collision.action", "teleport"), options.get("collision.check-junctions", "false"))
+    if collision not in (("teleport", "false"), ("warn", "true")):
+        raise ValueError(f"unsupported collision settings {collision}")
+    root = ET.parse(stats).getroot()
+    for tag in ("performance", "vehicles", "teleports"):
+        if root.find(tag) is None:
+            raise ValueError(f"missing SUMO statistics for {tag}")
+    if float(root.find("performance").attrib["end"]) != end:
+        raise ValueError("SUMO did not reach the requested end")
+    counts = {k: int(v) for k, v in root.find("vehicles").items()}
+    # These runs use one-second steps. A departure at 0.5 is due at step 1.
+    due = {c for c, t in times.items() if t <= end - 1}
+    if (not due or not len(due) <= counts["loaded"] <= len(times)
+            or counts["inserted"] + counts["waiting"] != len(due)
+            or not 0 <= counts["running"] <= counts["inserted"] <= len(due)):
+        raise ValueError("SUMO did not cover all due trips")
+    if int(root.find("teleports").attrib["total"]) != len(jumps) or any(c not in due for c, _, _ in jumps):
+        raise ValueError("teleport log disagrees with SUMO or trip IDs")
+    return counts, collision == ("warn", "true")
 
 
 def junction_of(net, lane):
@@ -104,11 +175,11 @@ def guess(node, lane, reasons, net, changed):
 def worst_places(net, jumps, changed, top=20):
     spots = collections.defaultdict(list)
     for car, reason, lane in jumps:
-        node = junction_of(net, lane)
+        node = junction_of(net, lane) if lane else None
         if node is not None:
             spots[node.getID()].append((car, reason, lane))
     places = []                                            # junctions close together are one place
-    for name, items in sorted(spots.items(), key=lambda kv: -len(kv[1])):
+    for name, items in sorted(spots.items(), key=lambda kv: -car_count(kv[1])):
         x, y = net.getNode(name).getCoord()[:2]
         for p in places:
             if (p["x"] - x) ** 2 + (p["y"] - y) ** 2 <= SAME_PLACE ** 2:
@@ -117,14 +188,15 @@ def worst_places(net, jumps, changed, top=20):
         else:
             places.append({"x": x, "y": y, "junction": name, "items": list(items)})
     rows = []
-    for p in sorted(places, key=lambda p: -len(p["items"]))[:top]:
+    for p in sorted(places, key=lambda p: -car_count(p["items"]))[:top]:
         node = net.getNode(p["junction"])
         reasons = collections.Counter(r for _, r, _ in p["items"])
         lane = collections.Counter(l for _, _, l in p["items"]).most_common(1)[0][0]
         cause, why = guess(node, lane, reasons, net, changed)
         lon, lat = net.convertXY2LonLat(p["x"], p["y"])
         streets = sorted({e.getName() for e in list(node.getIncoming()) + list(node.getOutgoing()) if e.getName()})
-        rows.append({"rank": len(rows) + 1, "cars teleported": len(p["items"]), "lat": round(lat, 5),
+        rows.append({"rank": len(rows) + 1, "cars teleported": car_count(p["items"]),
+                     "teleports": len(p["items"]), "lat": round(lat, 5),
                      "lon": round(lon, 5), "streets": " / ".join(streets), "junction": p["junction"],
                      "reasons": ", ".join(f"{k} {v}" for k, v in reasons.most_common()), "cause guess": cause,
                      "why": why})
@@ -154,25 +226,27 @@ def main(argv=None):
     os.makedirs(args.out, exist_ok=True)
     cars = os.path.join(args.out, "sample.rou.xml")
     number = sample(args.routes, cars, args.share, args.seed)
+    if not number:
+        raise ValueError("empty sample")
+    digest = sample_digest(cars)
     log, stats = run(args.net, cars, args.out, args.end, args.teleport, args.stuck, args.seed)
     jumps, crashes = read_log(log)
     net = sumolib.net.readNet(args.net)
     rows, places = worst_places(net, jumps, changed_places(args.changes))
     with open(os.path.join(args.out, "worst_places.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["rank", "cars teleported", "lat", "lon", "streets", "junction",
+        w = csv.DictWriter(f, fieldnames=["rank", "cars teleported", "teleports", "lat", "lon", "streets", "junction",
                                           "reasons", "cause guess", "why"])
         w.writeheader()
         w.writerows(rows)
-    with open(stats, encoding="utf-8") as f:
-        text = f.read()
-    vehicles = dict(re.findall(r'(\w+)="(\d+)"', re.search(r"<vehicles [^>]*>", text).group(0)))
+    counts, recorded = evidence(stats, jumps, departures(cars), args.seed, args.end, args.teleport)
     summary = {"label": "SOFTWARE TEST of the map, not traffic results", "trips drawn": number,
+               "sample sha256": digest,
                "share of all trips": args.share, "seed": args.seed, "simulated seconds": args.end,
                "teleport after s": args.teleport,
                "map": os.path.abspath(args.net),
-               "vehicles": {k: int(v) for k, v in vehicles.items()}, "teleports": len(jumps),
+               "vehicles": counts, "recorded": recorded, "teleports": len(jumps),
                "teleport reasons": dict(collections.Counter(r for _, r, _ in jumps)),
-               "cars teleported": len({c for c, _, _ in jumps}), "collision warnings": crashes, "places": places}
+               "cars teleported": car_count(jumps), "collision warnings": crashes, "places": places}
     if args.stuck:
         found = stuck.check_stuck(args.out, args.net, [cars])
         summary["stuck check"] = {"result": found["status"], "lines": found["lines"]}

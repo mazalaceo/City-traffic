@@ -22,6 +22,9 @@ import lights
 import loadtest
 import loops
 import questions
+import speed_patch
+import speeds
+import widen
 import stable_ids
 import sumolib
 import tiny
@@ -113,6 +116,34 @@ def test_lost_turn_and_extra_piece_inside_a_junction(tmp_path):
     assert [t for t in gates.lost_turns(bench, drawn, found) if t[2] != "t"] == []     # U-turns apart
 
 
+def test_drive_across_a_scrap_that_has_no_new_name(tmp_path):
+    """Old map: ab - 4 m scrap - bc, and a side street at the scrap's far end.  New map: the scrap is part of
+    the junction.  Every drive is still there; when one is cut, the check must name it."""
+    old_nodes = dict(NODES, s=(304, 0), n=(304, 300))
+    old = [("ab", "a", "b", "Main"), ("scrap", "b", "s", "Main"), ("bc", "s", "c", "Main"), ("bn", "s", "n", "Side")]
+    bench = read(tmp_path / "old", old_nodes, tiny.two_way(old))
+    new = [("ab", "a", "b", "Main"), ("bc", "b", "c", "Main"), ("bn", "b", "n", "Side")]
+    net = read(tmp_path / "new", NODES, tiny.two_way(new))
+    found = {e.getID(): [e.getID()] for e in gates.car_edges(net)}
+    missing = gates.unmapped(bench, net, found)
+    assert missing == {"scrap", "-scrap"}
+    assert gates.lost_across(bench, net, found, missing) == ([], [])
+    cut = read(tmp_path / "cut", NODES, tiny.two_way(new), delete=[("ab", "bn")])
+    lost, untested = gates.lost_across(bench, cut, found, missing)
+    assert lost == [("ab", "bn", ("scrap",))] and untested == []
+
+
+def test_a_slip_road_may_leave_before_the_last_piece(tmp_path):
+    """Road ab is two pieces now, and the slip road leaves at the first one."""
+    nodes = dict(NODES, s=(302, 2))
+    old = [("ab", "a", "b", "Main"), ("slip", "b", "s", "Slip"), ("bn", "s", "n", "Side"), ("bc", "b", "c", "Main")]
+    bench = read(tmp_path / "old", nodes, old)
+    new = [("ab", "a", "m", "Main"), ("ab~1", "m", "b", "Main"), ("bn", "m", "n", "Side"), ("bc", "b", "c", "Main")]
+    net = read(tmp_path / "new", dict(NODES, m=(290, 0)), new)
+    found = {"ab": ["ab", "ab~1"], "bn": ["bn"], "bc": ["bc"]}
+    assert gates.lost_across(bench, net, found, {"slip"}) == ([], [])
+
+
 def test_old_names_come_back(tmp_path):
     bench = read(tmp_path / "old", NODES, tiny.two_way(STREET))
     nodes = dict(NODES, m=(150, 0), t=(150, 300))
@@ -158,6 +189,74 @@ def test_routing_zone_and_geography_gates(tmp_path):
     failed = {r["gate"] for r in gates.all_gates(*args) if r["result"] == "FAIL"}
     assert failed == {"every trip can be driven", "zone to zone totals unchanged",
                       "no trip end moved to another zone"}
+
+
+def test_no_main_road_keeps_a_converter_default_speed(tmp_path):
+    net = read(tmp_path, NODES, tiny.two_way(STREET + SIDE))
+    for name, kind, kmh in (("ab", "primary", 100), ("bc", "tertiary", 80), ("cd", "primary", 100),
+                            ("-ab", "primary_link", 80), ("-bc", "primary", 80), ("bn", "residential", 100)):
+        net.getEdge(name)._type, net.getEdge(name)._speed = "highway." + kind, kmh / 3.6
+    tags = {"cd": {"maxspeed": "60"}}                     # tagged: a different speed is listed, not failed
+    bad, differs = speeds.check(net, tags)
+    assert sorted(r["road"] for r in bad) == ["ab", "bc"]
+    assert sorted(r["road"] for r in differs) == ["-cd", "cd"]     # both directions of that road
+    assert speeds.check(net, {w: {"maxspeed": "80"} for w in ("ab", "bc", "cd")})[0] == []     # tags: allowed
+
+
+def test_speed_rule_is_written_only_where_the_map_has_no_limit():
+    ways = [{"id": i, "tags": t} for i, t in enumerate((
+        {"highway": "primary"}, {"highway": "tertiary_link"}, {"highway": "primary_link"},
+        {"highway": "secondary", "maxspeed": "40"}, {"highway": "residential"}))]
+    assert [w["id"] for w in speeds.add_assumed(ways)] == [0, 1]
+    assert [w["tags"].get("maxspeed") for w in ways] == ["60", "60", None, "40", None]
+    assert speeds.way_of("-889548181#1-AddedOnRampEdge") == "889548181" and speeds.way_of("12#3") == "12"
+    assert speeds.raw_names({"5": ["9#0", "9#1"]}) == {"5": "9#0", "5~1": "9#1"}
+
+
+def test_speed_patch_changes_speeds_and_nothing_else(tmp_path):
+    path = tiny.build(str(tmp_path), NODES, tiny.two_way(STREET + SIDE))
+    fast = str(tmp_path / "fast.net.xml.gz")                        # as if the converter had filled in 100
+    (tmp_path / "fast.edg.xml").write_text("<edges>" + "".join(
+        f'<edge id="{e}" speed="27.78"/>' for e in ("ab", "-ab", "bc", "-bc", "cd", "-cd")) + "</edges>")
+    speed_patch.converter(path, fast, "-e", str(tmp_path / "fast.edg.xml"))
+    roads = tmp_path / "roads.json"
+    roads.write_text(json.dumps({"elements": [{"type": "way", "id": w, "tags": {"highway": "primary"}}
+                                              for w in ("ab", "bc", "cd", "bn")]}))
+    out = str(tmp_path / "slow.net.xml.gz")
+    report = speed_patch.patch(fast, str(roads), out)
+    assert not any(report["differences that must be zero"].values())
+    net = sumolib.net.readNet(out)
+    assert round(net.getEdge("ab").getSpeed() * 3.6) == 60 and round(net.getEdge("bn").getSpeed() * 3.6) == 50
+
+
+def test_reported_lanes_up_to_a_point_split_the_way(tmp_path):
+    table = tmp_path / "lanes.csv"
+    table.write_text("way,lanes,up_to_node,label,source,note\n7,3,12,REPORTED,a report,\n8,,,ASSUMED,,unknown\n")
+    ways = [{"id": 7, "nodes": [10, 11, 12, 13], "tags": {"lanes": "2"}},
+            {"id": 8, "nodes": [13, 14], "tags": {}}]
+    pos = {n: (106.9, 47.9) for n in range(10, 15)}
+    changes, report = [], {}
+    out = build.reported_lanes(str(table), ways, pos, changes, report)
+    assert [(w["id"], w["nodes"], w["tags"].get("lanes")) for w in out] == [
+        (7, [10, 11, 12], "3"), (2000000000007, [12, 13], "2"), (8, [13, 14], None)]
+    assert len(changes) == 1 and "2 -> 3 lanes" in changes[0]["reason"]
+    assert build.reported_lanes(None, ways, pos, changes, report) is ways
+
+
+def test_widen_adds_lanes_that_are_linked_and_keeps_the_turns(tmp_path):
+    path = str(tmp_path / "tiny.net.xml.gz")
+    speed_patch.converter(tiny.build(str(tmp_path), NODES, tiny.two_way(STREET + SIDE)), path)
+    table, osm, out = tmp_path / "lanes.csv", tmp_path / "empty.osm.xml", str(tmp_path / "wide.net.xml.gz")
+    table.write_text("way,lanes,up_to_node,label,source,note\nab,2,,REPORTED,a report,\nbc,2,,REPORTED,a report,\n")
+    osm.write_text("<osm/>")
+    report = widen.widen(path, str(table), {}, str(osm), out)
+    net = sumolib.net.readNet(out)
+    assert net.getEdge("ab").getLaneNumber() == 2 and net.getEdge("cd").getLaneNumber() == 1
+    # the check names the two lanes that really do end: where the road narrows again at c, and at the dead
+    # end a, where only the left lane turns back
+    assert report["lanes of the widened roads that lead nowhere"] == ["-ab_0", "bc_1"]
+    assert report["turns lost (road to road)"] == report["turns gained (road to road)"] == []
+    assert all(net.getEdge("ab").getLane(k).getOutgoing() for k in (0, 1))
 
 
 # ---- streets, lights, load test, questions ------------------------------------------
@@ -338,4 +437,99 @@ def test_city_build_passes_every_gate():
     with open(os.path.join(os.environ["WORKING_V2_BUILD"], "gates.json"), encoding="utf-8") as f:
         results = json.load(f)
     assert len(results) >= 15
-    assert [r for r in results if r["result"] == "FAIL"] == []
+    assert [r for r in results if r["result"] in ("FAIL", "INCONCLUSIVE")] == []
+
+
+@pytest.mark.parametrize("seed,end,record", [(42, 150, False), (7, 1, False), (43, 320, True)])
+def test_real_control(tmp_path, seed, end, record):
+    """SOFTWARE TEST. Two due together, one waiting outside after the first step."""
+    net = tiny.build(str(tmp_path), NODES, STREET)
+    routes = tmp_path / "all.xml"
+    routes.write_text('<routes>' + ''.join(
+        f'<vehicle id="{i}" depart="0"><route edges="ab bc cd"/></vehicle>' for i in range(2)) + '</routes>')
+    sample, ref = tmp_path / "sample", tmp_path / "control"
+    loadtest.main(["--net", net, "--routes", str(routes), "--share", "1", "--out", str(sample),
+                   "--seed", str(seed), "--end", str(end)] + (["--stuck"] if record else []))
+    assert control.main(["--test", str(sample), "--bench-net", net, "--bench-trips", str(routes),
+                         "--out", str(ref)]) == 0
+    result = json.loads((ref / "control.json").read_text())
+    assert result["gate"]["result"] == "PASS"
+    assert result["trips routed"] == result["trips wanted"] == 2
+    assert result["recorded"] == record and result["seed"] == seed
+    report = json.loads((sample / "loadtest.json").read_text())
+    assert report["vehicles"]["waiting"] == (1 if end == 1 else 0)
+    assert report["teleports"] == report["cars teleported"] == 0
+    assert result["cars teleported"] == result["teleports"] == 0
+    if end == 1:
+        assert result["still running"] == 1
+
+
+@pytest.mark.parametrize("seed", [42, 7, 43])
+def test_actual_lift(tmp_path, seed):
+    """SOFTWARE TEST. Keep a car waiting for longer than the normal lift time."""
+    geo_net(tmp_path, "lit.xml", lit=("m",))
+    net = tmp_path / "lit.xml"
+    tree = ET.parse(net)
+    plan = tree.find("tlLogic")
+    first = plan.find("phase")
+    first.set("duration", "500")
+    first.set("state", "r" * len(first.get("state")))
+    tree.write(net)
+    routes = tmp_path / "r.xml"
+    routes.write_text('<routes><vehicle id="v" depart="0"><route edges="wm me"/></vehicle></routes>')
+    sample, ref = tmp_path / "sample", tmp_path / "ref"
+    loadtest.main(["--net", str(net), "--routes", str(routes), "--out", str(sample), "--share", "1",
+                   "--seed", str(seed), "--end", "450"])
+    assert control.main(["--test", str(sample), "--bench-net", str(net), "--bench-trips", str(routes),
+                         "--out", str(ref)]) == 0
+    result = json.loads((ref / "control.json").read_text())
+    assert result["gate"]["result"] == "PASS"
+    assert result["cars teleported"] == result["teleports"] == result["gate"]["new map events"] == 1
+
+
+def test_light_count_requires_confirmation_list(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(lights, "EXTRA", [])
+    net = geo_net(tmp_path, "lit.xml", lit=("m",))
+    roads = tmp_path / "roads.json"
+    roads.write_text('{"elements":[]}')
+    args = SimpleNamespace(out=tmp_path, evidence=tmp_path, roads=roads)
+    report = {}
+    key = "confirmed, missing, could not be added"
+    build.light_audit(args, net, net, {}, [], [], report)
+    assert key not in report["light audit"]
+    (tmp_path / "signals37_v2.csv").write_text(
+        "id,lat,lon,streets,verdict,evidence,source_date,common_name_mn\n"
+        "m,47.900,106.905,X,CONFIRMED signal,a report,2023,Cross\n")
+    build.light_audit(args, net, net, {}, [], [], report)
+    assert report["light audit"][key] == 0
+
+
+@pytest.mark.parametrize("case", ["milliseconds", "swapped", "future", "overlap"])
+def test_control_evidence(tmp_path, case):
+    """SOFTWARE TEST. Both IDs exist in the frozen file, even after substitution."""
+    net = tiny.build(str(tmp_path), NODES, STREET)
+    routes = tmp_path / "routes.xml"
+    depart = "1.234" if case == "milliseconds" else "0"
+    second = "600" if case == "future" else "2"
+    routes.write_text(f'<routes><vehicle id="a" depart="{depart}"><route edges="ab bc cd"/></vehicle>'
+                      f'<vehicle id="b" depart="{second}"><route edges="ab bc cd"/></vehicle></routes>')
+    sample = tmp_path / "run"
+    ref = sample if case == "overlap" else tmp_path / "ref"
+    share = "0.5" if case == "swapped" else "1"
+    loadtest.main(["--net", net, "--routes", str(routes), "--share", share, "--out", str(sample),
+                   "--seed", "42", "--end", "120"])
+    if case == "swapped":
+        xml = sample / "sample.rou.xml"
+        assert loadtest.departures(xml) == {"a": 0}
+        xml.write_text('<routes><vehicle id="b" depart="2"><route edges="ab bc cd"/></vehicle></routes>')
+    status = control.main(["--test", str(sample), "--bench-net", net, "--bench-trips", str(routes),
+                           "--out", str(ref)])
+    gate = json.loads((ref / "control.json").read_text())["gate"]
+    if case in ("swapped", "overlap"):
+        assert status != 0 and gate["result"] == "INCONCLUSIVE"
+        assert ("sample file" if case == "swapped" else "separate control") in gate["reason"]
+    elif case == "future":
+        assert status != 0 and "before all selected trips" in gate["reason"]
+    else:
+        assert status == 0 and gate["result"] == "PASS"
