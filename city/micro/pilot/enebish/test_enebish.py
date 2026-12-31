@@ -377,11 +377,30 @@ def made_to_wait(net_path):
     return found
 
 
-def test_the_one_place_where_the_road_that_goes_on_waits(built, tmp_path):
-    """The converter's choice stays (not known who goes first); this pins down that it is one place only."""
-    assert {node for node, _, _ in made_to_wait(built[1])} == set(C.TAKE_TURNS)
-    what_if, _ = build.build(str(tmp_path), take_turns=True)
-    assert made_to_wait(what_if) == set()
+def give_way_marks(net_path):
+    """{(from road, lane, to road, lane): (junction, M = goes first, m = waits, Z = takes turns)}."""
+    net = run.sumolib.net.readNet(net_path)
+    return {(road, lane, to, to_lane): (net.getEdge(road).getToNode().getID(), c.get("state"))
+            for road, ways in turns_of(net_path).items() for lane, to, to_lane, c in ways if not c.get("tl")}
+
+
+def test_the_three_merge_scenarios_differ_at_that_junction_only(built, tmp_path):
+    """Who goes first there is not known. M1 is the one place where a road that goes on waits."""
+    assert {node for node, _, _ in made_to_wait(built[1])} == {C.MERGE_NODE}
+    marks = {"M1": give_way_marks(built[1])}
+    for name in ("M2", "M3"):
+        net, _ = build.build(str(tmp_path / name), merge=name)
+        assert made_to_wait(net) == set()
+        marks[name] = give_way_marks(net)
+    for name in ("M2", "M3"):
+        assert marks[name].keys() == marks["M1"].keys()           # the same turns, only the order differs
+        changed = {k for k in marks[name] if marks[name][k] != marks["M1"][k]}
+        assert changed and {marks[name][k][0] for k in changed} == {C.MERGE_NODE}, name
+    mark = lambda name, road: {s for (a, _, to, _), (_, s) in marks[name].items()      # noqa: E731
+                               if a == road and to == "356298483#1"}
+    assert (mark("M1", "356298483#0"), mark("M1", "356298475")) == ({"m"}, {"M"})
+    assert (mark("M2", "356298483#0"), mark("M2", "356298475")) == ({"M"}, {"m"})
+    assert (mark("M3", "356298483#0"), mark("M3", "356298475")) == ({"Z"}, {"Z"})
 
 
 def test_a_light_can_be_added_to_the_roundabout_without_redrawing(built, tmp_path):

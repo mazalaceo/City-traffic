@@ -80,10 +80,14 @@ SHIFTS = {"587347974": ("2531768617", 5.5), "427358482#0": ("4265853632", 7.0),
 # two lanes into each other (0.96 m and 1.63 m apart; a car is 1.8 m wide). ASSUMED
 STRAIGHT = [("587347974", "1191585930#3"), ("1527901564#0", "198492224#0")]
 
-# NOT switched on (run.py --take-turns): at this one merge the converter made the road that goes on give way to
-# the road that ends there, with no sign mapped. Taking turns, one car from each ("zipper"), lets far more
-# through. Who really goes first is NOT known, so it stays a what-if until someone has looked. ASSUMED
-TAKE_TURNS = ["13533679509"]
+# Who goes first where the avenue and Их тойруу join, just before the south roundabout entry (version 4.2
+# traced the choking there). NOT KNOWN: OpenStreetMap holds no sign. So it is a scenario (run.py --merge), not
+# a repair, and none is chosen for its result. M1 stays until someone has looked at the street. All ASSUMED
+MERGE_NODE = "13533679509"
+MERGES = {"M1": "the avenue gives way (the converter's choice; also give way to the right, without signs)",
+          "M2": "Их тойруу gives way",
+          "M3": "the two take turns, one car each"}
+M2_LOWER = ("356298475", "11")          # Их тойруу arriving: road priority below the avenue's 12
 
 # Phases: (name, the (from, to) pairs with green). None as "to" = every turn from that road.
 # The order at junction 1 (left arrow, then straight) is a PROPOSAL in TCC 2023 p.34: ASSUMED.

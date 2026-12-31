@@ -2,7 +2,7 @@
 
     python3 run.py --bench DIR --out DIR [--seeds 42 43 44] [--cycle base|short|long]
                    [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE]
-                   [--without join loops shift spot ring split ends paths] [--two-left-lanes] [--take-turns] [--all-red 2]
+                   [--without join loops shift spot ring split ends paths] [--two-left-lanes] [--merge M1|M2|M3] [--all-red 2]
                    [--ordinary-ends] [--share 0.25] [--l2]
 
 DIR for --bench holds the frozen city files (trips_100.rou.xml, static.pkl, net.xml.gz).
@@ -189,7 +189,7 @@ def simulate(net, lights, routes, out, seed, record_from, end):
     return dict({k: os.path.join(out, v) for k, v in names.items()}, stats=stats, routes=routes)
 
 
-def repair_facts(without, two_left, take_turns=False, ordinary=False):
+def repair_facts(without, two_left, merge="M1", ordinary=False):
     """What was changed for THIS run, in words, for the recording."""
     out = [("All red between phases: %d s" % C.ALL_RED, "REPORTED" if C.ALL_RED == 0 else "ASSUMED",
             "JICA 2022 p. 117, about UB in general" if C.ALL_RED == 0 else "variant of this run")]
@@ -202,9 +202,8 @@ def repair_facts(without, two_left, take_turns=False, ordinary=False):
     if "paths" not in without:
         out.append(("Two turns are drawn as straight lines by hand, so that the lanes do not run into each "
                     "other", "ASSUMED", "version 4.2"))
-    if take_turns:
-        out.append(("WHAT-IF: before the south roundabout entry the two joining roads take turns, one car "
-                    "each; who really goes first is not known", "ASSUMED", "version 4.2"))
+    out.append(("Who goes first where the two roads join before the south roundabout entry is NOT known. "
+                "This run assumes scenario %s: %s" % (merge, C.MERGES[merge]), "ASSUMED", "scenario"))
     if "spot" not in without:
         out.append(("At junction 1 a waiting left-turning car stands further back, out of the way",
                     "ASSUMED", "our repair"))
@@ -261,7 +260,8 @@ def main(argv=None):
     ap.add_argument("--ubtrace", help="write the recording of the first seed to this file")
     ap.add_argument("--without", nargs="+", default=[], choices=C.REPAIRS, help="repairs to switch off")
     ap.add_argument("--two-left-lanes", action="store_true", help="variant of the left turn at junction 1")
-    ap.add_argument("--take-turns", action="store_true", help="what-if: cars take turns at the south merge")
+    ap.add_argument("--merge", default="M1", choices=sorted(C.MERGES),
+                    help="scenario for who goes first at the south merge (not known)")
     ap.add_argument("--ordinary-ends", action="store_true",
                     help="what-if: no trip starts or ends on a ring piece or a short piece")
     ap.add_argument("--all-red", type=int, help="variant: seconds of all red in each phase (base: 0)")
@@ -272,7 +272,8 @@ def main(argv=None):
 
     if args.all_red is not None:
         C.ALL_RED = args.all_red
-    net, lights = build.build(args.out, args.without, args.two_left_lanes, args.take_turns)
+    net, lights = build.build(args.out, args.without, args.two_left_lanes, args.merge)
+    print("merge scenario %s (ASSUMED): %s" % (args.merge, C.MERGES[args.merge]))
     start = window_start(args.bench)
     road_net = loops.RoadNet(os.path.join(args.bench, "net.xml.gz"))     # the map the trips were made on
     cars, found = repair_routes(corridor_demand(args.bench, args.times), road_net, args.without,
@@ -312,7 +313,7 @@ def main(argv=None):
     routes = os.path.join(args.out, "trips.rou.xml")
     write_routes(cars, routes, args.end)
     out = dict(share=args.share, light_plan="L2" if args.l2 else "base rule", cycle=args.cycle, times=args.times, without=args.without, two_left_lanes=args.two_left_lanes,
-               take_turns=args.take_turns, ordinary_ends=args.ordinary_ends,
+               merge=args.merge, ordinary_ends=args.ordinary_ends,
                all_red=C.ALL_RED, loops_taken_out=taken, demand=counts, capacity=rows, seeds={})
     runs = []
     for seed in args.seeds:
@@ -334,7 +335,7 @@ def main(argv=None):
         if args.ubtrace and seed == args.seeds[0]:
             import export
             export.export(net, routes, paths, cars, res, seed, args.times, args.cycle, start, args.ubtrace,
-                          repair_facts(args.without, args.two_left_lanes, args.take_turns, args.ordinary_ends)
+                          repair_facts(args.without, args.two_left_lanes, args.merge, args.ordinary_ends)
                           + warnings(res), args.share, args.l2)
     if args.checks:
         report = pilot_run.checks_report(net, runs)

@@ -72,12 +72,20 @@ line. `measure/README.md` has the 10 steps. The video stays on your computer; yo
 Choose one lane. Start a stopwatch when the light turns green. Press "lap" each time a car's **front wheels** cross the
 stop line, until the queue is gone. Repeat for 20 greens. Send me the lap times.
 
-## The Enebish corridor (later, only yes / no / don't know now)
-Map: `corridor.png` and `p3_ekh_nyalkhas.png`.
-1. Is there a working traffic light at Эх нялхасын уулзвар?
-2. Is Баянбүрд a roundabout, and does it have traffic lights?
-3. Which other lights are on Энэбишийн өргөн чөлөө between them?
-4. Is there a public place from which you can see one of these junctions from above?
+## The Энэбиш corridor: one trip, three stops (now useful)
+The simulated corridor is paused until we know these facts. Most useful first. Film from the pavement, at rush hour if
+you can. A left turn "with an arrow" means the left-turners get their own green arrow while the oncoming cars have red.
+
+1. **Энэбиш avenue x Хувьсгалын зам, 47.92525, 106.89597.** Film the lights for 12 minutes, with the signal in view.
+   Do left-turners get an arrow? Where do they wait inside the junction? How many lanes does each side have?
+2. **Энэбиш x Эх нялхас, 47.92338, 106.88974.** Film the lights for 12 minutes. How long is the left arrow for cars
+   coming from Баянбүрд?
+3. **Where Энэбиш avenue and Их тойруу join before Баянбүрд, 47.92785, 106.90488** (`maps/merge_question.png`).
+   Who goes first? How many lanes before and after? Is there a light or a sign?
+4. On the way: is the avenue 3 or 4 lanes in each direction between stops 1 and 2? Does the Баянбүрд roundabout have
+   traffic lights? Is there a public place from which you can see one of these junctions from above?
+
+Maps: `corridor.png` and `p3_ekh_nyalkhas.png`.
 
 ## Second junction: Их Монгол уулзвар
 Map: `p2_ikh_mongol.png`. If you pass by: photo of each approach, and one 12-minute video of a light. Also: coming from

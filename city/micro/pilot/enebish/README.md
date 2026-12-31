@@ -6,7 +6,10 @@ simulated together, so that a queue at one can block the next.
 **Nothing here is checked against the real street.** No counts, no timings and no lane arrows are
 known for these junctions. Do not quote its travel times as facts about Ulaanbaatar.
 
-## Every version tried (seed 42, base cycle, loaded arrival times)
+## Every version tried (base cycle, loaded arrival times; seed 42 unless said)
+
+From version 4.3 on a step counts as passed only with three seeds (42, 43, 44). Older rows with one or two
+seeds say what those seeds did, no more.
 
 | version | what changed | outcome |
 |---|---|---|
@@ -14,12 +17,111 @@ known for these junctions. Do not quote its travel times as facts about Ulaanbaa
 | 2 | R1 join short pieces, R2 one loop list, R3 shifted side roads, R4 one left lane, R7 all red 0 s | LOCKS UP at second 1640 (Bayanburd, a circle of 42 cars) |
 | 3 | R8 general loop rule instead of R2, R9 waiting spots at junction 1 | LOCKS UP: Bayanburd ring, first closed circle at second 2180, set off through the short connector at its south arm |
 | 4 | Bayanburd and the split before junction 2 drawn by hand, trip ends moved off the short pieces | NOT PASSED: 25 % of the cars runs through; at 50 % the lock rule trips at the back of junction 1's left-turn queue (not the ring). 75 % and 100 % not run. New drawing fault at the slip south-west of the ring |
-| 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule passes at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit. "Passes" is the lock rule ONLY: flow falls during these runs while cars wait |
+| 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule names no place at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), seed 42 only; no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit. "Passes" is the lock rule ONLY: flow falls during these runs while cars wait |
 | 4.2 | overlap repairs (step 1, **this is version 4.2**); also tried, and left switched off: no trip starts or ends on ring or short pieces (step 2) | Step 1: **LOCKS at 50 % with seed 44** (5 places, from second 3250), passes with seeds 42 and 43; passes at 25 %; overlaps 0, 1 and 3 at 25 % (seeds 42-44), 14-16 at 50 % (seeds 42, 43); flow still falls while cars wait. Step 2 was clearly worse. NOT verified |
+| 4.3 | 3 mapped lanes plus waiting places at junction 2 | **REJECTED**: locks at 50 % with all three seeds (4.2: one of three). Not in the code; the corridor stays at 4.2 |
+
+## Version 4.3: rules, expectations and the pass test, written before its runs
+
+One drawing repair, both parts together. Same cars, trip ends, light plan and driver settings as 4.2.
+
+| rule | what (all **ASSUMED** unless MAPPED) | switch |
+|---|---|---|
+| L1 mapped lane counts | `386643952#2`, `#3-AddedOnRampEdge`, `#3` and `1191585930#3-AddedOffRampEdge` get the **3 lanes OpenStreetMap maps** (MAPPED) instead of the converter's 4, whose extra lane only turned back. Which lane goes where is ASSUMED; the last of these pieces starts 1.6 m further left so that the lanes run straight on | `--without lanes` |
+| W1 waiting places at junction 2 | as R9 at junction 1: a turning car stands clear of the paths it gives way to. **And**, where its lane also leads another way, at most **4.5 m** in, so that its back is still on the approach lane and the car behind waits instead of driving through it. No place further in is off the other way: the two paths are 0.00 to 1.50 m apart up to 13 m | `--without wait2` |
+
+**Pass test (fixed now).** Base plan, 25 % and 50 % of the cars, seeds 42, 43, 44, each against the version 4.2
+run with the same load and seed. All three must hold, otherwise the repair is dropped and no second variant is
+tried: (1) the lock rule names no place in any run; (2) no run has more overlapping pairs than its 4.2 run;
+(3) at each load the mean number of cars that got in is not below the 4.2 mean by more than the 4.2 spread
+(highest minus lowest of the three seeds).
+
+**Expectations:** the hits of a turner waiting on its own lane's way go; fewer cars stand in the middle of
+junction 2 after their green; no car meets a turn-back lane. A turner now starts further back, so fewer may
+turn in one green, and the number of cars that get in may drop. The lane change alone was tried in 4.2 and
+failed on both seeds, so this can fail too.
+
+## Result of version 4.3: REJECTED (seeds 42, 43, 44; SOFTWARE TEST, not traffic results)
+
+| run | lock rule | overlapping pairs 4.2 / 4.3 | entered 4.2 / 4.3 (of 8,181 at 50 %) | waiting outside 4.3 | window finished 4.3 (of 2,048) |
+|---|---|---|---|---|---|
+| 25 %, seeds 42, 43, 44 | names no place | 0, 1, 3 / 0, 1, 0 | 4,102 / 4,102 each | 0 | 1,022 of 1,022 due |
+| 50 %, seed 42 | **locks, 4 places** | 14 / 17 | 7,615 / 6,305 | 1,876 | 641 |
+| 50 %, seed 43 | **locks, 4 places** | 16 / 5 | 7,732 / 6,974 | 1,207 | 1,223 |
+| 50 %, seed 44 | **locks, 6 places** | 7 / 11 | 6,889 (locks too) / 6,473 | 1,708 | 739 |
+
+The pass test fails on rule 1 (locks) and rule 2 (more overlaps with seeds 42 and 44). Rule 3 holds on paper
+only: the floor is low because 4.2 itself locks with seed 44, and every seed got fewer cars in than in 4.2.
+
+**Why it locks more** (read from these runs; the two rules were not tried apart this time):
+- seed 42: the first front cars are a circle of six straight-ahead cars inside junction 2 (second 2790),
+  each waiting for the next;
+- seed 43: the first front car (second 4290, north-west road) waits behind a car that needs the left-turn lane
+  of junction 2; that lane is full back from the junction, where a left-turner stands at its new place and
+  straight cars stand in the middle;
+- seed 44: the first front car (second 2930, south-east road) is queued behind full short pieces (5.6 and
+  17 m) up to junction 2, where straight cars and a left-turner stand.
+
+In short: cars stand in the middle of junction 2, and a turner near the stop line now holds everyone behind it.
+The pieces before the junction are very short, so the queue reaches the long road, where cars that want the
+other lane cannot get in. In seed 42 the queue of junction 1's left turn also stood back along one lane to junction 2.
+The 3 lanes alone already locked in 4.2's trial, so either part may be enough.
+
+**To repeat it** (the code is not kept):
+1. Set 3 lanes on `386643952#2`, `386643952#3-AddedOnRampEdge`, `386643952#3` and
+   `1191585930#3-AddedOffRampEdge`, and replace all turns of these roads and of the roads feeding them
+   (lane to lane, 0 = rightmost): `386643952#0` to `#2` 0-0, 1-1, 2-2; `158516565` to `#2` 0-0; `#2` to
+   `OnRamp` 0-0, 1-1, 2-2; `1517094896` to `OnRamp` 0-2; `OnRamp` to `#3` 0-0, 1-1, 2-2; `#3` to
+   `386643952#4` 0-0, 1-1, 2-2 and to `81339376` 2-0; `1191585930#3` to `OffRamp` 0-0, 1-1, 2-2; `OffRamp` to
+   `1528252073#0` 0-0, 1-1, 2-2 and to `1517094896` 2-0.
+2. Draw `1191585930#3-AddedOffRampEdge` 1.6 m further left at its first node (`build.shift_road`, -1.6).
+3. After the first build, move the waiting places of junctions 1 and 2 with the "Wall" rule (as R9), then set
+   every junction 2 turn whose lane also leads another way to `contPos` = the smaller of that and 4.5 m;
+   build again.
+
+**First circles inside junction 2.** Its left turns have only a give-way green (no arrow). Taking the first
+circle of every run that has one:
+
+| map | runs | first circle holds a left-turner |
+|---|---|---|
+| 4.2 (with the merge scenarios below) | M1 seed 44, M2 seed 42, M3 seeds 43 and 44 | **4 of 4**: always the one from the south-east road, standing 10.5 m in |
+| 3 lanes | 4.3 seeds 42 and 43; the lane trial of 4.2, seed 42 | 0 of 3: straight-ahead cars only |
+
+That waiting place in 4.2 lies on the way of the avenue's straight cars (R9 moves such places at junction 1
+only). So it looks like the start of the 4.2 locks. **Not tested**: no new drawing version is made now.
+
+## Who goes first at the south merge: three scenarios (base 50 %, map 4.2)
+
+Not known, so all three are **ASSUMED** and none is chosen (`--merge`). M1: the avenue gives way (the
+converter's choice; also "give way to the right" without signs). M2: Их тойруу gives way (its road priority
+set below the avenue's). M3: the two take turns. Only the order at that junction differs (tested).
+
+**The map underneath locks in one of three seeds, so this only shows how much the unknown matters, not which
+answer is right.**
+
+| scenario, seed | places locked | entered of 8,181 | waiting outside | window finished of 2,048 | overlapping pairs | through the merge from the avenue | from Их тойруу |
+|---|---|---|---|---|---|---|---|
+| M1, 42 | 0 | 7,615 | 566 | 1,559 | 14 | 613 | 411 |
+| M1, 43 | 0 | 7,732 | 449 | 1,604 | 16 | 651 | 410 |
+| M1, 44 | 5 | 6,889 | 1,292 | 941 | 7 | 440 | 318 |
+| M2, 42 | 5 | 7,201 | 980 | 1,280 | 23 | 742 | 348 |
+| M2, 43 | 0 | 7,796 | 385 | 1,672 | 14 | 1,049 | 313 |
+| M2, 44 | 0 | 7,901 | 280 | 1,745 | 15 | 1,037 | 340 |
+| M3, 42 | 1 | 7,903 | 278 | 1,737 | 7 | 916 | 410 |
+| M3, 43 | 3 | 7,265 | 916 | 1,360 | 22 | 721 | 388 |
+| M3, 44 | 6 | 7,330 | 851 | 1,354 | 13 | 731 | 378 |
+
+(Last two columns: cars, seconds 900-5400. A locked run passes fewer because everything stops.)
+
+- **At the merge itself it matters a lot.** In the runs with no lock, the avenue passes 613-651 cars when it
+  gives way (M1) and 1,037-1,049 when Их тойруу does (M2), and Их тойруу then passes 313-340 instead of 410.
+- **For the corridor as a whole it is hidden by the seeds.** Cars in: M1 6,889-7,732, M2 7,201-7,901,
+  M3 7,265-7,903. The ranges overlap.
+- Locks: M1 1 of 3, M2 1 of 3, M3 3 of 3 (seed 42 at the turn-back lane, 43 and 44 starting in junction 2).
 
 ## Version 4.2: rules and expectations, written before its runs
 
-Version 4.1 passed the lock rule but was slowly strangled (see its result below). Tracing each queue forward
+Version 4.1 passed the lock rule (seed 42) but was slowly strangled (see its result below). Tracing each queue forward
 (base 50 %) led to the south entry of the roundabout: not the ring itself, but the **merge one step before
 it**. There the avenue and Ikh toiruu join (2 + 2 lanes into 2) and the converter had made the avenue, the
 road that goes on, give way. OpenStreetMap holds no give-way sign there. In 15 minutes at the peak 88 cars
@@ -30,7 +132,7 @@ of the avenue got through, of 398 due to set out along it.
 | P1 both splits (3 lanes into slip 2 + avenue 3) | no lane leads into two lanes of the SAME road: cars from one lane on two paths hit each other. Lane 1 goes to avenue lane 0, lane 2 to lane 2; the middle avenue lane is reached by changing lane (it has no turn at junction 2). Replaces D4 | `--without split` |
 | P2 two turns drawn straight (`587347974` to `1191585930#3`, `1527901564#0` to `198492224#0`) | the converter's S-bends ran 0.96 and 1.63 m apart; a car is 1.8 m wide | `--without paths` |
 
-**Not switched on: cars taking turns at that merge** (`--take-turns`, a what-if). A road that goes on gives
+**Not switched on: cars taking turns at that merge** (now scenario `--merge M3`). A road that goes on gives
 way there to a road that ends there, and it is the only such place on the map (tested). Who really goes first
 is not known, so the converter's choice stays until someone has looked. With made-up traffic at the merge
 alone (avenue always full, cars per hour):
@@ -82,7 +184,7 @@ ordinary road that leads there, or drives on to the nearest one. Same car, same 
 Expectation: **worse**, not better. 906 more cars go through the Galdanboshgot ring entry (already the
 fullest one) and round the ring twice.
 
-## Result of version 4.2 (seeds 42 and 43; SOFTWARE TEST, not traffic results)
+## Result of version 4.2 (SOFTWARE TEST, not traffic results)
 
 Base light plan. Step 1 = drawing repair, trip ends as in 4.1. Step 2 = step 1 plus the new trip ends.
 
@@ -91,20 +193,24 @@ Base light plan. Step 1 = drawing repair, trip ends as in 4.1. Step 2 = step 1 p
 artefacts of the frozen trips (they were made on the city map, with its short pieces). They are not to be
 patched further here: the trips of the new city map are to replace them once that map is accepted.
 
-| run | lock rule | ring circles | overlapping pairs | collisions SUMO reports | entered / scheduled | waiting outside at 5400 | window 2700-3600: finished / due |
+| run | lock rule | roundabout circles | overlapping pairs | collisions SUMO reports | entered / scheduled | waiting outside at 5400 | window 2700-3600: finished / due |
 |---|---|---|---|---|---|---|---|
 | 4.1 base 25 %, seed 42 | pass | 0 | 5 | 1 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
-| step 1 base 25 %, seed 42 | pass | 0 | **0** | 0 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| step 1 base 25 %, seed 42 | pass | 0 | 0 | 0 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| step 1 base 25 %, seed 43 | pass | 0 | 1 | 1 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| step 1 base 25 %, seed 44 | pass | 0 | 3 | 3 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
 | step 2 base 25 %, seed 42 | pass | 0 | 9 | 1 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
 | 4.1 base 50 %, seed 42 | pass | 0 | 95 | 54 | 7,697 / 8,181 | 484 | 1,606 / 2,048 |
 | step 1 base 50 %, seed 42 | pass | 0 | 14 | 10 | 7,615 / 8,181 | 566 | 1,559 / 2,048 |
 | step 1 base 50 %, seed 43 | pass | 0 | 16 | 8 | 7,732 / 8,181 | 449 | 1,604 / 2,048 |
+| step 1 base 50 %, seed 44 | **LOCKS, 5 places** | 0 | 7 | 4 | 6,889 / 8,181 | 1,292 | 941 / 2,048 |
 | step 2 base 50 %, seed 42 | pass | 0 | 30 | 8 | 7,121 / 8,181 | 1,060 | 1,289 / 2,048 |
 | step 2 base 50 %, seed 43 | pass | 0 | 20 | 7 | 7,084 / 8,181 | 1,097 | 1,357 / 2,048 |
 
 Lights and car accounting pass, no teleports. Overlaps still FAIL wherever the count is not 0.
 
-**The drawing repair fixes overlaps, not the strangling.** Cars got in and finished about as in 4.1.
+**The drawing repair fixes overlaps, not the strangling.** With seeds 42 and 43 cars got in and finished about
+as in 4.1. **With seed 44 the corridor locks**: first a circle inside junction 2 from second 3250.
 **The new trip ends make it clearly worse**, as expected: the Galdanboshgot ring entry becomes the choke
 (about 100 cars standing on it from second 2700; up to 450-600 cars waiting by the strangling check).
 
@@ -117,7 +223,8 @@ Lights and car accounting pass, no teleports. Overlaps still FAIL wherever the c
 
 **Step 2 adds** touches at the fork of the slip south-west of the ring (8 of the 9 pairs at 25 %, 20 of 30 and
 13 of 20 at 50 %): the slip now holds a queue and the drawn path bends about 50 degrees there, so stopped cars
-clip corners, 0.1-0.2 m deep. So the aim "no overlap at 25 %" holds for step 1 and **not** for step 2.
+clip corners, 0.1-0.2 m deep. The aim "no overlap at 25 %" was met with seed 42 only (seeds 43 and 44: 1 and
+3 pairs).
 
 **Where the hold-up comes from** (base 50 %, traced car by car from each queue to the first free road):
 - The south entry of the ring: the ring itself is not the limit (very little ring traffic in front, nobody
@@ -139,7 +246,7 @@ later waiting period): avenue through the merge 144 to 54; `441122070#2` entry 1
 - Three mapped lanes instead of the converter's four, to remove the turn-back trap: with both seeds it was
   **worse** (seed 42: 7,169 cars in and a circle of cars locked inside junction 2; seed 43: 7,361 in and a
   queue that never moved). The trap stays until junction 2 has waiting places drawn by hand.
-- Cars taking turns at the merge (`--take-turns`), one seed, with the trip ends of 4.1: 7,903 cars in and
+- Cars taking turns at the merge (now `--merge M3`), one seed, with the trip ends of 4.1: 7,903 cars in and
   278 waiting, against 7,615 and 566 for step 1, but the lock rule tripped at the turn-back lane. Who goes
   first at that merge needs a look at the street.
 
@@ -603,7 +710,7 @@ python3 extract.py BENCH/net.xml.gz          # only to cut the roads again (alre
 python3 run.py --bench BENCH --out OUT --table-only
 python3 run.py --bench BENCH --out OUT --seeds 42 43 44 --checks --ubtrace OUT/corridor.ubtrace.json
 python3 run.py ... --without ring split ends   # switch repairs off (join loops shift spot ring split ends paths)
-python3 run.py ... --take-turns                # what-if: cars take turns at the south merge
+python3 run.py ... --merge M3                  # scenario: who goes first at the south merge (M1, M2, M3)
 python3 run.py ... --ordinary-ends             # what-if: no trip starts or ends on ring or short pieces
 python3 run.py ... --share 0.25              # SOFTWARE TEST with part of the cars
 python3 run.py ... --two-left-lanes          # variant R4
@@ -611,4 +718,19 @@ python3 run.py ... --all-red 2               # variant R7
 python3 -m pytest -q test_enebish.py         # needs no frozen files
 ```
 
-`BENCH` = the folder with the frozen city files. One seed takes about 15-20 minutes with the checks.
+`BENCH` = the folder with the frozen city files. One seed takes about half a minute (25 %) to 5 minutes (50 %) with the checks.
+
+## The corridor is paused: which single fact would settle which point
+
+No more drawing versions until there are facts from the street or the trips of the new city map. Most
+valuable first:
+
+| # | fact to find out | what it settles |
+|---|---|---|
+| 1 | Junction 2: is there a traffic light, and do left turns get their own arrow? (with green times if possible) | every lock that starts inside junction 2; today the light itself and its plan are ASSUMED |
+| 2 | Junction 2: the lanes and arrows of each approach, and where a left-turner waits | whether turners block the car behind, and the waiting place that starts the 4.2 locks |
+| 3 | Junction 1: how long the left arrow from the east is green in one cycle | whether that over-full left turn and its long queue are real or made by our assumed plan |
+| 4 | South merge: who goes first, the avenue, Их тойруу or one car each | which of M1, M2, M3; the avenue's flow there differs by up to 1.7 times |
+| 5 | The avenue between junction 2 and junction 1: 3 lanes (as mapped) or 4 | the lane that only turns back |
+
+Not a street fact: the trips that start or end on very short pieces go away with the trips of the new city map.

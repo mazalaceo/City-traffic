@@ -92,7 +92,7 @@ def joined(without=()):
     return [r for r in C.JOINS if "ring" in without or r not in bayanburd.LANES]
 
 
-def edit_files(out, without=(), two_left=False, take_turns=False):
+def edit_files(out, without=(), two_left=False, merge="M1"):
     """Copy the extracted files into `out` with our changes. without = repairs switched off."""
     edges = ET.parse(os.path.join(HERE, "edges.edg.xml"))
     nodes = ET.parse(os.path.join(HERE, "nodes.nod.xml"))
@@ -126,9 +126,11 @@ def edit_files(out, without=(), two_left=False, take_turns=False):
     if "join" not in without:
         for road in joined(without):
             join_road(nodes, edges, links, road)
-    if take_turns:                                # a what-if, off unless asked for (see corridor.py)
-        for node in C.TAKE_TURNS:
-            nodes.getroot().find("node[@id='%s']" % node).set("type", "zipper")
+    assert merge in C.MERGES, merge               # who goes first is not known: see corridor.py
+    if merge == "M2":
+        edges.getroot().find("edge[@id='%s']" % C.M2_LOWER[0]).set("priority", C.M2_LOWER[1])
+    if merge == "M3":
+        nodes.getroot().find("node[@id='%s']" % C.MERGE_NODE).set("type", "zipper")
     nodes.write(os.path.join(out, "nodes.nod.xml"))
     edges.write(os.path.join(out, "edges.edg.xml"))
     links.write(os.path.join(out, "connections.con.xml"))
@@ -192,8 +194,8 @@ def straighten(out, net):
     links.write(path)
 
 
-def build_net(out, without=(), two_left=False, take_turns=False):
-    edit_files(out, without, two_left, take_turns)
+def build_net(out, without=(), two_left=False, merge="M1"):
+    edit_files(out, without, two_left, merge)
     net = netconvert(out)
     if "spot" not in without:
         move_waiting_spots(out, net)
@@ -293,9 +295,9 @@ def write_l2(net, out, cars):
                        lambda light, links: greens(critical_flows(light, links, cars), cycle))
 
 
-def build(out, without=(), two_left=False, take_turns=False):
+def build(out, without=(), two_left=False, merge="M1"):
     os.makedirs(out, exist_ok=True)
-    net = build_net(out, without, two_left, take_turns)
+    net = build_net(out, without, two_left, merge)
     return net, write_lights(net, out)
 
 
