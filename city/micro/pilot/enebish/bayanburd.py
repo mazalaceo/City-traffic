@@ -67,11 +67,13 @@ TURNS = {
 # Each slip lane gets its own avenue lane, so one lane no longer feeds both. ASSUMED.
 SPLIT_NODE = "2496989353"
 SPLIT_SLIP = "427358482#0"
-SPLIT_TURNS = {"1528252073#0": [("427358482#0", 0, 0), ("427358482#0", 1, 1), ("1528252073#1", 1, 0),
-                                ("1528252073#1", 1, 1), ("1528252073#1", 2, 2)],
-               # version 4.1: the same at the split of the avenue west of the ring (node 2084990198)
-               "198492224#1": [("427358483", 0, 0), ("427358483", 1, 1), ("198492224#2", 1, 0),
-                               ("198492224#2", 1, 1), ("198492224#2", 2, 2)]}
+# Version 4.2: at both splits (3 lanes into a 2-lane slip and a 3-lane avenue) no lane feeds two lanes of
+# the SAME road: cars from one lane on two paths side by side drove into each other. The middle avenue lane
+# is reached by changing lane; it has no turn at junction 2, so no car has to. ASSUMED
+SPLIT_TURNS = {"1528252073#0": [("427358482#0", 0, 0), ("427358482#0", 1, 1),
+                                ("1528252073#1", 1, 0), ("1528252073#1", 2, 2)],
+               "198492224#1": [("427358483", 0, 0), ("427358483", 1, 1),
+                               ("198492224#2", 1, 0), ("198492224#2", 2, 2)]}
 # metres the slip road is drawn further right at the split: smallest 0.5 m step that leaves CLEAR
 # between it and the avenue (measured on the built map, see the test)
 SPLIT_SHIFT = 5.5

@@ -3,6 +3,7 @@
     python3 -m pytest -q test_enebish.py
 """
 import collections
+import heapq
 import math
 import os
 import subprocess
@@ -326,10 +327,61 @@ def test_split_has_one_avenue_lane_per_slip_lane_and_stands_clear(built):
     net = run.sumolib.net.readNet(net_path)
     assert net.getEdge("1528252073#1").getLength() > 35          # the converter had left 9 m
     assert lane_gap(net, "427358482#0", "1528252073#1") >= 2.8
-    # version 4.1: the same lane rule at the split west of the ring
-    other = {t[:3] for t in turns_of(net_path)["198492224#1"]}
-    assert {(0, "427358483", 0), (1, "427358483", 1), (1, "198492224#2", 0)} <= other
-    assert not [t for t in other if t[0] == 0 and t[1] == "198492224#2"]
+    # version 4.2: at both splits no lane leads into two lanes of the same road
+    for road, avenue in (("1528252073#0", "1528252073#1"), ("198492224#1", "198492224#2")):
+        ways = [t[:3] for t in turns_of(net_path)[road]]
+        assert max(collections.Counter((lane, to) for lane, to, _ in ways).values()) == 1, road
+        assert {(0, "slip"), (1, "slip"), (1, "avenue"), (2, "avenue")} == {
+            (lane, "avenue" if to == avenue else "slip") for lane, to, _ in ways}, road
+
+
+def pinched(net_path):
+    """Pairs of turns from different lanes of one road into different lanes of one road whose paths come
+    closer than a car is wide (C.CAR): two cars there drive through each other."""
+    net = run.sumolib.net.readNet(net_path, withInternal=True)
+    found = []
+    for road, ways in turns_of(net_path).items():
+        lines = [(a, to, b, net.getLane(c.get("via")).getShape()) for a, to, b, c in ways if c.get("via")]
+        for a, to, b, line in lines:
+            for a2, to2, b2, other in lines:
+                if a < a2 and to == to2 and b != b2:
+                    gap = min(seg_distance(p[:2], u[:2], v[:2]) for p in line for u, v in zip(other, other[1:]))
+                    if gap < float(C.CAR["width"]):
+                        found.append((road, to, round(gap, 2)))
+    return found
+
+
+def test_no_two_turn_paths_pinch_each_other(built, tmp_path):
+    assert pinched(built[1]) == []
+    drawn_by_converter = pinched(build.build_net(str(tmp_path), without=("paths",)))
+    assert {(a, b) for a, b, _ in drawn_by_converter} == set(C.STRAIGHT)        # the test can fail
+
+
+def made_to_wait(net_path):
+    """Junctions without lights where a road that goes on (same OpenStreetMap way number) gives way to a
+    road that ends there, of the same class and lane count. Roundabout pieces are left out."""
+    way = lambda edge: edge.lstrip("-").split("#")[0]                              # noqa: E731
+    net = run.sumolib.net.readNet(net_path)
+    states = collections.defaultdict(set)                                          # (from, to) -> M, m, Z
+    for road, ways in turns_of(net_path).items():
+        for _, to, _, c in ways:
+            if not c.get("tl") and road not in bayanburd.RING and to not in bayanburd.RING:
+                states[road, to].add(c.get("state"))
+    found = set()
+    for (road, to), mine in states.items():
+        for (other, to2), its in states.items():
+            a, b = net.getEdge(road), net.getEdge(other)
+            if (to2 == to and other != road and way(road) == way(to) and way(other) != way(to) and "m" in mine
+                    and "M" in its and a.getType() == b.getType() and a.getLaneNumber() == b.getLaneNumber()):
+                found.add((a.getToNode().getID(), road, other))
+    return found
+
+
+def test_the_one_place_where_the_road_that_goes_on_waits(built, tmp_path):
+    """The converter's choice stays (not known who goes first); this pins down that it is one place only."""
+    assert {node for node, _, _ in made_to_wait(built[1])} == set(C.TAKE_TURNS)
+    what_if, _ = build.build(str(tmp_path), take_turns=True)
+    assert made_to_wait(what_if) == set()
 
 
 def test_a_light_can_be_added_to_the_roundabout_without_redrawing(built, tmp_path):
@@ -354,6 +406,21 @@ def test_a_light_can_be_added_to_the_roundabout_without_redrawing(built, tmp_pat
     assert set(bayanburd.ENTRY_NODES) <= lights
 
 
+def nearest_ordinary(net, road, ahead):
+    """The roads from `road` to the nearest ordinary road (no ring piece, C.SHORT_M or longer) before it,
+    or after it with ahead=True."""
+    queue, seen = [(0.0, road, [])], set()
+    while queue:
+        far, at, way = heapq.heappop(queue)
+        edge = net.getEdge(at)
+        if way and at not in bayanburd.RING and edge.getLength() >= C.SHORT_M:
+            return way
+        if at not in seen:
+            seen.add(at)
+            for n in (edge.getOutgoing() if ahead else edge.getIncoming()):
+                heapq.heappush(queue, (far + (edge.getLength() if way else 0.0), n.getID(), way + [n.getID()]))
+
+
 def test_trips_leave_the_short_pieces_and_none_is_lost():
     cars = [dict(id="v1.1", enter=5.0, roads=["332726687#0", "1475201391", "198492220", "198492223#0"]),
             dict(id="v2.1", enter=6.0, roads=["332726687#0", "1475201391", "356298483#1"]),
@@ -366,6 +433,28 @@ def test_trips_leave_the_short_pieces_and_none_is_lost():
         ["1543026278", "58269120#1", "58269120#2", "1527901564#0", "198492224#0"], cars[3]["roads"]]
     assert moved == {("start", "332726687#0", "198492220"): 1, ("start", "332726687#0", "356298483#1"): 1,
                      ("end", "1527901564#0", "198492224#0"): 1}
+
+
+def test_the_what_if_trip_ends_leave_the_ring_and_short_pieces(built):
+    net = run.sumolib.net.readNet(built[1])
+    for road, before in C.START_FROM.items():
+        assert nearest_ordinary(net, road, False) == before[::-1], road
+    for road, after in C.END_ON.items():
+        assert nearest_ordinary(net, road, True) == after, road
+    cars = [dict(id="v1.1", enter=5.0, roads=["332726687#0", "1475201391", "356298483#1", "356298483#2", "1527901564#2",
+                                              "262059430"]),
+            dict(id="v2.1", enter=6.0, roads=["1543026278", "58269120#1", "58269120#2", "1527901564#0"]),
+            dict(id="v3.1", enter=7.0, roads=["1447107119", "1527901564#0", "198492224#0", "198492224#1"])]
+    out, moved = run.move_ends_ordinary(cars)
+    assert [(c["id"], c["enter"]) for c in out] == [(c["id"], c["enter"]) for c in cars]
+    assert [c["roads"] for c in out] == [
+        C.START_FROM["332726687#0"] + cars[0]["roads"], cars[1]["roads"] + C.END_ON["1527901564#0"],
+        cars[2]["roads"]]
+    assert moved == {("start", "332726687#0", "1447107119"): 1, ("end", "1527901564#0", "198492224#1"): 1}
+    run.check_routes(built[1], out)
+    run.check_ends(built[1], out)
+    with pytest.raises(AssertionError):
+        run.check_ends(built[1], cars)
 
 
 def test_load_steps_are_nested():

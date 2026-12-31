@@ -92,7 +92,7 @@ def joined(without=()):
     return [r for r in C.JOINS if "ring" in without or r not in bayanburd.LANES]
 
 
-def edit_files(out, without=(), two_left=False):
+def edit_files(out, without=(), two_left=False, take_turns=False):
     """Copy the extracted files into `out` with our changes. without = repairs switched off."""
     edges = ET.parse(os.path.join(HERE, "edges.edg.xml"))
     nodes = ET.parse(os.path.join(HERE, "nodes.nod.xml"))
@@ -126,6 +126,9 @@ def edit_files(out, without=(), two_left=False):
     if "join" not in without:
         for road in joined(without):
             join_road(nodes, edges, links, road)
+    if take_turns:                                # a what-if, off unless asked for (see corridor.py)
+        for node in C.TAKE_TURNS:
+            nodes.getroot().find("node[@id='%s']" % node).set("type", "zipper")
     nodes.write(os.path.join(out, "nodes.nod.xml"))
     edges.write(os.path.join(out, "edges.edg.xml"))
     links.write(os.path.join(out, "connections.con.xml"))
@@ -171,11 +174,32 @@ def netconvert(out):
     return net
 
 
-def build_net(out, without=(), two_left=False):
-    edit_files(out, without, two_left)
+def straighten(out, net):
+    """Give the turns in C.STRAIGHT a straight way from the end of one lane to the start of the next.
+    Where the lanes end is only known on a built map, so this needs one more build."""
+    built = sumolib.net.readNet(net)
+    path = os.path.join(out, "connections.con.xml")
+    links = ET.parse(path)
+    done = set()
+    for c in links.getroot().findall("connection"):
+        pair = (c.get("from"), c.get("to"))
+        if pair in C.STRAIGHT:
+            a = built.getEdge(pair[0]).getLanes()[int(c.get("fromLane"))].getShape()[-1]
+            b = built.getEdge(pair[1]).getLanes()[int(c.get("toLane"))].getShape()[0]
+            c.set("shape", "%.2f,%.2f %.2f,%.2f" % (a[0], a[1], b[0], b[1]))
+            done.add(pair)
+    assert done == set(C.STRAIGHT), "turns not found: %s" % (set(C.STRAIGHT) - done)
+    links.write(path)
+
+
+def build_net(out, without=(), two_left=False, take_turns=False):
+    edit_files(out, without, two_left, take_turns)
     net = netconvert(out)
     if "spot" not in without:
         move_waiting_spots(out, net)
+        net = netconvert(out)
+    if "paths" not in without:
+        straighten(out, net)
         net = netconvert(out)
     return net
 
@@ -269,9 +293,9 @@ def write_l2(net, out, cars):
                        lambda light, links: greens(critical_flows(light, links, cars), cycle))
 
 
-def build(out, without=(), two_left=False):
+def build(out, without=(), two_left=False, take_turns=False):
     os.makedirs(out, exist_ok=True)
-    net = build_net(out, without, two_left)
+    net = build_net(out, without, two_left, take_turns)
     return net, write_lights(net, out)
 
 

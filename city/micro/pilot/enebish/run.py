@@ -2,8 +2,8 @@
 
     python3 run.py --bench DIR --out DIR [--seeds 42 43 44] [--cycle base|short|long]
                    [--times loaded|empty] [--checks] [--table-only] [--ubtrace FILE]
-                   [--without join loops shift spot ring split ends] [--two-left-lanes] [--all-red 2]
-                   [--share 0.25] [--l2]
+                   [--without join loops shift spot ring split ends paths] [--two-left-lanes] [--take-turns] [--all-red 2]
+                   [--ordinary-ends] [--share 0.25] [--l2]
 
 DIR for --bench holds the frozen city files (trips_100.rou.xml, static.pkl, net.xml.gz).
 Teleport is off.
@@ -94,9 +94,32 @@ def move_ends(cars):
     return out, moved
 
 
-def repair_routes(cars, road_net, without=()):
+def move_ends_ordinary(cars):
+    """WHAT-IF (--ordinary-ends): trips that start or end on a ring or short piece start earlier or drive
+    on further (corridor.py lists which). Same car, same second. Returns (cars, {("start" or "end", old road, new road): cars})."""
+    out, moved = [], collections.Counter()
+    for car in cars:
+        roads = list(car["roads"])
+        before, after = C.START_FROM.get(roads[0], []), C.END_ON.get(roads[-1], [])
+        if before:
+            moved["start", roads[0], before[0]] += 1
+        if after:
+            moved["end", roads[-1], after[-1]] += 1
+        out.append(dict(car, roads=before + roads + after))
+    return out, moved
+
+
+def check_ends(net_path, cars):
+    """No trip may start or end on a ring piece or a short piece (a new one would have to be listed)."""
+    net = sumolib.net.readNet(net_path)
+    bad = {r for c in cars for r in (c["roads"][0], c["roads"][-1])
+           if r in build.bayanburd.RING or net.getEdge(r).getLength() < C.SHORT_M}
+    assert not bad, "trips start or end on ring or short pieces: %s" % sorted(bad)
+
+
+def repair_routes(cars, road_net, without=(), ordinary=False):
     """Fit the routes to the repaired map. Same cars, same entry second. First and last road stay,
-    except for the trips of move_ends. Returns (cars, loops found by place)."""
+    except for the trips of move_ends (or move_ends_ordinary). Returns (cars, loops found by place)."""
     gone = set(build.joined(without))
     if "shift" not in without:
         gone.add(C.SHIFT_SLIVER)
@@ -104,7 +127,7 @@ def repair_routes(cars, road_net, without=()):
     if "loops" not in without:
         cars, found = clean_loops(cars, road_net)
     if "ends" not in without:
-        cars = move_ends(cars)[0]
+        cars = (move_ends_ordinary if ordinary else move_ends)(cars)[0]
     out = []
     for car in cars:
         roads = car["roads"]
@@ -166,7 +189,7 @@ def simulate(net, lights, routes, out, seed, record_from, end):
     return dict({k: os.path.join(out, v) for k, v in names.items()}, stats=stats, routes=routes)
 
 
-def repair_facts(without, two_left):
+def repair_facts(without, two_left, take_turns=False, ordinary=False):
     """What was changed for THIS run, in words, for the recording."""
     out = [("All red between phases: %d s" % C.ALL_RED, "REPORTED" if C.ALL_RED == 0 else "ASSUMED",
             "JICA 2022 p. 117, about UB in general" if C.ALL_RED == 0 else "variant of this run")]
@@ -176,6 +199,12 @@ def repair_facts(without, two_left):
     if "loops" not in without:
         out.append(("Trips that left a road and came straight back, no quicker on an empty road, stay on it",
                     "ASSUMED", "our repair"))
+    if "paths" not in without:
+        out.append(("Two turns are drawn as straight lines by hand, so that the lanes do not run into each "
+                    "other", "ASSUMED", "version 4.2"))
+    if take_turns:
+        out.append(("WHAT-IF: before the south roundabout entry the two joining roads take turns, one car "
+                    "each; who really goes first is not known", "ASSUMED", "version 4.2"))
     if "spot" not in without:
         out.append(("At junction 1 a waiting left-turning car stands further back, out of the way",
                     "ASSUMED", "our repair"))
@@ -185,9 +214,12 @@ def repair_facts(without, two_left):
         out.append(("The slip south-west of the roundabout is drawn %g m further from the avenue, so that "
                     "the two do not cover each other" % build.bayanburd.SLIP_SHIFT, "ASSUMED", "version 4.1"))
     if "split" not in without:
-        out.append(("At the split before junction 2 and the one west of the roundabout each slip lane gets "
-                    "its own avenue lane; one joining slip is cut back", "ASSUMED", "our repair"))
-    if "ends" not in without:
+        out.append(("At the split before junction 2 and the one west of the roundabout no lane leads into two "
+                    "lanes of the same road; one joining slip is cut back", "ASSUMED", "our repair"))
+    if "ends" not in without and ordinary:
+        out.append(("WHAT-IF: no trip starts or ends on a roundabout piece or a piece under %d m: it starts or "
+                    "ends on the nearest ordinary road that leads there" % C.SHORT_M, "ASSUMED", "version 4.2"))
+    elif "ends" not in without:
         out.append(("Trips that started or ended on a short ring or slip piece start or end on the next "
                     "normal road", "ASSUMED", "our repair"))
     if "shift" not in without:
@@ -229,6 +261,9 @@ def main(argv=None):
     ap.add_argument("--ubtrace", help="write the recording of the first seed to this file")
     ap.add_argument("--without", nargs="+", default=[], choices=C.REPAIRS, help="repairs to switch off")
     ap.add_argument("--two-left-lanes", action="store_true", help="variant of the left turn at junction 1")
+    ap.add_argument("--take-turns", action="store_true", help="what-if: cars take turns at the south merge")
+    ap.add_argument("--ordinary-ends", action="store_true",
+                    help="what-if: no trip starts or ends on a ring piece or a short piece")
     ap.add_argument("--all-red", type=int, help="variant: seconds of all red in each phase (base: 0)")
     ap.add_argument("--share", type=float, default=1.0, help="SOFTWARE TEST: run only this part of the cars")
     ap.add_argument("--l2", action="store_true",
@@ -237,10 +272,11 @@ def main(argv=None):
 
     if args.all_red is not None:
         C.ALL_RED = args.all_red
-    net, lights = build.build(args.out, args.without, args.two_left_lanes)
+    net, lights = build.build(args.out, args.without, args.two_left_lanes, args.take_turns)
     start = window_start(args.bench)
     road_net = loops.RoadNet(os.path.join(args.bench, "net.xml.gz"))     # the map the trips were made on
-    cars, found = repair_routes(corridor_demand(args.bench, args.times), road_net, args.without)
+    cars, found = repair_routes(corridor_demand(args.bench, args.times), road_net, args.without,
+                                args.ordinary_ends)
     plan, lights_name = None, args.cycle
     if args.l2:                                # one plan for every load step: fitted to ALL the cars
         assert args.cycle == "base" and not args.two_left_lanes, "L2 changes the green split only"
@@ -251,11 +287,14 @@ def main(argv=None):
         print("LIGHT PLAN L2 (map test, fitted to our own model demand), green seconds: %s" % plan)
     cars = take_share(cars, args.share)
     check_routes(net, cars)
+    if args.ordinary_ends and not args.without:
+        check_ends(net, cars)
     if args.share < 1:
         print("SOFTWARE TEST with %d %% of the cars: not traffic results" % round(100 * args.share))
     if "ends" not in args.without:
         plain = repair_routes(corridor_demand(args.bench, args.times), road_net, args.without + ["ends"])[0]
-        for (which, was, now), n in sorted(move_ends(plain)[1].items()):
+        rule = move_ends_ordinary if args.ordinary_ends else move_ends
+        for (which, was, now), n in sorted(rule(plain)[1].items()):
             print("trip %s moved from %s to %s: %d cars" % (which, was, now, n))
     taken = sum(t for t, _ in found.values())
     print("repairs switched off: %s" % (args.without or "none"))
@@ -273,6 +312,7 @@ def main(argv=None):
     routes = os.path.join(args.out, "trips.rou.xml")
     write_routes(cars, routes, args.end)
     out = dict(share=args.share, light_plan="L2" if args.l2 else "base rule", cycle=args.cycle, times=args.times, without=args.without, two_left_lanes=args.two_left_lanes,
+               take_turns=args.take_turns, ordinary_ends=args.ordinary_ends,
                all_red=C.ALL_RED, loops_taken_out=taken, demand=counts, capacity=rows, seeds={})
     runs = []
     for seed in args.seeds:
@@ -294,7 +334,8 @@ def main(argv=None):
         if args.ubtrace and seed == args.seeds[0]:
             import export
             export.export(net, routes, paths, cars, res, seed, args.times, args.cycle, start, args.ubtrace,
-                          repair_facts(args.without, args.two_left_lanes) + warnings(res), args.share, args.l2)
+                          repair_facts(args.without, args.two_left_lanes, args.take_turns, args.ordinary_ends)
+                          + warnings(res), args.share, args.l2)
     if args.checks:
         report = pilot_run.checks_report(net, runs)
         with open(os.path.join(args.out, "checks.txt"), "w") as f:

@@ -1,4 +1,4 @@
-# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4.1, NOT verified)
+# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4.2, NOT verified)
 
 About 1.3 km of one avenue with three junctions. A **corridor** is a row of junctions on one road,
 simulated together, so that a queue at one can block the next.
@@ -14,7 +14,134 @@ known for these junctions. Do not quote its travel times as facts about Ulaanbaa
 | 2 | R1 join short pieces, R2 one loop list, R3 shifted side roads, R4 one left lane, R7 all red 0 s | LOCKS UP at second 1640 (Bayanburd, a circle of 42 cars) |
 | 3 | R8 general loop rule instead of R2, R9 waiting spots at junction 1 | LOCKS UP: Bayanburd ring, first closed circle at second 2180, set off through the short connector at its south arm |
 | 4 | Bayanburd and the split before junction 2 drawn by hand, trip ends moved off the short pieces | NOT PASSED: 25 % of the cars runs through; at 50 % the lock rule trips at the back of junction 1's left-turn queue (not the ring). 75 % and 100 % not run. New drawing fault at the slip south-west of the ring |
-| 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule passes at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit |
+| 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule passes at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit. "Passes" is the lock rule ONLY: flow falls during these runs while cars wait |
+| 4.2 | overlap repairs (step 1, **this is version 4.2**); also tried, and left switched off: no trip starts or ends on ring or short pieces (step 2) | Step 1: lock rule passes at 25 and 50 % (two seeds at 50 %), 0 overlaps at 25 %, 14-16 at 50 %; flow still falls while cars wait. Step 2 was clearly worse. NOT verified |
+
+## Version 4.2: rules and expectations, written before its runs
+
+Version 4.1 passed the lock rule but was slowly strangled (see its result below). Tracing each queue forward
+(base 50 %) led to the south entry of the roundabout: not the ring itself, but the **merge one step before
+it**. There the avenue and Ikh toiruu join (2 + 2 lanes into 2) and the converter had made the avenue, the
+road that goes on, give way. OpenStreetMap holds no give-way sign there. In 15 minutes at the peak 88 cars
+of the avenue got through, of 398 due to set out along it.
+
+| rule | what (all **ASSUMED**) | switch |
+|---|---|---|
+| P1 both splits (3 lanes into slip 2 + avenue 3) | no lane leads into two lanes of the SAME road: cars from one lane on two paths hit each other. Lane 1 goes to avenue lane 0, lane 2 to lane 2; the middle avenue lane is reached by changing lane (it has no turn at junction 2). Replaces D4 | `--without split` |
+| P2 two turns drawn straight (`587347974` to `1191585930#3`, `1527901564#0` to `198492224#0`) | the converter's S-bends ran 0.96 and 1.63 m apart; a car is 1.8 m wide | `--without paths` |
+
+**Not switched on: cars taking turns at that merge** (`--take-turns`, a what-if). A road that goes on gives
+way there to a road that ends there, and it is the only such place on the map (tested). Who really goes first
+is not known, so the converter's choice stays until someone has looked. With made-up traffic at the merge
+alone (avenue always full, cars per hour):
+
+| Ikh toiruu sends | avenue got through, converter's rule | avenue got through, taking turns | Ikh toiruu got through, taking turns |
+|---|---|---|---|
+| 300 | 820 | 2,392 | 300 |
+| 600 | 264 | 2,024 | 600 |
+| 900 | 144 | 1,116 | 888 |
+| 1200 | 92 | 912 | 940 |
+
+A short hand-drawn outline at the split `2084990198`, without the lane rule, was tried with made-up traffic
+and did not stop the hits.
+
+**The drawing and SUMO's give-way rule cost capacity at this merge, whoever goes first.** The test behind
+the table: MADE-UP traffic, not the model's demand. Only the merge of the version 4.1 map is used (routes end
+just after it). The avenue is offered 2,400 cars an hour on 2 lanes, so it is always full; Ikh toiruu is
+offered a fixed flow; SUMO's own driver settings except car size 4.8 x 1.8 m; 20 minutes, the last 15
+counted; one seed (42); converter's rule (avenue waits). With Ikh toiruu at 600 an hour:
+
+| what | avenue got through, cars per hour |
+|---|---|
+| junction as drawn (the avenue's path through it is 24 m, the roads meet at a flat angle) | 264 |
+| the same with a 9 m junction (the lanes would then cover each other, so it was not used) | 552 |
+| hand formula for two waiting lanes (`results.entry_capacity`, ASSUMED gaps) | 1,277 to 1,821 |
+
+The formula is made for a roundabout entry with one stream to wait for, so it is only a rough yardstick here.
+Driver settings were not changed.
+
+**Expectations for the drawing repair (step 1), written before its runs:**
+- base 25 %: no overlapping pair. Lock rule passes.
+- base 50 %: far fewer overlapping pairs than 95 (the split west of the ring and the two pinches should go).
+  The merge passes more of the avenue, so junction 2 and the two long entries choke less, but still queue:
+  junction 1's left arrow stays 1.8 to 2.4 times over. More cars then reach the ring: queues at its other
+  entries, or on Ikh toiruu (it now shares the merge), may grow.
+
+**Step 2, its own step: where trips start and end** (**ASSUMED**; tried in place of E1 of version 4; now
+switched OFF, `--ordinary-ends` switches it on). No trip may start or end on a ring piece or a piece under 30 m: it starts on the nearest
+ordinary road that leads there, or drives on to the nearest one. Same car, same second, totals unchanged.
+
+| trip end as planned | cars (whole hour, 100 %) | now |
+|---|---|---|
+| starts on slip `332726687#0` (4.8 m) | 906 | starts on Galdanboshgot street `1447107119`, enters the ring, leaves west into the slip |
+| starts on `356298478` (20 m) | 126 | starts on the avenue piece before it |
+| starts on side road `1546395017#0` (23 m) | 849 | starts one road earlier, `1528152090` |
+| ends on ring piece `1527901564#0` | 553 | drives on to the end of `198492224#1` |
+| ends on `24994381` (15 m) | 927 | drives on to the end of `1191585933#0` |
+
+Expectation: **worse**, not better. 906 more cars go through the Galdanboshgot ring entry (already the
+fullest one) and round the ring twice.
+
+## Result of version 4.2 (seeds 42 and 43; SOFTWARE TEST, not traffic results)
+
+Base light plan. Step 1 = drawing repair, trip ends as in 4.1. Step 2 = step 1 plus the new trip ends.
+
+**Version 4.2 is step 1.** The step 2 rule was a poor rule and made things worse, so it is off unless asked for
+(`--ordinary-ends`). The 906 cars that start on the 4.8 m slip, and the other trips of the step 2 table, are
+artefacts of the frozen trips (they were made on the city map, with its short pieces). They are not to be
+patched further here: the trips of the new city map are to replace them once that map is accepted.
+
+| run | lock rule | ring circles | overlapping pairs | collisions SUMO reports | entered / scheduled | waiting outside at 5400 | window 2700-3600: finished / due |
+|---|---|---|---|---|---|---|---|
+| 4.1 base 25 %, seed 42 | pass | 0 | 5 | 1 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| step 1 base 25 %, seed 42 | pass | 0 | **0** | 0 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| step 2 base 25 %, seed 42 | pass | 0 | 9 | 1 | 4,102 / 4,102 | 0 | 1,022 / 1,022 |
+| 4.1 base 50 %, seed 42 | pass | 0 | 95 | 54 | 7,697 / 8,181 | 484 | 1,606 / 2,048 |
+| step 1 base 50 %, seed 42 | pass | 0 | 14 | 10 | 7,615 / 8,181 | 566 | 1,559 / 2,048 |
+| step 1 base 50 %, seed 43 | pass | 0 | 16 | 8 | 7,732 / 8,181 | 449 | 1,604 / 2,048 |
+| step 2 base 50 %, seed 42 | pass | 0 | 30 | 8 | 7,121 / 8,181 | 1,060 | 1,289 / 2,048 |
+| step 2 base 50 %, seed 43 | pass | 0 | 20 | 7 | 7,084 / 8,181 | 1,097 | 1,357 / 2,048 |
+
+Lights and car accounting pass, no teleports. Overlaps still FAIL wherever the count is not 0.
+
+**The drawing repair fixes overlaps, not the strangling.** Cars got in and finished about as in 4.1.
+**The new trip ends make it clearly worse**, as expected: the Galdanboshgot ring entry becomes the choke
+(about 100 cars standing on it from second 2700; up to 450-600 cars waiting by the strangling check).
+
+**Overlaps left at 50 %, step 1, seed 42 (14):**
+- inside junction 2 (10): a left-turner from the south-east road waits in the middle right where its path
+  leaves the straight path of the same lane, and the next car drives through its corner (5); cars left
+  standing in the 33 m junction after their green ended, driven through by crossing cars (4); 1 more seen
+  only by SUMO;
+- lane changes on the 27 m exit piece west of the ring (3) and where `441122070#2` splits (1).
+
+**Step 2 adds** touches at the fork of the slip south-west of the ring (8 of the 9 pairs at 25 %, 20 of 30 and
+13 of 20 at 50 %): the slip now holds a queue and the drawn path bends about 50 degrees there, so stopped cars
+clip corners, 0.1-0.2 m deep. So the aim "no overlap at 25 %" holds for step 1 and **not** for step 2.
+
+**Where the hold-up comes from** (base 50 %, traced car by car from each queue to the first free road):
+- The south entry of the ring: the ring itself is not the limit (very little ring traffic in front, nobody
+  stands on the ring). The limit is the merge one step before it, where the avenue gives way to Ikh toiruu.
+  With a queue always there (L2 100 %) it passed only **14-29 %** of what the hand formula gives for the
+  measured Ikh toiruu flow. That is our drawing (a 24 m flat-angle crossing) and SUMO's give-way settings,
+  and the converter's choice of who waits. Shortening the piece before it from 18 to 12 m changed nothing.
+- That queue reaches back to junction 2, and cars then stand inside junction 2 and block the cross roads.
+- Junction 1's left turn from the east is over-full by our own demand and ASSUMED light plan. A real street
+  with these numbers would queue there too.
+- Cars from junction 2 and junction 1 also meet a lane that only turns back (a U-turn no planned car
+  takes), made by the converter's extra fourth lane. **A known fault, not repaired**: see below.
+
+**Flow lost while cars wait** (the strangling check, 4.1 base 50 %, cars per 15 minutes, best level against a
+later waiting period): avenue through the merge 144 to 54; `441122070#2` entry 124 to 62; Хувьсгалын зам entry
+116 to 60.
+
+**Tried and not kept**
+- Three mapped lanes instead of the converter's four, to remove the turn-back trap: with both seeds it was
+  **worse** (seed 42: 7,169 cars in and a circle of cars locked inside junction 2; seed 43: 7,361 in and a
+  queue that never moved). The trap stays until junction 2 has waiting places drawn by hand.
+- Cars taking turns at the merge (`--take-turns`), one seed, with the trip ends of 4.1: 7,903 cars in and
+  278 waiting, against 7,615 and 566 for step 1, but the lock rule tripped at the turn-back lane. Who goes
+  first at that merge needs a look at the street.
 
 ## Version 4.1: rules and expectations, written before its runs
 
@@ -91,7 +218,20 @@ combined with a changed number of lanes.
 | 4.1 L2 100 % | pass | 0 | 63 | 29 | 11,106 / 16,376 | 5,270 | 1,740 / 4,128 |
 
 Lights and car accounting pass in all runs, no teleports. The overlap check FAILS in all of them, so every
-run is overall **FAIL**. "Pass" above is only the lock rule.
+run is overall **FAIL**.
+
+**"Pass" above is the lock rule only, and flow falls during these runs.** The lock rule asks whether a queue
+front stood for ever; it does not see slow strangling. At L2 100 % cars finishing per 5 minutes go from
+600-670 (seconds 3000-3600) to 458, 391 and 425 at the end, with thousands still waiting outside. Part of any
+late fall is just falling demand (it drops after second 3600). Counted at the bottleneck (cars per 15 minutes
+of the avenue through the merge before the south ring entry, against cars due to set out along it):
+
+| seconds | 0-900 | 900-1800 | 1800-2700 | 2700-3600 | 3600-4500 | 4500-5400 |
+|---|---|---|---|---|---|---|
+| 4.1 base 50 %: through | 108 | 130 | 132 | 88 | 119 | 157 |
+| due | 172 | 238 | 367 | 398 | 229 | 116 |
+| 4.1 L2 100 %: through | 141 | 89 | 63 | 49 | 70 | 110 |
+| due | 361 | 514 | 747 | 789 | 413 | 228 |
 
 **What the drawing repair did.** No overlaps are left where the slip lay on the avenue or where cars enter
 the ring. **What it did not do:**
@@ -462,7 +602,9 @@ We did not change demand, lanes or timings to cure any of this.
 python3 extract.py BENCH/net.xml.gz          # only to cut the roads again (already done)
 python3 run.py --bench BENCH --out OUT --table-only
 python3 run.py --bench BENCH --out OUT --seeds 42 43 44 --checks --ubtrace OUT/corridor.ubtrace.json
-python3 run.py ... --without ring split ends   # switch repairs off (join loops shift spot ring split ends)
+python3 run.py ... --without ring split ends   # switch repairs off (join loops shift spot ring split ends paths)
+python3 run.py ... --take-turns                # what-if: cars take turns at the south merge
+python3 run.py ... --ordinary-ends             # what-if: no trip starts or ends on ring or short pieces
 python3 run.py ... --share 0.25              # SOFTWARE TEST with part of the cars
 python3 run.py ... --two-left-lanes          # variant R4
 python3 run.py ... --all-red 2               # variant R7

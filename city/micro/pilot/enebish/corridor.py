@@ -1,6 +1,6 @@
 """Facts and choices for the corridor Bayanburd roundabout - L.Enebish avenue - Eh nyalhas junction.
 
-VERSION 4.1, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
+VERSION 4.2, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
 (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
 """
 
@@ -40,7 +40,7 @@ APPROACH_NAMES = {"j1_east_in": "junction 1, avenue from the west", "j1_west_in"
 REMOVE_CONNECTIONS = [("j1_east_in", "j1_east_out", 2), ("j1_west_in", "j1_west_out", 2)]
 
 # ---- declared repairs, each one can be switched off (run.py --without NAME) --------------------
-REPAIRS = ("join", "loops", "shift", "spot", "ring", "split", "ends")
+REPAIRS = ("join", "loops", "shift", "spot", "ring", "split", "ends", "paths")
 # join: short pieces between two split/join points, taken out so that their two ends become one point
 JOINS = {"587347976#0": "the 4 m weave: cars would have to swap lanes in it",
          "441122070#4": "0.32 m long: no car fits, left over from the map conversion",
@@ -58,6 +58,15 @@ SPOT_LIGHTS = ("J1",)
 CONNECTORS = ["332726687#0", "332726687#1", "1475201391"]      # short slip links beside the ring
 EXIT_AFTER = {"1527901564#0": "198492224#0", "1527901564#2": "262059430",
               "58269120#1": "58269091"}                         # the road leaving the ring after a piece
+# NOT switched on (run.py --ordinary-ends), tried in version 4.2 and it made things clearly worse: no trip may
+# start or end on a ring piece or on a piece shorter than SHORT_M. It starts on the nearest ordinary road that
+# leads there instead, or drives on to the nearest one. Same car, same second. ASSUMED
+SHORT_M = 30.0
+START_FROM = {"332726687#0": ["1447107119", "1527901564#0", "198492224#0"],     # old start: roads put before
+              "356298478": ["386644347#2-AddedOffRampEdge"],
+              "1546395017#0": ["1528152090"]}
+END_ON = {"1527901564#0": ["198492224#0", "198492224#1"],                        # old end: roads put after
+          "24994381": ["1191585933#0"]}
 SHARE_SEED = 1              # load steps: one fixed random order of the cars, so the steps are nested
 # shift: side roads that are drawn on top of the road they merge with.
 # road: (the point where they meet, metres to the right; minus = left). Metres = smallest 0.5 m step that
@@ -66,6 +75,15 @@ SHIFTS = {"587347974": ("2531768617", 5.5), "427358482#0": ("4265853632", 7.0),
           # version 4.1: the other places the whole-map test named (roads drawn on each other)
           "356298475": ("2498203595", 3.0),
           "356298478": ("2086224554", 1.5), "696495982": ("6540676401", 2.0)}
+
+# paths (version 4.2): these turns are drawn by hand as straight lines. The converter drew S-bends that pinch
+# two lanes into each other (0.96 m and 1.63 m apart; a car is 1.8 m wide). ASSUMED
+STRAIGHT = [("587347974", "1191585930#3"), ("1527901564#0", "198492224#0")]
+
+# NOT switched on (run.py --take-turns): at this one merge the converter made the road that goes on give way to
+# the road that ends there, with no sign mapped. Taking turns, one car from each ("zipper"), lets far more
+# through. Who really goes first is NOT known, so it stays a what-if until someone has looked. ASSUMED
+TAKE_TURNS = ["13533679509"]
 
 # Phases: (name, the (from, to) pairs with green). None as "to" = every turn from that road.
 # The order at junction 1 (left arrow, then straight) is a PROPOSAL in TCC 2023 p.34: ASSUMED.
