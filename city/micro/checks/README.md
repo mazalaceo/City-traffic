@@ -12,7 +12,7 @@ These programs look at a SUMO road network, or at a finished simulation, and say
 | `gridlock.py` | Is there a ring of cars each waiting for the next, so nobody can ever move? |
 | `service.py` | Is there a turn that cars need but (almost) none ever get through? |
 | `stuck.py` | Is there a car at the front of a queue that never gets going? (also two cars needing each other's lane) |
-| `choke.py` | Did a place let many cars through and later far fewer, although cars were waiting? (run by itself) |
+| `choke.py` | Did a place let many cars through and later far fewer, although cars were waiting? |
 | `shortlanes.py` | Map only: where must cars change lane on a very short road? (run by itself, no simulation) |
 
 ## Run them
@@ -91,7 +91,10 @@ and fewer cars *in* while the light at its end works steadily, so judging the ro
 overloaded road a fault. The same day the rule for very short roads was added (a 12 m piece cannot hold 2 waiting
 cars per lane), because without it the walk stopped one piece before a give-way. The limits did not change.
 
-Read a FAIL at a **give-way** with care: it also happens when the road it gives way to got busier.
+`run_checks.py` runs it too. A run with queues but too short to compare them (under about 25 minutes) comes out
+INCONCLUSIVE, so simulate longer than that.
+Read a FAIL at a **give-way** with care: it also happens when the road it gives way to got busier. The report
+then adds how many cars went through the merge altogether.
 Falling demand does not count. It is fast when SUMO ran with `--vehroute-output.exit-times true`, else it reads
 the position file. It cannot see a place that was choked from the start, or a good level that passed before any
 queue had formed.

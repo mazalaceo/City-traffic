@@ -174,6 +174,13 @@ class Roads:
             turns[k["frm"]][k["from_lane"]].add(k["to"])
             if k["tl"]:
                 self.light[k["frm"]] = k["tl"]
+        by_request = {(k["junction"], k["request"]): (k["frm"], k["to"]) for k in net.links if not k["crossing"]}
+        self.gives_way = collections.defaultdict(set)    # (road, next road) -> paths it must give way to, no light
+        for k in net.links:
+            table = net.junctions.get(k["junction"], {}).get("requests", {})
+            if not k["crossing"] and not k["tl"] and k["request"] in table:
+                self.gives_way[(k["frm"], k["to"])] |= {by_request[(k["junction"], i)] for i in table[k["request"]][1]
+                                                        if (k["junction"], i) in by_request}
         self.group, self.lanes = {}, {}                  # (road, next road) -> group; group -> number of lanes
         for road, by_lane in turns.items():
             groups = []                                  # [next roads, lanes]; join those that share a lane
@@ -411,6 +418,18 @@ def follow(road, held, roads, begin, until, end):
         road = nxt
 
 
+def passing(cars, paths, origin, window, count):
+    """Cars per window that drove one of the `paths` = {(road, next road)}."""
+    out = [0] * count
+    for car in cars.values():
+        for road, nxt, t in zip(car["roads"], car["roads"][1:], car.get("left", [])):
+            if (road, nxt) in paths and t is not None:
+                k = int((t - origin) // window)
+                if 0 <= k < count:
+                    out[k] += 1
+    return out
+
+
 def window_of(roads, cycles, road):
     return window_length(cycles.get(roads.light.get(road), 0))
 
@@ -482,6 +501,10 @@ def find_choke(net, cars, cycles, end, start):
                           origin=origin, flow=found["windows"], waiting=found["waiting"],
                           judged=found["judged"],
                           worst=worst_stretch(found, window) if found["judged"] else None)
+        neck = necks[key]
+        paths = roads.gives_way.get((neck["road"], neck["to"]), set())
+        if paths and neck["worst"] and neck["worst"]["status"] == "FAIL":      # to help explain it
+            neck["other"] = passing(cars, paths, origin, window, len(neck["flow"]))
 
     # ---- whose fault? ----
     for f in out:
@@ -542,6 +565,12 @@ def report(found):
             else:
                 head = f"{title}: {f['held'][-1] if f['held'] else f['road']} (too few cars or waiting windows)"
             lines.append(head)
+            neck = found["necks"].get(key, {}) if outcome == "bottleneck lost flow" else {}
+            if "other" in neck:
+                total = " ".join(str(a + b) for a, b in zip(neck["flow"], neck["other"]))
+                lines.append(f"    for information, it gives way here. Through the merge per {neck['window']:g} s from "
+                             f"second {neck['origin']:g}: {total} (of which this entry: "
+                             f"{' '.join(map(str, neck['flow']))})")
             lines += ["    down behind it: " + describe(f) for f in behind_it[:3]]
             if len(behind_it) > 3:
                 lines.append(f"    ... and {len(behind_it) - 3} more places")

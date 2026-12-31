@@ -12,10 +12,13 @@ from stuck import check_stuck
 END = 3600
 
 
-def drive(folder, net, routes, act=lambda traci, t: None, exit_times=True, seed=1, record_from=0, end=END):
+def drive(folder, net, routes, act=lambda traci, t: None, exit_times=True, seed=1, record_from=0, end=END, positions=False):
     import traci
     out = str(folder)
     options = runfiles.sumo_options(out, net, [routes], seed, end)
+    if exit_times and not positions:          # the big position file is not needed then: leave it out
+        for name in ("--fcd-output", "--fcd-output.attributes"):
+            del options[options.index(name):options.index(name) + 2]
     if record_from:
         options += ["--device.fcd.begin", str(record_from)]
     if exit_times:
@@ -89,7 +92,7 @@ def slow_exit(traci, t):
 def test_crawling_exit_fails_although_nothing_is_stuck(one_lane):
     folder, net = one_lane
     routes = write_routes(folder / "busy2.xml", BUSY)
-    run = drive(folder / "crawl", net, routes, slow_exit)
+    run = drive(folder / "crawl", net, routes, slow_exit, positions=True)         # stuck.py needs them
     r = check(run, net, routes)
     assert r["status"] == "FAIL"
     first = places(r, "FAIL")[0]
@@ -263,6 +266,23 @@ def test_a_short_road_is_held_by_the_cars_it_can_hold(tmp_path):
     roads = choke.Roads(netfile.Net(net))
     assert roads.queue_needed("long", "short") == 4             # 2 lanes, 2 cars each
     assert roads.queue_needed("short", "out") == 2              # a piece this short holds 1 car per lane
+
+
+def test_a_give_way_that_loses_to_busier_traffic_fails_and_shows_the_total(tmp_path):
+    """A side road gives way to a main road that gets much busier after half an hour."""
+    net = build(tmp_path, {"A": (-300, 0), "J": (0, 0, 'type="priority"'), "B": (300, 0), "S": (0, -300)},
+                [("main_in", "A", "J", 1, 'priority="10"'), ("main_out", "J", "B", 1, 'priority="10"'),
+                 ("side", "S", "J", 1, 'priority="1"')])
+    main = flow("m", ["main_in", "main_out"], 300, 1800) + [("b%d" % i, 1800 + 3 * i, ["main_in", "main_out"])
+                                                             for i in range(600)]
+    cars = [(*c, 'departSpeed="max"') for c in main + flow("s", ["side", "main_out"], 1500, END)]
+    routes = write_routes(tmp_path / "r.xml", cars)
+    r = check(drive(tmp_path / "run", net, routes), net, routes)
+    assert r["status"] == "FAIL"
+    neck = next(n for n in r["data"]["necks"].values() if n["road"] == "side")
+    total = [a + b for a, b in zip(neck["flow"], neck["other"])]
+    assert sum(total[8:11]) > sum(total[2:5]) and sum(neck["flow"][8:11]) < 0.5 * sum(neck["flow"][2:5])
+    assert any("Through the merge" in line for line in r["lines"])
 
 
 def test_a_hold_up_in_a_circle_has_no_way_out():

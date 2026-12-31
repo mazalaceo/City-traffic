@@ -46,7 +46,7 @@ def states(net, we, sn):
     return "".join("g" if c == "G" and k["dir"] == "l" else c for c, k in zip(letters, links))
 
 
-def scenario(folder, name, phases=None, per_hour=(900, 900), extra=(), runs=3):
+def scenario(folder, name, phases=None, per_hour=(900, 900), extra=(), runs=3, seconds=SECONDS):
     """A crossing with two busy straight streams.  Returns (net, run folders, route files)."""
     folder = folder / name
     folder.mkdir()
@@ -57,12 +57,12 @@ def scenario(folder, name, phases=None, per_hour=(900, 900), extra=(), runs=3):
     else:
         phases = [(d, states(net, a, b)) for d, a, b in phases]
     net = set_program(net, folder / "program.net.xml", "C", phases)
-    routes = write_routes(folder / "r.rou.xml", flow("w", ["w_in", "e_out"], per_hour[0], SECONDS)
-                          + flow("s", ["s_in", "n_out"], per_hour[1], SECONDS) + list(extra))
+    routes = write_routes(folder / "r.rou.xml", flow("w", ["w_in", "e_out"], per_hour[0], seconds)
+                          + flow("s", ["s_in", "n_out"], per_hour[1], seconds) + list(extra))
     dirs = []
     for seed in (42, 43, 44)[:runs]:
         dirs.append(str(folder / f"s{seed}"))
-        runfiles.simulate(dirs[-1], net, [routes], seed, SECONDS)
+        runfiles.simulate(dirs[-1], net, [routes], seed, seconds)
     return net, dirs, [routes]
 
 

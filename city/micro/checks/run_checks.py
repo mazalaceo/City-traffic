@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import runfiles                                   # noqa: E402
 from accounting import check_accounting           # noqa: E402
+from choke import check_choke                     # noqa: E402
 from gridlock import check_gridlock               # noqa: E402
 from netfile import Net                           # noqa: E402
 from overlaps import check_overlaps               # noqa: E402
@@ -51,7 +52,7 @@ def _run_all(net, route_files, run_dirs, control_dirs, control_net, control_rout
     results = [check_signals(net)]
     for d, routes in zip(run_dirs, runfiles.per_run(route_files, len(run_dirs))):
         for r in (check_accounting(d, routes), check_overlaps(d, routes, net), check_gridlock(d, net, routes),
-                  check_stuck(d, net, routes)):
+                  check_stuck(d, net, routes), check_choke(d, net, routes)):
             r["check"] += f" [{d}]"
             results.append(r)
     results.append(check_service(net, run_dirs, route_files, control_dirs, control_net, control_routes, junctions))
