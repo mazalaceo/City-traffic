@@ -11,9 +11,12 @@ Film as `../GUIDE.md` says. Your video stays on your computer; nothing is upload
 5. **First pass, the light** (play fast, then stop and step with `,` and `.`): `G` green, `Y` yellow, `R` red,
    `X` when the crossing road turns green (only if you can see it).
 6. **Second pass, one lane at a time:** when the light has just turned green press `Q` and type how many cars are
-   waiting. Then, each time a car's **front wheels** cross the stop line, press its lane number (1 = the lane by the
-   right-hand kerb). Slow with `[`, and step picture by picture for the queue.
-7. Right after a car: `L` if it was the **last one that had to wait**, `B` if it is a bus or truck.
+   **standing** in the lane. Then, each time a car's **front wheels** cross the stop line, press its lane number
+   (1 = the lane by the right-hand kerb). Slow with `[`, and step picture by picture for the queue.
+7. Right after a car: `B` if it is a bus or truck; `L` if it was **the last car that was already standing in this
+   lane when the light turned green** (the last one you counted with `Q`). Cars that arrive or move into the lane
+   after that do not count, even if they have to stop. If you cannot see the back of the line, press `L` on the last
+   car you could see standing. (If the line does not get through on this green: the last one that did.)
 8. Police, a bus blocking a lane, a crash: press `D`. That whole green is then left out.
 9. Wrong key: `U`. Or correct it in the list under the video. Close the page whenever you like; open the same
    video to go on. When done, press **Export CSV**.
@@ -22,16 +25,29 @@ Film as `../GUIDE.md` says. Your video stays on your computer; nothing is upload
 A lane with **its own arrow light** obeys other colours: leave it out (or make a second CSV with that light).
 
 ## How much video?
-`python3 how_much.py` tries this on **made-up** traffic (every figure ASSUMED), one lane, tap errors of 0.2 s:
+`python3 how_much.py` tries this on **made-up** traffic (every figure ASSUMED), one lane, tap errors of 0.2 s.
+"+/-" is the half width of the 95 % range. "Holds the truth" is how often that range really contains the true value;
+it should be 95 %. **Before** = the first method (plain bootstrap), **now** = t-interval over greens (jackknife).
 
-| greens | video | seconds between cars | start-up lost time |
-|---|---|---|---|
-| 5 | 12 min | +/- 0.17 s | +/- 1.1 s |
-| 10 | 24 min | +/- 0.13 s | +/- 0.9 s |
-| 20 | 47 min | +/- 0.10 s | +/- 0.65 s |
+| data | greens | video | cars: +/- | holds the truth, before → now | lost time: +/- | holds the truth, before → now |
+|---|---|---|---|---|---|---|
+| plain | 5 | 12 min | 0.27 s | 84 → 94 % | 1.8 s | 85 → 95 % |
+| plain | 10 | 24 min | 0.17 s | 90 → 95 % | 1.1 s | 90 → 95 % |
+| plain | 20 | 47 min | 0.11 s | 92 → 95 % | 0.7 s | 93 → 95 % |
+| rough | 5 | 12 min | 0.52 s | 81 → 94 % | 2.5 s | 83 → 94 % |
+| rough | 10 | 24 min | 0.32 s | 90 → 94 % | 1.5 s | 90 → 94 % |
+| rough | 20 | 47 min | 0.22 s | 91 → 94 % | 1.0 s | 92 → 94 % |
 
-Small tap errors hardly matter; the number of greens does. With 5 greens the range is also too narrow (it holds
-the true value only about 8 times in 10). Real traffic may vary more than the made-up kind. **Aim for 20 greens.**
+("cars" = seconds between cars. "rough" = more change from green to green, and some 5 s holes in the queue.)
+Small tap errors hardly matter; the number of greens does, and so does how even the traffic is.
+The ranges assume the greens are alike and independent; a change in traffic during the hour is not in them.
+**Aim for 20 greens.**
+
+## Two things the simulation shows that are not (yet) about the street
+- **Pilot 2 holes, slip road and merge.** Right-turners leave the south queue for the slip road; in the north two
+  lanes feed one and cars stop short to let others in. Video: do they share a lane? How many go straight, and merge?
+- **KNOWN artefact: a standing car jumps sideways** into the next lane in 0.5 s (38 of 44 lane changes out of a
+  queue on pilot 1 north, 57 of 61 on pilot 2 east). Do not compare gaps after such jumps with the street.
 
 ## The exam (day 3)
 Do not tap or send it until the model is frozen. Tick "This is day 3", or write its date in `exam_date.txt`.

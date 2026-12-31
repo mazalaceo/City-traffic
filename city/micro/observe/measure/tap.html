@@ -71,12 +71,14 @@ Your taps are saved in this browser as you go. Still, press <b>Export CSV</b> wh
   <button data-act="car1">lane 1 <kbd>1</kbd></button><button data-act="car2">lane 2 <kbd>2</kbd></button><button data-act="car3">lane 3 <kbd>3</kbd></button><button data-act="car4">lane 4 <kbd>4</kbd></button><button data-act="car5">lane 5 <kbd>5</kbd></button><br>
   The car you just tapped:
   <button data-act="big">was big (bus, truck) <kbd>B</kbd></button>
-  <button data-act="last">was the last one that waited <kbd>L</kbd></button><br>
-  <button data-act="queue">cars waiting when it turned green <kbd>Q</kbd></button>
+  <button data-act="last">was the last one standing at green <kbd>L</kbd></button><br>
+  <small id="lhint"><b>L</b> = the last car that was already standing in this lane when the light turned green.
+  Not cars that arrive or move in later. Cannot see the back of the line? The last one you could see standing.</small><br>
+  <button data-act="queue">cars standing when it turned green <kbd>Q</kbd></button>
   <button data-act="disturbed">disturbed: police, bus blocking, crash <kbd>D</kbd></button>
   <button data-act="undo">undo <kbd>U</kbd></button>
   <div id="queuebox" class="hidden note">
-    Cars waiting in each lane when the light turned green (leave empty if you cannot see; 20 = 20 or more):
+    Cars standing in each lane when the light turned green (leave empty if you cannot see; 20 = 20 or more):
     <span id="queueinputs"></span>
     <button id="queuesave">save <kbd>Enter</kbd></button> <button id="queuecancel">cancel <kbd>Esc</kbd></button>
   </div>
@@ -98,7 +100,7 @@ const $ = id => document.getElementById(id);
 const video = $("video");
 const EVENTS = ["green", "yellow", "red", "cross_green", "car", "queue", "disturbed"];
 const NAMES = { green: "light GREEN", yellow: "light YELLOW", red: "light RED", cross_green: "other road green",
-                car: "car crosses", queue: "cars waiting", disturbed: "DISTURBED" };
+                car: "car crosses", queue: "cars standing", disturbed: "DISTURBED" };
 const COLOURS = { green: "#1a9641", yellow: "#e6a700", red: "#d7191c", cross_green: "#7b3294",
                   car: "#2b83ba", queue: "#777", disturbed: "#000" };
 const SPEEDS = [0.1, 0.25, 0.5, 1, 1.5, 2, 4];
@@ -195,7 +197,7 @@ function flag(name) {
   if (!car) return say("Tap a car first.");
   car[name] = !car[name];
   save(); draw();
-  say((car[name] ? "Marked: " : "Mark removed: ") + (name === "big" ? "big vehicle" : "last one that waited") + " (lane " + car.lane + ")");
+  say((car[name] ? "Marked: " : "Mark removed: ") + (name === "big" ? "big vehicle" : "last one standing at green") + " (lane " + car.lane + ")");
 }
 function undo() {
   const ids = session.undo.pop();
@@ -225,7 +227,7 @@ function saveQueue() {
     taps.push({ t: green.t, event: "queue", lane: l, value: Math.max(0, Math.min(20, Math.round(Number(v)))) });
   }
   closeQueue();
-  if (taps.length) { add(taps); say("Waiting cars saved for the green at " + videoTime(green.t)); }
+  if (taps.length) { add(taps); say("Standing cars saved for the green at " + videoTime(green.t)); }
 }
 $("queuesave").addEventListener("click", saveQueue);
 $("queuecancel").addEventListener("click", closeQueue);

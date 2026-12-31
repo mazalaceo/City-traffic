@@ -8,8 +8,15 @@ THE DEFINITIONS (fixed before any footage existed; the same for street and simul
   GREEN = yellow - green.  YELLOW = red - yellow.  RED = next green - red.
   ALL RED = the other road turns green - our red.  Only where that was tapped.
   A CAR CROSSES when its FRONT WHEELS cross the stop line.  Lane 1 is the lane by the right-hand kerb.
-  THE QUEUE of a lane in one green = the cars that crossed on green, up to the one marked "last waiting".
-  No mark: that lane and green is not used for the two numbers below.
+  L = the last car that was already standing in this lane when the light turned green (the last one you
+  counted with Q).  Cars that arrive or move into the lane after that do not count, even if they have to stop.
+  If you cannot see the back of the line, press L on the last car you could see standing.
+      Changed 2026-12-31, before any footage.  Reason: the old rule, "the last car that had to wait",
+      counted cars that joined after green.
+  THE QUEUE of a lane in one green = the cars that crossed on green, up to L.  A car that squeezed in ahead
+  of L is timed with the others.  If L itself crosses on yellow or red, every car on green is in the queue.
+  No L: that lane and green is not used for the two numbers below.  Then they say "no data"; no other rule
+  is used instead.
   SECONDS BETWEEN CARS (saturation headway) = average gap from the 4th queued car to the last one
   (gaps of cars 5, 6, 7 ...).  Gaps next to a big vehicle are left out.
   START-UP LOST TIME = (time of car 4 - green) - 4 x seconds between cars.
@@ -23,13 +30,18 @@ THE DEFINITIONS (fixed before any footage existed; the same for street and simul
   (median) hardly moves with them.
   A cycle tapped "disturbed" is left out.  So is one whose light taps are not green, yellow, red.
 
-RANGES: whole cycles are drawn again and again (bootstrap) and the middle 95 % of the answers is given.
-With fewer than 5 cycles no range is given; with fewer than 10 the range is marked "probably too narrow"
-(how_much.py shows why).
+RANGES (95 %): the whole cycle is the unit, never the single car.
+  Averages: "jackknife t": the number is worked out again with each cycle left out in turn; how much it moves
+  gives its uncertainty, widened by Student's t for the number of cycles.  (For a plain average over cycles
+  this is exactly the textbook t-interval.)
+  Median: cycles are drawn again and again (bootstrap) and the middle of the answers is given, widened for
+  the number of cycles.  It is less reliable: with fewer than 10 cycles it is marked "probably too narrow".
+  With fewer than 5 cycles no range is given.  how_much.py shows how often the ranges hold the truth.
 """
 import argparse
 import csv
 import datetime
+import math
 import os
 import random
 import re
@@ -41,8 +53,8 @@ EXAM_DATE_FILE = os.path.join(HERE, "exam_date.txt")     # one date, 2027-01-28,
 EXAM_LOG = os.path.join(HERE, "exam_log.txt")
 
 MIN_CYCLES = 5          # fewer cycles than this: "too few" (ASSUMED)
-FEW_CYCLES = 10         # fewer than this: the range is probably too narrow (ASSUMED, see how_much.py)
-DRAWS = 2000            # bootstrap repeats (ASSUMED)
+FEW_CYCLES = 10         # fewer than this: the median's range is probably too narrow (ASSUMED, see how_much.py)
+DRAWS = 2000            # bootstrap repeats for the median (ASSUMED)
 QUEUE_NEAR = 10         # s; a queue count belongs to the green this close to it (ASSUMED)
 HOLE = 4.0              # s; a longer gap inside a queue is a "hole" (ASSUMED)
 
@@ -157,8 +169,8 @@ def cycles_of(taps):
         for lane in lanes:
             cars = [x for x in inside if x["event"] == "car" and x["lane"] == lane]
             on_green = [x for x in cars if x["t"] < yellow]
-            marked = [k for k, x in enumerate(on_green) if x["last"]]
-            queue = on_green[:marked[-1] + 1] if marked else []
+            marked = [x["t"] for x in cars if x["last"]]           # L, whatever the light was when it crossed
+            queue = [x for x in on_green if x["t"] <= marked[-1]] if marked else []
             waiting = queues.get((i, lane))
             gaps = [queue[k]["t"] - queue[k - 1]["t"] for k in range(4, len(queue))
                     if not queue[k]["big"] and not queue[k - 1]["big"]]
@@ -186,19 +198,49 @@ def percentile(sorted_values, share):
     return sorted_values[min(len(sorted_values) - 1, max(0, round(share * (len(sorted_values) - 1))))]
 
 
-def number(cycles, value_of, has, values=None, draws=DRAWS):
+# Student's t for a 95 % range (two sided), by "degrees of freedom" = cycles - 1.  Standard table.
+T95 = {4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 13: 2.160,
+       14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086}
+
+
+def t95(freedom):
+    return T95.get(freedom) or 1.96 + 2.4 / freedom          # beyond the table: close to within 0.01
+
+
+def jackknife_range(used, value_of, value):
+    """For an average: leave each cycle out in turn and see how much the number moves."""
+    n = len(used)
+    without = [value_of(used[:k] + used[k + 1:]) for k in range(n)]
+    if any(v is None for v in without):
+        return None
+    middle = statistics.fmean(without)
+    half = t95(n - 1) * math.sqrt((n - 1) / n * sum((v - middle) ** 2 for v in without))
+    return value - half, value + half
+
+
+def bootstrap_range(used, value_of, draws):
+    """For a median: draw the cycles again and again; widen the middle part because cycles are few."""
+    n, dice = len(used), random.Random(1)
+    got = sorted(v for v in (value_of(dice.choices(used, k=n)) for _ in range(draws)) if v is not None)
+    tail = statistics.NormalDist().cdf(-math.sqrt(n / (n - 1)) * t95(n - 1))
+    return percentile(got, tail), percentile(got, 1 - tail)
+
+
+def number(cycles, value_of, has, values=None, draws=DRAWS, median=False, count=False):
     """A number with its range.  value_of(list of cycles) -> value; has(cycle) -> does it tell us anything.
 
-    values(cycle) -> the values of one cycle, for the spread."""
+    values(cycle) -> the values of one cycle, for the spread.  count=True: it cannot be below zero."""
     used = [c for c in cycles if has(c)]
     if not used:
-        return dict(n=0, value=None, range=None, spread=None)
+        return dict(n=0, value=None, range=None, spread=None, median=median)
     seen = [v for c in used for v in (values(c) if values else [])]
-    out = dict(n=len(used), value=value_of(used), spread=(min(seen), max(seen)) if seen else None, range=None)
+    out = dict(n=len(used), value=value_of(used), spread=(min(seen), max(seen)) if seen else None, range=None,
+               median=median)
     if len(used) >= MIN_CYCLES:
-        dice = random.Random(1)
-        got = sorted(v for v in (value_of(dice.choices(used, k=len(used))) for _ in range(draws)) if v is not None)
-        out["range"] = (percentile(got, .025), percentile(got, .975))
+        out["range"] = bootstrap_range(used, value_of, draws) if median \
+            else jackknife_range(used, value_of, out["value"])
+        if count and out["range"]:
+            out["range"] = (max(0.0, out["range"][0]), out["range"][1])
     return out
 
 
@@ -212,8 +254,8 @@ def measure(taps, draws=DRAWS):
     lanes = sorted({l for c in cycles for l in c["lanes"]})
     out = dict(cycles=len(cycles), left_out=left_out, lanes={})
 
-    def simple(get):
-        return number(cycles, mean_of(get), lambda c: get(c) is not None, lambda c: [get(c)], draws)
+    def simple(get, count=False):
+        return number(cycles, mean_of(get), lambda c: get(c) is not None, lambda c: [get(c)], draws, count=count)
 
     for key in ("cycle", "green", "yellow", "go", "red", "allred"):
         out[key] = simple(lambda c, key=key: c[key])
@@ -225,7 +267,7 @@ def measure(taps, draws=DRAWS):
         def value(cs):
             all_gaps = [g for c in cs for g in gaps(c)]
             return how(all_gaps) if all_gaps else None
-        r = number(cycles, value, lambda c: bool(gaps(c)), gaps, draws)
+        r = number(cycles, value, lambda c: bool(gaps(c)), gaps, draws, median=how is statistics.median)
         r["cars"] = sum(len(gaps(c)) for c in cycles)
         r["holes"] = sum(1 for c in cycles for g in gaps(c) if g > HOLE)
         return r
@@ -246,7 +288,7 @@ def measure(taps, draws=DRAWS):
     out["lost"] = lost(lanes)
     for l in lanes:
         def lane(key, l=l):
-            return simple(lambda c: c["lanes"].get(l, {}).get(key))
+            return simple(lambda c: c["lanes"].get(l, {}).get(key), count=True)
         row = dict(cars=lane("cars"), queue=lane("queue"), on_yellow=lane("on_yellow"), on_red=lane("on_red"),
                    headway=headway([l]), median=headway([l], statistics.median), lost=lost([l]))
         for key in ("on_yellow", "on_red"):
@@ -260,20 +302,24 @@ def measure(taps, draws=DRAWS):
 def text(r, unit=" s", places=1):
     """One number as words.  Never a value without its count, and a range or the reason there is none."""
     if not r["n"]:
-        return "not measured (0 cycles)"
+        return "no data (0 cycles)"
     f = "%%.%df" % places
     spread = "" if not r["spread"] else "; single values %s to %s" % (f % r["spread"][0], f % r["spread"][1])
     if r["range"] is None:
+        if r["n"] >= MIN_CYCLES:
+            return f % r["value"] + unit + " (no range: it rests on one cycle only; %d cycles)" % r["n"]
         seen = r["spread"] or (r["value"], r["value"])
         return "TOO FEW cycles (%d, need %d): no range; seen %s to %s%s" % (
             r["n"], MIN_CYCLES, f % seen[0], f % seen[1], unit)
-    few = ", probably too narrow" if r["n"] < FEW_CYCLES else ""
+    few = ", probably too narrow" if r["median"] and r["n"] < FEW_CYCLES else ""
     return "%s%s  (95%% range %s to %s%s; %d cycles%s)" % (
         f % r["value"], unit, f % r["range"][0], f % r["range"][1], spread, r["n"], few)
 
 
 def warnings(headway, lost):
     out = []
+    if not headway["n"]:
+        out.append("  no data: no green had 5 or more cars of the standing queue (L) cross on green")
     if headway["n"] and headway["holes"]:
         out.append(f"  WARNING: {headway['holes']} of {headway['cars']} gaps are holes (over {HOLE:.0f} s); "
                    "compare with the median")
@@ -306,7 +352,8 @@ def report(name, meta, m):
                   f"  crossed on red         {row['on_red']['total']} cars; per cycle {text(row['on_red'], '', 2)}"]
         lines += warnings(row["headway"], row["lost"])
         if row["no_mark"]:
-            lines.append(f"  note: {row['no_mark']} greens with 5 or more cars have no 'last waiting' mark")
+            lines.append(f"  note: {row['no_mark']} greens with 5 or more cars have no L mark "
+                         "(right only if no car stood there at green)")
     return "\n".join(lines)
 
 

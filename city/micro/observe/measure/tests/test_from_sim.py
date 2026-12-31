@@ -1,9 +1,11 @@
 """A short run of pilot 1 -> CSV -> measure.py.  The published light phases must come back, and the seconds
 between cars must agree with the pilot's own count.  (20 simulated minutes, under a minute of work.)
 
-Why the two counts need not be identical: the pilot takes only pairs where both cars had waited, includes
-cars crossing on yellow, and times a car in steps of 0.5 s when it is first inside the junction.  measure.py
-takes every gap from the 4th car to the last one that waited, on green, at the front wheels."""
+Why the two counts need not be identical: the pilot takes only pairs where both cars had ever waited,
+includes cars crossing on yellow, and times a car in steps of 0.5 s when it is first inside the junction.
+measure.py takes every gap from the 4th car to L (the last one standing in the lane at green), on green, at
+the front wheels.  On the SOUTH arm the two differ on purpose (left-turners held upstream are in the pilot's
+count, not in L's queue), so the south arm is not compared."""
 import os
 import statistics
 import sys
@@ -55,7 +57,7 @@ def test_published_phases_come_back(run):
 def test_seconds_between_cars_match_the_pilot(run):
     m, result = run
     compared = 0
-    for arm in ARMS:
+    for arm in ("w_in", "e_in", "n_in"):                      # not south: see the top of this file
         for lane, row in m[arm]["lanes"].items():
             pilot = result["discharge"].get("%s_%d" % (arm, lane - 1))      # pilot lanes count from 0
             if pilot and row["headway"]["cars"] >= 30:
@@ -63,4 +65,4 @@ def test_seconds_between_cars_match_the_pilot(run):
                 assert row["headway"]["value"] == pytest.approx(pilot["mean_s"], abs=0.1), (arm, lane)
                 # the pilot can only say 1.5, 2.0 ... (steps of 0.5 s), so its middle gap is coarser
                 assert row["median"]["value"] == pytest.approx(pilot["median_s"], abs=0.5), (arm, lane)
-    assert compared >= 8
+    assert compared >= 6
