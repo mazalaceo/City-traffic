@@ -132,6 +132,27 @@ Tokens so far: about 225 million, about 99 % of the input cached. The exact numb
 - Not started: lane-continuity ranking on v25p; accepted junction repairs on the working map (after lane junctions); whole city with them.
 - Junction questions the owner cannot answer are recorded as UNKNOWN in `evidence/junction_facts.csv`. No field visit is expected.
 
+### Update 17:20 UTC (replaces the table above)
+
+**Finished and published:** compare view in the app; load tests; trip-ends study; detours study (`network/detours/FINDINGS.md`).
+All SOFTWARE TESTS; no car-by-car map has passed an exam.
+- Load gate, cars lifted, seeds 42 / 7: control 48 / 71 (limit 60 / 88); v25p with main-road trips 160 / 152; v25p with building trips 1,474 / 1,754;
+  v25b 1,390 / 1,920. **All new maps FAIL.** Table and two diagnostics in `network/working_v2/README.md`.
+- Building trips jam more because of WHERE they drive on main roads. Not joining from small streets (97 % of the gap stays without it), and
+  only partly more driving (21 %). One seed.
+- Learning on the old map (F_s42), mean lifts of mornings 16-20: 69 (278, 12, 10, 35, 11). Declared limit for N_s42: 86.
+
+| Running now | Where | Then |
+|---|---|---|
+| lane corridor44, step 1 (step limit 18:34 UTC, then it resumes) | `S/dev/lanes3/` | review, real SUMO connections, commit |
+| lane junctions | `S/dev/lanes4/` | the same, then put accepted repairs on v25p and repeat the city test |
+| lane mapgap: why v25p jams more with the SAME trips | `S/dev/lanes5/`, brief `lane_briefs/mapgap.md` | review; the causes decide the next map repair |
+| learning N_s42, then F_s7, N_s7 | `S/dev/learn/v24c/progress.log` | `python3 report.py F_s42 F_s7 N_s42 N_s7`, once; judge by DECLARED.md |
+
+**Decision coming for the owner and advisor (after N_s42):** the number of trips and the zone table were calibrated with trips that start on main roads.
+With trips from buildings, busy junctions get up to 50 % more cars, so the calibration no longer holds. Choices: keep main-road ends for now, or
+calibrate again with building ends on training data only. Lowering the demand by hand is not a choice.
+
 ## 11. Wrong speeds in both car-by-car maps (found 2026-12-31 13:30 UTC)
 **What was wrong.** SUMO's map converter gives a road without a speed tag 100 km/h (tertiary 80). The city model corrected this long ago
 (60, `speed_limit()` in `city/scripts/build_inputs.py`, "804 wrong default speed limits"). The correction never reached the frozen
