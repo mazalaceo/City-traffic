@@ -26,6 +26,7 @@ Without `--evidence` no light is added.
 | `working.net.xml.gz` | the map |
 | `changes.csv` | every change, with its source and reason |
 | `shortcuts.csv` | side ways that planned routes really use because they are quicker |
+| `forced_lane_changes.csv` | every new place where a car must change lane on a short road |
 | `light_audit.csv` | each light: confirmed, added, or with no support |
 | `old_road_changes.csv` | old roads that are now cut in pieces or changed |
 | `old_to_new.json` | old road name -> new pieces (to compare with the old model) |
@@ -45,6 +46,7 @@ To follow an old route on the new map use `stable_ids.translate`: not every old 
 | `cleanup.py` | after conversion: keep old junction shapes, join new scraps, add lane paths |
 | `gates.py` | the quality checks (run by `build.py`; limits are provisional, ASSUMED) |
 | `loadtest.py` | puts a random tenth of the trips on the map to find stuck places. A **software test**, not traffic results. |
+| `control.py` | the same trips on the frozen map, and the teleport gate (see below) |
 | `questions.py` | one list of questions for the owner, most important first |
 | `lights.py`, `stable_ids.py`, `common.py` | shared code |
 
@@ -65,23 +67,22 @@ WORKING_V2_BUILD=DIR python3 -m pytest -q test_working.py      # also checks a f
 ## Very short roads: how they are kept out
 
 The converter cuts a main road wherever a street touches it. Two streets a few metres apart then leave a
-scrap between them, and a scrap can lock a simulated road solid. Four steps stop this:
+scrap between them, and a scrap can lock a simulated road solid. The steps against this:
 
 1. Street ends within 25 m of each other (or of a junction) on a main road are one junction. Never
    past another junction or over a bridge or tunnel. Near a traffic light the street is moved 25 m away.
 2. Old junctions on a short main road keep the shape they have in the benchmark.
 3. A new main-road piece under 5 m is taken into one junction (never two lights, never wider than 40 m).
-4. Where a car would have to change lane on a short road, it may drift into that lane while crossing the
-   junction before. This adds a lane path to a turn that already exists, never a new turn.
+4. The same for small-street pieces under 5 m, but no junction on a main road is touched.
+   `--no-small-joins` skips it. It takes small-street scraps from 5,522 to 1,414, but it has not reduced
+   teleports in the load test, and 10 more junctions have a missing turn (76 instead of 66).
+5. Off unless asked (`--lane-paths`): let a car drift into the lane it needs while crossing the junction
+   before a short road. It clears most forced lane changes, but teleported more cars in the 30 % test
+   (2354 and 2481 with it, 1778 and 1586 without).
 
-Two gates FAIL the build if anything is left that the benchmark does not have. **They still fail** on a
-few places (see `gates.json`): the converter will not keep a lane path where it adds its own ramp lane, and
-a few scraps cannot be joined under the rules above.
-
-**Step 4 is not settled.** In the 30 % software test the map with these lane paths teleported clearly more
-cars (two random draws: 2354 and 2481, against 1778 and 1586 without), but with teleport off it had fewer
-places that never move again (52 against 71, one draw). Both versions lock up at 30 %. `--no-lane-paths`
-builds the other one; the forced lane change gate then finds 298 new places instead of 8.
+Gates: new main-road scraps PASS only because 7 pieces are **named exceptions**, each with its reason
+(`NAMED_SCRAPS` in `gates.py`). The forced lane change gate **FAILS**: 294 movements, all listed in
+`forced_lane_changes.csv`.
 
 ## What is ASSUMED (not on the map)
 
@@ -102,9 +103,29 @@ builds the other one; the forced lane change gate then finds 298 new places inst
 ## Load test (software test only)
 
 ```
-python3 loadtest.py --net DIR/working.net.xml.gz --routes DIR/routes.rou.xml --out OUT --share 0.1
+python3 loadtest.py --net DIR/working.net.xml.gz --routes DIR/routes.rou.xml --out OUT --share 0.3
 python3 loadtest.py ... --share 0.1 --teleport -1 --stuck       # nothing is lifted away; looks for locks
+python3 control.py --test OUT --bench-net net.xml.gz --bench-trips trips_100.rou.xml --out CONTROL
 ```
+
+**Teleport gate (PROVISIONAL, ASSUMED):** with 30 % of the trips the new map may not teleport more than
+1.25 times as many cars as the frozen map with the same trips and quickest empty-road routes.
+
+30 % of the trips (26,352 cars), teleport after 300 s. A "seed" is one random draw of trips and driving.
+
+| map and trips | seed 42 | seed 7 |
+|---|---|---|
+| frozen map, its planned routes | 149 | not run |
+| **frozen map, empty-road routes (the control)** | **213** | **337** |
+| gate limit | 266 | 421 |
+| new map without lane paths or small joins | 1778 (FAIL) | 1586 (FAIL) |
+| new map as built now (with small joins) | 1855 (FAIL) | 2397 (FAIL) |
+| test: new map, trips start and end where the frozen ones do | 294 | not run |
+| test: building doors, each end moved to the nearest main road | 3570 | not run |
+
+The last two rows: WHERE trips start and end matters far more than the side streets themselves.  The
+frozen ends give almost the control's result on the new map; the building-door places do not, with or
+without side streets.
 
 ## What this map cannot tell you
 

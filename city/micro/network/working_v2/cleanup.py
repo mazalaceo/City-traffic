@@ -4,6 +4,8 @@
    joining there does not make the junction grow and eat the road beside it.
 2. A new main-road scrap under 5 m: the junctions at its two ends become ONE junction.  Never two
    junctions with lights, never on a bridge or in a tunnel, never wider than 40 m.
+2b. The same rule for small streets: a small-street piece under 5 m is taken into one junction.  A junction
+   on a main road (or one that keeps its benchmark shape) is left alone, so main roads do not change.
 3. A forced lane change on a short road that the benchmark does not have: the car is allowed to drift
    into the lane it needs while it crosses the junction before (one more lane path on a turn that is
    already there; no new turn).
@@ -48,14 +50,21 @@ def members(junction, groups):
     return next((set(g) for g in groups if some <= set(g)), some)
 
 
-def scrap_joins(net, before, groups, pos, off_ground, leave):
-    """Which junctions to make one, to get rid of new main-road scraps.
+def small_scraps(net):
+    """Small-street pieces under 5 m (the benchmark has no small streets, so all of them are new)."""
+    return sorted(e.getID() for e in car_edges(net) if not is_main(e) and e.getLength() < SCRAP)
+
+
+def scrap_joins(net, before, groups, pos, off_ground, leave, pieces=None):
+    """Which junctions to make one, to get rid of new main-road scraps (or of the road `pieces` given).
     groups = lists of points already joined; pos = {point: (lon, lat)}; off_ground = road numbers that are
     bridges or tunnels; leave = points not to touch.  Returns ([(set of points, has a light)], why not)."""
     old = before.old_junctions
     sets, lit_of, skipped = {}, {}, collections.Counter()      # set number -> points / has a light
     where = {}                                                  # point -> set number
-    for e in [net.getEdge(name) for name in gates.new_scraps_than(net, before.scraps)]:
+    if pieces is None:
+        pieces = gates.new_scraps_than(net, before.scraps)
+    for e in [net.getEdge(name) for name in pieces]:
         a, b = e.getFromNode(), e.getToNode()
         way = e.getID().lstrip("-").split("#")[0]
         lit = [n.getType().startswith("traffic_light") for n in (a, b)]

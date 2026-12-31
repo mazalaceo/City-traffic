@@ -15,6 +15,7 @@ import common
 from common import KX, KY
 import build
 import cleanup
+import control
 import merge
 import gates
 import lights
@@ -69,6 +70,33 @@ def test_new_scrap_on_a_main_road(tmp_path):
     assert gates.new_scraps(short, bench) == ["-bc", "bc"]         # both directions are scraps now
     assert gates.new_scraps(short, short) == []                    # not new if the benchmark has it too
     assert sum(gates.short_by_cause(short, bench).values()) == 2
+
+
+def test_small_street_scraps_and_named_scraps(tmp_path):
+    nodes = {"a": (0, 0), "b": (300, 0), "s": (300, 200), "t": (302, 200), "u": (300, 400)}
+    edges = tiny.two_way([("ab", "a", "b", "M"), ("bs", "b", "s", "S"), ("st", "s", "t", "S"), ("tu", "t", "u", "S")])
+    net = read(tmp_path, nodes, edges)                 # tiny makes every road primary: make the side ones small
+    for e in net.getEdges():
+        if e.getName() == "S":
+            e._type = "highway.residential"
+    assert cleanup.small_scraps(net) == ["-st", "st"]
+    assert gates.split_named(net, ["ab"], []) == ([], ["ab"])
+    lat, lon = gates.middle(net, "ab")
+    named, left = gates.split_named(net, ["ab"], [(lat, lon, "why")])
+    assert left == [] and named[0]["reason"] == "why"
+
+
+# ---- the control for the load test -----------------------------------------------------
+def test_control_takes_the_same_cars_and_old_ends(tmp_path):
+    routes = tmp_path / "bench.xml"
+    routes.write_text('<routes>\n<vehicle id="1" depart="5"><route edges="a b c"/></vehicle>\n'
+                      '<vehicle id="2" depart="6"><route edges="c b"/></vehicle>\n</routes>\n')
+    assert control.frozen_trips(str(routes), {"1"}) == [("1", "5", "a", "c")]
+    assert control.frozen_trips(str(routes), {"1"}, {"c": ["c", "c~1"]}) == [("1", "5", "a", "c~1")]
+
+
+def test_control_gate_allows_a_quarter_more():
+    assert control.judge(125, 100)["result"] == "PASS" and control.judge(126, 100)["result"] == "FAIL"
 
 
 def test_lost_turn_and_extra_piece_inside_a_junction(tmp_path):

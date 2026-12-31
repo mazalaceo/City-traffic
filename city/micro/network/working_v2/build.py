@@ -31,6 +31,7 @@ import numpy as np
 from common import ALREADY, CITY, KX, KY, SUMO_HOME, OurMainRoads, is_missing, main_segments, read_json
 import lights
 import cleanup
+import gates
 import local_streets
 import loops
 import merge
@@ -350,9 +351,36 @@ def clean_up(args, bench, osm, raw, junctions, planned, unset, attach, report):
                 shapes.pop(p, None)
             attach = [n for n in attach if str(n) not in points]
         convert_again()
+    how["small-street junction joins"] = []
+    for _ in range(0 if args.no_small_joins else 3):          # the same rule for small-street scraps
+        net = sumolib.net.readNet(raw)
+        groups = list(merged.values()) + [j.get("nodes").split() for j in ET.parse(
+            os.path.join(args.out, "auto_joins.nod.xml")).getroot().iter("join")]
+        # also leave alone every junction on a main road: joining there made new scraps on the main road
+        kept = list(keep_out) + list(shapes) + sorted({n.getID() for e in gates.car_edges(net) if gates.is_main(e)
+                                                       for n in (e.getFromNode(), e.getToNode())})
+        protected = set().union(*[cleanup.members(j, groups) for j in kept]) if kept else set()
+        joins, why_not = cleanup.scrap_joins(net, before, groups, pos, off_ground, protected,
+                                             cleanup.small_scraps(net))
+        how["small-street scraps left, at the last round"] = why_not
+        if not joins:
+            break
+        how["small-street junction joins"].append(len(joins))
+        for k, (points, lit) in enumerate(joins):
+            name = f"small join {len(how['small-street junction joins'])}.{k}"
+            for j in [j for j, m in merged.items() if set(m) & points]:   # grows an older join
+                points = points | set(merged.pop(j))
+                lit = lit or j in planned
+                planned.pop(j, None)
+            merged[name] = sorted(points)
+            if lit:
+                planned[name] = None
+            alone -= points
+            attach = [n for n in attach if str(n) not in points]
+        convert_again()
     paths = {}
-    # --no-lane-paths skips this: the two 30 % load tests disagree on whether the paths help (see README)
-    for k in range(0 if args.no_lane_paths else 4):           # lane paths for new forced lane changes
+    # off unless asked (--lane-paths): the added paths gave more teleports on both 30 % test draws
+    for k in range(4 if args.lane_paths else 0):              # lane paths for new forced lane changes
         net = sumolib.net.readNet(raw)
         more, found, left = cleanup.lane_paths(raw, net, before)
         how.setdefault("new forced lane changes, each round", []).append(found)
@@ -466,7 +494,8 @@ def main(argv=None):
         ap.add_argument(name, required=True)
     ap.add_argument("--evidence", help="folder with signals37_v2.csv (traffic-light evidence)")
     ap.add_argument("--start-from", help="a repaired copy of raw.net.xml.gz: skip steps 1-3")
-    ap.add_argument("--no-lane-paths", action="store_true", help="do not add lane paths (see README)")
+    ap.add_argument("--lane-paths", action="store_true", help="add lane paths against forced lane changes (see README)")
+    ap.add_argument("--no-small-joins", action="store_true", help="leave the small-street scraps")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     if os.path.realpath(args.out) == os.path.realpath(os.path.dirname(os.path.abspath(args.bench))):
@@ -537,7 +566,6 @@ def main(argv=None):
     with open(os.path.join(args.out, "report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=1, ensure_ascii=False)
     print("8 quality gates", flush=True)
-    import gates
     return gates.main(["--net", working, "--bench", args.bench, "--report", os.path.join(args.out, "report.json"),
                        "--osm", args.roads, args.relations, "--out", args.out])
 

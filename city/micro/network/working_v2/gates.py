@@ -33,6 +33,14 @@ SAME_SPOT = 15.0             # metres: junctions this close in the two maps are 
 BRIDGE = 60.0                # metres: a turn may pass over this much new road inside a junction (ASSUMED)
 # turns of the benchmark that are meant to be gone, with the reason
 ACCEPTED = {("356036679#1", "248862098#0"): "turn-back the U-turn study judged not real (47.85685, 106.78336)"}
+# new main-road pieces under 5 m that are accepted, each by its place (lat, lon) with the reason
+NAMED_SCRAPS = [
+    (47.90328, 106.89336, "joining the two ends would make one junction 51 m wide (the limit is 40 m)"),
+    (47.91363, 106.70716, "both ends are junctions of the frozen map (and joined they would be 62 m wide)"),
+    (47.89755, 106.92705, "one end is the converter's own ramp-lane point, which a join cannot name"),
+    (47.92976, 106.92523, "one end is the converter's own ramp-lane point, which a join cannot name"),
+    (47.90606, 106.78578, "one end is the converter's own ramp-lane point, which a join cannot name"),
+]
 EDGE_OF_MAP = 300.0          # metres: a road may simply end this close to the box border (ASSUMED)
 MAIN = ("motorway", "trunk", "primary", "secondary", "tertiary")
 SMALL = ("residential", "living_street", "unclassified", "service", "road")
@@ -247,6 +255,27 @@ def new_scraps(net, bench):
     return new_scraps_than(net, short_in_benchmark(bench, SCRAP))
 
 
+def middle(net, name):
+    """(latitude, longitude) of a road piece."""
+    shape = net.getEdge(name).getShape()
+    x, y = ((shape[0][k] + shape[-1][k]) / 2 for k in (0, 1))
+    lon, lat = net.convertXY2LonLat(x, y) if net.hasGeoProj() else (x / KX, y / KY)
+    return round(lat, 5), round(lon, 5)
+
+
+def split_named(net, scraps, named):
+    """New scraps as (accepted by name, not accepted).  A named place covers every piece within 15 m of it."""
+    accepted, left = [], []
+    for name in scraps:
+        lat, lon = middle(net, name)
+        why = [r for a, b, r in named if math.hypot((lat - a) * KY, (lon - b) * KX) <= SAME_SPOT]
+        if why:
+            accepted.append({"road": name, "lat": lat, "lon": lon, "reason": why[0]})
+        else:
+            left.append(name)
+    return accepted, left
+
+
 def forced_changes(path):
     return shortlanes.find(netfile.Net(path), shortlanes.car_lanes(path))
 
@@ -316,14 +345,19 @@ def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
     out.append(gate("main-road pieces under 15 m, by cause", None,
                     {"now": main_short(net, SHORT), "benchmark": main_short(bench, SHORT),
                      "by cause": short_by_cause(net, bench)}))
-    scraps = new_scraps(net, bench)
+    named, scraps = split_named(net, new_scraps(net, bench), NAMED_SCRAPS)
     out.append(gate("no new main-road piece under 5 m", not scraps,
-                    {"new": len(scraps), "all under 5 m": main_short(net, SCRAP),
-                     "benchmark": main_short(bench, SCRAP), "first": scraps[:10]}))
+                    {"new, not explained": len(scraps), "first": scraps[:10], "named exceptions": named,
+                     "all under 5 m": main_short(net, SCRAP), "benchmark": main_short(bench, SCRAP)}))
+    out.append(gate("small-street pieces under 5 m", None,
+                    {"now": sum(not is_main(e) and e.getLength() < SCRAP for e in car_edges(net))}))
     forced = new_forced_changes(net, bench, report["net"], report["bench"])
     out.append(gate("no new forced lane change on a short road", not forced,
                     {"new": len(forced), "benchmark has": len(forced_changes(report["bench"])),
-                     "first": [f["roads"] for f in forced[:5]]}))
+                     "first": [f["roads"] for f in forced[:5]],
+                     "all": [{"roads": f["roads"], "metres": round(f["metres"], 1),
+                              "lat": middle(net, f["roads"][1])[0], "lon": middle(net, f["roads"][1])[1]}
+                             for f in forced]}))
     errors = [f for f in signals.find_conflicts(report["net"]) if f["severity"] == "error"]
     out.append(gate("no traffic-light error", not errors,
                     {"errors": len(errors), "refused by repair": report["light check"]["lights the repair refused"],
@@ -347,6 +381,14 @@ def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
     return out
 
 
+def write_forced(results, path):
+    """Every forced lane change the gate complains about, one a line, so none is hidden in a count."""
+    rows = next((r["value"].get("all", []) for r in results if "forced lane change" in r["gate"]), [])
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("lat,lon,metres of short road,roads\n" + "".join(
+            f'{r["lat"]},{r["lon"]},{r["metres"]},{" ".join(r["roads"])}\n' for r in rows))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     for name in ("--net", "--bench", "--report", "--out"):
@@ -365,6 +407,7 @@ def main(argv=None):
     results = all_gates(net, bench, report, rules_new, rules_old, found, os.path.join(args.out, "trips.xml"))
     with open(os.path.join(args.out, "gates.json"), "w", encoding="utf-8") as f:
         json.dump(results, f, indent=1, ensure_ascii=False)
+    write_forced(results, os.path.join(args.out, "forced_lane_changes.csv"))
     for r in results:
         print(f"{r['result']:4s} {r['gate']:45s} {json.dumps(r['value'], ensure_ascii=False)[:230]}")
     count = collections.Counter(r["result"] for r in results)
