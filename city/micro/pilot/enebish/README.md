@@ -15,7 +15,7 @@ known for these junctions. Do not quote its travel times as facts about Ulaanbaa
 | 3 | R8 general loop rule instead of R2, R9 waiting spots at junction 1 | LOCKS UP: Bayanburd ring, first closed circle at second 2180, set off through the short connector at its south arm |
 | 4 | Bayanburd and the split before junction 2 drawn by hand, trip ends moved off the short pieces | NOT PASSED: 25 % of the cars runs through; at 50 % the lock rule trips at the back of junction 1's left-turn queue (not the ring). 75 % and 100 % not run. New drawing fault at the slip south-west of the ring |
 | 4.1 | the drawing repaired (roads no longer on top of each other); light plan L2 added as a map test | Lock rule passes at 25 and 50 % (base plan) and at 50, 75, 100 % (L2), no ring circle. NOT verified: overlaps and collisions remain, and above 50 % the cars do not fit. "Passes" is the lock rule ONLY: flow falls during these runs while cars wait |
-| 4.2 | overlap repairs (step 1, **this is version 4.2**); also tried, and left switched off: no trip starts or ends on ring or short pieces (step 2) | Step 1: lock rule passes at 25 and 50 % (two seeds at 50 %), 0 overlaps at 25 %, 14-16 at 50 %; flow still falls while cars wait. Step 2 was clearly worse. NOT verified |
+| 4.2 | overlap repairs (step 1, **this is version 4.2**); also tried, and left switched off: no trip starts or ends on ring or short pieces (step 2) | Step 1: **LOCKS at 50 % with seed 44** (5 places, from second 3250), passes with seeds 42 and 43; passes at 25 %; overlaps 0, 1 and 3 at 25 % (seeds 42-44), 14-16 at 50 % (seeds 42, 43); flow still falls while cars wait. Step 2 was clearly worse. NOT verified |
 
 ## Version 4.2: rules and expectations, written before its runs
 
