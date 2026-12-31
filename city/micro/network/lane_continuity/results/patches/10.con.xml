@@ -1,0 +1,4 @@
+<connections>
+  <delete from="922862750" to="1047090956" fromLane="0" toLane="1" />
+  <connection from="922862750" to="1047090956" fromLane="0" toLane="0" speed="3.62" />
+</connections>

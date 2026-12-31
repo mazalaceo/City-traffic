@@ -1,0 +1,6 @@
+<connections>
+  <delete from="-1000000045676#0" to="39904951#2-AddedOffRampEdge" fromLane="0" toLane="2" />
+  <connection from="-1000000045676#0" to="39904951#2-AddedOffRampEdge" fromLane="0" toLane="0" />
+  <delete from="39904951#2~3" to="39904951#2-AddedOffRampEdge" fromLane="0" toLane="1" />
+  <connection from="39904951#2~3" to="39904951#2-AddedOffRampEdge" fromLane="0" toLane="0" />
+</connections>

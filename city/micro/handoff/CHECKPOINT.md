@@ -115,10 +115,11 @@ The public-evidence search is done: `city/micro/evidence/` (40 facts with links;
 ### Update 13:30 UTC
 | Lane | State |
 |---|---|
-| app, tests, ends, audit | finished, reviewed, committed (`city/view/`, `run_tests.py` and tests, `city/micro/demand/`, `city/micro/audit/`) |
-| variants, lanes | reviewing their own work |
+| app, tests, ends, audit, lanes | finished, reviewed, committed (`city/view/`, `run_tests.py` and tests, `city/micro/demand/`, `city/micro/audit/`, `network/lane_continuity/`) |
+| variants | reviewing its own work |
 | speed | building |
-| fix_checks, fix_gates | waiting for a free place; they repair the audit's findings |
+| fix_checks | building since 13:37; repairs the audit's findings |
+| fix_gates | waiting for a free place; the same |
 
 - The two repair lanes have their own queue, `S/dev/lanes2/` (same files, same limits, same cutoff; it counts the first queue's lanes, so
   together never more than three run). They work on a newer copy of the project, `/home/lane/base2`, again without count tables or exam data.

@@ -1,0 +1,1453 @@
+SOFTWARE TEST site 1 before
+no faults found
+Seed 42
+at second 3599: scheduled 1734 = entered 1673 + waiting outside 61
+entered 1673 = finished 1612 + still driving 61 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+1 overlapping pairs: 0 lane-change clips, 1 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.03 m, deepest 1.03 m
+  e.g. v38271 and v75376 at second 231, 1.03 m, road 39904951#3
+  road 39904951#3: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (1 x lane-swap lock, 1 x front never moves)
+  FIRST: LANE-SWAP LOCK at road 39904951#2-AddedOffRampEdge (lane 39904951#2-AddedOffRampEdge_0, x 34839, y 29465): cars v12848, v23981, standing since second 490; reason: needs another lane; 31 cars queued behind
+  then:  FRONT NEVER MOVES at junction 10000000158048 (lane :10000000158048_0_0, x 34828, y 29459): cars v41301, standing since second 880; reason: unknown; 16 cars queued behind
+longest queue standing on one road: 30 cars on 39904951#2~3 at second 1610 (a result)
+2 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 1734 = entered 1732 + waiting outside 2
+entered 1732 = finished 1687 + still driving 45 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+1 overlapping pairs: 0 lane-change clips, 1 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.59 m, deepest 0.59 m
+  e.g. v59704 and v71779 at second 191, 0.59 m, road 134370637#0
+  road 134370637#0: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+3 places where the front never moves again (2 x front never moves, 1 x lane-swap lock)
+  FIRST: LANE-SWAP LOCK at road 39904951#2-AddedOffRampEdge (lane 39904951#2-AddedOffRampEdge_1, x 34838, y 29468): cars v6782, v6966, standing since second 2780; reason: needs another lane; 23 cars queued behind
+  then:  FRONT NEVER MOVES at road -1000000045678#1 (lane -1000000045678#1_0, x 34841, y 29451): cars v11241, standing since second 2830; reason: unknown; 3 cars queued behind
+  then:  FRONT NEVER MOVES at road 1000000045677 (lane 1000000045677_0, x 34829, y 29447): cars v46156, standing since second 2920; reason: waits on a give-way; 3 cars queued behind
+longest queue standing on one road: 23 cars on 39904951#2~3 at second 3590 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 1734 = entered 1734 + waiting outside 0
+entered 1734 = finished 1720 + still driving 14 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+4 overlapping pairs: 0 lane-change clips, 4 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.04 m, deepest 1.06 m
+  e.g. v51125 and v82232 at second 598, 1.06 m, road 134370637#0
+  e.g. v59704 and v71779 at second 190, 1.04 m, road 134370637#0
+  e.g. v22602 and v41301 at second 882, 0.87 m, road 39904951#3
+  road 134370637#0: 2
+  road 39904951#3: 2
+1 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 0.37 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000045676#0 at second 1400 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+21 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  6 INCONCLUSIVE, 15 not demanded
+  INCONCLUSIVE -1000000045678#0 -> 39904951#2-AddedOffRampEdge: INCONCLUSIVE too little green (no lasting queue); scheduled 17, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000045677 -> -1000000045678#0: INCONCLUSIVE jam; scheduled 10, cars [0, 0, 0], floor [32.8, 7.5, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2-AddedOffRampEdge -> 134370637#0: INCONCLUSIVE too little green (no lasting queue); scheduled 89, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2-AddedOffRampEdge -> 39904951#3: INCONCLUSIVE too little green (no lasting queue); scheduled 1619, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2~3 -> 1000000045678#0: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [33.2, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2~3 -> 39904951#2-AddedOffRampEdge: INCONCLUSIVE exit blocked; scheduled 1689, cars [1360, 372, 0], floor [38.0, 10.7, 0.0], exit blocked [1.0, 1.0, 0.0]
+ALERT -1000000045676#0 -> 39904951#2-AddedOffRampEdge: a car waited 2202 s at the front
+ALERT -1000000045678#1 -> -1000000045678#0: a car waited 2711 s at the front
+ALERT 1000000019287 -> 1000000045677: a car waited 2013 s at the front
+ALERT 1000000045676#0 -> 1000000045677: a car waited 914 s at the front
+ALERT 1000000045677 -> -1000000045678#0: a car waited 2622 s at the front
+ALERT 39904951#2-AddedOffRampEdge -> 134370637#0: a car waited 3116 s at the front
+ALERT 39904951#2-AddedOffRampEdge -> 39904951#3: a car waited 3115 s at the front
+ALERT 39904951#2~3 -> 39904951#2-AddedOffRampEdge: a car waited 3009 s at the front
+SOFTWARE TEST site 1 after
+no faults found
+Seed 42
+at second 3599: scheduled 1734 = entered 1734 + waiting outside 0
+entered 1734 = finished 1718 + still driving 16 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1000000045676#0 at second 3530 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 1734 = entered 1734 + waiting outside 0
+entered 1734 = finished 1718 + still driving 16 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1000000045676#0 at second 3530 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 1734 = entered 1734 + waiting outside 0
+entered 1734 = finished 1721 + still driving 13 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000045678#0 at second 880 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+21 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  6 INCONCLUSIVE, 15 not demanded
+  INCONCLUSIVE -1000000045678#0 -> 39904951#2-AddedOffRampEdge: INCONCLUSIVE too little green (no lasting queue); scheduled 17, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000045677 -> -1000000045678#0: INCONCLUSIVE jam; scheduled 10, cars [6, 5, 0], floor [5.2, 4.6, 0.0], exit blocked [0.0, 0.0, 0.17]
+  INCONCLUSIVE 39904951#2-AddedOffRampEdge -> 134370637#0: INCONCLUSIVE too little green (no lasting queue); scheduled 89, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2-AddedOffRampEdge -> 39904951#3: INCONCLUSIVE too little green (no lasting queue); scheduled 1619, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2~3 -> 1000000045678#0: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 39904951#2~3 -> 39904951#2-AddedOffRampEdge: INCONCLUSIVE too little green (no lasting queue); scheduled 1689, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 2 before
+no faults found
+Seed 42
+at second 3599: scheduled 4639 = entered 3219 + waiting outside 1420
+entered 3219 = finished 3190 + still driving 29 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+693 overlapping pairs: 254 lane-change clips, 439 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.45 m, deepest 2.11 m
+  e.g. v25842.1 and v45816 at second 2502, 2.11 m, road 1000000036967, lane-change clip
+  e.g. v25842.1 and v74978 at second 2930, 2.11 m, road 1000000036967, lane-change clip
+  e.g. v25842.1 and v77397 at second 3119, 2.11 m, road 1000000036967, lane-change clip
+  road 1000000036967: 396
+  road 741855440#0: 273
+  junction 6944766853: 24
+701 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.51 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 1000000036967 (lane 1000000036967_0, x 24950, y 29483): cars v25842.1, standing since second 1490; reason: waits on a give-way; 5 cars queued behind
+  then:  FRONT NEVER MOVES at road 1000000036969#1 (lane 1000000036969#1_0, x 24942, y 29473): cars v73565, standing since second 3180; reason: waits on a give-way; 5 cars queued behind
+ALERT 6 long waits at the front that ENDED (not a fault): 6 x waits on a give-way
+  longest: v76773 at road 1000000036969#1, 1940 s from second 1240, waits on a give-way
+ALERT 3 more cars have not moved for that long although the front of their queue does move, very slowly. Most (3) are behind v40717 at junction 2124298634
+longest queue standing on one road: 6 cars on 1000000036969#1 at second 950 (a result)
+4 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 1 more places passed more before any queue formed than later (first: entry 741855439). A road that is only filling up looks the same, so this decides nothing
+Seed 43
+at second 3599: scheduled 4639 = entered 3236 + waiting outside 1403
+entered 3236 = finished 3204 + still driving 32 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+731 overlapping pairs: 249 lane-change clips, 482 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.45 m, deepest 2.11 m
+  e.g. v35046 and v76435.1 at second 288, 2.11 m, road 741855440#0, lane-change clip
+  e.g. v44808 and v48954.1 at second 2997, 2.11 m, road 741855440#0, lane-change clip
+  e.g. v48954.1 and v67301 at second 1697, 2.10 m, road 1000000036967, lane-change clip
+  road 741855440#0: 391
+  road 1000000036967: 308
+  junction 6944766853: 32
+596 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.51 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 1000000036969#1 (lane 1000000036969#1_0, x 24942, y 29473): cars v73565, standing since second 1410; reason: waits on a give-way; 5 cars queued behind
+ALERT 3 long waits at the front that ENDED (not a fault): 3 x waits on a give-way
+  longest: v48954.1 at road 1000000036967, 2040 s from second 1410, waits on a give-way
+ALERT 3 more cars have not moved for that long although the front of their queue does move, very slowly. Most (3) are behind v40717 at junction 2124298634
+longest queue standing on one road: 7 cars on 1000000036967 at second 3050 (a result)
+4 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 1 more places passed more before any queue formed than later (first: entry 741855439). A road that is only filling up looks the same, so this decides nothing
+Seed 44
+at second 3599: scheduled 4639 = entered 3225 + waiting outside 1414
+entered 3225 = finished 3195 + still driving 30 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+758 overlapping pairs: 264 lane-change clips, 494 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.45 m, deepest 2.11 m
+  e.g. v25842.1 and v68720 at second 2265, 2.11 m, road 1000000036967, lane-change clip
+  e.g. v25842.1 and v56906 at second 2717, 2.11 m, road 1000000036967, lane-change clip
+  e.g. v32711 and v76435.1 at second 233, 2.10 m, road 741855440#0, lane-change clip
+  road 1000000036967: 429
+  road 741855440#0: 306
+  junction 6944766853: 23
+646 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.51 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 1000000036967 (lane 1000000036967_0, x 24950, y 29483): cars v25842.1, standing since second 1430; reason: waits on a give-way; 5 cars queued behind
+  then:  FRONT NEVER MOVES at road 1000000036969#1 (lane 1000000036969#1_0, x 24942, y 29473): cars v73565, standing since second 1980; reason: waits on a give-way; 5 cars queued behind
+ALERT 7 long waits at the front that ENDED (not a fault): 7 x waits on a give-way
+  longest: v76435.1 at road 1000000036967, 1180 s from second 50, waits on a give-way
+ALERT 3 more cars have not moved for that long although the front of their queue does move, very slowly. Most (3) are behind v40717 at junction 2124298634
+longest queue standing on one road: 6 cars on 1000000036969#1 at second 1240 (a result)
+4 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: 741855439 -> 741855440#0
+    down behind it: road entry 741855439: 381 -> 225 cars/15 min (-41 %) from second 3000 for 300 s; up to 138 waiting
+18 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  3 FAIL, 6 INCONCLUSIVE, 1 PASS, 8 not demanded
+  FAIL         -202319835#0~6 -> -741855440#0: SERVICE LOSS; scheduled 95, cars [8, 8, 9], floor [43.8, 43.9, 43.9], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -202319835#0~6 -> 741855440#1: SERVICE LOSS; scheduled 21, cars [1, 2, 2], floor [10.6, 19.2, 13.9], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -741855440#0 -> -741855439: INCONCLUSIVE too little green (no lasting queue); scheduled 3007, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -741855440#1~6 -> -1000000036969#1: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -741855440#1~6 -> -741855440#0: INCONCLUSIVE too little green (no lasting queue); scheduled 2908, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  FAIL         1000000036967 -> -741855439: SERVICE LOSS; scheduled 10, cars [2, 4, 2], floor [44.4, 44.4, 44.4], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 741855439 -> 741855440#0: INCONCLUSIVE exit blocked; scheduled 1521, cars [97, 107, 140], floor [8.1, 8.0, 9.9], exit blocked [0.96, 0.83, 0.85]
+  INCONCLUSIVE 741855440#0 -> 741855440#1: INCONCLUSIVE too little green (no lasting queue); scheduled 1418, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 741855440#0 -> 778307309: INCONCLUSIVE too little green (no lasting queue); scheduled 97, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT -202319835#0~6 -> -1000000036969#1: a car waited 422 s at the front
+ALERT -202319835#0~6 -> -741855440#0: a car waited 849 s at the front
+ALERT -741855440#0 -> -1000000036967: a car waited 851 s at the front
+ALERT 1000000036967 -> -741855439: a car waited 2171 s at the front
+ALERT 1000000036969#1 -> 741855440#1: a car waited 2195 s at the front
+ALERT 1000000036969#1 -> 778307309: a car waited 1004 s at the front
+SOFTWARE TEST site 2 after
+no faults found
+Seed 42
+at second 3599: scheduled 4639 = entered 3261 + waiting outside 1378
+entered 3261 = finished 3238 + still driving 23 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+425 overlapping pairs: 36 lane-change clips, 389 other, 0 seen by SUMO only (SUMO's own list: 4)
+  depth: middle 1.82 m, deepest 2.98 m
+  e.g. v11184 and v67300 at second 3085, 2.98 m, road 741855440#0, lane-change clip
+  e.g. v11184 and v2573.1 at second 3428, 2.89 m, road 741855440#0, lane-change clip
+  e.g. v51504.1 and v73815 at second 471, 2.60 m, junction 6944766853, lane-change clip
+  road 1000000036967: 226
+  road 741855440#0: 183
+  junction 2124298634: 12
+  junction 6944766853: 4
+101 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.05 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 4 long waits at the front that ENDED (not a fault): 3 x waits on a give-way, 1 x needs another lane
+  longest: v66554 at road 1000000036969#1, 2970 s from second 80, waits on a give-way
+ALERT 9 more cars have not moved for that long although the front of their queue does move, very slowly. Most (9) are behind v40717 at junction 2124298634
+longest queue standing on one road: 6 cars on 1000000036969#1 at second 950 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 4639 = entered 3361 + waiting outside 1278
+entered 3361 = finished 3333 + still driving 28 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+431 overlapping pairs: 34 lane-change clips, 397 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 1.75 m, deepest 2.09 m
+  e.g. v46961 and v48954.1 at second 693, 2.09 m, road 741855440#0, lane-change clip
+  e.g. v39546 and v49578.1 at second 2185, 1.99 m, road 741855440#0
+  e.g. v2573.1 and v35401 at second 3509, 1.99 m, road 1000000036967
+  road 1000000036967: 239
+  road 741855440#0: 180
+  junction 2124298634: 11
+  road -1000000036969#1: 1
+108 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.03 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 1000000036969#1 (lane 1000000036969#1_0, x 24942, y 29473): cars v73565, standing since second 2680; reason: waits on a give-way; 5 cars queued behind
+  then:  FRONT NEVER MOVES at road -202319835#0~6 (lane -202319835#0~6_0, x 24930, y 29489): cars v81063, standing since second 3050; reason: way out full; 2 cars queued behind
+ALERT 5 long waits at the front that ENDED (not a fault): 5 x waits on a give-way
+  longest: v76773 at road 1000000036969#1, 1440 s from second 1240, waits on a give-way
+longest queue standing on one road: 6 cars on 1000000036969#1 at second 1300 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 44
+at second 3599: scheduled 4639 = entered 3311 + waiting outside 1328
+entered 3311 = finished 3285 + still driving 26 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+452 overlapping pairs: 32 lane-change clips, 420 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 1.81 m, deepest 2.50 m
+  e.g. v42558 and v49578.1 at second 2049, 2.50 m, road 741855440#0
+  e.g. v25150 and v84343 at second 1564, 2.26 m, road 741855440#0
+  e.g. v25842.1 and v7224 at second 607, 2.20 m, road 1000000036967
+  road 1000000036967: 274
+  road 741855440#0: 170
+  junction 2124298634: 6
+  junction 6944766853: 2
+93 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.11 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 1000000036969#1 (lane 1000000036969#1_0, x 24942, y 29473): cars v33277, standing since second 2740; reason: waits on a give-way; 5 cars queued behind
+  then:  FRONT NEVER MOVES at road -202319835#0~6 (lane -202319835#0~6_0, x 24930, y 29489): cars v80784, standing since second 2740; reason: way out full; 2 cars queued behind
+ALERT 6 long waits at the front that ENDED (not a fault): 6 x waits on a give-way
+  longest: v73565 at road 1000000036969#1, 1310 s from second 1430, waits on a give-way
+longest queue standing on one road: 6 cars on 1000000036969#1 at second 1300 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+18 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  2 FAIL, 7 INCONCLUSIVE, 1 PASS, 8 not demanded
+  FAIL         -202319835#0~6 -> -741855440#0: SERVICE LOSS; scheduled 95, cars [0, 7, 6], floor [44.0, 43.9, 43.9], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -202319835#0~6 -> 741855440#1: INCONCLUSIVE too little green (no lasting queue); scheduled 21, cars [0, 1, 1], floor [0.0, 9.8, 21.7], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -741855440#0 -> -741855439: INCONCLUSIVE too little green (no lasting queue); scheduled 3007, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -741855440#1~6 -> -1000000036969#1: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -741855440#1~6 -> -741855440#0: INCONCLUSIVE too little green (no lasting queue); scheduled 2908, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  FAIL         1000000036967 -> -741855439: SERVICE LOSS; scheduled 10, cars [6, 7, 6], floor [17.9, 16.7, 17.4], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 741855439 -> 741855440#0: INCONCLUSIVE exit blocked; scheduled 1521, cars [3, 2, 2], floor [5.3, 2.5, 2.7], exit blocked [1.0, 0.99, 1.0]
+  INCONCLUSIVE 741855440#0 -> 741855440#1: INCONCLUSIVE too little green (no lasting queue); scheduled 1418, cars [0, 0, 0], floor [5.1, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 741855440#0 -> 778307309: INCONCLUSIVE too little green (no lasting queue); scheduled 97, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT 741855439 -> 741855440#0: a car waited 405 s at the front
+ALERT 741855440#0 -> -1000000036969#1: a car waited 432 s at the front
+ALERT 741855440#0 -> 741855440#1: a car waited 403 s at the front
+SOFTWARE TEST site 3 before
+no faults found
+Seed 42
+at second 3599: scheduled 2149 = entered 1042 + waiting outside 1107
+entered 1042 = finished 1033 + still driving 9 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 9 cars on 159026667#3~4 at second 970 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 2149 = entered 1024 + waiting outside 1125
+entered 1024 = finished 1015 + still driving 9 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 6 cars on 159026667#3~4 at second 970 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 44
+at second 3599: scheduled 2149 = entered 1027 + waiting outside 1122
+entered 1027 = finished 1018 + still driving 9 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 3 cars on 159026667#3~4 at second 1260 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+9 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  6 INCONCLUSIVE, 1 PASS, 2 not demanded
+  INCONCLUSIVE -1000000045703 -> 159026667#3~5: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 159026667#3~4 -> 1000000045703: INCONCLUSIVE too little green (no lasting queue); scheduled 20, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 159026667#3~5 -> 90810958#3: INCONCLUSIVE too little green (no lasting queue); scheduled 2089, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 90810958#2 -> 90810958#3: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 90810958#3 -> 90810932: INCONCLUSIVE too little green (no lasting queue); scheduled 62, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 90810958#3 -> 90810958#4: INCONCLUSIVE too little green (no lasting queue); scheduled 2039, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 3 after
+no faults found
+Seed 42
+at second 3599: scheduled 2149 = entered 1021 + waiting outside 1128
+entered 1021 = finished 1006 + still driving 15 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road -1000000045703 (lane -1000000045703_0, x 34871, y 29578): cars v33259, standing since second 2940; reason: waits on a give-way; 5 cars queued behind
+ALERT 2 long waits at the front that ENDED (not a fault): 2 x waits on a give-way
+  longest: v77348 at road -1000000045703, 630 s from second 2130, waits on a give-way
+longest queue standing on one road: 10 cars on 159026667#3~4 at second 470 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 2149 = entered 1010 + waiting outside 1139
+entered 1010 = finished 998 + still driving 12 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 2 long waits at the front that ENDED (not a fault): 2 x waits on a give-way
+  longest: v33259 at road -1000000045703, 710 s from second 2550, waits on a give-way
+longest queue standing on one road: 4 cars on 159026667#3~4 at second 480 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 44
+at second 3599: scheduled 2149 = entered 1013 + waiting outside 1136
+entered 1013 = finished 1000 + still driving 13 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 4 long waits at the front that ENDED (not a fault): 4 x waits on a give-way
+  longest: v77348 at road -1000000045703, 590 s from second 1830, waits on a give-way
+longest queue standing on one road: 8 cars on 159026667#3~4 at second 470 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+9 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  1 FAIL, 5 INCONCLUSIVE, 1 PASS, 2 not demanded
+  FAIL         -1000000045703 -> 159026667#3~5: SERVICE LOSS; scheduled 11, cars [5, 6, 8], floor [32.0, 30.6, 31.1], exit blocked [0.01, 0.0, 0.0]
+  INCONCLUSIVE 159026667#3~4 -> 1000000045703: INCONCLUSIVE too little green (no lasting queue); scheduled 20, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 159026667#3~5 -> 90810958#3: INCONCLUSIVE too little green (no lasting queue); scheduled 2089, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 90810958#2 -> 90810958#3: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 90810958#3 -> 90810932: INCONCLUSIVE too little green (no lasting queue); scheduled 62, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 90810958#3 -> 90810958#4: INCONCLUSIVE too little green (no lasting queue); scheduled 2039, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT -1000000045703 -> 159026667#3~5: a car waited 698 s at the front
+ALERT -1000000045703 -> 159026667#3~5: 22 cars through, unchanged version 33
+ALERT 159026667#3~5 -> 90810958#3: 81 cars through, unchanged version 2890
+SOFTWARE TEST site 4 before
+no faults found
+Seed 42
+at second 3599: scheduled 8822 = entered 3825 + waiting outside 4997
+entered 3825 = finished 3707 + still driving 118 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+669 overlapping pairs: 136 lane-change clips, 533 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.18 m, deepest 1.82 m
+  e.g. v32786 and v48636 at second 592, 1.82 m, road 1428339672#1~1
+  e.g. v2549 and v77087 at second 421, 1.82 m, road 1010694249~13, lane-change clip
+  e.g. v68663 and v7665 at second 2047, 1.73 m, road 1428339672#1~1, lane-change clip
+  road 1428339672#1~1: 369
+  road 1010694249~13: 300
+535 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 2.07 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_1, x 32687, y 32779): cars v20824, standing since second 20; reason: waits on a give-way; 34 cars queued behind
+ALERT 4 long waits at the front that ENDED (not a fault): 4 x waits on a give-way
+  longest: v85812 at road -198680844#5~4, 1170 s from second 10, waits on a give-way
+ALERT 13 more cars have not moved for that long although the front of their queue does move, very slowly. Most (8) are behind v84585 at junction cluster_13131463703_13830563348_2083723203_2083723205_#1more
+longest queue standing on one road: 70 cars on 198680844#1~6 at second 170 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: 1010694249~13 -> 198680844#4
+    down behind it: road entry 1010694249~13: 62 -> 32 cars/15 min (-49 %) from second 2100 for 600 s, later recovered; up to 274 waiting
+for information: 1 more places passed more before any queue formed than later (first: entry 198680844#1~6). A road that is only filling up looks the same, so this decides nothing
+Seed 43
+at second 3599: scheduled 8822 = entered 3823 + waiting outside 4999
+entered 3823 = finished 3704 + still driving 119 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+689 overlapping pairs: 129 lane-change clips, 560 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.18 m, deepest 1.93 m
+  e.g. v26725 and v73935 at second 1217, 1.93 m, road 1428339672#1~1
+  e.g. v43045 and v79311 at second 820, 1.69 m, road 1428339672#1~1, lane-change clip
+  e.g. v79489 and v80726 at second 344, 1.69 m, road 1010694249~13
+  road 1428339672#1~1: 384
+  road 1010694249~13: 305
+547 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.85 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_1, x 32687, y 32779): cars v20824, standing since second 20; reason: waits on a give-way; 34 cars queued behind
+ALERT 5 long waits at the front that ENDED (not a fault): 5 x waits on a give-way
+  longest: v85812 at road -198680844#5~4, 3280 s from second 10, waits on a give-way
+ALERT 7 more cars have not moved for that long although the front of their queue does move, very slowly. Most (7) are behind v8025 at road 198680844#1~6
+longest queue standing on one road: 70 cars on 198680844#1~6 at second 170 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+ALERT bottleneck lost some flow: 1010694249~13 -> 198680844#4: its own flow 64 -> 38 cars/15 min (-41 %) from second 1800 for 900 s
+    down behind it: road entry 1010694249~13: 66 -> 37 cars/15 min (-44 %) from second 1800 for 900 s, later recovered; up to 266 waiting
+for information: 1 more places passed more before any queue formed than later (first: entry 198680844#1~6). A road that is only filling up looks the same, so this decides nothing
+Seed 44
+at second 3599: scheduled 8822 = entered 3841 + waiting outside 4981
+entered 3841 = finished 3723 + still driving 118 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+698 overlapping pairs: 137 lane-change clips, 561 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.17 m, deepest 1.81 m
+  e.g. v70321 and v71148 at second 986, 1.81 m, road 1010694249~13
+  e.g. v38542 and v85994 at second 1915, 1.73 m, road 1010694249~13
+  e.g. v80370 and v82628 at second 847, 1.71 m, road 1428339672#1~1, lane-change clip
+  road 1428339672#1~1: 374
+  road 1010694249~13: 324
+546 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 2.07 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_1, x 32687, y 32779): cars v20824, standing since second 20; reason: waits on a give-way; 34 cars queued behind
+ALERT 6 long waits at the front that ENDED (not a fault): 6 x waits on a give-way
+  longest: v85812 at road -198680844#5~4, 1550 s from second 10, waits on a give-way
+ALERT 8 more cars have not moved for that long although the front of their queue does move, very slowly. Most (8) are behind v84585 at junction cluster_13131463703_13830563348_2083723203_2083723205_#1more
+longest queue standing on one road: 70 cars on 198680844#1~6 at second 170 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+ALERT bottleneck lost some flow: 1010694249~13 -> 198680844#4: its own flow 66 -> 41 cars/15 min (-38 %) from second 2100 for 900 s
+    down behind it: road entry 1010694249~13: 68 -> 41 cars/15 min (-39 %) from second 2100 for 900 s, later recovered; up to 273 waiting
+for information: 1 more places passed more before any queue formed than later (first: entry 198680844#1~6). A road that is only filling up looks the same, so this decides nothing
+15 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  5 FAIL, 8 INCONCLUSIVE, 2 PASS
+  FAIL         -198680844#5~4 -> -198680844#1: SERVICE LOSS; scheduled 993, cars [10, 7, 9], floor [89.3, 89.5, 89.5], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -198680844#5~4 -> -443496061#5: SERVICE LOSS; scheduled 110, cars [0, 0, 0], floor [44.8, 44.8, 44.8], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -198680844#5~4 -> 1428339672#1: SERVICE LOSS; scheduled 1075, cars [10, 9, 13], floor [44.3, 44.6, 44.5], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000049884 -> 1428339672#1~1: INCONCLUSIVE too little green (no lasting queue); scheduled 53, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1010694249~13 -> -198680844#1: INCONCLUSIVE too little green (no lasting queue); scheduled 937, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1010694249~13 -> -443496061#5: INCONCLUSIVE too little green (no lasting queue); scheduled 910, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1428339672#1 -> -1000000049884: INCONCLUSIVE too little green (no lasting queue); scheduled 82, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1428339672#1 -> 1428339672#1~1: INCONCLUSIVE too little green (no lasting queue); scheduled 3857, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 198680844#1~6 -> -443496061#5: INCONCLUSIVE too little green (no lasting queue); scheduled 56, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  FAIL         198680844#1~6 -> 1428339672#1: SERVICE LOSS; scheduled 1479, cars [0, 0, 0], floor [44.8, 44.8, 44.8], exit blocked [0.0, 0.0, 0.0]
+  FAIL         198680844#1~6 -> 198680844#4: SERVICE LOSS; scheduled 1068, cars [14, 12, 12], floor [89.6, 89.6, 89.6], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 443496061#4~16 -> 1428339672#1: INCONCLUSIVE too little green (no lasting queue); scheduled 1388, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 443496061#4~16 -> 198680844#4: INCONCLUSIVE too little green (no lasting queue); scheduled 79, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT -198680844#5~4 -> -198680844#1: a car waited 3277 s at the front
+ALERT -198680844#5~4 -> -443496061#5: a car waited 2423 s at the front
+ALERT 198680844#1~6 -> 198680844#4: a car waited 3583 s at the front
+SOFTWARE TEST site 4 after
+no faults found
+Seed 42
+at second 3599: scheduled 8822 = entered 3812 + waiting outside 5010
+entered 3812 = finished 3695 + still driving 117 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+581 overlapping pairs: 92 lane-change clips, 489 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.18 m, deepest 1.79 m
+  e.g. v21374 and v77087 at second 421, 1.79 m, road 1010694249~13
+  e.g. v17415 and v23915 at second 340, 1.71 m, road 1428339672#1~1
+  e.g. v57378 and v67592 at second 1534, 1.70 m, road 1428339672#1~1, lane-change clip
+  road 1428339672#1~1: 320
+  road 1010694249~13: 261
+442 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.84 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_1, x 32687, y 32779): cars v20824, standing since second 20; reason: waits on a give-way; 34 cars queued behind
+ALERT 3 long waits at the front that ENDED (not a fault): 3 x waits on a give-way
+  longest: v85812 at road -198680844#5~4, 1160 s from second 10, waits on a give-way
+ALERT 8 more cars have not moved for that long although the front of their queue does move, very slowly. Most (8) are behind v84585 at junction cluster_13131463703_13830563348_2083723203_2083723205_#1more
+longest queue standing on one road: 70 cars on 198680844#1~6 at second 170 (a result)
+3 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 2 more places passed more before any queue formed than later (first: entry 198680844#1~6). A road that is only filling up looks the same, so this decides nothing
+Seed 43
+at second 3599: scheduled 8822 = entered 3829 + waiting outside 4993
+entered 3829 = finished 3710 + still driving 119 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+614 overlapping pairs: 92 lane-change clips, 522 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.18 m, deepest 1.88 m
+  e.g. v74563 and v78431 at second 3059, 1.88 m, road 1010694249~13
+  e.g. v66070 and v76735 at second 136, 1.85 m, road 1010694249~13, lane-change clip
+  e.g. v38558 and v84357 at second 3540, 1.71 m, road 1428339672#1~1, lane-change clip
+  road 1428339672#1~1: 335
+  road 1010694249~13: 279
+428 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.98 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_1, x 32687, y 32779): cars v20824, standing since second 20; reason: waits on a give-way; 34 cars queued behind
+ALERT 4 long waits at the front that ENDED (not a fault): 4 x waits on a give-way
+  longest: v85812 at road -198680844#5~4, 1170 s from second 10, waits on a give-way
+ALERT 7 more cars have not moved for that long although the front of their queue does move, very slowly. Most (7) are behind v84585 at junction cluster_13131463703_13830563348_2083723203_2083723205_#1more
+longest queue standing on one road: 70 cars on 198680844#1~6 at second 170 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+ALERT bottleneck lost some flow: 1010694249~13 -> 198680844#4: its own flow 62 -> 35 cars/15 min (-43 %) from second 1800 for 900 s
+    down behind it: road entry 1010694249~13: 62 -> 36 cars/15 min (-41 %) from second 1800 for 900 s, later recovered; up to 271 waiting
+for information: 1 more places passed more before any queue formed than later (first: entry 198680844#1~6). A road that is only filling up looks the same, so this decides nothing
+Seed 44
+at second 3599: scheduled 8822 = entered 3840 + waiting outside 4982
+entered 3840 = finished 3722 + still driving 118 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+576 overlapping pairs: 84 lane-change clips, 492 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.19 m, deepest 1.71 m
+  e.g. v27965 and v76382 at second 221, 1.71 m, road 1010694249~13
+  e.g. v44495 and v69963 at second 461, 1.69 m, road 1428339672#1~1, lane-change clip
+  e.g. v14232 and v78409 at second 2637, 1.67 m, road 1010694249~13, lane-change clip
+  road 1428339672#1~1: 314
+  road 1010694249~13: 262
+463 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.91 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_1, x 32687, y 32779): cars v20824, standing since second 20; reason: waits on a give-way; 34 cars queued behind
+  then:  FRONT NEVER MOVES at road 198680844#1~6 (lane 198680844#1~6_0, x 32687, y 32782): cars v38938, standing since second 3140; reason: waits on a give-way; 34 cars queued behind
+ALERT 3 long waits at the front that ENDED (not a fault): 3 x waits on a give-way
+  longest: v85812 at road -198680844#5~4, 1140 s from second 10, waits on a give-way
+ALERT 8 more cars have not moved for that long although the front of their queue does move, very slowly. Most (8) are behind v84585 at junction cluster_13131463703_13830563348_2083723203_2083723205_#1more
+longest queue standing on one road: 70 cars on 198680844#1~6 at second 170 (a result)
+3 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+ALERT bottleneck lost some flow: 1010694249~13 -> 198680844#4: its own flow 62 -> 40 cars/15 min (-34 %) from second 2100 for 600 s
+    down behind it: road entry 1010694249~13: 64 -> 38 cars/15 min (-42 %) from second 2100 for 600 s, later recovered; up to 261 waiting
+for information: 1 more places passed more before any queue formed than later (first: entry 198680844#1~6). A road that is only filling up looks the same, so this decides nothing
+15 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  5 FAIL, 7 INCONCLUSIVE, 3 PASS
+  FAIL         -198680844#5~4 -> -198680844#1: SERVICE LOSS; scheduled 993, cars [9, 9, 10], floor [89.4, 88.7, 88.2], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -198680844#5~4 -> -443496061#5: SERVICE LOSS; scheduled 110, cars [0, 0, 0], floor [44.8, 44.8, 44.8], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -198680844#5~4 -> 1428339672#1: SERVICE LOSS; scheduled 1075, cars [23, 23, 23], floor [44.9, 44.7, 44.7], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1010694249~13 -> -198680844#1: INCONCLUSIVE too little green (no lasting queue); scheduled 937, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1010694249~13 -> -443496061#5: INCONCLUSIVE too little green (no lasting queue); scheduled 910, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1428339672#1 -> -1000000049884: INCONCLUSIVE too little green (no lasting queue); scheduled 82, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1428339672#1 -> 1428339672#1~1: INCONCLUSIVE too little green (no lasting queue); scheduled 3857, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 198680844#1~6 -> -443496061#5: INCONCLUSIVE too little green (no lasting queue); scheduled 56, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  FAIL         198680844#1~6 -> 1428339672#1: SERVICE LOSS; scheduled 1479, cars [0, 0, 0], floor [44.8, 44.8, 44.8], exit blocked [0.0, 0.0, 0.0]
+  FAIL         198680844#1~6 -> 198680844#4: SERVICE LOSS; scheduled 1068, cars [16, 14, 14], floor [89.6, 89.6, 89.6], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 443496061#4~16 -> 1428339672#1: INCONCLUSIVE too little green (no lasting queue); scheduled 1388, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 443496061#4~16 -> 198680844#4: INCONCLUSIVE too little green (no lasting queue); scheduled 79, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 5 before
+no faults found
+Seed 42
+at second 3599: scheduled 463 = entered 463 + waiting outside 0
+entered 463 = finished 462 + still driving 1 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000018578 at second 720 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 463 = entered 463 + waiting outside 0
+entered 463 = finished 462 + still driving 1 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000018578 at second 100 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 463 = entered 463 + waiting outside 0
+entered 463 = finished 462 + still driving 1 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000018587#0 at second 360 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+15 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  7 INCONCLUSIVE, 8 not demanded
+  INCONCLUSIVE -1000000018578 -> -845269160#1: INCONCLUSIVE too little green; scheduled 19, cars [4, 4, 4], floor [2.4, 1.9, 2.3], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000018587#0 -> 619300021~1: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000018587#0 -> -1000000018588: INCONCLUSIVE too little green (no lasting queue); scheduled 23, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300021 -> 1000000018587#0: INCONCLUSIVE too little green (no lasting queue); scheduled 33, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300021 -> 619300021~1: INCONCLUSIVE too little green (no lasting queue); scheduled 200, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300022 -> -845269160#1: INCONCLUSIVE too little green (no lasting queue); scheduled 149, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 845269160#1~2 -> 619300021: INCONCLUSIVE too little green (no lasting queue); scheduled 229, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 5 after
+no faults found
+Seed 42
+at second 3599: scheduled 463 = entered 463 + waiting outside 0
+entered 463 = finished 462 + still driving 1 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000018587#0 at second 770 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 463 = entered 463 + waiting outside 0
+entered 463 = finished 462 + still driving 1 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000018578 at second 640 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 463 = entered 463 + waiting outside 0
+entered 463 = finished 462 + still driving 1 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -1000000018578 at second 640 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+15 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  7 INCONCLUSIVE, 8 not demanded
+  INCONCLUSIVE -1000000018578 -> -845269160#1: INCONCLUSIVE too little green; scheduled 19, cars [4, 4, 4], floor [2.3, 1.9, 2.3], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000018587#0 -> 619300021~1: INCONCLUSIVE too little green (no lasting queue); scheduled 11, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000018587#0 -> -1000000018588: INCONCLUSIVE too little green (no lasting queue); scheduled 23, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300021 -> 1000000018587#0: INCONCLUSIVE too little green (no lasting queue); scheduled 33, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300021 -> 619300021~1: INCONCLUSIVE too little green (no lasting queue); scheduled 200, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300022 -> -845269160#1: INCONCLUSIVE too little green (no lasting queue); scheduled 149, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 845269160#1~2 -> 619300021: INCONCLUSIVE too little green (no lasting queue); scheduled 229, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 6 before
+no faults found
+Seed 42
+at second 3599: scheduled 300 = entered 300 + waiting outside 0
+entered 300 = finished 300 + still driving 0 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+3 overlapping pairs: 1 lane-change clips, 2 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.86 m, deepest 2.20 m
+  e.g. v26838 and v28492 at second 3028, 2.20 m, road 619300016~2, lane-change clip
+  e.g. v19847 and v73208 at second 3203, 0.86 m, road 1000000017065
+  e.g. v38050 and v40804 at second 1680, 0.52 m, junction 5854170067
+  junction 5854170067: 1
+  road 619300016~2: 1
+  road 1000000017065: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on -619300028 at second 1580 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 300 = entered 300 + waiting outside 0
+entered 300 = finished 300 + still driving 0 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+1 overlapping pairs: 0 lane-change clips, 1 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.22 m, deepest 1.22 m
+  e.g. v38195 and v44764 at second 2990, 1.22 m, junction 12055261040
+  junction 12055261040: 1
+1 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.08 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on 1000000017065 at second 1680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 300 = entered 300 + waiting outside 0
+entered 300 = finished 300 + still driving 0 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+3 overlapping pairs: 0 lane-change clips, 3 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.15 m, deepest 1.28 m
+  e.g. v38050 and v40804 at second 1680, 1.28 m, road 619300016~2
+  e.g. v6487 and v85864 at second 622, 1.15 m, junction 12055261044
+  e.g. v38195 and v44764 at second 2990, 0.56 m, junction 12055261040
+  junction 12055261044: 1
+  road 619300016~2: 1
+  junction 12055261040: 1
+2 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 0.96 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on 1000000017065 at second 1680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+13 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  6 INCONCLUSIVE, 7 not demanded
+  INCONCLUSIVE -619300028 -> -619300028~1: INCONCLUSIVE too little green (no lasting queue); scheduled 45, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -619300028 -> 619300016~3: INCONCLUSIVE too little green (no lasting queue); scheduled 26, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000017054 -> -619300028: INCONCLUSIVE too little green (no lasting queue); scheduled 37, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1301522315#2 -> -619300028: INCONCLUSIVE too little green (no lasting queue); scheduled 41, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300016~2 -> 619300016~3: INCONCLUSIVE too little green (no lasting queue); scheduled 212, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300016~3 -> 1301522315#0: INCONCLUSIVE jam; scheduled 238, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 6 after
+no faults found
+Seed 42
+at second 3599: scheduled 300 = entered 300 + waiting outside 0
+entered 300 = finished 300 + still driving 0 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+3 overlapping pairs: 1 lane-change clips, 2 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.86 m, deepest 0.91 m
+  e.g. v26838 and v28492 at second 3028, 0.91 m, road 619300016~2
+  e.g. v20095 and v57476 at second 3166, 0.86 m, road 1301522315#2
+  e.g. v19847 and v73208 at second 3203, 0.71 m, road 1000000017065, lane-change clip
+  road 619300016~2: 1
+  road 1301522315#2: 1
+  road 1000000017065: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on 1000000017065 at second 1680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 300 = entered 300 + waiting outside 0
+entered 300 = finished 300 + still driving 0 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+2 overlapping pairs: 1 lane-change clips, 1 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.31 m, deepest 1.31 m
+  e.g. v26838 and v28492 at second 3028, 1.31 m, road 619300016~2
+  e.g. v19847 and v73208 at second 3204, 1.15 m, road 1000000017065, lane-change clip
+  road 619300016~2: 1
+  road 1000000017065: 1
+1 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 0.74 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on 1000000017065 at second 1680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 300 = entered 300 + waiting outside 0
+entered 300 = finished 300 + still driving 0 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+2 overlapping pairs: 0 lane-change clips, 2 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.47 m, deepest 1.47 m
+  e.g. v38050 and v40804 at second 1680, 1.47 m, road 619300016~2
+  e.g. v6487 and v85864 at second 622, 0.51 m, junction 12055261044
+  junction 12055261044: 1
+  road 619300016~2: 1
+1 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 0.59 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 1 cars on 1000000017065 at second 1680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+13 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  6 INCONCLUSIVE, 7 not demanded
+  INCONCLUSIVE -619300028 -> -619300028~1: INCONCLUSIVE too little green (no lasting queue); scheduled 45, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -619300028 -> 619300016~3: INCONCLUSIVE too little green (no lasting queue); scheduled 26, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1000000017054 -> -619300028: INCONCLUSIVE too little green (no lasting queue); scheduled 37, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1301522315#2 -> -619300028: INCONCLUSIVE too little green (no lasting queue); scheduled 41, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300016~2 -> 619300016~3: INCONCLUSIVE too little green (no lasting queue); scheduled 212, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 619300016~3 -> 1301522315#0: INCONCLUSIVE jam; scheduled 238, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT -619300028 -> 619300016~3: 41 cars through, unchanged version 78
+SOFTWARE TEST site 7 before
+no faults found
+Seed 42
+at second 3599: scheduled 2723 = entered 2088 + waiting outside 635
+entered 2088 = finished 2049 + still driving 39 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+612 overlapping pairs: 7 lane-change clips, 605 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 0.26 m, deepest 3.41 m
+  e.g. v32076 and v33505 at second 103, 3.41 m, road -1000000042259#0
+  e.g. v15691 and v66948 at second 334, 2.29 m, road 1528152091#1
+  e.g. v12971 and v47643 at second 401, 2.29 m, road 1528152091#1
+  road -1528152091#1~9: 293
+  road -1000000042259#0: 167
+  road 1528152091#1: 135
+  junction 6540866487: 15
+  junction 2531768645: 1
+  road 1000000042259#0: 1
+640 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.46 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road -1546395017#0 (lane -1546395017#0_1, x 30723, y 30244): cars v85589, standing since second 1310; reason: waits on a give-way, its light was green 33 times meanwhile; 27 cars queued behind
+  then:  FRONT NEVER MOVES at road 1528152090~2 (lane 1528152090~2_1, x 30726, y 30260): cars v83057, standing since second 2340; reason: unknown: green with priority and nothing seen in the way, its light was green 16 times meanwhile; 2 cars queued behind
+longest queue standing on one road: 17 cars on -84013293~5 at second 2560 (a result)
+4 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 1 more places passed more before any queue formed than later (first: entry -84013293~5). A road that is only filling up looks the same, so this decides nothing
+Seed 43
+at second 3599: scheduled 2723 = entered 2093 + waiting outside 630
+entered 2093 = finished 2050 + still driving 43 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+646 overlapping pairs: 8 lane-change clips, 638 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 0.26 m, deepest 3.21 m
+  e.g. v70336 and v82397 at second 1120, 3.21 m, road -1000000042259#0
+  e.g. v28884 and v60278 at second 868, 2.61 m, road -1000000042259#0
+  e.g. v10989 and v34776 at second 419, 2.26 m, road -1528152091#1~9
+  road -1528152091#1~9: 292
+  road -1000000042259#0: 192
+  road 1528152091#1: 148
+  junction 6540866487: 13
+  junction 2531768645: 1
+610 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.46 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road -1546395017#0 (lane -1546395017#0_1, x 30723, y 30244): cars v85589, standing since second 1280; reason: waits on a give-way, its light was green 34 times meanwhile; 27 cars queued behind
+  then:  FRONT NEVER MOVES at road 1528152090~2 (lane 1528152090~2_1, x 30726, y 30260): cars v83057, standing since second 2270; reason: unknown: green with priority and nothing seen in the way, its light was green 17 times meanwhile; 2 cars queued behind
+longest queue standing on one road: 15 cars on -84013293~5 at second 2090 (a result)
+4 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 1 more places passed more before any queue formed than later (first: entry -84013293~5). A road that is only filling up looks the same, so this decides nothing
+Seed 44
+at second 3599: scheduled 2723 = entered 2096 + waiting outside 627
+entered 2096 = finished 2049 + still driving 47 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+596 overlapping pairs: 4 lane-change clips, 592 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 0.26 m, deepest 3.04 m
+  e.g. v32076 and v33505 at second 103, 3.04 m, road -1000000042259#0
+  e.g. v12103 and v25127 at second 598, 2.78 m, road 1528152091#1
+  e.g. v26545 and v41023 at second 778, 2.27 m, junction 6540866487
+  road -1000000042259#0: 435
+  road -1528152091#1~9: 85
+  road 1528152091#1: 61
+  junction 6540866487: 15
+664 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.46 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+2 places where the front never moves again (2 x front never moves)
+  FIRST: FRONT NEVER MOVES at road -1546395017#0 (lane -1546395017#0_1, x 30723, y 30244): cars v85589, standing since second 1310; reason: waits on a give-way, its light was green 33 times meanwhile; 32 cars queued behind
+  then:  FRONT NEVER MOVES at road 1528152090~2 (lane 1528152090~2_1, x 30726, y 30260): cars v83057, standing since second 2740; reason: unknown: green with priority and nothing seen in the way, its light was green 11 times meanwhile; 2 cars queued behind
+longest queue standing on one road: 16 cars on -84013293~5 at second 2100 (a result)
+4 places (road entries, light approaches) had lasting queues, 3 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 1 more places passed more before any queue formed than later (first: entry -84013293~5). A road that is only filling up looks the same, so this decides nothing
+25 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  3 FAIL, 12 INCONCLUSIVE, 2 PASS, 8 not demanded
+  INCONCLUSIVE -1000000042252#0 -> -1528152090: INCONCLUSIVE too little green (no lasting queue); scheduled 13, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -1000000042259#0 -> -1528152091#0: SERVICE LOSS; scheduled 31, cars [6, 9, 4], floor [31.9, 33.1, 33.5], exit blocked [0.4, 0.4, 0.41]
+  INCONCLUSIVE -1000000042259#0 -> 1528152091#1: INCONCLUSIVE too little green (no lasting queue); scheduled 39, cars [0, 4, 4], floor [0.0, 4.0, 32.6], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000042259#0 -> 696513304: INCONCLUSIVE exit blocked; scheduled 30, cars [2, 0, 2], floor [28.2, 26.2, 32.7], exit blocked [0.97, 0.96, 0.94]
+  INCONCLUSIVE -1528152091#0 -> -1528152090: INCONCLUSIVE too little green (no lasting queue); scheduled 1124, cars [10, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528152091#0 -> 1546395017#0: INCONCLUSIVE too little green (no lasting queue); scheduled 116, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528152091#1~9 -> -1528152091#0: INCONCLUSIVE exit blocked; scheduled 1209, cars [555, 519, 586], floor [34.9, 31.6, 36.5], exit blocked [0.96, 0.96, 0.96]
+  INCONCLUSIVE -1546395017#0 -> -1528152090: INCONCLUSIVE too little green; scheduled 194, cars [54, 48, 43], floor [3.0, 2.0, 0.5], exit blocked [0.0, 0.0, 0.0]
+  FAIL         -1546395017#0 -> 1528152091#0: SERVICE LOSS; scheduled 132, cars [1, 1, 0], floor [16.5, 17.0, 17.0], exit blocked [0.01, 0.01, 0.01]
+  INCONCLUSIVE -84013293~5 -> -1546395017#0: INCONCLUSIVE exit blocked; scheduled 321, cars [136, 153, 135], floor [47.5, 49.0, 45.5], exit blocked [0.99, 0.99, 0.99]
+  INCONCLUSIVE 1528152091#0 -> 1000000042259#0: INCONCLUSIVE too little green (no lasting queue); scheduled 22, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528152091#0 -> 1528152091#1: INCONCLUSIVE too little green (no lasting queue); scheduled 651, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528152091#0 -> 696513304: INCONCLUSIVE too little green (no lasting queue); scheduled 15, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1546395017#0 -> 1546395017#1: INCONCLUSIVE too little green (no lasting queue); scheduled 605, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  FAIL         696513304 -> 1546395017#1: SERVICE LOSS; scheduled 44, cars [0, 0, 0], floor [26.2, 28.2, 26.2], exit blocked [0.0, 0.0, 0.0]
+ALERT -1000000042259#0 -> 696513304: a car waited 2308 s at the front
+ALERT -1528152091#1~9 -> 696513304: a car waited 1644 s at the front
+ALERT -1546395017#0 -> 1528152091#0: a car waited 2318 s at the front
+ALERT -84013293~5 -> -1546395017#0: a car waited 2320 s at the front
+ALERT 1528152090~2 -> 1528152091#0: a car waited 1332 s at the front
+ALERT 696513304 -> -1546395017#0: a car waited 2263 s at the front
+SOFTWARE TEST site 7 after
+warning  both-priority        1
+Seed 42
+at second 3599: scheduled 2723 = entered 2310 + waiting outside 413
+entered 2310 = finished 2284 + still driving 26 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+327 overlapping pairs: 3 lane-change clips, 324 other, 0 seen by SUMO only (SUMO's own list: 3)
+  depth: middle 0.27 m, deepest 3.42 m
+  e.g. v31907 and v8530 at second 2882, 3.42 m, road 1528152091#1
+  e.g. v26545 and v72987 at second 772, 3.01 m, road -1000000042259#0
+  e.g. v34776 and v87021 at second 348, 2.39 m, junction 6540866487
+  road -1000000042259#0: 115
+  road -1528152091#1~9: 102
+  road 1528152091#1: 87
+  junction 6540866487: 20
+  junction 2531768645: 2
+  road 1000000042259#0: 1
+272 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.45 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 12 cars on -1528152091#1~9 at second 1000 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 2723 = entered 2303 + waiting outside 420
+entered 2303 = finished 2278 + still driving 25 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+317 overlapping pairs: 2 lane-change clips, 315 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 0.27 m, deepest 2.80 m
+  e.g. v22358 and v50059 at second 1281, 2.80 m, road 1528152091#1
+  e.g. v23175 and v4786 at second 895, 2.53 m, road -1528152091#1~9
+  e.g. v60038 and v66818 at second 1381, 2.45 m, road 1528152091#1
+  road -1000000042259#0: 117
+  road -1528152091#1~9: 108
+  road 1528152091#1: 76
+  junction 6540866487: 15
+  road 1000000042259#0: 1
+289 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 3.23 m)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 12 cars on -1528152091#1~9 at second 970 (a result)
+1 places (road entries, light approaches) had lasting queues, 1 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 44
+at second 3599: scheduled 2723 = entered 1003 + waiting outside 1720
+entered 1003 = finished 950 + still driving 53 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+181 overlapping pairs: 1 lane-change clips, 180 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 0.28 m, deepest 3.21 m
+  e.g. v32076 and v49171 at second 131, 3.21 m, road -1000000042259#0
+  e.g. v20038 and v74115 at second 1015, 2.27 m, junction 6540866487
+  e.g. v18586 and v9814 at second 1200, 2.26 m, junction 6540866487
+  road -1000000042259#0: 64
+  road -1528152091#1~9: 58
+  road 1528152091#1: 49
+  junction 6540866487: 8
+  junction 2531768645: 2
+145 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 2.83 m)
+positions looked at: second 0 to 3599, step up to 1 s
+1 rings of standing cars at the end; longest any ring lasted 2250 s
+  queue ring: 7 cars for at least 2250 s at ['2531768645', '6540866487']
+a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+1 places where the front never moves again (1 x ring)
+  FIRST: RING at junction 6540866487 (lane :6540866487_3_0, x 30697, y 30243): cars v1602, v17522, v28318, v2952 ..., standing since second 1310; reason: each waits for the next; 46 cars queued behind
+longest queue standing on one road: 15 cars on -84013293~5 at second 2750 (a result)
+7 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: 1546395017#0 -> 1546395017#1
+    down behind it: road entry 1528152090~2: 124 -> 0 cars/15 min (-100 %) from second 1440 for 1800 s; up to 710 waiting
+for information: 4 more places passed more before any queue formed than later (first: entry -84013293~5). A road that is only filling up looks the same, so this decides nothing
+25 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  15 INCONCLUSIVE, 2 INSPECT, 8 not demanded
+  INCONCLUSIVE -1000000042252#0 -> -1528152090: INCONCLUSIVE too little green (no lasting queue); scheduled 13, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000042259#0 -> -1528152091#0: INCONCLUSIVE jam; scheduled 31, cars [0, 7, 7], floor [0.0, 4.1, 35.1], exit blocked [0.32, 0.29, 0.89]
+  INCONCLUSIVE -1000000042259#0 -> 1528152091#1: INCONCLUSIVE jam; scheduled 39, cars [0, 3, 4], floor [0.0, 2.0, 32.3], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000042259#0 -> 696513304: INCONCLUSIVE jam; scheduled 30, cars [0, 0, 4], floor [0.0, 0.0, 28.6], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528152091#0 -> -1528152090: INCONCLUSIVE too little green (no lasting queue); scheduled 1124, cars [0, 0, 6], floor [0.0, 0.0, 29.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528152091#0 -> 1546395017#0: INCONCLUSIVE too little green (no lasting queue); scheduled 116, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528152091#1~9 -> -1528152091#0: INCONCLUSIVE jam; scheduled 1209, cars [37, 71, 58], floor [3.3, 6.9, 62.5], exit blocked [0.93, 0.96, 0.99]
+  INCONCLUSIVE -1546395017#0 -> -1528152090: INCONCLUSIVE too little green; scheduled 194, cars [64, 57, 45], floor [4.0, 4.5, 2.0], exit blocked [0.0, 0.0, 0.0]
+  INSPECT      -1546395017#0 -> 1528152091#0: INCONCLUSIVE exit blocked; scheduled 132, cars [0, 1, 1], floor [0.0, 1.5, 15.0], exit blocked [1.0, 0.88, 0.0]
+    inspect the whole signal group: -1000000042252#0 -> -1528152090, -1000000042252#0 -> 1528152091#0, -1000000042252#0 -> 1546395017#0, -1546395017#0 -> -1528152090, -1546395017#0 -> 1000000042252#0
+  INCONCLUSIVE -84013293~5 -> -1546395017#0: INCONCLUSIVE exit blocked; scheduled 321, cars [44, 22, 150], floor [8.7, 5.5, 50.0], exit blocked [0.95, 0.96, 0.99]
+  INSPECT      1528152090~2 -> 1528152091#0: INCONCLUSIVE exit blocked; scheduled 554, cars [81, 73, 30], floor [15.5, 15.0, 22.0], exit blocked [0.66, 0.73, 0.83]
+    inspect the whole signal group: -1528152091#0 -> -1528152090, -1528152091#0 -> 1000000042252#0, -1528152091#0 -> 1546395017#0, 1528152090~2 -> 1000000042252#0, 1528152090~2 -> 1546395017#0
+  INCONCLUSIVE 1528152090~2 -> 1546395017#0: INCONCLUSIVE seeds differ; scheduled 486, cars [69, 65, 24], floor [32.5, 32.0, 26.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528152091#0 -> 1000000042259#0: INCONCLUSIVE jam; scheduled 22, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528152091#0 -> 1528152091#1: INCONCLUSIVE jam; scheduled 651, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528152091#0 -> 696513304: INCONCLUSIVE jam; scheduled 15, cars [0, 0, 0], floor [0.0, 0.0, 28.7], exit blocked [0.06, 0.03, 0.0]
+  INCONCLUSIVE 1546395017#0 -> 1546395017#1: INCONCLUSIVE too little green (no lasting queue); scheduled 605, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 696513304 -> 1546395017#1: INCONCLUSIVE too little green (no lasting queue); scheduled 44, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT -1000000042252#0 -> -1528152090: 34 cars through, unchanged version 38
+ALERT -1000000042259#0 -> -1528152091#0: a car waited 2308 s at the front
+ALERT -1528152091#0 -> -1528152090: a car waited 2271 s at the front
+ALERT -1528152091#0 -> -1528152090: 1692 cars through, unchanged version 1974
+ALERT -1528152091#1~9 -> -1528152091#0: a car waited 2272 s at the front
+ALERT -1528152091#1~9 -> -1528152091#0: 2822 cars through, unchanged version 3406
+ALERT 1528152090~2 -> 1528152091#0: 1311 cars through, unchanged version 1654
+ALERT 1528152090~2 -> 1546395017#0: a car waited 2273 s at the front
+ALERT 1528152091#0 -> 696513304: a car waited 2290 s at the front
+SOFTWARE TEST site 8 before
+no faults found
+Seed 42
+at second 3599: scheduled 1844 = entered 1844 + waiting outside 0
+entered 1844 = finished 1840 + still driving 4 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1343517839#2 at second 670 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 1844 = entered 1844 + waiting outside 0
+entered 1844 = finished 1840 + still driving 4 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 9 cars on 1343517839#2 at second 680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 1844 = entered 1844 + waiting outside 0
+entered 1844 = finished 1840 + still driving 4 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1343517839#2 at second 3250 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+24 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  5 INCONCLUSIVE, 19 not demanded
+  INCONCLUSIVE 1000000008688#1 -> 1343517839#2~1: INCONCLUSIVE too little green (no lasting queue); scheduled 14, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1343517839#2 -> 1343517839#2~1: INCONCLUSIVE exit blocked; scheduled 972, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.93, 0.91, 0.74]
+  INCONCLUSIVE 1343517839#2~1 -> -778308644: INCONCLUSIVE too little green (no lasting queue); scheduled 970, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1343517839#2~1 -> 1343517836#0: INCONCLUSIVE too little green (no lasting queue); scheduled 17, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 778308645#9~7 -> 1343517836#0: INCONCLUSIVE too little green (no lasting queue); scheduled 843, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 8 after
+no faults found
+Seed 42
+at second 3599: scheduled 1844 = entered 1844 + waiting outside 0
+entered 1844 = finished 1840 + still driving 4 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1343517839#2 at second 680 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 1844 = entered 1844 + waiting outside 0
+entered 1844 = finished 1840 + still driving 4 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1343517839#2 at second 3250 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 1844 = entered 1844 + waiting outside 0
+entered 1844 = finished 1840 + still driving 4 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on 1343517839#2~1 at second 670 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+24 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  5 INCONCLUSIVE, 19 not demanded
+  INCONCLUSIVE 1000000008688#1 -> 1343517839#2~1: INCONCLUSIVE too little green (no lasting queue); scheduled 14, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1343517839#2 -> 1343517839#2~1: INCONCLUSIVE exit blocked; scheduled 972, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.83, 0.8, 0.68]
+  INCONCLUSIVE 1343517839#2~1 -> -778308644: INCONCLUSIVE too little green (no lasting queue); scheduled 970, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1343517839#2~1 -> 1343517836#0: INCONCLUSIVE too little green (no lasting queue); scheduled 17, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 778308645#9~7 -> 1343517836#0: INCONCLUSIVE too little green (no lasting queue); scheduled 843, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 9 before
+no faults found
+Seed 42
+at second 3599: scheduled 3150 = entered 3144 + waiting outside 6
+entered 3144 = finished 3137 + still driving 7 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on -1000000011242#1 at second 890 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 3150 = entered 3144 + waiting outside 6
+entered 3144 = finished 3137 + still driving 7 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on -1000000011242#0 at second 2280 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 3150 = entered 3144 + waiting outside 6
+entered 3144 = finished 3137 + still driving 7 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on -1000000011242#1 at second 890 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+20 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  10 INCONCLUSIVE, 10 not demanded
+  INCONCLUSIVE -1000000011242#0 -> 1394074576#1: INCONCLUSIVE seeds differ; scheduled 29, cars [10, 16, 16], floor [11.7, 14.1, 14.2], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000011242#1 -> -1000000011242#0: INCONCLUSIVE exit blocked; scheduled 14, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.97, 0.93, 0.95]
+  INCONCLUSIVE 1000000011238 -> -1000000011242#0: INCONCLUSIVE exit blocked; scheduled 16, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.96, 0.98, 0.98]
+  INCONCLUSIVE 1000000011239#0 -> 1000000011238: INCONCLUSIVE exit blocked; scheduled 16, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.91, 0.84]
+  INCONCLUSIVE 1000000011242#0 -> 1000000011242#1: INCONCLUSIVE too little green (no lasting queue); scheduled 15, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1394074576#1 -> 1394074576#1~1: INCONCLUSIVE too little green (no lasting queue); scheduled 392, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1394074576#1 -> 429871411#0: INCONCLUSIVE too little green (no lasting queue); scheduled 85, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 264085418#2 -> -80335046#3: INCONCLUSIVE too little green (no lasting queue); scheduled 2650, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 264085418#2 -> 1000000011242#0: INCONCLUSIVE too little green (no lasting queue); scheduled 17, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 80335046#3~4 -> 1394074576#1: INCONCLUSIVE too little green (no lasting queue); scheduled 448, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 9 after
+no faults found
+Seed 42
+at second 3599: scheduled 3150 = entered 3144 + waiting outside 6
+entered 3144 = finished 3137 + still driving 7 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on -1000000011242#1 at second 890 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 43
+at second 3599: scheduled 3150 = entered 3144 + waiting outside 6
+entered 3144 = finished 3137 + still driving 7 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on -1000000011242#0 at second 2280 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+Seed 44
+at second 3599: scheduled 3150 = entered 3144 + waiting outside 6
+entered 3144 = finished 3137 + still driving 7 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 2 cars on -1000000011242#1 at second 890 (a result)
+0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+no lasting queues
+20 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  1 FAIL, 9 INCONCLUSIVE, 10 not demanded
+  FAIL         -1000000011242#0 -> 1394074576#1: SERVICE LOSS; scheduled 29, cars [4, 8, 8], floor [8.6, 13.1, 11.8], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1000000011242#1 -> -1000000011242#0: INCONCLUSIVE exit blocked; scheduled 14, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.97, 0.91, 0.9]
+  INCONCLUSIVE 1000000011238 -> -1000000011242#0: INCONCLUSIVE exit blocked; scheduled 16, cars [0, 0, 1], floor [0.0, 0.0, 1.9], exit blocked [0.96, 0.98, 0.98]
+  INCONCLUSIVE 1000000011239#0 -> 1000000011238: INCONCLUSIVE exit blocked; scheduled 16, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.91, 0.0]
+  INCONCLUSIVE 1000000011242#0 -> 1000000011242#1: INCONCLUSIVE too little green (no lasting queue); scheduled 15, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1394074576#1 -> 1394074576#1~1: INCONCLUSIVE too little green (no lasting queue); scheduled 392, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1394074576#1 -> 429871411#0: INCONCLUSIVE too little green (no lasting queue); scheduled 85, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 264085418#2 -> -80335046#3: INCONCLUSIVE too little green (no lasting queue); scheduled 2650, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 264085418#2 -> 1000000011242#0: INCONCLUSIVE too little green (no lasting queue); scheduled 17, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 80335046#3~4 -> 1394074576#1: INCONCLUSIVE too little green (no lasting queue); scheduled 448, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT -1000000011242#0 -> 1394074576#1: 36 cars through, unchanged version 87
+ALERT 1394074576#1 -> 429871411#0: 55 cars through, unchanged version 80
+SOFTWARE TEST site 10 before
+no faults found
+Seed 42
+at second 3599: scheduled 3247 = entered 2469 + waiting outside 778
+entered 2469 = finished 2449 + still driving 20 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+5 overlapping pairs: 0 lane-change clips, 5 other, 0 seen by SUMO only (SUMO's own list: 1)
+  depth: middle 1.31 m, deepest 1.71 m
+  e.g. v55900 and v79790 at second 2127, 1.71 m, road 1047090956~1
+  e.g. v35975 and v53124 at second 2374, 1.32 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v17461 and v66320 at second 2247, 1.31 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  road 1047090956~1: 2
+  junction cluster_1849474465_8566967012_8566993619_8566993623: 2
+  road 1047090956: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v57244 at road 174264676#1~11, 370 s from second 1600, waits on a give-way
+longest queue standing on one road: 12 cars on 1529709091~6 at second 1790 (a result)
+2 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 3247 = entered 2471 + waiting outside 776
+entered 2471 = finished 2452 + still driving 19 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+6 overlapping pairs: 0 lane-change clips, 6 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.32 m, deepest 1.69 m
+  e.g. v26801 and v5278 at second 2591, 1.69 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v41573 and v55900 at second 2124, 1.32 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v55900 and v79790 at second 2111, 1.32 m, road 1047090956~1
+  road 1047090956~1: 3
+  junction cluster_1849474465_8566967012_8566993619_8566993623: 3
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 12 cars on 1529709091~6 at second 1790 (a result)
+2 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 44
+at second 3599: scheduled 3247 = entered 2459 + waiting outside 788
+entered 2459 = finished 2440 + still driving 19 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+8 overlapping pairs: 1 lane-change clips, 7 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.28 m, deepest 1.32 m
+  e.g. v17461 and v53124 at second 2259, 1.32 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v55900 and v79790 at second 2117, 1.31 m, road 1047090956~1
+  e.g. v53124 and v82858 at second 2247, 1.30 m, road 1047090956~1, lane-change clip
+  junction cluster_1849474465_8566967012_8566993619_8566993623: 4
+  junction 2331720540: 2
+  road 1047090956~1: 2
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 12 cars on 1529709091~6 at second 1760 (a result)
+2 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+23 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  2 FAIL, 9 INCONCLUSIVE, 1 PASS, 11 not demanded
+  INCONCLUSIVE -1000000056921 -> 1047090956~1: INCONCLUSIVE too little green (no lasting queue); scheduled 10, cars [1, 0, 0], floor [3.2, 0.0, 0.0], exit blocked [0.23, 0.24, 0.28]
+  INCONCLUSIVE -1447098605~4 -> -174264676#1: INCONCLUSIVE too little green (no lasting queue); scheduled 732, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1447098605~4 -> 922862750: INCONCLUSIVE too little green (no lasting queue); scheduled 730, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1047090956 -> 1000000056921: INCONCLUSIVE too little green (no lasting queue); scheduled 12, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1047090956 -> 1047090956~1: INCONCLUSIVE exit blocked; scheduled 860, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.91, 0.91, 0.94]
+  INCONCLUSIVE 1047090956~1 -> 1447098605: INCONCLUSIVE too little green (no lasting queue); scheduled 796, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1047090956~1 -> 922862750: INCONCLUSIVE too little green (no lasting queue); scheduled 10, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1529709091~6 -> 1047090956: INCONCLUSIVE exit blocked; scheduled 865, cars [58, 29, 57], floor [5.1, 2.7, 4.6], exit blocked [0.84, 0.89, 0.96]
+  FAIL         174264676#1~11 -> 1447098605: SERVICE LOSS; scheduled 626, cars [77, 79, 68], floor [88.2, 88.7, 88.9], exit blocked [0.0, 0.0, 0.0]
+  FAIL         174264676#1~11 -> 922862750: SERVICE LOSS; scheduled 270, cars [28, 27, 26], floor [41.9, 42.2, 40.3], exit blocked [0.01, 0.02, 0.0]
+  INCONCLUSIVE 922862750 -> -1529709091: INCONCLUSIVE too little green (no lasting queue); scheduled 1001, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+ALERT 174264676#1~11 -> 1447098605: a car waited 363 s at the front
+SOFTWARE TEST site 10 after
+no faults found
+Seed 42
+at second 3599: scheduled 3247 = entered 2465 + waiting outside 782
+entered 2465 = finished 2445 + still driving 20 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+4 overlapping pairs: 0 lane-change clips, 4 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 1.29 m, deepest 1.39 m
+  e.g. v17461 and v66320 at second 2125, 1.39 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v26801 and v5278 at second 2590, 1.29 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v3770 and v53124 at second 2316, 0.68 m, road 1047090956~1
+  junction cluster_1849474465_8566967012_8566993619_8566993623: 3
+  road 1047090956~1: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v33165 at road 174264676#1~11, 370 s from second 1960, waits on a give-way
+longest queue standing on one road: 12 cars on 1529709091~6 at second 380 (a result)
+2 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 43
+at second 3599: scheduled 3247 = entered 2466 + waiting outside 781
+entered 2466 = finished 2447 + still driving 19 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+5 overlapping pairs: 0 lane-change clips, 5 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.44 m, deepest 1.29 m
+  e.g. v66320 and v82858 at second 2139, 1.29 m, road 1047090956~1
+  e.g. v26801 and v5278 at second 2591, 1.29 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v25134 and v66320 at second 2136, 0.44 m, junction 2331720540
+  junction cluster_1849474465_8566967012_8566993619_8566993623: 3
+  junction 2331720540: 1
+  road 1047090956~1: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v15214 at road 174264676#1~11, 390 s from second 1630, waits on a give-way
+longest queue standing on one road: 12 cars on 1529709091~6 at second 1750 (a result)
+2 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+Seed 44
+at second 3599: scheduled 3247 = entered 2469 + waiting outside 778
+entered 2469 = finished 2450 + still driving 19 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+3 overlapping pairs: 0 lane-change clips, 3 other, 0 seen by SUMO only (SUMO's own list: 0)
+  depth: middle 0.91 m, deepest 1.29 m
+  e.g. v26801 and v5278 at second 2591, 1.29 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  e.g. v55900 and v79790 at second 2116, 0.91 m, road 1047090956~1
+  e.g. v53124 and v85390 at second 2315, 0.48 m, junction cluster_1849474465_8566967012_8566993619_8566993623
+  junction cluster_1849474465_8566967012_8566993619_8566993623: 2
+  road 1047090956~1: 1
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+longest queue standing on one road: 12 cars on 1529709091~6 at second 1760 (a result)
+2 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+for information: 1 more places passed more before any queue formed than later (first: entry 174264676#1~11). A road that is only filling up looks the same, so this decides nothing
+23 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  2 FAIL, 8 INCONCLUSIVE, 1 INSPECT, 1 PASS, 11 not demanded
+  INCONCLUSIVE -1000000056921 -> 1047090956~1: INCONCLUSIVE too little green (no lasting queue); scheduled 10, cars [1, 0, 1], floor [2.5, 0.0, 2.6], exit blocked [0.21, 0.21, 0.16]
+  INCONCLUSIVE -1447098605~4 -> -174264676#1: INCONCLUSIVE too little green (no lasting queue); scheduled 732, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INSPECT      -1447098605~4 -> 922862750: INCONCLUSIVE exit blocked; scheduled 730, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.46, 0.68, 0.31]
+    inspect the whole signal group: no other turn
+  INCONCLUSIVE 1047090956 -> 1000000056921: INCONCLUSIVE too little green (no lasting queue); scheduled 12, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1047090956 -> 1047090956~1: INCONCLUSIVE exit blocked; scheduled 860, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.9, 0.89, 0.92]
+  INCONCLUSIVE 1047090956~1 -> 1447098605: INCONCLUSIVE too little green (no lasting queue); scheduled 796, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1047090956~1 -> 922862750: INCONCLUSIVE too little green (no lasting queue); scheduled 10, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1529709091~6 -> 1047090956: INCONCLUSIVE exit blocked; scheduled 865, cars [40, 59, 35], floor [2.5, 4.7, 2.9], exit blocked [0.8, 0.81, 0.94]
+  FAIL         174264676#1~11 -> 1447098605: SERVICE LOSS; scheduled 626, cars [72, 75, 78], floor [88.4, 88.6, 88.9], exit blocked [0.0, 0.0, 0.0]
+  FAIL         174264676#1~11 -> 922862750: SERVICE LOSS; scheduled 270, cars [28, 28, 29], floor [42.0, 42.0, 39.1], exit blocked [0.0, 0.0, 0.05]
+  INCONCLUSIVE 922862750 -> -1529709091: INCONCLUSIVE too little green (no lasting queue); scheduled 1001, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+SOFTWARE TEST site 11 before
+no faults found
+Seed 42
+at second 3599: scheduled 4304 = entered 3152 + waiting outside 1152
+entered 3152 = finished 3071 + still driving 81 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v83947 at road -1528152090~2, 380 s from second 470, waits on a give-way
+longest queue standing on one road: 64 cars on -1528152090~2 at second 620 (a result)
+3 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: -1528152090~2 -> 1528252074#0
+    down behind it: road entry -1528152090~2: 84 -> 46 cars/15 min (-45 %) from second 1800 for 600 s, later recovered; up to 406 waiting
+Seed 43
+at second 3599: scheduled 4304 = entered 3176 + waiting outside 1128
+entered 3176 = finished 3097 + still driving 79 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v32076 at road -1528152090~2, 360 s from second 880, waits on a give-way
+longest queue standing on one road: 64 cars on -1528152090~2 at second 600 (a result)
+3 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: -1528152090~2 -> 1528252074#0
+    down behind it: road entry -1528152090~2: 68 -> 33 cars/15 min (-51 %) from second 2100 for 300 s, later recovered; up to 396 waiting
+Seed 44
+at second 3599: scheduled 4304 = entered 3174 + waiting outside 1130
+entered 3174 = finished 3095 + still driving 79 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v62836 at road -1528152090~2, 480 s from second 370, waits on a give-way
+longest queue standing on one road: 64 cars on -1528152090~2 at second 830 (a result)
+3 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: -1528152090~2 -> 1528252074#0
+    down behind it: road entry -1528152090~2: 63 -> 6 cars/15 min (-90 %) from second 900 for 300 s, later recovered; up to 180 waiting
+18 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  1 FAIL, 7 INCONCLUSIVE, 3 PASS, 7 not demanded
+  FAIL         -1528152090~2 -> 1528252074#0: SERVICE LOSS; scheduled 449, cars [18, 18, 17], floor [44.8, 44.8, 44.8], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528252074#0~5 -> -1528252074#0~6: INCONCLUSIVE too little green (no lasting queue); scheduled 1887, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528252074#0~6 -> -1528252077#2: INCONCLUSIVE too little green (no lasting queue); scheduled 1171, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528252074#0~6 -> 1528152090: INCONCLUSIVE too little green (no lasting queue); scheduled 756, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252074#0 -> -1000000042315: INCONCLUSIVE too little green (no lasting queue); scheduled 26, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252074#0 -> 1000000042316: INCONCLUSIVE too little green (no lasting queue); scheduled 10, cars [0, 0, 1], floor [0.0, 0.0, 2.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252074#0 -> 1528252074#0~1: INCONCLUSIVE too little green (no lasting queue); scheduled 1126, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252077#2~2 -> 1528252074#0: INCONCLUSIVE too little green (no lasting queue); scheduled 712, cars [0, 27, 36], floor [0.0, 1.9, 2.5], exit blocked [0.0, 0.0, 0.0]
+ALERT -1528152090~2 -> 1528252074#0: a car waited 479 s at the front
+SOFTWARE TEST site 11 after
+no faults found
+Seed 42
+at second 3599: scheduled 4304 = entered 3171 + waiting outside 1133
+entered 3171 = finished 3089 + still driving 82 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v73706 at road -1528152090~2, 390 s from second 3110, waits on a give-way
+longest queue standing on one road: 64 cars on -1528152090~2 at second 810 (a result)
+3 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: -1528152090~2 -> 1528252074#0
+    down behind it: road entry -1528152090~2: 64 -> 3 cars/15 min (-95 %) from second 900 for 300 s, later recovered; up to 180 waiting
+Seed 43
+at second 3599: scheduled 4304 = entered 3165 + waiting outside 1139
+entered 3165 = finished 3085 + still driving 80 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v67782 at road -1528152090~2, 470 s from second 1760, waits on a give-way
+longest queue standing on one road: 64 cars on -1528152090~2 at second 600 (a result)
+3 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: -1528152090~2 -> 1528252074#0
+    down behind it: road entry -1528152090~2: 68 -> 36 cars/15 min (-47 %) from second 1800 for 600 s, later recovered; up to 403 waiting
+Seed 44
+at second 3599: scheduled 4304 = entered 3184 + waiting outside 1120
+entered 3184 = finished 3106 + still driving 78 + removed 0
+finished by teleport (counted apart): 0; teleports: 0
+0 overlapping pairs: 0 lane-change clips, 0 other, 0 seen by SUMO only (SUMO's own list: 0)
+positions looked at: second 0 to 3599, step up to 1 s
+0 rings of standing cars at the end; longest any ring lasted 0 s
+a long wait is 360 s (cycle 120 s; PROVISIONAL, ASSUMED); looked at second 0 to 3590
+no car at the front of a queue stood to the end longer than that
+ALERT 1 long waits at the front that ENDED (not a fault): 1 x waits on a give-way
+  longest: v62836 at road -1528152090~2, 390 s from second 350, waits on a give-way
+longest queue standing on one road: 64 cars on -1528152090~2 at second 600 (a result)
+3 places (road entries, light approaches) had lasting queues, 2 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)
+BOTTLENECK UNCLEAR: -1528152090~2 -> 1528252074#0
+    down behind it: road entry -1528152090~2: 63 -> 0 cars/15 min (-100 %) from second 900 for 300 s, later recovered; up to 180 waiting
+18 turns looked at, 3 seed(s); legality unconfirmed; rule is PROVISIONAL
+  1 FAIL, 7 INCONCLUSIVE, 3 PASS, 7 not demanded
+  FAIL         -1528152090~2 -> 1528252074#0: SERVICE LOSS; scheduled 449, cars [18, 17, 17], floor [44.8, 44.8, 44.8], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528252074#0~5 -> -1528252074#0~6: INCONCLUSIVE too little green (no lasting queue); scheduled 1887, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.33]
+  INCONCLUSIVE -1528252074#0~6 -> -1528252077#2: INCONCLUSIVE too little green (no lasting queue); scheduled 1171, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE -1528252074#0~6 -> 1528152090: INCONCLUSIVE too little green (no lasting queue); scheduled 756, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252074#0 -> -1000000042315: INCONCLUSIVE too little green (no lasting queue); scheduled 26, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252074#0 -> 1000000042316: INCONCLUSIVE too little green (no lasting queue); scheduled 10, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252074#0 -> 1528252074#0~1: INCONCLUSIVE too little green (no lasting queue); scheduled 1126, cars [0, 0, 0], floor [0.0, 0.0, 0.0], exit blocked [0.0, 0.0, 0.0]
+  INCONCLUSIVE 1528252077#2~2 -> 1528252074#0: INCONCLUSIVE too little green (no lasting queue); scheduled 712, cars [73, 88, 0], floor [4.9, 5.5, 0.0], exit blocked [0.0, 0.0, 0.0]

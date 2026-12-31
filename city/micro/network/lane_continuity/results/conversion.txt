@@ -1,0 +1,55 @@
+SOFTWARE TEST site 1 final conversion
+Warning: Found angle of 102.59 degrees at edge '-1000000045676#0', segment 0.
+Warning: Found angle of 102.59 degrees at edge '1000000045676#0', segment 0.
+Warning: Lane '-1000000045678#1_0' is not connected from any incoming edge at junction '10000000064787'.
+Warning: Lane '1000000019287_0' is not connected from any incoming edge at junction '10000000064787'.
+Warning: Edge '1000000045676#1' is not connected to outgoing edges at junction '10000000064787'.
+Warning: Edge '1000000045678#1' is not connected to outgoing edges at junction '10000000064787'.
+SOFTWARE TEST site 2 final conversion
+Warning: Edge '-1000000036967' is not connected to outgoing edges at junction '14058627173'.
+Warning: Lane '-202319835#0~6_0' is not connected from any incoming edge at junction '14058627173'.
+Warning: Lane '1000000036967_0' is not connected from any incoming edge at junction '14058627173'.
+Warning: Lane '741855440#0_1' is not connected from any incoming edge at junction '6944766853'.
+Warning: Edge '778307309' is not connected to outgoing edges at junction '14058627173'.
+SOFTWARE TEST site 3 final conversion
+Warning: Found sharp turn with radius 8.24 at the end of edge '1000000045704#0'.
+Warning: Lane '159026667#3~5_0' is not connected from any incoming edge at junction '2925789228'.
+Warning: Speed of straight connection '159026667#3~5_0->90810958#3_0' reduced by 5.47 due to turning radius of 35.53 (length=12.19, angle=35.11).
+SOFTWARE TEST site 4 final conversion
+Warning: Lane '1428339672#1_1' is not connected from any incoming edge at junction 'cluster_13131463703_13830563348_2083723203_2083723205_#1more'.
+SOFTWARE TEST site 5 final conversion
+Warning: Lane '-1000000018587#1_0' is not connected from any incoming edge at junction '10000000062933'.
+Warning: Edge '-1000000018588' is not connected to outgoing edges at junction '10000000062933'.
+Warning: Edge '1000000018587#1' is not connected to outgoing edges at junction '10000000062933'.
+Warning: Lane '1000000018588_0' is not connected from any incoming edge at junction '10000000062933'.
+Warning: Lane '619300021_1' is not connected from any incoming edge at junction '5852504681'.
+SOFTWARE TEST site 6 final conversion
+Warning: Lane '-619300028_0' is not connected from any incoming edge at junction '12055261040'.
+Warning: Speed of straight connection '1000000017054_0->1301732659_0' reduced by 7.32 due to turning radius of 6.28 (length=7.63, angle=94.70).
+Warning: Speed of straight connection '1301732659_0->1301522315#0_1' reduced by 17.86 due to turning radius of 3.46 (length=5.69, angle=137.83).
+Warning: Speed of straight connection '619300016~2_0->619300016~3_0' reduced by 14.43 due to turning radius of 11.02 (length=2.37, angle=28.28).
+Warning: Intersecting left turns at junction '5854170067' from lane '619300016~2_1' and lane '-619300028_1' (increase junction radius to avoid this).
+Warning: Speed of straight connection '-619300028_0->-619300028~1_0' reduced by 10.62 due to turning radius of 24.48 (length=1.86, angle=19.50).
+Warning: Speed of straight connection '-619300028_1->-619300028~1_1' reduced by 9.42 due to turning radius of 29.77 (length=1.75, angle=18.47).
+SOFTWARE TEST site 7 final conversion
+Warning: Speed of straight connection '696513304_0->1546395017#1_0' reduced by 9.69 due to turning radius of 17.32 (length=7.46, angle=40.89).
+SOFTWARE TEST site 8 final conversion
+SOFTWARE TEST site 9 final conversion
+Warning: Found sharp turn with radius 5.50 at the start of edge '-1000000011242#1'.
+Warning: Found sharp turn with radius 5.50 at the end of edge '1000000011242#1'.
+Warning: Edge '-1000000011239#0' is not connected to outgoing edges at junction 'cluster_10000000042331_10000000042341'.
+Warning: Lane '-1000000011242#1_0' is not connected from any incoming edge at junction 'cluster_10000000042331_10000000042341'.
+Warning: Lane '1000000011239#0_0' is not connected from any incoming edge at junction 'cluster_10000000042331_10000000042341'.
+Warning: Edge '1000000011242#1' is not connected to outgoing edges at junction 'cluster_10000000042331_10000000042341'.
+SOFTWARE TEST site 10 final conversion
+Warning: Edge '-1000000056915#1' is not connected to outgoing edges at junction '10000000193446'.
+Warning: Lane '-1000000056916_0' is not connected from any incoming edge at junction '10000000193446'.
+Warning: Lane '1000000056915#1_0' is not connected from any incoming edge at junction '10000000193446'.
+Warning: Edge '1000000056916' is not connected to outgoing edges at junction '10000000193446'.
+Warning: Speed of straight connection '922862750_0->-1529709091_0' reduced by 6.06 due to turning radius of 47.49 (length=11.64, angle=29.28).
+SOFTWARE TEST site 11 final conversion
+Warning: Lane '-1000000042316_0' is not connected from any incoming edge at junction '1730662553'.
+Warning: Lane '-1528252074#0~5_0' is not connected from any incoming edge at junction '1730662553'.
+Warning: Lane '-1528252074#0~5_1' is not connected from any incoming edge at junction '1730662553'.
+Warning: Edge '1000000042316' is not connected to outgoing edges at junction '1730662553'.
+Warning: Edge '1528252074#0~1' is not connected to outgoing edges at junction '1730662553'.
