@@ -5,6 +5,7 @@
 import collections
 import math
 import os
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -12,6 +13,7 @@ import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import bayanburd             # noqa: E402
 import build                 # noqa: E402
 import corridor as C         # noqa: E402
 import demand                # noqa: E402
@@ -85,7 +87,7 @@ def test_repairs_change_the_map_as_declared(built, tmp_path):
     _, net_path, _ = built
     net = run.sumolib.net.readNet(net_path)
     roads = {e.getID() for e in net.getEdges()}
-    assert not roads & (set(C.JOINS) | {C.SHIFT_SLIVER})
+    assert not roads & (set(build.joined()) | {C.SHIFT_SLIVER})
     before = run.sumolib.net.readNet(build.build_net(str(tmp_path), without=C.REPAIRS))
     assert set(C.JOINS) | {C.SHIFT_SLIVER} <= {e.getID() for e in before.getEdges()}
     # the slip roads are still there for cars that really use them
@@ -138,14 +140,14 @@ def test_known_loops_are_taken_out_and_no_car_is_lost(road_net):
             enumerate(KNOWN_LOOPS)]
     cars.append(dict(id="v9.1", enter=20.0, roads=["386643952#4-AddedOffRampEdge", "587347972",
                                                    "587347975#1", "-84013293"]))       # no loop: it turns off
-    fixed, found = run.repair_routes(cars, road_net)
+    fixed, found = run.repair_routes(cars, road_net, without=("ends",))    # loops only, ends tested below
     assert [(c["id"], c["enter"]) for c in fixed] == [(c["id"], c["enter"]) for c in cars]
     for car, (first, _, after, straight) in zip(fixed, KNOWN_LOOPS):
-        assert car["roads"] == [r for r in [first] + straight + after if r not in C.JOINS]
+        assert car["roads"] == [r for r in [first] + straight + after if r not in build.joined()]
     assert fixed[-1]["roads"] == cars[-1]["roads"]
     assert sorted(found.values()) == [[1, 0]] * len(KNOWN_LOOPS)       # [taken out, left in]
     assert "4          4     0  all places" in run.loops_text(road_net, found)
-    untouched, nothing = run.repair_routes(cars, road_net, without=("loops", "join", "shift"))
+    untouched, nothing = run.repair_routes(cars, road_net, without=("loops", "join", "shift", "ends"))
     assert [c["roads"] for c in untouched] == [c["roads"] for c in cars] and nothing == {}
 
 
@@ -164,14 +166,130 @@ def test_waiting_cars_stand_clear_at_junction_1(built, tmp_path):
 
 def test_roundabout_table_reads_who_gives_way(built):
     _, net, _ = built
-    cars = ([dict(roads=["356298483#1", "1527901564#2", "262059430"])] * 5 +
-            [dict(roads=["32297473", "1527901564#2", "262059430"])] * 2 +
+    cars = ([dict(roads=["356298483#1", "356298483#2", "1527901564#2", "262059430"])] * 5 +
+            [dict(roads=["32297473", "356298483#2", "1527901564#2", "262059430"])] * 2 +
             [dict(roads=["1447107119", "1527901564#0", "1527901564#1", "1527901564#2", "262059430"])] * 3)
     rows = {r["road"]: r for r in results.roundabout(net, cars)}
-    assert set(rows) == {"1447107119", "356298483#1", "32297473", "1543026278"}
-    assert [rows["356298483#1"][k] for k in ("lanes", "wanted_per_h", "circulating_per_h")] == [2, 5, 3]
-    assert rows["32297473"]["circulating_per_h"] == 3 + 5       # the ring and the road next to it
+    # the two south roads merge into 356298483#2 before the ring, so the ring has three entries
+    assert set(rows) == {"1447107119", "356298483#2", "1543026278"}
+    assert [rows["356298483#2"][k] for k in ("lanes", "wanted_per_h", "circulating_per_h")] == [2, 7, 3]
     assert results.entry_capacity(0, 4.0, 2.5) == 3600 / 2.5
+
+
+# ---- version 4: the roundabout and the split drawn by hand ------------------------------------
+def turns_of(net_path):
+    """{from road: [(from lane, to road, to lane, connection)]} of a built map."""
+    out = collections.defaultdict(list)
+    for c in ET.parse(net_path).getroot().findall("connection"):
+        if not c.get("from").startswith(":"):
+            out[c.get("from")].append((int(c.get("fromLane")), c.get("to"), int(c.get("toLane")), c))
+    return out
+
+
+def test_drawn_roundabout_keeps_every_movement(built, tmp_path):
+    _, net_path, _ = built
+    before = turns_of(build.build_net(str(tmp_path), without=("ring", "split")))
+    after = turns_of(net_path)
+    pairs = lambda turns: {(a, b) for a, ways in turns.items() for _, b, _, _ in ways}     # noqa: E731
+    south = "356298483#2"       # kept by the drawing, taken out by the older join: compare without it
+    lost = pairs(before) - pairs(after)
+    assert lost <= {("32297473", "1527901564#2"), ("356298483#1", "1527901564#2")}
+    assert {("32297473", south), ("356298483#1", south), (south, "1527901564#2")} <= pairs(after)
+    net = run.sumolib.net.readNet(net_path)
+    for road, lanes in bayanburd.LANES.items():
+        assert net.getEdge(road).getLaneNumber() == lanes, road
+    for road in bayanburd.RING:
+        e = net.getEdge(road)
+        assert abs(e.getSpeed() - 8.5) < 0.5 and e.getLength() > 9, road
+        # both lanes go on round the ring without changing lane
+        onward = bayanburd.RING[(bayanburd.RING.index(road) + 1) % len(bayanburd.RING)]
+        assert {(0, onward, 0), (1, onward, 1)} <= {t[:3] for t in after[road]}, road
+
+
+def test_the_drawing_does_not_eat_the_roads_around_it(built, tmp_path):
+    _, net_path, _ = built
+    before = run.sumolib.net.readNet(build.build_net(str(tmp_path), without=("ring", "split")))
+    after = run.sumolib.net.readNet(net_path)
+    for road in ("198492223#0", "-198492223#0", "356298475", "386644347#3", "262059428#0", "198492224#1",
+                 "1447107119", "1543026278", "58269091", "262059430", "1528252073#0"):
+        assert after.getEdge(road).getLength() > before.getEdge(road).getLength() - 15, road
+
+
+def test_only_ring_exits_cross_and_they_wait_before_the_junction(built):
+    _, net_path, _ = built
+    net = run.sumolib.net.readNet(net_path)
+    turns = turns_of(net_path)
+
+    def heading(shape):
+        return math.atan2(shape[1][1] - shape[0][1], shape[1][0] - shape[0][0])
+
+    def left(a, b):                 # how far the turn from road a into road b goes to the left
+        x = heading(net.getEdge(b).getLanes()[0].getShape()[:2]) - heading(net.getEdge(a).getLanes()[0].getShape()[-2:])
+        return math.degrees(math.atan2(math.sin(x), math.cos(x)))
+    crossing = set()
+    for a in list(bayanburd.TURNS) + list(bayanburd.SPLIT_TURNS):
+        for i, b, x, _ in turns[a]:
+            for j, c, y, _ in turns[a]:
+                if i < j and ((b == c and x > y) or (b != c and left(a, b) > left(a, c) + 1)):
+                    crossing.add((a, j, c))
+    assert crossing and all(a in bayanburd.RING and c not in bayanburd.RING and j == 1 for a, j, c in crossing)
+    for a, j, c in crossing:
+        assert all(float(t[3].get("contPos")) == 0 for t in turns[a] if t[0] == j and t[1] == c), (a, c)
+
+
+def test_split_has_one_avenue_lane_per_slip_lane_and_stands_clear(built):
+    _, net_path, _ = built
+    mine = {t[:3] for t in turns_of(net_path)["1528252073#0"]}
+    assert {(0, "427358482#0", 0), (1, "427358482#0", 1)} <= mine
+    assert not [t for t in mine if t[1] == "427358482#0" and t[0] == 2]
+    net = run.sumolib.net.readNet(net_path)
+    assert net.getEdge("1528252073#1").getLength() > 35          # the converter had left 9 m
+    assert lane_gap(net, "427358482#0", "1528252073#1") >= 2.8
+
+
+def test_a_light_can_be_added_to_the_roundabout_without_redrawing(built, tmp_path):
+    out, net_path, _ = built
+    nodes = ET.parse(os.path.join(out, "nodes.nod.xml"))
+    for n in nodes.getroot().findall("node"):
+        if n.get("id") in bayanburd.ENTRY_NODES:
+            n.set("type", "traffic_light")
+    path = str(tmp_path / "nodes.nod.xml")
+    nodes.write(path)
+    lit = str(tmp_path / "lit.net.xml")
+    subprocess.run([build.pilot_sim.tool("netconvert"), "-n", path, "-e", os.path.join(out, "edges.edg.xml"),
+                    "-x", os.path.join(out, "connections.con.xml"), "--offset.disable-normalization", "true",
+                    "--no-turnarounds", "true", "--junctions.internal-link-detail", "20", "-o", lit],
+                   check=True, capture_output=True)
+
+    def lengths(p):
+        net = run.sumolib.net.readNet(p)
+        return {r: round(net.getEdge(r).getLength(), 1) for r in bayanburd.LANES}
+    assert lengths(lit) == lengths(net_path)
+    lights = {t.get("id") for t in ET.parse(lit).getroot().findall("tlLogic")}
+    assert set(bayanburd.ENTRY_NODES) <= lights
+
+
+def test_trips_leave_the_short_pieces_and_none_is_lost():
+    cars = [dict(id="v1.1", enter=5.0, roads=["332726687#0", "1475201391", "198492220", "198492223#0"]),
+            dict(id="v2.1", enter=6.0, roads=["332726687#0", "1475201391", "356298483#1"]),
+            dict(id="v3.1", enter=7.0, roads=["1543026278", "58269120#1", "58269120#2", "1527901564#0"]),
+            dict(id="v4.1", enter=8.0, roads=["1447107119", "1527901564#0", "198492224#0"])]
+    out, moved = run.move_ends(cars)
+    assert [(c["id"], c["enter"]) for c in out] == [(c["id"], c["enter"]) for c in cars]
+    assert [c["roads"] for c in out] == [
+        ["198492220", "198492223#0"], ["356298483#1"],
+        ["1543026278", "58269120#1", "58269120#2", "1527901564#0", "198492224#0"], cars[3]["roads"]]
+    assert moved == {("start", "332726687#0", "198492220"): 1, ("start", "332726687#0", "356298483#1"): 1,
+                     ("end", "1527901564#0", "198492224#0"): 1}
+
+
+def test_load_steps_are_nested():
+    cars = [dict(id="v%d.1" % k) for k in range(1000)]
+    steps = [{c["id"] for c in run.take_share(cars, s)} for s in (0.25, 0.5, 0.75, 1.0)]
+    assert [len(x) for x in steps] == [250, 500, 750, 1000]
+    assert steps[0] < steps[1] < steps[2] < steps[3]
+    assert export.title(1.0).startswith("Unverified") and export.title(0.5).startswith("50 % of the cars, software test")
+    assert export.share_fact(1.0) == [] and "50 %" in export.share_fact(0.5)[0][0]
 
 
 def test_left_turn_variant(tmp_path):

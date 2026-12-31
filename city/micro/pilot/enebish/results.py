@@ -76,16 +76,18 @@ def roundabout(net_path, cars):
             a, b = moves[i].get("from"), moves[i].get("to")
             if a in ring or b not in ring:
                 continue
-            e = entries.setdefault(a, dict(lanes=set(), into=set(), over=set()))
+            e = entries.setdefault(a, dict(lanes=set(), onto=set(), into=set(), over=set()))
             e["lanes"].add(moves[i].get("fromLane"))
+            e["onto"].add(moves[i].get("toLane"))         # 3 lanes merging into 2 pass what 2 pass
             e["into"].add(b)
             e["over"] |= {(moves[j].get("from"), moves[j].get("to")) for j in give if moves[j].get("from") != a}
     rows = []
     for road, e in sorted(entries.items()):
         wanted = sum(pairs[road, b] for b in e["into"])
         circulating = sum(pairs[m] for m in e["over"])
-        can = [len(e["lanes"]) * entry_capacity(circulating, g, f) for g, f in ENTRY_GAPS]
-        rows.append(dict(road=road, lanes=len(e["lanes"]), wanted_per_h=wanted, circulating_per_h=circulating,
+        lanes = min(len(e["lanes"]), len(e["onto"]))
+        can = [lanes * entry_capacity(circulating, g, f) for g, f in ENTRY_GAPS]
+        rows.append(dict(road=road, lanes=lanes, wanted_per_h=wanted, circulating_per_h=circulating,
                          can_per_h=[round(x) for x in can], wanted_over_can=[round(wanted / x, 2) for x in can]))
     return rows
 

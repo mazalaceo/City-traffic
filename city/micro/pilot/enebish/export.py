@@ -58,7 +58,7 @@ def light_phases(now, t0, n_steps):
     return out
 
 
-def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_path, warnings=()):
+def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_path, warnings=(), share=1.0):
     """warnings = extra sentences about THIS run, shown with the facts."""
     lights = read_lights(paths["tls"])                  # the run may end before the full length
     n_steps = min(int(round(C.TRACE_SECONDS / TRACE_STEP)), int((max(lights) - t0) / TRACE_STEP) + 1)
@@ -79,12 +79,12 @@ def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_pa
 
     entries = pilot_export.vehicle_entries(paths["fcd"], t0, TRACE_STEP, n_steps, lane_index, describe)
     meta = dict(
-        title="Unverified corridor: Bayanburd - L.Enebish avenue - Eh nyalhas", place=C.NAME,
+        title=title(share), place=C.NAME,
         lat=C.LAT, lon=C.LON, scenario="cycle %s, %s arrival times" % (cycle, times), seed=seed,
         step_s=TRACE_STEP, t0=t0, n_steps=n_steps, clock_start=clock(t0),
         sumo_version=pilot_sim.sumo_version(), net_sha256=pilot_export.sha256(net_path),
         trips_sha256=pilot_export.sha256(routes),
-        facts=[{"text": a, "status": b, "source": c} for a, b, c in list(warnings) + FACTS],
+        facts=[{"text": a, "status": b, "source": c} for a, b, c in share_fact(share) + list(warnings) + FACTS],
         result={k: result[k] for k in ("scheduled", "entered", "finished", "waiting_outside",
                                        "teleports", "overlaps")})
     trace = {"format": "ubtrace", "version": 1, "meta": meta, "lanes": lanes, "junctions": junctions,
@@ -94,6 +94,21 @@ def export(net_path, routes, paths, cars, result, seed, times, cycle, t0, out_pa
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(trace, f, separators=(",", ":"), ensure_ascii=False)
     return trace
+
+
+def share_fact(share):
+    """The first sentence of a recording made with only part of the cars."""
+    if share >= 1:
+        return []
+    return [("Only %d %% of the corridor cars: a SOFTWARE TEST of the map, not traffic results. The scenario is "
+             "all the cars" % round(100 * share), "ASSUMED", "load step")]
+
+
+def title(share):
+    text = "Unverified corridor: Bayanburd - L.Enebish avenue - Eh nyalhas"
+    if share < 1:
+        text = "%d %% of the cars, software test - %s" % (round(100 * share), text)
+    return text
 
 
 def clock(second):

@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import pilot_build       # noqa: E402  (shared: colours of a phase)
 import pilot_sim         # noqa: E402  (finds SUMO)
 import corridor as C     # noqa: E402
+import bayanburd           # noqa: E402  (version 4: the hand drawing)
 
 sumolib = pilot_sim.sumolib
 
@@ -83,6 +84,13 @@ def two_left_lanes(links):
         ET.SubElement(root, "connection", {"from": C.ROAD[a], "to": C.ROAD[left], "fromLane": "1", "toLane": "0"})
 
 
+def joined(without=()):
+    """The short roads that are taken out. The hand drawing keeps the 9 m piece before the ring."""
+    if "join" in without:
+        return []
+    return [r for r in C.JOINS if "ring" in without or r not in bayanburd.LANES]
+
+
 def edit_files(out, without=(), two_left=False):
     """Copy the extracted files into `out` with our changes. without = repairs switched off."""
     edges = ET.parse(os.path.join(HERE, "edges.edg.xml"))
@@ -105,12 +113,16 @@ def edit_files(out, without=(), two_left=False):
         root.remove(found[0])
     if two_left:
         two_left_lanes(links)
+    if "ring" not in without:
+        bayanburd.draw_roundabout(nodes, edges, links)
+    if "split" not in without:
+        bayanburd.draw_split(nodes, edges, links, shift_road)
     if "shift" not in without:
         for road, (meeting, metres) in C.SHIFTS.items():
             shift_road(nodes, edges, road, meeting, metres)
         join_road(nodes, edges, links, C.SHIFT_SLIVER, keep_far_end=True)
     if "join" not in without:
-        for road in C.JOINS:
+        for road in joined(without):
             join_road(nodes, edges, links, road)
     nodes.write(os.path.join(out, "nodes.nod.xml"))
     edges.write(os.path.join(out, "edges.edg.xml"))

@@ -1,6 +1,6 @@
 """Facts and choices for the corridor Bayanburd roundabout - L.Enebish avenue - Eh nyalhas junction.
 
-VERSION 3, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
+VERSION 4, NOT VERIFIED. Every number has a tag: VERIFIED (official document), REPORTED, MAPPED
 (OpenStreetMap, not checked on the street) or ASSUMED (our own choice).
 """
 
@@ -40,7 +40,7 @@ APPROACH_NAMES = {"j1_east_in": "junction 1, avenue from the west", "j1_west_in"
 REMOVE_CONNECTIONS = [("j1_east_in", "j1_east_out", 2), ("j1_west_in", "j1_west_out", 2)]
 
 # ---- declared repairs, each one can be switched off (run.py --without NAME) --------------------
-REPAIRS = ("join", "loops", "shift", "spot")
+REPAIRS = ("join", "loops", "shift", "spot", "ring", "split", "ends")
 # join: short pieces between two split/join points, taken out so that their two ends become one point
 JOINS = {"587347976#0": "the 4 m weave: cars would have to swap lanes in it",
          "441122070#4": "0.32 m long: no car fits, left over from the map conversion",
@@ -53,6 +53,12 @@ SHIFT_SLIVER = "1191585930#2"
 # spot: at these lights a waiting left-turning car stands back, clear of every path it gives way to
 # (the "Wall" rule of ../../network/junction_repair).
 SPOT_LIGHTS = ("J1",)
+# ring, split (version 4): the roundabout and the split before junction 2, drawn by hand: bayanburd.py
+# ends (version 4): trips that start or end on a ring or connector piece move to a normal road
+CONNECTORS = ["332726687#0", "332726687#1", "1475201391"]      # short slip links beside the ring
+EXIT_AFTER = {"1527901564#0": "198492224#0", "1527901564#2": "262059430",
+              "58269120#1": "58269091"}                         # the road leaving the ring after a piece
+SHARE_SEED = 1              # load steps: one fixed random order of the cars, so the steps are nested
 # shift: side roads that are drawn on top of the road they merge with.
 # road: (the point where they meet, metres to the right). Metres = smallest 0.5 m step that
 # leaves 2.8 m between lane centres (measured on the built map, see the test).

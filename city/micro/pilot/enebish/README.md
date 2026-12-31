@@ -1,4 +1,4 @@
-# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 3, NOT verified)
+# Corridor: Bayanburd roundabout, L.Enebish avenue, Eh nyalhas junction (version 4, NOT verified)
 
 About 1.3 km of one avenue with three junctions. A **corridor** is a row of junctions on one road,
 simulated together, so that a queue at one can block the next.
@@ -13,6 +13,115 @@ known for these junctions. Do not quote its travel times as facts about Ulaanbaa
 | 1 | the corridor as cut from the city map | LOCKS UP at second 870 (4 m weave at junction 1) |
 | 2 | R1 join short pieces, R2 one loop list, R3 shifted side roads, R4 one left lane, R7 all red 0 s | LOCKS UP at second 1640 (Bayanburd, a circle of 42 cars) |
 | 3 | R8 general loop rule instead of R2, R9 waiting spots at junction 1 | LOCKS UP: Bayanburd ring, first closed circle at second 2180, set off through the short connector at its south arm |
+| 4 | Bayanburd and the split before junction 2 drawn by hand, trip ends moved off the short pieces | NOT PASSED: 25 % of the cars runs through; at 50 % the lock rule trips at the back of junction 1's left-turn queue (not the ring). 75 % and 100 % not run. New drawing fault at the slip south-west of the ring |
+
+## Version 4: rules and expectations, written before its runs
+
+R1, R3, R4, R7, R8 and R9 stay, except that `356298483#2` is no longer joined (it is part of the drawing).
+No change to demand totals or signal timings.
+
+| rule | what | switch |
+|---|---|---|
+| G1 the drawing (`bayanburd.py`) | road lines and lane counts from OpenStreetMap's own ways (**MAPPED**): ring 2 lanes; exit `198492224#0` 3 lanes (the converter had made 6); slip `332726687#0` 2 (had 3) | `--without ring` |
+| G2 lane use on the ring (**ASSUMED**) | a car keeps its lane, and BOTH ring lanes may leave, each into its own side of the exit; so no car has to change lane on a 10 m ring piece. Three entering lanes merge into two (`1543026278`, `386644347#3`) | with G1 |
+| G3 right of way (**ASSUMED**) | cars on the ring go first. An inner-lane car leaving crosses the outer lane: it gives way, waiting BEFORE the junction. (In short trial runs with the converter's waiting place inside the junction, 3 side hits in 3 seeds; with this one, 0) | with G1 |
+| G4 speed (**ASSUMED**) | ring, entries into it and the pieces with no mapped limit: square root of (2.0 m/s2 x ring radius) = about 31 km/h (were 60 to 100 km/h). The map says 60 on the ring itself | with G1 |
+| G5 junction outlines (**ASSUMED**) | a ring piece gives up 3 m at each end; a joining road is cut back until its lanes are clear of the others (its own other direction does not count), at most 35 % of a short road | with G1 |
+| G6 split before junction 2 (**ASSUMED**) | each of the two slip lanes gets its own avenue lane (one lane fed both); junction 10 m each way (had made the avenue after it 9 m long, now 41 m); slip drawn 5.5 m further right. Lane counts unchanged. It was a conversion leftover: in OpenStreetMap that avenue piece is about 72 m long | `--without split` |
+| E1 trip ends | a trip that STARTS on the slip `332726687#0` starts on the first normal road of its own way: 491 on `198492220`, 415 on `356298483#1`. A trip that ENDS on the ring drives on to the next exit: 553 on `198492224#0`. Same cars, same second. Both new start roads are short (22 and 14 m), so cars may wait outside there | `--without ends` |
+| L load steps (**SOFTWARE TEST, not traffic results**) | one fixed random order of all corridor cars (seed 1); the first 25 / 50 / 75 / 100 % of it, so each step holds the one before. Only 100 % is the scenario | `--share 0.25` |
+
+**Movements:** every road-to-road turn of the city map is still there. The only ones "gone" are those through
+the three joined pieces (`1191585930#2`, `587347976#0`, `441122070#4`), replaced by the direct turn, as before.
+Lane by lane one thing changed: the slip `332726687` is now fed by the leftmost lane of the exit only, so its
+path does not cross the avenue's.
+
+**Lights can be added later** at the three places where roads join the ring without redrawing (tested).
+
+**Map look before the runs** (no simulation): `shortlanes.py` names 3 spots / 5 movements where a lane
+change is needed on a road under 15 m, none at Bayanburd or the split's slip, and 0 cars make any of them
+(v3: 5 spots, 8 movements). Still short, because the mapped pieces are short: `356298483#2` 2 m,
+`332726687#0` 1 m, ring pieces 10 to 17 m. No car has to change lane on them.
+
+**Roundabout hand table by load step** (same formula as version 3; the two south roads now merge into ONE
+two-lane entry before the ring, so there are three entries, and each counts two lanes).
+
+| entry: wanted over can-pass | 25 % | 50 % | 75 % | 100 % |
+|---|---|---|---|---|
+| Ikh toiruu, south arm (`356298483#2`) | 0.41-0.53 | 0.87-1.13 | 1.4-1.8 | 1.9-2.5 |
+| Galdanboshgot street (`1447107119`) | 0.25-0.35 | 0.75-1.12 | 1.6-2.6 | 3.0-5.3 |
+| Ikh toiruu (`1543026278`) | 0.18-0.25 | 0.54-0.83 | 1.3-2.2 | 2.5-4.7 |
+| *junction 1, left arrow from the east (lights)* | *0.9-1.2* | *1.8-2.4* | *2.7-3.6* | *3.5-4.7* |
+
+**Expectation per step** (written before the runs that count; see the note below). The committed junction
+audit (`../../network/junction_load/README.md`) says Bayanburd is asked for 1.71 times what it can pass on
+its generous reading (4.07 strict), so roughly 58 % (25 % strict) of the cars would fit if the loads scaled
+evenly; junction 1: 1.13 (1.77), so about 88 % (56 %). The flow in front of an entry also falls with the
+load, so the table above, worked out again at each step, is used for the expectation:
+
+| step | roundabout | junction 1 | expected |
+|---|---|---|---|
+| 25 % | every entry fits on both readings (at most 0.53) | fits any reasonable light; our ASSUMED 25 s left arrow is already 0.9-1.2 full | no lock; a long left-turn queue at most |
+| 50 % | fits on the generous values (at most 0.87); two entries just over on the strict ones (1.13) | fits a good light plan (audit: about 0.6 to 0.9); our left arrow 1.8-2.4 | no lock; queues at the south and north ring entries and the left turn |
+| 75 % | all three entries over on both (1.3 to 2.6) | over our plan; audit: fits only on the generous reading | standing queues; a lock would not be a surprise |
+| 100 % | all far over (1.9 to 5.3) | over | standing queues whatever the drawing |
+
+A correct map must not lock at 25 % or 50 %.
+
+**Note: one run was thrown away.** A first 25 % run was started on a drawing with a fault of ours: at the
+corner where `198492223` (two directions drawn on one line) meets the south-east roads, the junction outline
+ate 81 m of that road. Seen in the picture of the drawing; the run had already finished (no stuck cars,
+8 overlaps). Fixed (rule G5: a road's own other direction does not count, with a length test), and all steps
+are run again. No other rule changed.
+
+**Lock rule:** unchanged from version 3 (`stuck.py`: at the end of the run the front car of a queue has not
+moved for 405 s or longer). Run: seed 42, base cycle, each step. A lock at 25 or 50 % = map fault: trace
+it and stop. No lock at 100 % = then seeds 43 and 44, the short cycle and the empty-road times.
+
+## Result of version 4 (load steps, seed 42, base cycle): stopped at 50 %
+
+**SOFTWARE TEST, not traffic results.** Only 100 % of the cars is the scenario, and 75 % and 100 % were
+**not run**: by the rule above a lock at 50 % stops the steps. Seeds 43 and 44, the short cycle and the
+empty-road times were not run either.
+
+| | 25 % (4,150 cars) | 50 % (8,299 cars) |
+|---|---|---|
+| lock rule (`stuck.py`) | pass | **FAIL**, 1 place (front standing since second 4670) |
+| closed circles of standing cars at the end | 0 | 0 |
+| entered / finished by second 5400 | 4,102 / 4,085 | 7,779 / 6,659 |
+| waiting outside at second 5400 | 0 | 402 |
+| window 2700-3600: due / got in / finished | 1,022 / 1,022 / 1,022 | 2,048 / 1,988 / 1,627 |
+| longest queue standing on one road | 48 cars | 164 cars (`-1528252074#0`, Хувьсгалын зам) |
+| overlapping pairs | 6 | 241 |
+| lights / car accounting / teleports | pass / pass / 0 | pass / pass / 0 |
+
+(Cars entering after second 5400 are not in the run: 48 and 118. Blocked turns: inconclusive with one seed.)
+
+**The ring did not lock**, which is what version 4 was about. Whether it holds at more cars is not known.
+
+**What tripped the rule at 50 % (traced).** The car `v63398.1` turns left at junction 1, from the east into
+С.Амарсанаагийн гудамж (`24994381`). The left arrow (**ASSUMED**: one lane, 25 s of 135) let 11 to 14 cars
+through in **every** cycle until second 5400; it never stopped. But 672 an hour are wanted against about 333
+(ratio 1.8-2.4, in the table before the run), so the queue reaches back over several road pieces to
+`386643952#2`. There this one car stands at the end of its lane while cars changing lane take the room ahead
+of it (seen for at least one). So: not a closed circle, not on the ring, and as far as the trace shows not
+the drawing: too many left-turners for the arrow we assumed. It is still a lock by the rule written before
+the run, and the rule was not changed. It was not tested whether the car gets away in a longer run.
+
+**A new fault made by this drawing: the slip south-west of the ring.** Of the 241 overlapping pairs at 50 %,
+172 are where `332726687` leaves the exit `198492224` (nodes `3398626970`, `13827045669` and the roads
+beside them): the slip's lanes are drawn across the avenue's lanes and the two tiny junction outlines cross
+each other, so cars pass through each other. Version 3's run listed no overlap at this place. Our side-by-side check of the drawing had already listed these
+two roads 0.3 m apart before the runs, and we took it for an ordinary split: that was wrong. Likely repair,
+**not made**: draw the slip further left at the split (the shift rule of R3). Also 19 pairs on the ring and
+where roads join it, and 50 elsewhere (split `2084990198` 25, junction 1 16, others 9).
+Also found afterwards: the outlines of 5 drawn junctions cross themselves (`13533679509`, `2086224555`,
+`2086224559`, `2677043322`, `3398626970`); our tests did not look for that.
+
+**Recording** (viewer): the 25 % run, with "25 % of the cars, software test" in the title and the first fact.
+
+**Still short in the drawing** because the mapped pieces are short: `356298483#2` (2 m), `332726687#0`
+(1 m), ring pieces of 10 to 17 m.
 
 ## Version 3: rules written before its run
 
@@ -257,7 +366,8 @@ We did not change demand, lanes or timings to cure any of this.
 python3 extract.py BENCH/net.xml.gz          # only to cut the roads again (already done)
 python3 run.py --bench BENCH --out OUT --table-only
 python3 run.py --bench BENCH --out OUT --seeds 42 43 44 --checks --ubtrace OUT/corridor.ubtrace.json
-python3 run.py ... --without join loops shift spot   # switch repairs off (any of the four)
+python3 run.py ... --without ring split ends   # switch repairs off (join loops shift spot ring split ends)
+python3 run.py ... --share 0.25              # SOFTWARE TEST with part of the cars
 python3 run.py ... --two-left-lanes          # variant R4
 python3 run.py ... --all-red 2               # variant R7
 python3 -m pytest -q test_enebish.py         # needs no frozen files
