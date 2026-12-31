@@ -3,6 +3,7 @@
     python3 -m pytest -q test_working.py
     WORKING_V2_BUILD=DIR python3 -m pytest -q test_working.py      # also check a finished city build
 """
+import itertools
 import json
 import os
 import subprocess
@@ -11,7 +12,10 @@ import xml.etree.ElementTree as ET
 import pytest
 
 import common
+from common import KX, KY
 import build
+import cleanup
+import merge
 import gates
 import lights
 import loadtest
@@ -55,11 +59,16 @@ def test_missing_turn(tmp_path):
     assert gates.missing_turns(cut, Restrictions())["b"] == [("ab", "bn")]
 
 
-def test_very_short_piece_between_junctions(tmp_path):
-    nodes = {"a": (0, 0), "b": (300, 0), "c": (310, 0), "d": (600, 0), "n": (300, 300), "s": (310, -300)}
-    edges = [("ab", "a", "b", "M"), ("bc", "b", "c", "M"), ("cd", "c", "d", "M"), ("bn", "b", "n", "S"),
-             ("cs", "c", "s", "S")]
-    assert gates.short_pieces(read(tmp_path, nodes, tiny.two_way(edges))) == ["-bc", "bc"]
+def test_new_scrap_on_a_main_road(tmp_path):
+    long = {"a": (0, 0), "b": (300, 0), "c": (330, 0), "d": (600, 0), "n": (300, 300), "s": (330, -300)}
+    edges = tiny.two_way([("ab", "a", "b", "M"), ("bc", "b", "c", "M"), ("cd", "c", "d", "M"),
+                          ("bn", "b", "n", "S"), ("cs", "c", "s", "S")])
+    bench = read(tmp_path / "old", long, edges)
+    short = read(tmp_path / "new", dict(long, c=(308, 0), s=(308, -300)), edges)
+    assert gates.new_scraps(bench, bench) == []
+    assert gates.new_scraps(short, bench) == ["-bc", "bc"]         # both directions are scraps now
+    assert gates.new_scraps(short, short) == []                    # not new if the benchmark has it too
+    assert sum(gates.short_by_cause(short, bench).values()) == 2
 
 
 def test_lost_turn_and_extra_piece_inside_a_junction(tmp_path):
@@ -108,7 +117,7 @@ def test_routing_zone_and_geography_gates(tmp_path):
     path = tiny.build(str(tmp_path), NODES, tiny.two_way(STREET + SIDE))
     (tmp_path / "trips.xml").write_text("<trips/>\n")
     geography = {end: {"new point outside its zone": 0} for end in ("start", "end")}
-    report = {"net": path, "light check": {"lights the repair refused": {}}, "routing": {"no route": 0},
+    report = {"net": path, "bench": path, "light check": {"lights the repair refused": {}}, "routing": {"no route": 0},
               "trip ends": {"trips": 5, "zone pairs that differ": 0, "geography": geography,
                             "starts before": {"different street pieces used": 1},
                             "starts after": {"different street pieces used": 3}}}
@@ -131,10 +140,77 @@ def test_missing_main_road_tags_are_marked_assumed():
     assert tags["oneway"] == "yes" and tags["lanes"] == "2" and "speed mapped 90" in note
 
 
-def test_side_street_close_to_a_junction_joins_it():
-    pos = {1: (106.9, 47.9), 2: (106.9001, 47.9), 3: (106.905, 47.9), 4: (106.91, 47.9)}     # 1-2: 7 m
-    way = {"nodes": [1, 2, 3, 4]}
-    assert build.near_junctions([way], pos, {1, 4}, {2, 3}) == {2: 1}
+# ---- joining street ends --------------------------------------------------------------
+def on_a_line(*metres_along, sides=()):
+    """A main road west-east with a point at each distance, and side streets hanging on some of them."""
+    pos = {i: (106.9 + m / KX, 47.9) for i, m in enumerate(metres_along, 1)}
+    main = {"id": 1, "nodes": list(pos), "tags": {"highway": "primary"}}
+    streets = []
+    for k, n in enumerate(sides):
+        end = 100 + k
+        pos[end] = (pos[n][0], 47.9 + (50 if k % 2 == 0 else -50) / KY)
+        streets.append({"id": 10 + k, "nodes": [n, end], "tags": {"highway": "residential"}})
+    return main, streets, pos
+
+
+def run_merge(main, streets, pos, fixed=(), lit=()):
+    return merge.merge([main] + streets, pos, set(fixed), set(lit), 25.0, itertools.count(1000))
+
+
+def test_two_street_ends_close_together_become_one_junction():
+    main, streets, pos = on_a_line(0, 100, 110, 200, 300, sides=(2, 3, 4))      # 10 m apart, then 90 m
+    moves, attach = run_merge(main, streets, pos, fixed={1, 5})
+    assert [w["nodes"][0] for w in streets] == [2, 2, 4] and attach == [2, 4]
+    assert len(moves) == 1 and main["nodes"] == [1, 2, 3, 4, 5]                 # no road or street lost
+
+
+def test_street_end_close_to_a_junction_joins_it():
+    main, streets, pos = on_a_line(0, 7, 300, sides=(2,))
+    run_merge(main, streets, pos, fixed={1, 3})
+    assert streets[0]["nodes"][0] == 1
+
+
+def test_street_end_is_moved_away_from_a_light_not_added_to_it():
+    main, streets, pos = on_a_line(0, 7, 300, sides=(2,))
+    run_merge(main, streets, pos, fixed={1, 3}, lit={1})
+    new = streets[0]["nodes"][0]
+    assert new not in (1, 2) and abs(merge.metres(pos, 1, new) - 25) < 0.1 and new in main["nodes"]
+
+
+def test_no_joining_over_a_bridge_or_past_a_junction():
+    main, streets, pos = on_a_line(0, 100, 110, 300, sides=(2, 3))
+    bridge = {"id": 2, "nodes": main["nodes"][1:3], "tags": {"highway": "primary", "bridge": "yes"}}
+    before, after = dict(main, nodes=main["nodes"][:2]), dict(main, nodes=main["nodes"][2:])
+    merge.merge([before, bridge, after] + streets, pos, {1, 4}, set(), 25.0, itertools.count(1000))
+    assert [w["nodes"][0] for w in streets] == [2, 3]
+    main, streets, pos = on_a_line(0, 100, 110, 120, 300, sides=(2, 4))         # point 3 is a junction
+    run_merge(main, streets, pos, fixed={1, 3, 5})
+    assert [w["nodes"][0] for w in streets] == [3, 3]                           # both join it, from each side
+
+
+def test_added_road_on_top_of_an_old_one_is_cut_out():
+    main, _, pos = on_a_line(0, 100, 200)
+    pos.update({11: (pos[2][0], 47.9), 12: (pos[3][0], 47.9), 13: (pos[3][0], 47.9 + 100 / KY)})
+    added = {"id": 9, "nodes": [11, 12, 13], "tags": {"highway": "trunk"}}      # first stretch is a copy
+    out, cut = merge.without_doubles([added], [main], pos)
+    assert [w["nodes"] for w in out] == [[12, 13]] and abs(cut - 100) < 1
+
+
+# ---- clean-up after conversion ---------------------------------------------------------
+def test_lane_path_is_added_where_a_short_road_forces_a_change():
+    turns = {("a", "s"): [(0, 1)], ("s", "b"): [(0, 0)]}             # arrive in lane 1, must leave from lane 0
+    assert cleanup.paths_to_add(turns, ["a", "s", "b"]) == [("a", "s", 0, 0)]
+    turns = {("a", "s"): [(0, 0)], ("s", "b"): [(0, 0)]}
+    assert cleanup.paths_to_add(turns, ["a", "s", "b"]) == []
+    # two short roads: the path is added at both junctions, ending on the same lane
+    turns = {("a", "s"): [(0, 0)], ("s", "t"): [(0, 0)], ("t", "b"): [(1, 0)]}
+    assert cleanup.paths_to_add(turns, ["a", "s", "t", "b"]) == [("s", "t", 0, 1)]
+
+
+def test_road_listed_for_the_converter_keeps_all_its_paths(tmp_path):
+    path = str(tmp_path / "c.con.xml")
+    cleanup.write_connections(path, {"a": {("s", 0, 0), ("x", 0, 0)}})
+    assert [(c.get("to"), c.get("fromLane")) for c in ET.parse(path).getroot()] == [("s", "0"), ("x", "0")]
 
 
 def test_converter_instructions_for_lights(tmp_path):
@@ -161,7 +237,8 @@ def geo_net(tmp_path, name, lit=()):
     return sumolib.net.readNet(out)
 
 
-def test_confirmed_missing_light_is_planned_and_audited(tmp_path):
+def test_confirmed_missing_light_is_planned_and_audited(tmp_path, monkeypatch):
+    monkeypatch.setattr(lights, "EXTRA", [])              # the real extra place is not on this tiny map
     (tmp_path / "signals37_v2.csv").write_text(
         "id,lat,lon,streets,verdict,evidence,source_date,common_name_mn\n"
         "m,47.900,106.905,X,CONFIRMED signal,a report,2023,Cross\n")

@@ -8,9 +8,13 @@ owner's question list instead.  Every added light has a timing plan made by the 
 """
 import collections
 import csv
+import gzip
+import math
 import os
+import re
 
-from common import KX, KY
+from common import KX, KY       # also makes SUMO's own Python tools importable
+import sumolib
 
 SAME_LIGHT = 30.0        # metres: a light this close to a benchmark light is the same light (ASSUMED)
 MATCH = 60.0             # metres: evidence and map junction this close are the same place (ASSUMED)
@@ -21,6 +25,13 @@ REMOVED_NEAR = 200.0     # metres around a place where a report says the light w
 # (the evidence file says "merge, not a second signal")
 ONE_JUNCTION = {"joint_120myangat": {"ids": ("cluster_9002746246", "cluster_14462691068"),
                                      "lit_near": (47.89970, 106.90920)}}
+# confirmed lights found in the reports but not in the signals37 list
+EXTRA = [{"id": "", "lat": "47.92687", "lon": "106.88729", "verdict": "CONFIRMED signal",
+          "common_name_mn": "Хасбаатар / Эх нялхас (баруун хойд)", "streets": "Хасбаатарын гудамж",
+          "source_date": "2023", "evidence": "TCC 2023 p.4 No.17 and p.5 No.30"}]
+# lights given a simple plan of our own, because the converter's shared plan had 14 phases
+BASE_PLAN_LIGHTS = ("joint_120myangat",)        # until this junction gets a studied plan
+GREEN, YELLOW = 30, 3                           # seconds (ASSUMED)
 # position: the mall of that name in the map data (MAPPED)
 REMOVED = [("Наадамчдын зам / Хүннү молл", 47.87862, 106.85120,
             "city traffic report 2023 p58: signal taken down 2023-09-12 when the underpass opened")]
@@ -36,6 +47,48 @@ def read_rows(folder, name="signals37_v2.csv"):
         return []
     with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def evidence_rows(folder):
+    """The evidence list plus EXTRA (nothing at all without an evidence folder)."""
+    rows = read_rows(folder)
+    return rows + EXTRA if rows else rows
+
+
+def base_plan(path, names=BASE_PLAN_LIGHTS):
+    """Replace a light's plan in the finished map: one green stage for each compass direction cars come
+    from, fixed times (ASSUMED).  Short roads inside the junction itself stay on "go if clear", so no car
+    is held in the middle.  Returns {light: number of green stages}."""
+    net = sumolib.net.readNet(path)
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        text = f.read()
+    done = {}
+    for tl in net.getTrafficLights():
+        if tl.getID() not in names:
+            continue
+        links = tl.getConnections()                       # (lane in, lane out, position in the plan)
+        lit = {lane.getEdge().getToNode().getID() for lane, _, _ in links}
+        stage_of, size = {}, 1 + max(i for _, _, i in links)
+        for lane, _, i in links:
+            edge = lane.getEdge()
+            if edge.getFromNode().getID() in lit:         # a road inside the junction
+                continue
+            (x1, y1), (x2, y2) = [p[:2] for p in edge.getShape()[-2:]]
+            stage_of[i] = round(math.degrees(math.atan2(y2 - y1, x2 - x1)) / 90) % 4
+        phases = ""
+        for stage in sorted(set(stage_of.values())):
+            for letter, seconds in (("G", GREEN), ("y", YELLOW)):
+                state = "".join("g" if i not in stage_of else letter if stage_of[i] == stage else "r"
+                                for i in range(size))
+                phases += f'        <phase duration="{seconds}" state="{state}"/>\n'
+        block = (f'<tlLogic id="{tl.getID()}" type="static" programID="0" offset="0">\n{phases}    </tlLogic>')
+        text, n = re.subn(rf'<tlLogic id="{re.escape(tl.getID())}".*?</tlLogic>', lambda _: block, text, flags=re.S)
+        if n:
+            done[tl.getID()] = len(set(stage_of.values()))
+    if done:
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            f.write(text)
+    return done
 
 
 def light_places(net):
@@ -71,7 +124,7 @@ def junction_for(net, row):
 def plan(bench, folder):
     """Lights to add: {junction id: controller name or None}.  Only CONFIRMED rows without a light."""
     lit, add = lit_junctions(bench), {}
-    for row in read_rows(folder):
+    for row in evidence_rows(folder):
         if row["verdict"] != "CONFIRMED signal":
             continue
         node = junction_for(bench, row)
@@ -114,13 +167,14 @@ def audit(net, bench, folder, signals_mapped, crossings_mapped, findings, planne
         light = lit.get(junction, ("", "", ""))[2]
         rows.append({"group": group, "lat": round(float(lat), 6), "lon": round(float(lon), 6), "junction": junction,
                      "light": light, "place": place, "source": source[:300],
-                     "plan": "ASSUMED (converter's actuated plan)" if new else "",
+                     "plan": "" if not new else "ASSUMED (fixed stages, one per direction)"
+                     if light in BASE_PLAN_LIGHTS else "ASSUMED (converter's actuated plan)",
                      "light check": ("FAIL" if light in errors else "no errors") if light else ""})
 
-    evidence = read_rows(folder)
+    evidence = evidence_rows(folder)
     for r in evidence:
         name = r.get("common_name_mn") or r["streets"]
-        source = f"signals37_v2.csv ({r['source_date']}): {r['evidence']}"
+        source = f"{'report' if r in EXTRA else 'signals37_v2.csv'} ({r['source_date']}): {r['evidence']}"
         node = junction_for(net, r)
         junction = node.getID() if node is not None else ""
         if junction not in lit:

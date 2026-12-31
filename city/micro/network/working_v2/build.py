@@ -18,6 +18,7 @@ import argparse
 import collections
 import csv
 import gzip
+import itertools
 import json
 import os
 import re
@@ -29,8 +30,10 @@ import numpy as np
 
 from common import ALREADY, CITY, KX, KY, SUMO_HOME, OurMainRoads, is_missing, main_segments, read_json
 import lights
+import cleanup
 import local_streets
 import loops
+import merge
 import signals
 import stable_ids
 import sumolib
@@ -39,7 +42,10 @@ from street_rules import blocks_cars, why_not_for_cars
 # Where a missing main road has no tag on the map.  All ASSUMED, chosen low so capacity is not invented.
 MAIN_LANES = {"motorway": 2}             # lanes per direction; every other class 1
 MAIN_SPEED = {"motorway": 80, "trunk": 60, "primary": 60, "secondary": 60, "tertiary": 50}
-AT_JUNCTION = 15.0       # metres along the road: a side street this close joins the junction itself (ASSUMED)
+JOIN_WITHIN = 25.0       # metres along a main road: street ends closer than this are ONE junction (ASSUMED)
+CORNER = 1.5             # corner radius where a small street meets a main road, metres (ASSUMED)
+SHORTCUTS_LISTED = 20    # side ways put on the question list, the busiest first
+SLIDE_POINTS = 30_000_000_000        # numbers for points made when a street end is moved (above the others)
 
 
 # ---- 1. streets ---------------------------------------------------------------------
@@ -97,8 +103,9 @@ def number(way_id):
     return way_id if isinstance(way_id, int) else int(way_id.replace("_", "0"))
 
 
-def street_step(args, junctions, changes, report):
-    """Write DIR/working.osm.xml: the map the converter reads."""
+def street_step(args, junctions, signalled, changes, report):
+    """Write DIR/working.osm.xml: the map the converter reads.  signalled = junction points with a light.
+    Returns (the map file, the points where small streets meet main roads)."""
     frozen = read_json(args.roads)
     ours = OurMainRoads(frozen)
     segs = main_segments(args.overture, ours)
@@ -119,13 +126,13 @@ def street_step(args, junctions, changes, report):
                         "reason": "not in the frozen download; " + note})
     placed, _, aliases = local_streets.insert_into_main(frozen_ways, main_pos, on_main)
     local_streets.use_aliases(local + extra_main, aliases)
-    merged, alone = junctions
-    junction_points = {int(n) for group in merged.values() for n in group} | {int(n) for n in alone}
+    extra_main, doubled = merge.without_doubles(extra_main, frozen_ways, {**pos, **main_pos, **on_main})
+    report["added main road that only repeated a road already there, cut out, km"] = round(doubled / 1000, 2)
     pos = {**pos, **main_pos, **on_main}
-    moved_up = near_junctions(frozen_ways, pos, junction_points, {n for w in local + extra_main for n in w["nodes"]})
-    local_streets.use_aliases(local + extra_main, moved_up)
     main_out, use, streets_report, questions = local_streets.prepare(frozen_ways + extra_main, pos, local, barriers, ids)
     frozen_out, extra_out = main_out[:len(frozen_ways)], main_out[len(frozen_ways):]
+
+    attach = merge_ends(args, main_out + use, pos, barriers, junctions, signalled, changes, report)
 
     for w in frozen_out:
         added = [n for n in w["nodes"] if n not in set(original[w["id"]])]
@@ -174,28 +181,32 @@ def street_step(args, junctions, changes, report):
         w.writerows(questions)
     osm = os.path.join(args.out, "working.osm.xml")
     convert(os.path.join(args.out, "working.json"), os.path.join(args.out, "working_relations.json"), osm)
-    return osm
+    return osm, [n for n in attach if n in used]
 
 
-def near_junctions(frozen_ways, pos, junction_points, used, reach=AT_JUNCTION):
-    """A side street that meets a main road a few metres from an existing junction is moved onto that
-    junction: otherwise the main road gets a piece of almost no length there and old turns break.
-    Returns {point the street used: junction point to use instead}."""
-    out = {}
-    for w in frozen_ways:
-        along, done = [], 0.0
-        for k, n in enumerate(w["nodes"]):
-            if k:
-                p = w["nodes"][k - 1]
-                done += (((pos[n][0] - pos[p][0]) * KX) ** 2 + ((pos[n][1] - pos[p][1]) * KY) ** 2) ** 0.5
-            along.append(done)
-        anchors = [(along[k], n) for k, n in enumerate(w["nodes"]) if n in junction_points]
-        for k, n in enumerate(w["nodes"]):
-            if n in used and n not in junction_points and anchors:
-                gap, to = min((abs(along[k] - a), j) for a, j in anchors)
-                if gap <= reach:
-                    out[n] = to
-    return out
+def merge_ends(args, ways, pos, barriers, junctions, signalled, changes, report):
+    """Make one junction where streets meet a main road a few metres apart (see merge.py).  Changes the
+    streets' point lists in place; returns the points where small streets still meet a main road."""
+    merged, alone = junctions
+    fixed = {int(n) for group in merged.values() for n in group} | {int(n) for n in alone}
+    lit = set(signalled)
+    for e in read_json(args.roads):
+        tags = e.get("tags", {})
+        if e["type"] == "node" and "traffic_signals" in (tags.get("highway"), tags.get("crossing")):
+            lit.add(e["id"])
+    fixed |= lit | set(barriers)
+    fixed |= {m["ref"] for r in read_json(args.relations) for m in r.get("members", []) if m["type"] == "node"}
+    moves, attach = merge.merge(ways, pos, fixed, lit, JOIN_WITHIN, itertools.count(SLIDE_POINTS))
+    for old, new, far, how in moves:
+        lon, lat = pos[new]
+        changes.append({"what": "street end moved: " + how, "way": "", "name": "", "km": "", "lat": round(lat, 5),
+                        "lon": round(lon, 5), "source": f"rule: within {JOIN_WITHIN:g} m is one junction (ASSUMED)",
+                        "reason": f"moved {far:.0f} m"})
+    report["street ends moved to make one junction"] = dict(
+        collections.Counter(how for *_, how in moves),
+        **{"largest move m": round(max((m[2] for m in moves), default=0), 1),
+           "median move m": round(float(np.median([m[2] for m in moves])) if moves else 0, 1)})
+    return attach
 
 
 # ---- 2. the SUMO map, with the benchmark's own converter settings ---------------------
@@ -248,21 +259,33 @@ def bench_junctions(args, bench, report):
     return merged, sorted(alone)
 
 
-def joins_file(path, merged, add_lights):
-    """The converter's instruction file: junctions to merge as the benchmark did, and lights to add.
-    add_lights = {junction id: controller name or None}."""
+def joins_file(path, merged, add_lights, attach=(), shapes=None, lit=None):
+    """The converter's instruction file: junctions to merge, lights to add, junction shapes to keep.
+    add_lights = {junction id: controller name or None}; attach = points given a small corner radius;
+    shapes = {junction id: outline}; lit = {junction id: its light in the benchmark}."""
     def light(junction):
         if junction not in add_lights:
             return ""
         name = add_lights[junction]
         return ' type="traffic_light"' + (f' tl="{name}"' if name else "")
+    extra = collections.defaultdict(str)
+    for n in attach:
+        if str(n) not in add_lights:
+            extra[str(n)] += f' radius="{CORNER}"'
+    for j, outline in (shapes or {}).items():
+        extra[j] += f' shape="{outline}"'
     lines = [f'<join nodes="{" ".join(members)}"{light(j)}/>' for j, members in merged.items()]
-    lines += [f'<node id="{j}"{light(j)}/>' for j in add_lights if j not in merged]
+    lines += [f'<node id="{j}"{light(j)}/>' for j in add_lights if j not in merged and j not in extra]
+    for j, more in extra.items():                  # a junction listed again must be told it has a light
+        kind = "" if j in merged else light(j)
+        if not kind and j in (shapes or {}) and j in (lit or {}):
+            kind = f' type="traffic_light" tl="{lit[j]}"'
+        lines.append(f'<node id="{j}"{kind}{more}/>')
     with open(path, "w", encoding="utf-8") as f:
         f.write("<nodes>\n" + "\n".join(lines) + "\n</nodes>\n")
 
 
-def netconvert(args, osm, out, junctions, add_lights, unset=()):
+def netconvert(args, osm, out, junctions, add_lights, unset=(), attach=(), shapes=None, paths=None, lit=None):
     cfg = bench_options(args.bench)
     groups = {g.tag: g for g in cfg}
     groups["input"].find("osm-files").set("value", os.path.abspath(osm))
@@ -271,12 +294,76 @@ def netconvert(args, osm, out, junctions, add_lights, unset=()):
     # (without this, the added streets make the converter pull some old junctions apart)
     merged, alone = junctions
     joins = os.path.join(args.out, "bench_joins.nod.xml")
-    joins_file(joins, merged, add_lights)
+    joins_file(joins, merged, add_lights, attach, shapes, lit)
     ET.SubElement(groups["input"], "node-files", value=joins)
+    if paths:
+        lanes = os.path.join(args.out, "lane_paths.con.xml")
+        cleanup.write_connections(lanes, paths)
+        ET.SubElement(groups["input"], "connection-files", value=lanes)
     ET.SubElement(groups["junctions"], "junctions.join-exclude", value=",".join(alone))
+    ET.SubElement(groups["junctions"], "junctions.join-output", value=os.path.join(os.path.abspath(args.out),
+                                                                                  "auto_joins.nod.xml"))
     if unset:
         ET.SubElement(groups["tls_building"], "tls.unset", value=",".join(sorted(unset)))
     run_converter(cfg, args.out, "netconvert")
+
+
+def clean_up(args, bench, osm, raw, junctions, planned, unset, attach, report):
+    """The fixes of cleanup.py, converting again after each round.  `raw` is the converted map."""
+    before = cleanup.Before(bench, args.bench)
+    lit_before = {j: light for j, (_, _, light) in lights.lit_junctions(bench).items()}
+    with open(os.path.join(args.out, "working.json"), encoding="utf-8") as f:
+        elements = json.load(f)["elements"]
+    pos = {str(e["id"]): (e["lon"], e["lat"]) for e in elements if e["type"] == "node"}
+    off_ground = {str(e["id"]) for e in elements if e["type"] == "way" and merge.off_ground(e["tags"])}
+    merged, alone = dict(junctions[0]), set(junctions[1])
+    planned, attach, shapes = dict(planned), list(attach), cleanup.shapes(bench)
+    how = {"benchmark junctions that keep their benchmark shape": len(shapes), "junction joins": []}
+
+    def convert_again(paths=None):
+        netconvert(args, osm, raw, (merged, sorted(alone)), planned, unset, attach, shapes, paths, lit_before)
+
+    convert_again()
+    keep_out = set(unset) | set(planned)                      # lights we are adding or removing: leave alone
+    for _ in range(3):                                        # join the ends of new scraps
+        net = sumolib.net.readNet(raw)
+        groups = list(merged.values()) + [j.get("nodes").split() for j in ET.parse(
+            os.path.join(args.out, "auto_joins.nod.xml")).getroot().iter("join")]
+        protected = set().union(*[cleanup.members(j, groups) for j in keep_out]) if keep_out else set()
+        joins, why_not = cleanup.scrap_joins(net, before, groups, pos, off_ground, protected)
+        how["new scraps left as they are, at the last round"] = why_not
+        if not joins:
+            break
+        how["junction joins"].append(len(joins))
+        for k, (points, lit) in enumerate(joins):
+            name = f"scrap join {len(how['junction joins'])}.{k}"
+            for j in [j for j, m in merged.items() if set(m) & points]:   # grows an older join
+                points = points | set(merged.pop(j))
+                shapes.pop(j, None)
+                lit = lit or j in planned
+                planned.pop(j, None)
+            merged[name] = sorted(points)
+            if lit:
+                planned[name] = None                          # keep it a junction with a light
+            alone -= points
+            for p in points:
+                shapes.pop(p, None)
+            attach = [n for n in attach if str(n) not in points]
+        convert_again()
+    paths = {}
+    # --no-lane-paths skips this: the two 30 % load tests disagree on whether the paths help (see README)
+    for k in range(0 if args.no_lane_paths else 4):           # lane paths for new forced lane changes
+        net = sumolib.net.readNet(raw)
+        more, found, left = cleanup.lane_paths(raw, net, before)
+        how.setdefault("new forced lane changes, each round", []).append(found)
+        how["of which on ramp pieces, left as they are"] = left
+        if not more:
+            break
+        for road, turns in more.items():
+            paths[road] = paths.get(road, set()) | turns
+        convert_again(paths)
+    how["roads given an extra lane path"] = len(paths)
+    report["short road clean-up"] = how
 
 
 # ---- 5 to 7 -----------------------------------------------------------------------------
@@ -356,7 +443,13 @@ def route_all(args, net_path, trips, report):
                         "--routing-algorithm", "CH", "--seed", "42"], check=True, stdout=f, stderr=f,
                        env=dict(os.environ, SUMO_HOME=SUMO_HOME))
     # take out "leave and come back" detours: same start, same end, same number of trips (see loops.py)
-    changed, detours, shortcuts = loops.clean_file(loops.RoadNet(net_path), out, out)
+    road_net = loops.RoadNet(net_path)
+    changed, detours, shortcuts = loops.clean_file(road_net, out, out)
+    with open(os.path.join(args.out, "shortcuts.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)                              # side ways that really are quicker: a question list
+        w.writerow(["routes", "lat", "lon", "street"])
+        w.writerows([p["count"], round(p["lat"], 5), round(p["lon"], 5), p["street"]]
+                    for p in loops.by_place(road_net, shortcuts)[:SHORTCUTS_LISTED])
     report["loops in the routes"] = {"routes cleaned": changed, "detours taken out": sum(detours.values()),
                                      "shortcuts left (quicker even on an empty road)": sum(shortcuts.values())}
     with open(out, encoding="utf-8") as f:
@@ -373,6 +466,7 @@ def main(argv=None):
         ap.add_argument(name, required=True)
     ap.add_argument("--evidence", help="folder with signals37_v2.csv (traffic-light evidence)")
     ap.add_argument("--start-from", help="a repaired copy of raw.net.xml.gz: skip steps 1-3")
+    ap.add_argument("--no-lane-paths", action="store_true", help="do not add lane paths (see README)")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     if os.path.realpath(args.out) == os.path.realpath(os.path.dirname(os.path.abspath(args.bench))):
@@ -387,13 +481,16 @@ def main(argv=None):
     else:
         print("1 streets", flush=True)
         junctions = bench_junctions(args, bench, report)
-        osm = street_step(args, junctions, changes, report)
+        lit_now = set(planned) | set(lights.lit_junctions(bench))
+        signalled = {int(n) for j, g in junctions[0].items() if j in lit_now for n in g} | \
+            {int(j) for j in lit_now if j.isdigit()}
+        osm, attach = street_step(args, junctions, signalled, changes, report)
         print("2 converter", flush=True)
-        netconvert(args, osm, raw, junctions, planned)
+        netconvert(args, osm, raw, junctions, planned, attach=attach)
         print("3 lights", flush=True)
         added, gone = lights.compare_lights(bench, sumolib.net.readNet(raw), planned)
-        if added:
-            netconvert(args, osm, raw, junctions, planned, unset={j for v in added.values() for j, _, _ in v})
+        unset = {j for v in added.values() for j, _, _ in v}
+        clean_up(args, bench, osm, raw, junctions, planned, unset, attach, report)
         for places in added.values():
             changes.append({"what": "guessed light removed", "way": "", "name": "", "km": "",
                             "lat": round(places[0][2], 5), "lon": round(places[0][1], 5),
@@ -406,6 +503,14 @@ def main(argv=None):
     print("4 light priorities", flush=True)
     fixed = os.path.join(args.out, "fixed.net.xml.gz")
     result = signals.fix_network(raw, fixed)
+    simple = lights.base_plan(fixed)
+    report["lights with our own simple plan (stages)"] = simple
+    if simple:                                          # the simple plan needs the same priority repair
+        again = os.path.join(args.out, "fixed2.net.xml.gz")
+        second = signals.fix_network(fixed, again)
+        os.replace(again, fixed)
+        result = {"changes": result["changes"] + second["changes"],
+                  "refused": dict(result["refused"], **second["refused"])}
     errors = [f for f in signals.find_conflicts(fixed) if f["severity"] == "error"]
     report["light check"] = {"priority letters changed (G to g)": len(result["changes"]),
                              "lights the repair refused": result["refused"],

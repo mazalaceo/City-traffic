@@ -19,13 +19,17 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 
 from common import KX, KY, BOX
+import netfile
+import shortlanes
 import signals
 import stable_ids
 import sumolib
 from roadnet import Restrictions
 
 CONNECTED_SHARE = 0.98       # share of street length from which you can reach all the rest (ASSUMED limit)
-SHORT = 15.0                 # metres: a road piece between two junctions shorter than this is suspicious (ASSUMED)
+SHORT = 15.0                 # metres: a road piece shorter than this is counted as short (ASSUMED)
+SCRAP = 5.0                  # metres: a new main-road piece shorter than this is not allowed (ASSUMED)
+SAME_SPOT = 15.0             # metres: junctions this close in the two maps are the same place (ASSUMED)
 BRIDGE = 60.0                # metres: a turn may pass over this much new road inside a junction (ASSUMED)
 # turns of the benchmark that are meant to be gone, with the reason
 ACCEPTED = {("356036679#1", "248862098#0"): "turn-back the U-turn study judged not real (47.85685, 106.78336)"}
@@ -170,13 +174,98 @@ def lost_turns(bench, net, found):
     return sorted(lost)
 
 
-def short_pieces(net):
-    """Road pieces under 15 m whose both ends are real junctions (three or more neighbours)."""
-    def busy(node):
-        return len({e.getFromNode().getID() for e in node.getIncoming()}
-                   | {e.getToNode().getID() for e in node.getOutgoing()}) >= 3
+def base(name):
+    """'12#1~3' is a piece of the old road '12#1'."""
+    return name.split("~")[0]
+
+
+def point(net, node):
+    """(x, y) in metres of a junction, on the same scale for any map."""
+    x, y = node.getCoord()[:2]
+    if not net.hasGeoProj():
+        return x, y
+    lon, lat = net.convertXY2LonLat(x, y)
+    return lon * KX, lat * KY
+
+
+def ends(net, name):
+    """Where a road piece starts and ends, and which way it points."""
+    e = net.getEdge(name)
+    a, b = point(net, e.getFromNode()), point(net, e.getToNode())
+    length = math.dist(a, b) or 1.0
+    return a, b, ((b[0] - a[0]) / length, (b[1] - a[1]) / length)
+
+
+def same_ends(one, two):
+    """Do two road pieces (from two maps) run from the same place to the same place?"""
+    return math.dist(one[0], two[0]) <= SAME_SPOT and math.dist(one[1], two[1]) <= SAME_SPOT
+
+
+def along(one, two):
+    return one[2][0] * two[2][0] + one[2][1] * two[2][1] > 0.5
+
+
+def short_in_benchmark(bench, limit):
+    """Where the benchmark's main-road pieces under `limit` metres are."""
+    return [ends(bench, e.getID()) for e in car_edges(bench) if is_main(e) and e.getLength() < limit]
+
+
+def as_short_before(net, short, edge):
+    """Has the benchmark a short piece between the same two places?  (Names are not used: a piece may be
+    called differently in the two maps.)"""
+    here = ends(net, edge.getID())
+    return any(same_ends(here, there) for there in short)
+
+
+def short_by_cause(net, bench):
+    """Main-road pieces under 15 m, sorted by where they come from."""
+    old_points = {n.getID() for n in bench.getNodes()}
+    short = short_in_benchmark(bench, SHORT)
+    out = collections.Counter()
+    for e in car_edges(net):
+        if not is_main(e) or e.getLength() >= SHORT:
+            continue
+        old_ends = sum(n.getID() in old_points for n in (e.getFromNode(), e.getToNode()))
+        if as_short_before(net, short, e):
+            out["short in the benchmark too"] += 1
+        elif old_ends == 2:
+            out["between two benchmark junctions, now shorter"] += 1
+        elif old_ends == 1:
+            out["between a benchmark junction and a new one"] += 1
+        else:
+            out["between two new junctions"] += 1
+    return dict(out)
+
+
+def new_scraps_than(net, short):
+    """Main-road pieces under 5 m that are not at one of the benchmark's short places."""
     return sorted(e.getID() for e in car_edges(net)
-                  if e.getLength() < SHORT and busy(e.getFromNode()) and busy(e.getToNode()))
+                  if is_main(e) and e.getLength() < SCRAP and not as_short_before(net, short, e))
+
+
+def new_scraps(net, bench):
+    return new_scraps_than(net, short_in_benchmark(bench, SCRAP))
+
+
+def forced_changes(path):
+    return shortlanes.find(netfile.Net(path), shortlanes.car_lanes(path))
+
+
+def forced_places(net, found):
+    """(first road, first short road, last road) of each movement, as places."""
+    return [tuple(ends(net, f["roads"][k]) for k in (0, 1, -1)) for f in found]
+
+
+def forced_before(net, f, places):
+    """Is this movement one the benchmark has: same short road, coming from and going the same way?"""
+    first, short, last = forced_places(net, [f])[0]
+    return any(same_ends(short, s) and along(first, a) and along(last, b) for a, s, b in places)
+
+
+def new_forced_changes(net, bench, net_path, bench_path):
+    """Forced lane changes on short roads that the benchmark does not have."""
+    places = forced_places(bench, forced_changes(bench_path))
+    return [f for f in forced_changes(net_path) if not forced_before(net, f, places)]
 
 
 def fast_starts(net, trips_path):
@@ -223,10 +312,18 @@ def all_gates(net, bench, report, rules_new, rules_old, found, trips_path):
     out.append(gate("junctions with a missing turn", None,
                     {"now": len(m), "of which from a main road": main_nodes(net, m), "benchmark": len(m0),
                      "benchmark from a main road": main_nodes(bench, m0)}))
-    short = short_pieces(net)
-    out.append(gate("pieces under 15 m between junctions", None,
-                    {"now": len(short), "of which main road": sum(is_main(net.getEdge(e)) for e in short),
-                     "benchmark": len(short_pieces(bench))}))
+    main_short = lambda n, limit: sum(is_main(e) and e.getLength() < limit for e in car_edges(n))
+    out.append(gate("main-road pieces under 15 m, by cause", None,
+                    {"now": main_short(net, SHORT), "benchmark": main_short(bench, SHORT),
+                     "by cause": short_by_cause(net, bench)}))
+    scraps = new_scraps(net, bench)
+    out.append(gate("no new main-road piece under 5 m", not scraps,
+                    {"new": len(scraps), "all under 5 m": main_short(net, SCRAP),
+                     "benchmark": main_short(bench, SCRAP), "first": scraps[:10]}))
+    forced = new_forced_changes(net, bench, report["net"], report["bench"])
+    out.append(gate("no new forced lane change on a short road", not forced,
+                    {"new": len(forced), "benchmark has": len(forced_changes(report["bench"])),
+                     "first": [f["roads"] for f in forced[:5]]}))
     errors = [f for f in signals.find_conflicts(report["net"]) if f["severity"] == "error"]
     out.append(gate("no traffic-light error", not errors,
                     {"errors": len(errors), "refused by repair": report["light check"]["lights the repair refused"],
@@ -260,7 +357,7 @@ def main(argv=None):
     bench = sumolib.net.readNet(args.bench)
     with open(args.report, encoding="utf-8") as f:
         report = json.load(f)
-    report["net"] = args.net
+    report["net"], report["bench"] = args.net, args.bench
     rules_old = Restrictions.load(args.osm[1])
     rules_new = Restrictions.load(os.path.join(args.out, "working_relations.json"))
     with open(os.path.join(args.out, "old_to_new.json"), encoding="utf-8") as f:

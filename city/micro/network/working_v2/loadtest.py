@@ -6,6 +6,9 @@ plans.  A stuck place points at something to look at on the map.
     python3 loadtest.py --net working.net.xml.gz --routes routes.rou.xml --changes changes.csv --out DIR
 
 A car that has not moved for 300 s is "teleported" (SUMO lifts it past the blockage) and counted.
+With --stuck the run also writes car positions every 10 s and the light states, and the check in
+checks/stuck.py looks for queues whose front never moves.  Use --teleport -1 then, or the locks are
+lifted away before the check can see them.
 """
 import argparse
 import collections
@@ -18,6 +21,8 @@ import subprocess
 import sys
 
 from common import KX, KY, SUMO_HOME
+import runfiles
+import stuck
 import sumolib
 
 SHARE, SEED = 0.1, 42      # a tenth of the trips, drawn at random
@@ -41,14 +46,18 @@ def sample(routes, out, share=SHARE, seed=SEED):
     return len(keep)
 
 
-def run(net, routes, out_dir, end=END):
+def run(net, routes, out_dir, end=END, teleport=TELEPORT, record=False, seed=SEED):
+    """One SUMO run.  record=True also writes what the stuck-car check needs."""
     log = os.path.join(out_dir, "sumo.log")
     stats = os.path.join(out_dir, "stats.xml")
-    subprocess.run([SUMO_HOME + "/bin/sumo", "-n", net, "-r", routes, "--time-to-teleport", str(TELEPORT),
-                    "--end", str(end), "--seed", str(SEED), "--threads", "1", "--no-step-log",
-                    "--duration-log.statistics", "--statistic-output", stats, "--log", log,
-                    "--no-warnings", "false"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                   env=dict(os.environ, SUMO_HOME=SUMO_HOME))
+    if record:
+        options = runfiles.sumo_options(out_dir, net, [routes], seed, end, teleport) + ["--device.fcd.period", "10"]
+    else:
+        options = ["-n", net, "-r", routes, "--time-to-teleport", str(teleport), "--end", str(end),
+                   "--seed", str(seed), "--no-step-log", "--log", log]
+    subprocess.run([SUMO_HOME + "/bin/sumo"] + options + ["--threads", "1", "--duration-log.statistics",
+                    "--statistic-output", stats, "--no-warnings", "false"], check=True, stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL, env=dict(os.environ, SUMO_HOME=SUMO_HOME))
     return log, stats
 
 
@@ -138,11 +147,14 @@ def main(argv=None):
     ap.add_argument("--changes")
     ap.add_argument("--share", type=float, default=SHARE)
     ap.add_argument("--end", type=int, default=END)
+    ap.add_argument("--teleport", type=int, default=TELEPORT, help="-1: never move a stuck car")
+    ap.add_argument("--stuck", action="store_true", help="also run the stuck-car check")
+    ap.add_argument("--seed", type=int, default=SEED, help="which random draw of trips and driving")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     cars = os.path.join(args.out, "sample.rou.xml")
-    number = sample(args.routes, cars, args.share)
-    log, stats = run(args.net, cars, args.out, args.end)
+    number = sample(args.routes, cars, args.share, args.seed)
+    log, stats = run(args.net, cars, args.out, args.end, args.teleport, args.stuck, args.seed)
     jumps, crashes = read_log(log)
     net = sumolib.net.readNet(args.net)
     rows, places = worst_places(net, jumps, changed_places(args.changes))
@@ -155,10 +167,15 @@ def main(argv=None):
         text = f.read()
     vehicles = dict(re.findall(r'(\w+)="(\d+)"', re.search(r"<vehicles [^>]*>", text).group(0)))
     summary = {"label": "SOFTWARE TEST of the map, not traffic results", "trips drawn": number,
-               "share of all trips": args.share, "simulated seconds": args.end,
+               "share of all trips": args.share, "seed": args.seed, "simulated seconds": args.end,
+               "teleport after s": args.teleport,
+               "map": os.path.abspath(args.net),
                "vehicles": {k: int(v) for k, v in vehicles.items()}, "teleports": len(jumps),
                "teleport reasons": dict(collections.Counter(r for _, r, _ in jumps)),
                "cars teleported": len({c for c, _, _ in jumps}), "collision warnings": crashes, "places": places}
+    if args.stuck:
+        found = stuck.check_stuck(args.out, args.net, [cars])
+        summary["stuck check"] = {"result": found["status"], "lines": found["lines"]}
     with open(os.path.join(args.out, "loadtest.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1)
     print(json.dumps(summary, indent=1))

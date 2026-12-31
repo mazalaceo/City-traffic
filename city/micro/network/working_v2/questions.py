@@ -150,6 +150,11 @@ def collect(args, traffic):
                  traffic.ending_near(r["lat"], r["lon"]), "trip starts and ends within 150 m", "gates")
              for r in table(os.path.join(build, "changes.csv")) if r["what"] == "street cut at a gate or bollard"]
     out += merge(gates)[:GATES]
+    for r in table(os.path.join(build, "shortcuts.csv")):
+        out.append(ask(r["street"], r["lat"], r["lon"],
+                       "Planned cars leave the road here and come back through a side way because it is quicker "
+                       "even when empty. Can ordinary cars really drive through there?", int(r["routes"]),
+                       "planned routes that use it in the hour", "side ways in routes"))
     for r in table(args.load):
         if r["cause guess"] == "unknown":
             out.append(ask(r["streets"], r["lat"], r["lon"],

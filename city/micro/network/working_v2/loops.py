@@ -19,6 +19,8 @@ from roadnet import RoadNet
 
 DIRECT = 200.0       # metres: the straight way that was skipped is at most this long (ASSUMED)
 LOOK_BACK = 12       # road pieces: how far back the loop may have started (ASSUMED)
+SAVES = 0.5          # seconds: a side way must be at least this much quicker to count as a real shortcut; less
+                     # is only the way road lengths are measured up to the edge of each junction (ASSUMED)
 
 
 def is_road(net, edge):
@@ -68,7 +70,7 @@ def find(net, route, cache):
 
 
 def is_shortcut(net, loop, way):
-    return sum(net.time[e] for e in loop) < sum(net.time[e] for e in way)
+    return sum(net.time[e] for e in loop) < sum(net.time[e] for e in way) - SAVES
 
 
 def remove(net, route, cache):
