@@ -123,6 +123,9 @@ python3 control.py --test OUT --bench-net net.xml.gz --bench-trips trips_100.rou
 **Teleport gate (PROVISIONAL, ASSUMED):** with 30 % of the trips the new map may not teleport more than
 1.25 times as many cars as the frozen map with the same trips and quickest empty-road routes.
 
+The code compares lift EVENTS; one car can be lifted twice. Counted as distinct cars the verdicts are the same: seed 42: 275 against a
+limit of 256 (FAIL), seed 7: 346 against 397 (OK). Control: 205 and 318 distinct cars.
+
 30 % of the trips (26,352 cars), teleport after 300 s. A "seed" is one random draw of trips and driving.
 
 | map and trips | seed 42 | seed 7 |

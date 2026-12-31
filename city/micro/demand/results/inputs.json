@@ -1,0 +1,194 @@
+{
+  "starts": 448,
+  "ends": 439,
+  "first_second": 0,
+  "last_second": 3599,
+  "ten_minutes": [
+    14846,
+    14762,
+    14627,
+    14480,
+    14523,
+    14603
+  ],
+  "joined": 87841,
+  "connector_compatible": 87841,
+  "multiple_connectors": 29350,
+  "zone_pairs": 14394,
+  "streets": 98898,
+  "turns": 204978,
+  "core": 98548,
+  "eligible": 79332,
+  "doors": 992632,
+  "buildings": 415996,
+  "missing_class": 314271,
+  "missing_subtype": 314040,
+  "missing_floors": 412146,
+  "missing_class_and_floors": 312827,
+  "home": 382305,
+  "work": 2036,
+  "house_or_ger": {
+    "recorded": 412,
+    "missing": 90565,
+    "q75": 2
+  },
+  "apartments": {
+    "recorded": 1495,
+    "missing": 2041,
+    "q75": 12
+  },
+  "other_small": {
+    "recorded": 611,
+    "missing": 274415,
+    "q75": 2
+  },
+  "other_large": {
+    "recorded": 913,
+    "missing": 11853,
+    "q75": 6
+  },
+  "places": 6420,
+  "residential": 94968,
+  "lost_fraction": [
+    0.034078,
+    0.034845,
+    0.034048,
+    0.009791,
+    0.003267,
+    0.000467
+  ],
+  "fallback_zone_column_trips": [
+    [
+      0,
+      5,
+      31
+    ],
+    [
+      20,
+      3,
+      479
+    ],
+    [
+      45,
+      4,
+      93
+    ],
+    [
+      45,
+      5,
+      93
+    ],
+    [
+      47,
+      4,
+      6
+    ],
+    [
+      47,
+      5,
+      6
+    ],
+    [
+      48,
+      5,
+      43
+    ],
+    [
+      59,
+      5,
+      30
+    ],
+    [
+      65,
+      5,
+      81
+    ],
+    [
+      72,
+      5,
+      23
+    ],
+    [
+      79,
+      5,
+      69
+    ],
+    [
+      91,
+      5,
+      8
+    ],
+    [
+      93,
+      4,
+      23
+    ],
+    [
+      93,
+      5,
+      23
+    ],
+    [
+      96,
+      4,
+      100
+    ],
+    [
+      96,
+      5,
+      100
+    ],
+    [
+      131,
+      5,
+      114
+    ],
+    [
+      140,
+      5,
+      3
+    ],
+    [
+      141,
+      0,
+      79
+    ],
+    [
+      141,
+      1,
+      79
+    ],
+    [
+      141,
+      2,
+      79
+    ],
+    [
+      141,
+      3,
+      79
+    ],
+    [
+      141,
+      4,
+      43
+    ],
+    [
+      141,
+      5,
+      43
+    ],
+    [
+      149,
+      5,
+      64
+    ]
+  ],
+  "external_lanes": 104983,
+  "passenger_streets_with_bridge_field": 0,
+  "junctions": 40317,
+  "missing_junction_shapes": 0,
+  "streets_at_unconnected_crossings": 139,
+  "crossing_exclusions": 54,
+  "points_near_junctions_removed": 472
+}
