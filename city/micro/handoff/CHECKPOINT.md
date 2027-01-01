@@ -7,6 +7,8 @@ Lanes work in `/home/lane/work/<lane>` on a filtered copy; since today the proje
 the recorded commands of all earlier lanes show that none did, except one test of the lock by the main session).
 `compare_maps` is reviewed, corrected once and in the project: `city/micro/compare/`. Five mornings can never decide under its rule; lifts are too noisy a measure on their own.
 Owner and adviser must set the limits; nothing is set.
+Done since: D_s7 and its chance test (`learn/results_v25p/README.md`): on the new map building trips lift 4-6 times as many cars as main-road trips, both seeds; new against old map with main-road
+trips CANNOT TELL. `jams3` is in `network/jams3/`. Running: lanes `short_links` and `show_jams`, crossing test seed 7. At most 5 city simulations at once (2 GB each): six filled the memory.
 The computer shut down during the pause. `S/dev/resume.sh` (log `resume.log`) continues the learning run D_s7 + its chance test and the crossing test for seed 7. After another stop: start
 `resume.sh` and the runner once each; both continue. Judge the two tests only by the rules already written (`split_crossings/PLAN.md`, `learn/results_v25p/DECLARED.md`).
 
