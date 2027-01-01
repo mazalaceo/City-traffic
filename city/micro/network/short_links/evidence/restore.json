@@ -1,0 +1,30 @@
+{
+  "sambuu_joined": {
+    "replaced_source_elements": 59,
+    "added_elements": 63,
+    "outside_sha256": "987a0b86afbe3351706c25229b465fcf8e7e6c34bc58d7687333cd70abe0aea6",
+    "outside_bytes_identical": true,
+    "output_sha256": "27836b12a4dd7368b54b4b78e4052577e2052ed8720c578fc502fbd0f5bc83fc"
+  },
+  "sambuu_room": {
+    "replaced_source_elements": 59,
+    "added_elements": 0,
+    "outside_sha256": "987a0b86afbe3351706c25229b465fcf8e7e6c34bc58d7687333cd70abe0aea6",
+    "outside_bytes_identical": true,
+    "output_sha256": "1f620d5cd9e27fc580c700e3c56ee6655fd1bb0af6357fc11e0651d707011a74"
+  },
+  "zaluu_joined": {
+    "replaced_source_elements": 81,
+    "added_elements": 71,
+    "outside_sha256": "25ecbdcca38a4e0d0532b1f789ee79fabc0a08f87970e208479659b7744e7e29",
+    "outside_bytes_identical": true,
+    "output_sha256": "f557a84def381b196a87ae457692c28456592284e3946d529abf567e1e146a23"
+  },
+  "zaluu_room": {
+    "replaced_source_elements": 81,
+    "added_elements": 0,
+    "outside_sha256": "25ecbdcca38a4e0d0532b1f789ee79fabc0a08f87970e208479659b7744e7e29",
+    "outside_bytes_identical": true,
+    "output_sha256": "abb7fd0ba9343a4e0c0d9fadbbd8795f45e75bbf292865ac5ac901788f9a9f83"
+  }
+}

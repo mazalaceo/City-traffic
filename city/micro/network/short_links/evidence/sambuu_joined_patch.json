@@ -1,0 +1,781 @@
+{
+  "status": "VERIFIED restricted patch; candidate eligibility is separate",
+  "source_map_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "replacements": [
+    {
+      "key": [
+        "edge",
+        ":1653176512_0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":1653176512_1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":1653176512_3"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":1653176512_5"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":1653176512_6"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":1653176512_8"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":200778676_0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":200778676_1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":200778676_3"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":200778676_5"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        ":200778676_8"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        "-356298468"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        "-356298472"
+      ],
+      "text": "<edge id=\"-356298472\" from=\"short_links_sambuu\" to=\"1707027309\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" shape=\"31706.11,29671.71 31696.37,29661.43 31688.98,29653.71\">\n    <lane id=\"-356298472_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"11.49\" shape=\"31696.23,29663.60 31695.21,29662.53 31688.29,29655.30\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "134370583"
+      ],
+      "text": "<edge id=\"134370583\" from=\"short_links_sambuu\" to=\"950346736\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"31723.15,29687.63 31706.47,29685.57 31694.29,29689.01 31688.09,29692.24 31682.77,29696.96 31670.80,29708.78\">\n    <lane id=\"134370583_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"22.12\" shape=\"31713.19,29688.01 31703.90,29687.96 31694.88,29690.51 31693.12,29691.42\" />\n    <lane id=\"134370583_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"22.12\" shape=\"31713.59,29684.84 31704.27,29684.53 31693.70,29687.51 31690.79,29689.03\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "1553860617"
+      ],
+      "text": "<edge id=\"1553860617\" from=\"14137260706\" to=\"short_links_sambuu\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"31753.97,29778.18 31754.57,29771.68 31751.94,29765.77 31749.50,29750.82 31746.87,29735.77 31744.09,29726.10 31738.58,29714.17 31733.82,29706.28 31730.47,29701.48 31720.32,29689.13\">\n    <lane id=\"1553860617_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"66.15\" shape=\"31751.58,29768.90 31750.39,29766.23 31747.92,29751.09 31745.31,29736.13 31742.59,29726.66 31737.16,29714.92 31732.75,29707.60\" />\n    <lane id=\"1553860617_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"66.15\" shape=\"31755.18,29769.13 31753.49,29765.31 31751.08,29750.55 31748.43,29735.41 31745.59,29725.54 31740.00,29713.42 31735.14,29705.38\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "356298468"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "edge",
+        "356298472"
+      ],
+      "text": "<edge id=\"356298472\" from=\"1707027309\" to=\"short_links_sambuu\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" shape=\"31688.98,29653.71 31696.37,29661.43 31706.11,29671.71\">\n    <lane id=\"356298472_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.76\" shape=\"31706.10,29664.72 31700.87,29659.20\" />\n    <lane id=\"356298472_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.76\" shape=\"31690.31,29652.79 31697.53,29660.33 31698.55,29661.40\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "356298474"
+      ],
+      "text": "<edge id=\"356298474\" from=\"short_links_sambuu\" to=\"1653176508\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"31725.00,29685.02 31736.05,29696.80 31741.46,29702.96 31745.64,29708.14 31751.17,29717.81 31753.60,29723.90\">\n    <lane id=\"356298474_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"16.98\" shape=\"31740.98,29699.99 31742.68,29701.93 31746.97,29707.23 31751.02,29714.33\" />\n    <lane id=\"356298474_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"16.98\" shape=\"31738.63,29702.16 31740.24,29703.99 31744.31,29709.05 31748.02,29715.53\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "356298476#1"
+      ],
+      "text": "<edge id=\"356298476#1\" from=\"3617523261\" to=\"short_links_sambuu\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"31677.19,29694.15 31689.22,29679.13 31691.48,29676.31 31706.11,29671.71\">\n    <lane id=\"356298476#1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.60\" shape=\"31676.63,29687.18 31685.47,29676.13 31688.65,29672.17 31694.48,29670.33\" />\n    <lane id=\"356298476#1_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.60\" shape=\"31678.63,29689.79 31687.97,29678.13 31690.54,29674.93 31695.44,29673.39\" />\n    <lane id=\"356298476#1_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.60\" shape=\"31680.64,29692.40 31690.47,29680.13 31692.42,29677.69 31696.40,29676.44\" />\n    <lane id=\"356298476#1_3\" index=\"3\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.60\" shape=\"31682.65,29695.01 31692.97,29682.13 31694.31,29680.45 31697.36,29679.49\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "81528745#0"
+      ],
+      "text": "<edge id=\"81528745#0\" from=\"short_links_sambuu\" to=\"2496989315\" name=\"Ж.Самбуугийн гудамж\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\">\n    <lane id=\"81528745#0_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"4.99\" shape=\"31745.40,29672.40 31740.46,29671.91\" />\n    <lane id=\"81528745#0_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"4.99\" shape=\"31745.07,29675.58 31740.10,29675.09\" />\n    <lane id=\"81528745#0_2\" index=\"2\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"4.99\" shape=\"31744.74,29678.77 31739.75,29678.27\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "81528773#4"
+      ],
+      "text": "<edge id=\"81528773#4\" from=\"cluster_1653176526_8049208694\" to=\"short_links_sambuu\" name=\"Ж.Самбуугийн гудамж\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"31783.56,29699.81 31761.49,29695.34 31743.64,29691.82 31732.22,29689.56 31723.15,29687.63\">\n    <lane id=\"81528773#4_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.23\" shape=\"31766.11,29699.54 31760.86,29698.48 31743.77,29695.11 31743.61,29695.08\" />\n    <lane id=\"81528773#4_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.23\" shape=\"31766.75,29696.40 31761.49,29695.34 31744.44,29691.98 31743.96,29691.88\" />\n    <lane id=\"81528773#4_2\" index=\"2\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"23.23\" shape=\"31767.38,29693.27 31762.12,29692.20 31745.11,29688.85 31744.30,29688.69\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "junction",
+        "1653176512"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "junction",
+        "200778676"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "-356298468",
+        "0",
+        "-356298472",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "-356298468",
+        "1",
+        "81528745#0",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "-356298468",
+        "1",
+        "81528745#0",
+        "2"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "1553860617",
+        "0",
+        "134370583",
+        "0"
+      ],
+      "text": "<connection from=\"1553860617\" to=\"134370583\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_0_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"0\" dir=\"R\" state=\"o\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "1553860617",
+        "0",
+        "-356298468",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "1553860617",
+        "1",
+        "-356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "356298468",
+        "0",
+        "356298474",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "356298468",
+        "1",
+        "356298474",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "356298468",
+        "1",
+        "134370583",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "356298472",
+        "0",
+        "356298468",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "356298472",
+        "1",
+        "356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "356298476#1",
+        "0",
+        "81528745#0",
+        "0"
+      ],
+      "text": "<connection from=\"356298476#1\" to=\"81528745#0\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_12_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"12\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "356298476#1",
+        "1",
+        "81528745#0",
+        "1"
+      ],
+      "text": "<connection from=\"356298476#1\" to=\"81528745#0\" fromLane=\"1\" toLane=\"1\" via=\":short_links_sambuu_12_1\" tl=\"cluster_1653176512_200778676\" linkIndex=\"13\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "356298476#1",
+        "2",
+        "81528745#0",
+        "2"
+      ],
+      "text": "<connection from=\"356298476#1\" to=\"81528745#0\" fromLane=\"2\" toLane=\"2\" via=\":short_links_sambuu_12_2\" tl=\"cluster_1653176512_200778676\" linkIndex=\"14\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "356298476#1",
+        "3",
+        "356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        "81528773#4",
+        "0",
+        "134370583",
+        "0"
+      ],
+      "text": "<connection from=\"81528773#4\" to=\"134370583\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_4_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"4\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "81528773#4",
+        "1",
+        "134370583",
+        "1"
+      ],
+      "text": "<connection from=\"81528773#4\" to=\"134370583\" fromLane=\"1\" toLane=\"1\" via=\":short_links_sambuu_4_1\" tl=\"cluster_1653176512_200778676\" linkIndex=\"5\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "81528773#4",
+        "2",
+        "-356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_0",
+        "0",
+        "134370583",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_1",
+        "0",
+        "-356298468",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_1",
+        "1",
+        "-356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_3",
+        "0",
+        "134370583",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_3",
+        "1",
+        "134370583",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_5",
+        "0",
+        "-356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_6",
+        "0",
+        "356298474",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_6",
+        "1",
+        "356298474",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":1653176512_8",
+        "0",
+        "134370583",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_0",
+        "0",
+        "-356298472",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_1",
+        "0",
+        "81528745#0",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_1",
+        "1",
+        "81528745#0",
+        "2"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_3",
+        "0",
+        "356298468",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_3",
+        "1",
+        "356298468",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_5",
+        "0",
+        "81528745#0",
+        "0"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_5",
+        "1",
+        "81528745#0",
+        "1"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_5",
+        "2",
+        "81528745#0",
+        "2"
+      ],
+      "text": null
+    },
+    {
+      "key": [
+        "connection",
+        ":200778676_8",
+        "0",
+        "356298468",
+        "1"
+      ],
+      "text": null
+    }
+  ],
+  "additions": [
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_0\" function=\"internal\">\n        <lane id=\":short_links_sambuu_0_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"15.71\" length=\"28.36\" shape=\"31732.75,29707.60 31727.33,29699.42 31722.26,29693.43 31717.55,29689.62 31713.19,29688.01\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_1\" function=\"internal\">\n        <lane id=\":short_links_sambuu_1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"57.21\" shape=\"31732.75,29707.60 31725.34,29697.62 31713.84,29683.75 31702.66,29670.81 31696.23,29663.60\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_2\" function=\"internal\">\n        <lane id=\":short_links_sambuu_2_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"10.91\" length=\"6.22\" shape=\"31735.14,29705.38 31732.74,29699.65\"/>\n        <lane id=\":short_links_sambuu_2_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"10.38\" length=\"6.11\" shape=\"31735.14,29705.38 31732.82,29699.73\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_18\" function=\"internal\">\n        <lane id=\":short_links_sambuu_18_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"10.91\" length=\"34.48\" shape=\"31732.74,29699.65 31730.45,29694.18 31730.22,29684.23 31734.93,29677.41 31745.07,29675.58\"/>\n        <lane id=\":short_links_sambuu_18_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"10.38\" length=\"30.56\" shape=\"31732.82,29699.73 31731.02,29695.33 31731.03,29686.45 31735.50,29680.38 31744.74,29678.77\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_4\" function=\"internal\">\n        <lane id=\":short_links_sambuu_4_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"31.20\" shape=\"31743.61,29695.08 31713.19,29688.01\"/>\n        <lane id=\":short_links_sambuu_4_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"31.20\" shape=\"31743.96,29691.88 31713.59,29684.84\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_6\" function=\"internal\">\n        <lane id=\":short_links_sambuu_6_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"29.66\" shape=\"31744.30,29688.69 31731.07,29684.06 31717.13,29676.98\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_7\" function=\"internal\">\n        <lane id=\":short_links_sambuu_7_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"6.50\" length=\"11.18\" shape=\"31744.30,29688.69 31739.58,29685.12 31738.14,29681.75 31738.90,29680.42\"/>\n        <lane id=\":short_links_sambuu_7_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"5.75\" length=\"11.18\" shape=\"31744.30,29688.69 31740.69,29686.04 31739.56,29683.51 31740.91,29681.08 31741.95,29680.46\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_19\" function=\"internal\">\n        <lane id=\":short_links_sambuu_19_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"24.84\" shape=\"31717.13,29676.98 31716.04,29676.42 31703.12,29668.65 31696.23,29663.60\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_20\" function=\"internal\">\n        <lane id=\":short_links_sambuu_20_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"6.50\" length=\"8.04\" shape=\"31738.90,29680.42 31739.97,29678.57 31745.07,29675.58\"/>\n        <lane id=\":short_links_sambuu_20_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"5.75\" length=\"3.27\" shape=\"31741.95,29680.46 31744.74,29678.77\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_9\" function=\"internal\">\n        <lane id=\":short_links_sambuu_9_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"57.18\" shape=\"31700.87,29659.20 31740.98,29699.99\"/>\n        <lane id=\":short_links_sambuu_9_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"57.18\" shape=\"31698.55,29661.40 31738.63,29702.16\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_11\" function=\"internal\">\n        <lane id=\":short_links_sambuu_11_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"8.98\" length=\"23.98\" shape=\"31698.55,29661.40 31706.34,29669.92 31712.59,29677.64 31713.79,29679.84\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_21\" function=\"internal\">\n        <lane id=\":short_links_sambuu_21_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"8.98\" length=\"6.37\" shape=\"31713.79,29679.84 31715.59,29683.11 31713.59,29684.84\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_12\" function=\"internal\">\n        <lane id=\":short_links_sambuu_12_0\" index=\"0\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"50.19\" shape=\"31694.48,29670.33 31708.39,29667.92 31721.50,29668.56 31733.83,29670.61 31745.40,29672.40\"/>\n        <lane id=\":short_links_sambuu_12_1\" index=\"1\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"50.19\" shape=\"31695.44,29673.39 31709.15,29670.99 31721.81,29671.68 31733.70,29673.77 31745.07,29675.58\"/>\n        <lane id=\":short_links_sambuu_12_2\" index=\"2\" disallow=\"pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"50.19\" shape=\"31696.40,29676.44 31709.90,29674.06 31722.13,29674.80 31733.57,29676.93 31744.74,29678.77\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_15\" function=\"internal\">\n        <lane id=\":short_links_sambuu_15_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"26.43\" shape=\"31697.36,29679.49 31707.61,29678.41 31718.30,29681.46 31722.51,29684.18\"/>\n        <lane id=\":short_links_sambuu_15_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"19.69\" shape=\"31697.36,29679.49 31706.22,29678.94 31716.05,29682.53 31716.33,29682.73\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_17\" function=\"internal\">\n        <lane id=\":short_links_sambuu_17_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"6.54\" length=\"17.08\" shape=\"31697.36,29679.49 31713.59,29684.84\"/>\n    </edge>"
+    ],
+    [
+      "edge",
+      "<edge id=\":short_links_sambuu_22\" function=\"internal\">\n        <lane id=\":short_links_sambuu_22_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"24.43\" shape=\"31722.51,29684.18 31729.42,29688.65 31740.98,29699.99\"/>\n        <lane id=\":short_links_sambuu_22_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"29.68\" shape=\"31716.33,29682.73 31726.85,29690.27 31738.63,29702.16\"/>\n    </edge>"
+    ],
+    [
+      "junction",
+      "<junction id=\"short_links_sambuu\" type=\"traffic_light\" x=\"31714.63\" y=\"29679.67\" incLanes=\"1553860617_0 1553860617_1 81528773#4_0 81528773#4_1 81528773#4_2 356298472_0 356298472_1 356298476#1_0 356298476#1_1 356298476#1_2 356298476#1_3\" intLanes=\":short_links_sambuu_0_0 :short_links_sambuu_1_0 :short_links_sambuu_18_0 :short_links_sambuu_18_1 :short_links_sambuu_4_0 :short_links_sambuu_4_1 :short_links_sambuu_19_0 :short_links_sambuu_20_0 :short_links_sambuu_20_1 :short_links_sambuu_9_0 :short_links_sambuu_9_1 :short_links_sambuu_21_0 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2 :short_links_sambuu_22_0 :short_links_sambuu_22_1 :short_links_sambuu_17_0\" shape=\"31731.55,29708.71 31742.16,29698.90 31741.13,29697.32 31741.16,29696.84 31741.55,29696.58 31742.31,29696.52 31743.44,29696.67 31746.23,29670.88 31702.03,29658.10 31695.06,29664.71 31696.17,29666.45 31696.17,29667.18 31695.81,29667.82 31695.09,29668.36 31694.00,29668.81 31697.84,29681.02 31713.78,29683.25 31713.00,29689.60 31715.62,29690.39 31718.43,29692.14 31721.43,29694.85 31724.61,29698.51 31727.99,29703.13\">\n        <request index=\"0\"  response=\"100000000000110000\" foes=\"100000000000110000\" cont=\"0\"/>\n        <request index=\"1\"  response=\"011111000001110000\" foes=\"011111100001110000\" cont=\"0\"/>\n        <request index=\"2\"  response=\"011111011001110000\" foes=\"011111011111110000\" cont=\"1\"/>\n        <request index=\"3\"  response=\"011111011001110000\" foes=\"011111011111110000\" cont=\"1\"/>\n        <request index=\"4\"  response=\"000000000000001100\" foes=\"111000111000001111\" cont=\"0\"/>\n        <request index=\"5\"  response=\"000000100000001100\" foes=\"111000111000001111\" cont=\"0\"/>\n        <request index=\"6\"  response=\"000111100000001100\" foes=\"000111111000001110\" cont=\"1\"/>\n        <request index=\"7\"  response=\"000111000000001100\" foes=\"000111000000001100\" cont=\"1\"/>\n        <request index=\"8\"  response=\"000111000000001100\" foes=\"000111000000001100\" cont=\"1\"/>\n        <request index=\"9\"  response=\"011111000001110000\" foes=\"011111000001111100\" cont=\"0\"/>\n        <request index=\"10\" response=\"011111000001110000\" foes=\"011111000001111100\" cont=\"0\"/>\n        <request index=\"11\" response=\"111111000001110010\" foes=\"111111000001110010\" cont=\"1\"/>\n        <request index=\"12\" response=\"000000100000000000\" foes=\"000000111111001110\" cont=\"0\"/>\n        <request index=\"13\" response=\"000000100000000100\" foes=\"000000111111001110\" cont=\"0\"/>\n        <request index=\"14\" response=\"000000100000001100\" foes=\"000000111111001110\" cont=\"0\"/>\n        <request index=\"15\" response=\"000000100000111100\" foes=\"000000111000111110\" cont=\"1\"/>\n        <request index=\"16\" response=\"000000100000111100\" foes=\"000000111000111110\" cont=\"1\"/>\n        <request index=\"17\" response=\"000000100000110000\" foes=\"000000100000110001\" cont=\"0\"/>\n    </junction>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_18_0\" type=\"internal\" x=\"31732.74\" y=\"29699.65\" incLanes=\":short_links_sambuu_2_0 356298472_0 356298472_1\" intLanes=\":short_links_sambuu_4_0 :short_links_sambuu_4_1 :short_links_sambuu_6_0 :short_links_sambuu_7_0 :short_links_sambuu_7_1 :short_links_sambuu_9_0 :short_links_sambuu_9_1 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2 :short_links_sambuu_15_0 :short_links_sambuu_15_1\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_18_1\" type=\"internal\" x=\"31732.82\" y=\"29699.73\" incLanes=\":short_links_sambuu_2_1 356298472_0 356298472_1\" intLanes=\":short_links_sambuu_4_0 :short_links_sambuu_4_1 :short_links_sambuu_6_0 :short_links_sambuu_7_0 :short_links_sambuu_7_1 :short_links_sambuu_9_0 :short_links_sambuu_9_1 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2 :short_links_sambuu_15_0 :short_links_sambuu_15_1\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_19_0\" type=\"internal\" x=\"31717.13\" y=\"29676.98\" incLanes=\":short_links_sambuu_6_0 356298476#1_0 356298476#1_1 356298476#1_2\" intLanes=\":short_links_sambuu_1_0 :short_links_sambuu_2_0 :short_links_sambuu_2_1 :short_links_sambuu_9_0 :short_links_sambuu_9_1 :short_links_sambuu_11_0 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_20_0\" type=\"internal\" x=\"31738.90\" y=\"29680.42\" incLanes=\":short_links_sambuu_7_0 1553860617_1 356298476#1_0 356298476#1_1 356298476#1_2\" intLanes=\":short_links_sambuu_2_0 :short_links_sambuu_2_1 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_20_1\" type=\"internal\" x=\"31741.95\" y=\"29680.46\" incLanes=\":short_links_sambuu_7_1 1553860617_1 356298476#1_0 356298476#1_1 356298476#1_2\" intLanes=\":short_links_sambuu_2_0 :short_links_sambuu_2_1 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_21_0\" type=\"internal\" x=\"31713.79\" y=\"29679.84\" incLanes=\":short_links_sambuu_11_0 1553860617_0\" intLanes=\":short_links_sambuu_0_0 :short_links_sambuu_1_0 :short_links_sambuu_4_0 :short_links_sambuu_4_1 :short_links_sambuu_6_0 :short_links_sambuu_12_0 :short_links_sambuu_12_1 :short_links_sambuu_12_2 :short_links_sambuu_15_0 :short_links_sambuu_15_1 :short_links_sambuu_17_0\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_22_0\" type=\"internal\" x=\"31722.51\" y=\"29684.18\" incLanes=\":short_links_sambuu_15_0 81528773#4_0 81528773#4_1\" intLanes=\":short_links_sambuu_1_0 :short_links_sambuu_2_0 :short_links_sambuu_2_1 :short_links_sambuu_4_0 :short_links_sambuu_4_1 :short_links_sambuu_9_0 :short_links_sambuu_9_1 :short_links_sambuu_11_0\"/>"
+    ],
+    [
+      "junction",
+      "<junction id=\":short_links_sambuu_22_1\" type=\"internal\" x=\"31716.33\" y=\"29682.73\" incLanes=\":short_links_sambuu_15_1 81528773#4_0 81528773#4_1\" intLanes=\":short_links_sambuu_1_0 :short_links_sambuu_2_0 :short_links_sambuu_2_1 :short_links_sambuu_4_0 :short_links_sambuu_4_1 :short_links_sambuu_9_0 :short_links_sambuu_9_1 :short_links_sambuu_11_0\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"1553860617\" to=\"-356298472\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_1_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"1\" dir=\"s\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"1553860617\" to=\"81528745#0\" fromLane=\"1\" toLane=\"1\" via=\":short_links_sambuu_2_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"2\" dir=\"l\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"1553860617\" to=\"81528745#0\" fromLane=\"1\" toLane=\"2\" via=\":short_links_sambuu_2_1\" tl=\"cluster_1653176512_200778676\" linkIndex=\"3\" dir=\"l\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"356298472\" to=\"356298474\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_9_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"9\" dir=\"s\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"356298472\" to=\"356298474\" fromLane=\"1\" toLane=\"1\" via=\":short_links_sambuu_9_1\" tl=\"cluster_1653176512_200778676\" linkIndex=\"10\" dir=\"s\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"356298472\" to=\"134370583\" fromLane=\"1\" toLane=\"1\" via=\":short_links_sambuu_11_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"11\" dir=\"l\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"356298476#1\" to=\"356298474\" fromLane=\"3\" toLane=\"0\" via=\":short_links_sambuu_15_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"15\" dir=\"L\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"356298476#1\" to=\"356298474\" fromLane=\"3\" toLane=\"1\" via=\":short_links_sambuu_15_1\" tl=\"cluster_1653176512_200778676\" linkIndex=\"16\" dir=\"L\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"356298476#1\" to=\"134370583\" fromLane=\"3\" toLane=\"1\" via=\":short_links_sambuu_17_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"17\" dir=\"r\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"81528773#4\" to=\"-356298472\" fromLane=\"2\" toLane=\"0\" via=\":short_links_sambuu_6_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"6\" dir=\"L\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"81528773#4\" to=\"81528745#0\" fromLane=\"2\" toLane=\"1\" via=\":short_links_sambuu_7_0\" tl=\"cluster_1653176512_200778676\" linkIndex=\"7\" dir=\"t\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\"81528773#4\" to=\"81528745#0\" fromLane=\"2\" toLane=\"2\" via=\":short_links_sambuu_7_1\" tl=\"cluster_1653176512_200778676\" linkIndex=\"8\" dir=\"t\" state=\"o\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_0\" to=\"134370583\" fromLane=\"0\" toLane=\"0\" dir=\"R\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_1\" to=\"-356298472\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_2\" to=\"81528745#0\" fromLane=\"0\" toLane=\"1\" via=\":short_links_sambuu_18_0\" dir=\"l\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_18\" to=\"81528745#0\" fromLane=\"0\" toLane=\"1\" dir=\"l\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_2\" to=\"81528745#0\" fromLane=\"1\" toLane=\"2\" via=\":short_links_sambuu_18_1\" dir=\"l\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_18\" to=\"81528745#0\" fromLane=\"1\" toLane=\"2\" dir=\"l\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_4\" to=\"134370583\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_4\" to=\"134370583\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_6\" to=\"-356298472\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_19_0\" dir=\"L\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_19\" to=\"-356298472\" fromLane=\"0\" toLane=\"0\" dir=\"L\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_7\" to=\"81528745#0\" fromLane=\"0\" toLane=\"1\" via=\":short_links_sambuu_20_0\" dir=\"t\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_20\" to=\"81528745#0\" fromLane=\"0\" toLane=\"1\" dir=\"t\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_7\" to=\"81528745#0\" fromLane=\"1\" toLane=\"2\" via=\":short_links_sambuu_20_1\" dir=\"t\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_20\" to=\"81528745#0\" fromLane=\"1\" toLane=\"2\" dir=\"t\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_9\" to=\"356298474\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_9\" to=\"356298474\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_11\" to=\"134370583\" fromLane=\"0\" toLane=\"1\" via=\":short_links_sambuu_21_0\" dir=\"l\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_21\" to=\"134370583\" fromLane=\"0\" toLane=\"1\" dir=\"l\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_12\" to=\"81528745#0\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_12\" to=\"81528745#0\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_12\" to=\"81528745#0\" fromLane=\"2\" toLane=\"2\" dir=\"s\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_15\" to=\"356298474\" fromLane=\"0\" toLane=\"0\" via=\":short_links_sambuu_22_0\" dir=\"L\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_22\" to=\"356298474\" fromLane=\"0\" toLane=\"0\" dir=\"L\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_15\" to=\"356298474\" fromLane=\"1\" toLane=\"1\" via=\":short_links_sambuu_22_1\" dir=\"L\" state=\"m\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_22\" to=\"356298474\" fromLane=\"1\" toLane=\"1\" dir=\"L\" state=\"M\"/>"
+    ],
+    [
+      "connection",
+      "<connection from=\":short_links_sambuu_17\" to=\"134370583\" fromLane=\"0\" toLane=\"1\" dir=\"r\" state=\"M\"/>"
+    ]
+  ]
+}

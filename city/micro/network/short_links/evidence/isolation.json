@@ -1,0 +1,110 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "trials": 126,
+  "passed": 126,
+  "failures": [],
+  "runs": [
+    {
+      "site": "sambuu",
+      "drawing": "today",
+      "seed": 42,
+      "command": [
+        "city/micro/network/short_links/.work/isolate",
+        "city/micro/network/short_links/.work/sambuu/site.net.xml",
+        "city/micro/network/short_links/.work/sambuu/paths.txt",
+        "city/micro/network/short_links/.work/sambuu/isolated_today_42",
+        "42"
+      ],
+      "available_mb": 10553,
+      "seconds": 0.115,
+      "schedule_sha256": "6316cc27be2efacf3cb2230017933efb6e5679bfd184d4f8d29051b9d102b163",
+      "net_sha256": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+      "output_sha256": "ad10aab6dcc61a43f7be18967ba7ff96b8eaf6a68272aa5bc2ba839764973766"
+    },
+    {
+      "site": "sambuu",
+      "drawing": "today",
+      "seed": 7,
+      "command": [
+        "city/micro/network/short_links/.work/isolate",
+        "city/micro/network/short_links/.work/sambuu/site.net.xml",
+        "city/micro/network/short_links/.work/sambuu/paths.txt",
+        "city/micro/network/short_links/.work/sambuu/isolated_today_7",
+        "7"
+      ],
+      "available_mb": 10553,
+      "seconds": 0.115,
+      "schedule_sha256": "6316cc27be2efacf3cb2230017933efb6e5679bfd184d4f8d29051b9d102b163",
+      "net_sha256": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+      "output_sha256": "dbd173656aa744e4516813bcc403eadd71365c32c8880a6c867a324f113c35a8"
+    },
+    {
+      "site": "sambuu",
+      "drawing": "today",
+      "seed": 1042,
+      "command": [
+        "city/micro/network/short_links/.work/isolate",
+        "city/micro/network/short_links/.work/sambuu/site.net.xml",
+        "city/micro/network/short_links/.work/sambuu/paths.txt",
+        "city/micro/network/short_links/.work/sambuu/isolated_today_1042",
+        "1042"
+      ],
+      "available_mb": 10553,
+      "seconds": 0.115,
+      "schedule_sha256": "6316cc27be2efacf3cb2230017933efb6e5679bfd184d4f8d29051b9d102b163",
+      "net_sha256": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+      "output_sha256": "1e3ad9739e9c6c60e5f9d6866e5b00dd517e54e6b57c33b9634d2e3766f837c0"
+    },
+    {
+      "site": "zaluu",
+      "drawing": "today",
+      "seed": 42,
+      "command": [
+        "city/micro/network/short_links/.work/isolate",
+        "city/micro/network/short_links/.work/zaluu/site.net.xml",
+        "city/micro/network/short_links/.work/zaluu/paths.txt",
+        "city/micro/network/short_links/.work/zaluu/isolated_today_42",
+        "42"
+      ],
+      "available_mb": 10552,
+      "seconds": 0.115,
+      "schedule_sha256": "0d1b4242b10b0c8704f4ce3d86cec591cbe9a5c6a21088069d2c73edd8856614",
+      "net_sha256": "115212708ba493530d1d685c47bcaf7141dea7e62dfe46a2c8f27c7af09a6dbe",
+      "output_sha256": "be24a2210e101fe2d8d760568b99d869bb292a3aafb2301445fb8d84f4d08e9b"
+    },
+    {
+      "site": "zaluu",
+      "drawing": "today",
+      "seed": 7,
+      "command": [
+        "city/micro/network/short_links/.work/isolate",
+        "city/micro/network/short_links/.work/zaluu/site.net.xml",
+        "city/micro/network/short_links/.work/zaluu/paths.txt",
+        "city/micro/network/short_links/.work/zaluu/isolated_today_7",
+        "7"
+      ],
+      "available_mb": 10552,
+      "seconds": 0.115,
+      "schedule_sha256": "0d1b4242b10b0c8704f4ce3d86cec591cbe9a5c6a21088069d2c73edd8856614",
+      "net_sha256": "115212708ba493530d1d685c47bcaf7141dea7e62dfe46a2c8f27c7af09a6dbe",
+      "output_sha256": "52a4edfb0311557f4b5e1b88c301c34a37ddb4bf1241ffaa892883859b39a1f7"
+    },
+    {
+      "site": "zaluu",
+      "drawing": "today",
+      "seed": 1042,
+      "command": [
+        "city/micro/network/short_links/.work/isolate",
+        "city/micro/network/short_links/.work/zaluu/site.net.xml",
+        "city/micro/network/short_links/.work/zaluu/paths.txt",
+        "city/micro/network/short_links/.work/zaluu/isolated_today_1042",
+        "1042"
+      ],
+      "available_mb": 10552,
+      "seconds": 0.115,
+      "schedule_sha256": "0d1b4242b10b0c8704f4ce3d86cec591cbe9a5c6a21088069d2c73edd8856614",
+      "net_sha256": "115212708ba493530d1d685c47bcaf7141dea7e62dfe46a2c8f27c7af09a6dbe",
+      "output_sha256": "b2d73ac68a3d35380785f0b8eb79add67a24cc8f6c5cece74bf4f39e9ff72f03"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "status": "VERIFIED SOFTWARE TEST inventory; map classification MAPPED (OpenStreetMap); spatial rule ASSUMED",
+  "short_directed_edges": 1033,
+  "mornings": [
+    {
+      "morning": "N_s42/chance1000_16",
+      "lifts": 42,
+      "definite_union": 16,
+      "possible_union": 20
+    },
+    {
+      "morning": "N_s42/chance1000_17",
+      "lifts": 152,
+      "definite_union": 108,
+      "possible_union": 139
+    },
+    {
+      "morning": "N_s42/chance1000_18",
+      "lifts": 25,
+      "definite_union": 13,
+      "possible_union": 16
+    },
+    {
+      "morning": "N_s42/chance1000_19",
+      "lifts": 144,
+      "definite_union": 85,
+      "possible_union": 115
+    },
+    {
+      "morning": "N_s42/chance1000_20",
+      "lifts": 263,
+      "definite_union": 173,
+      "possible_union": 235
+    },
+    {
+      "morning": "N_s42/chance2000_16",
+      "lifts": 71,
+      "definite_union": 39,
+      "possible_union": 50
+    },
+    {
+      "morning": "N_s42/chance2000_17",
+      "lifts": 125,
+      "definite_union": 58,
+      "possible_union": 69
+    },
+    {
+      "morning": "N_s42/chance2000_18",
+      "lifts": 393,
+      "definite_union": 250,
+      "possible_union": 340
+    },
+    {
+      "morning": "N_s42/chance2000_19",
+      "lifts": 161,
+      "definite_union": 96,
+      "possible_union": 125
+    },
+    {
+      "morning": "N_s42/chance2000_20",
+      "lifts": 24,
+      "definite_union": 8,
+      "possible_union": 12
+    },
+    {
+      "morning": "N_s42/day_016",
+      "lifts": 47,
+      "definite_union": 29,
+      "possible_union": 35
+    },
+    {
+      "morning": "N_s42/day_017",
+      "lifts": 16,
+      "definite_union": 7,
+      "possible_union": 7
+    },
+    {
+      "morning": "N_s42/day_018",
+      "lifts": 14,
+      "definite_union": 7,
+      "possible_union": 8
+    },
+    {
+      "morning": "N_s42/day_019",
+      "lifts": 60,
+      "definite_union": 46,
+      "possible_union": 55
+    },
+    {
+      "morning": "N_s42/day_020",
+      "lifts": 130,
+      "definite_union": 89,
+      "possible_union": 118
+    },
+    {
+      "morning": "N_s7/chance1000_16",
+      "lifts": 18,
+      "definite_union": 5,
+      "possible_union": 6
+    },
+    {
+      "morning": "N_s7/chance1000_17",
+      "lifts": 295,
+      "definite_union": 143,
+      "possible_union": 212
+    },
+    {
+      "morning": "N_s7/chance1000_18",
+      "lifts": 74,
+      "definite_union": 43,
+      "possible_union": 53
+    },
+    {
+      "morning": "N_s7/chance1000_19",
+      "lifts": 156,
+      "definite_union": 110,
+      "possible_union": 129
+    },
+    {
+      "morning": "N_s7/chance1000_20",
+      "lifts": 292,
+      "definite_union": 155,
+      "possible_union": 222
+    },
+    {
+      "morning": "N_s7/chance2000_16",
+      "lifts": 26,
+      "definite_union": 12,
+      "possible_union": 13
+    },
+    {
+      "morning": "N_s7/chance2000_17",
+      "lifts": 50,
+      "definite_union": 31,
+      "possible_union": 33
+    },
+    {
+      "morning": "N_s7/chance2000_18",
+      "lifts": 72,
+      "definite_union": 40,
+      "possible_union": 53
+    },
+    {
+      "morning": "N_s7/chance2000_19",
+      "lifts": 98,
+      "definite_union": 72,
+      "possible_union": 80
+    },
+    {
+      "morning": "N_s7/chance2000_20",
+      "lifts": 197,
+      "definite_union": 113,
+      "possible_union": 150
+    },
+    {
+      "morning": "N_s7/day_016",
+      "lifts": 90,
+      "definite_union": 57,
+      "possible_union": 68
+    },
+    {
+      "morning": "N_s7/day_017",
+      "lifts": 131,
+      "definite_union": 69,
+      "possible_union": 80
+    },
+    {
+      "morning": "N_s7/day_018",
+      "lifts": 65,
+      "definite_union": 39,
+      "possible_union": 45
+    },
+    {
+      "morning": "N_s7/day_019",
+      "lifts": 27,
+      "definite_union": 20,
+      "possible_union": 22
+    },
+    {
+      "morning": "N_s7/day_020",
+      "lifts": 82,
+      "definite_union": 60,
+      "possible_union": 73
+    }
+  ],
+  "total_lifts": 3340,
+  "definite_union": 1993,
+  "possible_union": 2583,
+  "definite_share": 0.5967065868263473,
+  "possible_share": 0.7733532934131736,
+  "distance_definition": "50 m of node-centre segment; event position unknown on logged lane; lower/upper bounds",
+  "route_mornings": [
+    {
+      "morning": "N_s42_16",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "42016"
+      }
+    },
+    {
+      "morning": "N_s42_17",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "42017"
+      }
+    },
+    {
+      "morning": "N_s42_18",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "42018"
+      }
+    },
+    {
+      "morning": "N_s42_19",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "42019"
+      }
+    },
+    {
+      "morning": "N_s42_20",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "42020"
+      }
+    },
+    {
+      "morning": "N_s7_16",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "7016"
+      }
+    },
+    {
+      "morning": "N_s7_17",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "7017"
+      }
+    },
+    {
+      "morning": "N_s7_18",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "7018"
+      }
+    },
+    {
+      "morning": "N_s7_19",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "7019"
+      }
+    },
+    {
+      "morning": "N_s7_20",
+      "cars": 26352,
+      "options": {
+        "begin": "0.0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "7020"
+      }
+    }
+  ]
+}

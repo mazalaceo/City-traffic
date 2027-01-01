@@ -1,0 +1,8 @@
+{
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "status": "VERIFIED pytest rerun; SOFTWARE TEST fixtures",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/opt/pylib python3 -m pytest -q -p no:cacheprovider --basetemp city/micro/network/short_links/.work/pytest --junitxml city/micro/network/short_links/.work/review_tests.xml city/micro/network/short_links"
+}

@@ -1,0 +1,44 @@
+{
+  "sambuu": {
+    "status": "VERIFIED SOFTWARE TEST reproduction gate; same source morning and seed",
+    "runs": 15,
+    "runs_with_local_300s": 14,
+    "pooled_source_lane_matching_runs": 14,
+    "source_lane_matching_runs": 3,
+    "matched_cases": [
+      {
+        "morning": 16,
+        "seed": 42016
+      },
+      {
+        "morning": 16,
+        "seed": 44016
+      },
+      {
+        "morning": 18,
+        "seed": 44018
+      }
+    ],
+    "reproduced": true,
+    "judgement": "Only a necessary lane-level match; cause not established"
+  },
+  "zaluu": {
+    "status": "VERIFIED SOFTWARE TEST reproduction gate; same source morning and seed",
+    "runs": 15,
+    "runs_with_local_300s": 5,
+    "pooled_source_lane_matching_runs": 5,
+    "source_lane_matching_runs": 2,
+    "matched_cases": [
+      {
+        "morning": 17,
+        "seed": 43017
+      },
+      {
+        "morning": 20,
+        "seed": 43020
+      }
+    ],
+    "reproduced": true,
+    "judgement": "Only a necessary lane-level match; cause not established"
+  }
+}

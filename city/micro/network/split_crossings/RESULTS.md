@@ -170,4 +170,16 @@ v25p was made from v24's input with only the speeds changed, so it has no input 
 | cars that do not finish (limit 1.0) | 2,329 | 3,060 = 1.31 (0.68-2.55): **cannot tell** | 1,943 = 0.83 (0.39-1.65): **cannot tell** |
 
 So both drawings remove the lifts at the crossings themselves (11 % of all), and nothing shows that the city as a whole gets better: **neither is a candidate by the rule.**
-Fixed routes: drivers did not learn again on the changed map. Seed 7 is running; it cannot turn this into a candidate, because both seeds are needed.
+Fixed routes: drivers did not learn again on the changed map. Seed 7 cannot turn this into a candidate, because both seeds are needed.
+
+## The same test, seed 7 (`matched_N_s7.csv`)
+| | untouched | joined | closed |
+|---|---|---|---|
+| lifts at the 16 crossings (limit 0.2) | 213 | 39 = 0.18 (0.00-0.62): **cannot tell** | 1 = 0.00 (0.00-0.01): **MET** |
+| lifts elsewhere (limit 1.25) | 1,460 | 1,343 = 0.92 (0.55-1.63): **cannot tell** | 1,038 = 0.71 (0.56-0.96): **MET** |
+| cars that do not finish (limit 1.0) | 1,583 | 1,842 = 1.16 (0.70-1.89): **cannot tell** | 1,140 = 0.72 (0.58-0.91): **MET** |
+
+**Result by the rule: neither drawing is a candidate.** `closed` meets everything for seed 7 but not for seed 42, where one morning of five was much worse (1,088 unfinished cars against 346). Adding the two
+seeds together now would be choosing the method after seeing the result. `closed` is worth a NEW test with new mornings, a rule written before it, and the tool in `../../compare`.
+Even then flow alone does not decide: `closed` forbids turns across the middle of the road. If drivers really make these turns, that map is wrong, however well it flows. Photos or a visit settle that.
+No simulation here has taken an exam.

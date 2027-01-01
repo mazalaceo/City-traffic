@@ -5,7 +5,17 @@
    a sign or another rule helps these drivers in reality is UNKNOWN. Map unchanged: we need evidence, not a guess.
 2. **Их тойруу at Самбуугийн, and at Залуучуудын:** cars queue INSIDE the junctions or arrive in a wrong lane they cannot leave. Added in the review: the roads between these junctions are
    0.2 m long in our map, but the junction centres (OpenStreetMap) are 23.3 m (Самбуугийн) and 20.7 and 9.8 m (Залуучуудын) apart. Our tools draw the junctions so large that they swallow
-   the road between them. The old map has the same fault. So this is OUR CHOICE, not the street. That it CAUSES the jams is likely but not shown; the next test is a better drawing.
+   the road between them. The old map has the same fault. So this is OUR CHOICE, not the street. Whether it CAUSES the jams is not shown.
+
+3. **Better drawings tried** (`../short_links/`): no repair. Giving the road its length back leaves about 3 m one way at Самбуугийн and 1.8 m at Залуучуудын (ASSUMED outlines), too short for a car
+   (7.5 m). One joined junction cannot keep today's lights and lanes. The cut-out tests repeat the city jams in only 3 and 2 of 15 runs, so they cannot judge a repair.
+4. **The light at Самбуугийн is OUR CHOICE and part of the question** (`light_traps.py`, `inside_waits.py`, 1 January 2027).
+   - First idea, NOT supported as the main cause: paths that get green at the first light but never at the same time at the second. They exist, but carry 23 of about 530 cars per morning over the middle road;
+     the longest such wait belongs to a turn that no car makes.
+   - What the recordings show: cars turning LEFT from Их тойруу (from the south-west) into Самбуугийн гудамж (west) wait for a gap in the middle of the junction. Their only green is shared with oncoming
+     traffic; who misses it waits 64 s by the nominal program. They wait 60 s or more in all 3 bad recordings (2-3 cars) and in 1 of 3 good ones (2 cars). In the two recordings where the start of the waiting is
+     visible (one bad, one good) such a car is the first. So this belongs to the jam, but is not enough to cause it. Six recordings; not a proof.
+   - UNKNOWN: whether this left turn is allowed, has its own arrow, or where drivers wait. Do not change the light because traffic then flows better.
 
 The recordings (24 MB) are not in the project; `replay.py` makes them again and proves that the lifts are identical. Checked in the review against map and logs: lengths, lanes, four first
 lifts, 119 lifts in 30 mornings.

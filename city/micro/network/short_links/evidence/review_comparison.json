@@ -1,0 +1,115 @@
+{
+  "status": "VERIFIED SOFTWARE TEST rerun comparison",
+  "checks": {
+    "inputs.json": true,
+    "inventory.json": true,
+    "translations.json": true,
+    "drawing_observations": true,
+    "isolated_counts": true,
+    "isolated_csv_fingerprints": true,
+    "all_30_cases": true,
+    "unchanged_other_demand_observations": true,
+    "resources": true,
+    "overlaps_still_fail": true,
+    "insert_delay_present": true
+  },
+  "differences": [
+    {
+      "case": [
+        "sambuu",
+        16,
+        42016
+      ],
+      "field": "local_stop_history",
+      "before_cars": 45,
+      "after_cars": 45,
+      "before_records": 45,
+      "after_records": 48
+    },
+    {
+      "case": [
+        "sambuu",
+        16,
+        44016
+      ],
+      "field": "local_stop_history",
+      "before_cars": 60,
+      "after_cars": 63,
+      "before_records": 60,
+      "after_records": 70
+    },
+    {
+      "case": [
+        "sambuu",
+        17,
+        44017
+      ],
+      "field": "local_stop_history",
+      "before_cars": 54,
+      "after_cars": 55,
+      "before_records": 54,
+      "after_records": 57
+    },
+    {
+      "case": [
+        "sambuu",
+        18,
+        42018
+      ],
+      "field": "local_stop_history",
+      "before_cars": 41,
+      "after_cars": 41,
+      "before_records": 41,
+      "after_records": 44
+    },
+    {
+      "case": [
+        "sambuu",
+        19,
+        42019
+      ],
+      "field": "local_stop_history",
+      "before_cars": 58,
+      "after_cars": 58,
+      "before_records": 58,
+      "after_records": 59
+    },
+    {
+      "case": [
+        "sambuu",
+        19,
+        44019
+      ],
+      "field": "local_stop_history",
+      "before_cars": 53,
+      "after_cars": 53,
+      "before_records": 53,
+      "after_records": 54
+    },
+    {
+      "case": [
+        "sambuu",
+        20,
+        42020
+      ],
+      "field": "local_stop_history",
+      "before_cars": 60,
+      "after_cars": 61,
+      "before_records": 60,
+      "after_records": 61
+    }
+  ],
+  "definitions": "Local history includes every local lane reached during a 300 s standing episode; distinct car totals count once.",
+  "code_sha256": {
+    "audit.py": "ba867265b4280396f54d6ce43fe1c9e10e7098497d62d635fe2a17b96690e4db",
+    "common.py": "6ea0aeb5264219459d6285e4bef2cbff2229fe8067e3d7edfc4a18fd5e38f470",
+    "drawing.py": "796b96d49fb277b9fd6a7ba8ef07eded20becd786896f1db44cccbb0459b02d4",
+    "figures.py": "911a661b69a387ff3192d1f27d7373dfd70e53fd11c016272851baedf59998a2",
+    "inventory.py": "5093ed2fe66afb37bea39eeb8b47d6a84a39061ffeeebffd169957224dba8f82",
+    "restore.py": "5094c9ada9fbc7a2fbd7385223e59a6478d1ecabb9c1d3cc35174ddda6dd1dac",
+    "review_results.py": "c327d27d7926c4491de35073971315cc6a5a79f98e2574c1f8d1e208f9d994bb",
+    "study.py": "279f640149d24497b2b512ff518006502478f30e0b487b1025893385fff5dc6d",
+    "test_short_links.py": "eda4cb60bf499e840ba3e221cb350859f0d4529af36768c027f475d1539acb62",
+    "trials.py": "5ff40058797ed4a7bcb355754592d2a3a29211de3cbb894fd7b0a262c45ac8cc"
+  }
+}

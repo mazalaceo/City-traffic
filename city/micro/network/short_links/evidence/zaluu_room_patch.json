@@ -1,0 +1,727 @@
+{
+  "status": "VERIFIED restricted patch; candidate eligibility is separate",
+  "source_map_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "replacements": [
+    {
+      "key": [
+        "edge",
+        ":8708814705_0"
+      ],
+      "text": "<edge id=\":8708814705_0\" function=\"internal\">\n        <lane id=\":8708814705_0_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"6.61\" shape=\"34786.78,30054.82 34780.23,30053.91\"/>\n        <lane id=\":8708814705_0_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"6.61\" shape=\"34787.23,30051.66 34780.68,30050.74\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814705_2"
+      ],
+      "text": "<edge id=\":8708814705_2\" function=\"internal\">\n        <lane id=\":8708814705_2_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"4.26\" length=\"3.37\" shape=\"34787.23,30051.66 34786.54,30051.40 34786.11,30050.86 34785.94,30050.04 34786.03,30048.94\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814705_3"
+      ],
+      "text": "<edge id=\":8708814705_3\" function=\"internal\">\n        <lane id=\":8708814705_3_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"4.29\" length=\"3.39\" shape=\"34781.45,30056.65 34781.54,30055.54 34781.36,30054.71 34780.93,30054.17 34780.23,30053.91\"/>\n        <lane id=\":8708814705_3_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"6.32\" length=\"8.64\" shape=\"34784.61,30057.18 34784.73,30054.63 34784.11,30052.70 34782.77,30051.40 34780.68,30050.74\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814705_5"
+      ],
+      "text": "<edge id=\":8708814705_5\" function=\"internal\">\n        <lane id=\":8708814705_5_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"8.75\" shape=\"34784.61,30057.18 34784.54,30054.57 34783.73,30052.79 34782.93,30051.01 34782.88,30048.40\"/>\n        <lane id=\":8708814705_5_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"8.75\" shape=\"34784.61,30057.18 34786.03,30048.94\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814706_0"
+      ],
+      "text": "<edge id=\":8708814706_0\" function=\"internal\">\n        <lane id=\":8708814706_0_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"4.46\" length=\"3.47\" shape=\"34782.32,30041.06 34783.16,30041.03 34783.83,30040.68 34784.34,30040.02 34784.67,30039.04\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814706_1"
+      ],
+      "text": "<edge id=\":8708814706_1\" function=\"internal\">\n        <lane id=\":8708814706_1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"6.79\" shape=\"34782.32,30041.06 34789.05,30041.98\"/>\n        <lane id=\":8708814706_1_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"6.79\" shape=\"34781.81,30044.22 34788.54,30045.14\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814706_3"
+      ],
+      "text": "<edge id=\":8708814706_3\" function=\"internal\">\n        <lane id=\":8708814706_3_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"7.63\" shape=\"34783.20,30046.52 34784.67,30039.04\"/>\n        <lane id=\":8708814706_3_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"7.63\" shape=\"34786.34,30047.20 34787.79,30039.70\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":8708814706_5"
+      ],
+      "text": "<edge id=\":8708814706_5\" function=\"internal\">\n        <lane id=\":8708814706_5_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"4.37\" length=\"3.40\" shape=\"34786.34,30047.20 34786.63,30046.20 34787.09,30045.53 34787.73,30045.18 34788.54,30045.14\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_0"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_0\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_0_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.74\" shape=\"34813.68,30047.47 34811.99,30057.12\"/>\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_0_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.74\" shape=\"34810.55,30046.82 34808.84,30056.55\"/>\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_0_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.74\" shape=\"34807.34,30046.53 34805.70,30055.93\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_3"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_3\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_3_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"7.61\" length=\"6.15\" shape=\"34807.34,30046.53 34806.22,30049.83 34804.56,30051.91\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_12"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_12\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_12_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"7.61\" length=\"5.92\" shape=\"34804.56,30051.91 34804.45,30052.05 34802.03,30053.20 34798.96,30053.27\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_4"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_4\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_4_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"4.60\" length=\"3.81\" shape=\"34800.20,30043.50 34798.83,30043.41 34797.82,30043.54 34797.15,30043.89 34796.84,30044.47\"/>\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_4_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"3.61\" length=\"1.97\" shape=\"34800.25,30046.74 34800.53,30046.65 34800.36,30046.27 34800.07,30045.71 34799.98,30045.09\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_6"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_6\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_6_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"8.09\" length=\"14.98\" shape=\"34800.25,30046.74 34804.57,30047.87 34807.45,30049.88 34808.87,30052.78 34808.84,30056.55\"/>\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_6_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"7.37\" length=\"12.27\" shape=\"34800.25,30046.74 34803.19,30047.67 34805.08,30049.51 34805.92,30052.26 34805.70,30055.93\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_8"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_8\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_8_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"4.58\" length=\"4.08\" shape=\"34794.84,30054.17 34794.91,30054.95 34795.42,30055.57 34796.37,30056.03 34797.77,30056.34\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        ":cluster_1054352853_200778875_2351898127_2351898128_9"
+      ],
+      "text": "<edge id=\":cluster_1054352853_200778875_2351898127_2351898128_9\" function=\"internal\">\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_9_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.77\" shape=\"34794.84,30054.17 34796.84,30044.47\"/>\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_9_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.77\" shape=\"34797.99,30054.75 34799.98,30045.09\"/>\n        <lane id=\":cluster_1054352853_200778875_2351898127_2351898128_9_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"9.77\" shape=\"34801.19,30055.04 34803.12,30045.71\"/>\n    </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "134128746#0"
+      ],
+      "text": "<edge id=\"134128746#0\" from=\"1475083769\" to=\"8708814706\" name=\"Залуучуудын гудамж\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34701.32,30031.61 34776.90,30041.94 34785.43,30043.10\">\n    <lane id=\"134128746#0_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"81.35\" shape=\"34701.68,30030.04 34777.12,30040.35 34778.68,30040.57 34782.32,30041.06\" />\n    <lane id=\"134128746#0_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"81.35\" shape=\"34701.25,30033.22 34776.68,30043.53 34778.25,30043.74 34781.81,30044.22\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "134128746#1"
+      ],
+      "text": "<edge id=\"134128746#1\" from=\"8708814706\" to=\"cluster_1054352853_200778875_2351898127_2351898128\" name=\"Залуучуудын гудамж\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34785.43,30043.10 34799.98,30045.09\">\n    <lane id=\"134128746#1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"11.53\" shape=\"34789.05,30041.98 34800.20,30043.50\" />\n    <lane id=\"134128746#1_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"11.53\" shape=\"34788.54,30045.14 34800.25,30046.74\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "159026667#1~1"
+      ],
+      "text": "<edge id=\"159026667#1~1\" from=\"1630751518\" to=\"8708814705\" priority=\"10\" type=\"highway.tertiary\" spreadType=\"center\" shape=\"34768.28,30143.78 34778.39,30084.24 34783.73,30052.79\">\n    <lane id=\"159026667#1~1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"82.79\" shape=\"34767.59,30138.27 34776.81,30083.97 34780.93,30059.71 34781.45,30056.65\" />\n    <lane id=\"159026667#1~1_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"82.79\" shape=\"34770.75,30138.81 34779.97,30084.51 34784.09,30060.24 34784.61,30057.18\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "159026667#2"
+      ],
+      "text": "<edge id=\"159026667#2\" from=\"8708814705\" to=\"8708814706\" priority=\"10\" type=\"highway.tertiary\" spreadType=\"center\">\n    <lane id=\"159026667#2_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"1.84\" shape=\"34782.88,30048.40 34783.20,30046.52\" />\n    <lane id=\"159026667#2_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"1.84\" shape=\"34786.03,30048.94 34786.34,30047.20\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "159026667#3"
+      ],
+      "text": "<edge id=\"159026667#3\" from=\"8708814706\" to=\"10580980207\" priority=\"10\" type=\"highway.tertiary\" spreadType=\"center\" shape=\"34785.43,30043.10 34791.87,30013.06 34794.52,30000.67\">\n    <lane id=\"159026667#3_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"35.35\" shape=\"34784.67,30039.04 34785.37,30035.77 34790.31,30012.72 34792.07,30004.47\" />\n    <lane id=\"159026667#3_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"35.35\" shape=\"34787.79,30039.70 34788.50,30036.44 34793.43,30013.40 34795.20,30005.14\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "226346896#1"
+      ],
+      "text": "<edge id=\"226346896#1\" from=\"cluster_1054352853_200778875_2351898127_2351898128\" to=\"8708814705\" name=\"Залуучуудын гудамж\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34797.99,30054.75 34783.73,30052.79\">\n    <lane id=\"226346896#1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"11.47\" shape=\"34797.77,30056.34 34786.78,30054.82\" />\n    <lane id=\"226346896#1_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"11.47\" shape=\"34798.96,30053.27 34787.23,30051.66\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "226346896#2"
+      ],
+      "text": "<edge id=\"226346896#2\" from=\"8708814705\" to=\"2351898124\" name=\"Залуучуудын гудамж\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34783.73,30052.79 34775.84,30051.67 34698.92,30040.78\">\n    <lane id=\"226346896#2_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"82.19\" shape=\"34780.23,30053.91 34776.28,30053.35 34775.62,30053.25 34698.84,30042.39\" />\n    <lane id=\"226346896#2_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"82.19\" shape=\"34780.68,30050.74 34776.74,30050.18 34776.06,30050.09 34699.29,30039.22\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "58487153#4~1"
+      ],
+      "text": "<edge id=\"58487153#4~1\" from=\"13830236393\" to=\"cluster_1054352853_200778875_2351898127_2351898128\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34896.66,29623.97 34883.91,29685.30 34870.93,29747.72 34837.14,29918.88 34810.55,30046.82\">\n    <lane id=\"58487153#4~1_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"426.86\" shape=\"34898.82,29629.32 34887.04,29685.95 34874.07,29748.36 34840.28,29919.52 34815.11,30040.62 34813.68,30047.47\" />\n    <lane id=\"58487153#4~1_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"426.86\" shape=\"34895.68,29628.67 34883.91,29685.30 34870.93,29747.72 34837.14,29918.88 34811.97,30039.97 34810.55,30046.82\" />\n    <lane id=\"58487153#4~1_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"426.86\" shape=\"34892.55,29628.02 34880.78,29684.65 34867.79,29747.08 34834.00,29918.24 34808.84,30039.32 34807.34,30046.53\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "58487153#6"
+      ],
+      "text": "<edge id=\"58487153#6\" from=\"cluster_1054352853_200778875_2351898127_2351898128\" to=\"2925789335\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34808.84,30056.55 34795.40,30131.28\">\n    <lane id=\"58487153#6_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"71.32\" shape=\"34811.99,30057.12 34810.71,30064.23 34799.37,30127.29\" />\n    <lane id=\"58487153#6_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"71.32\" shape=\"34808.84,30056.55 34807.56,30063.66 34796.22,30126.73\" />\n    <lane id=\"58487153#6_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"71.32\" shape=\"34805.70,30055.93 34804.41,30063.09 34793.07,30126.16\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "90810958#0~2"
+      ],
+      "text": "<edge id=\"90810958#0~2\" from=\"6236463137\" to=\"cluster_1054352853_200778875_2351898127_2351898128\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34781.73,30143.68 34797.99,30054.75\">\n    <lane id=\"90810958#0~2_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"86.66\" shape=\"34779.27,30139.32 34793.51,30061.47 34794.84,30054.17\" />\n    <lane id=\"90810958#0~2_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"86.66\" shape=\"34782.42,30139.90 34796.66,30062.04 34797.99,30054.75\" />\n    <lane id=\"90810958#0~2_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"86.66\" shape=\"34785.57,30140.48 34799.80,30062.62 34801.19,30055.04\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "edge",
+        "90810958#2"
+      ],
+      "text": "<edge id=\"90810958#2\" from=\"cluster_1054352853_200778875_2351898127_2351898128\" to=\"2925789096\" name=\"Их тойруу\" priority=\"12\" type=\"highway.primary\" spreadType=\"center\" shape=\"34799.98,30045.09 34805.13,30018.80 34825.81,29916.90 34860.52,29745.89 34872.73,29682.99 34885.96,29614.87 34896.83,29558.89\">\n    <lane id=\"90810958#2_0\" index=\"0\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"481.28\" shape=\"34796.84,30044.47 34798.21,30037.48 34801.99,30018.17 34822.67,29916.26 34857.38,29745.27 34869.59,29682.38 34882.82,29614.26 34890.93,29572.49\" />\n    <lane id=\"90810958#2_1\" index=\"1\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"481.28\" shape=\"34799.98,30045.09 34801.35,30038.10 34805.13,30018.80 34825.81,29916.90 34860.52,29745.89 34872.73,29682.99 34885.96,29614.87 34894.07,29573.10\" />\n    <lane id=\"90810958#2_2\" index=\"2\" disallow=\"tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone\" speed=\"16.67\" length=\"481.28\" shape=\"34803.12,30045.71 34804.49,30038.71 34808.27,30019.43 34828.95,29917.54 34863.66,29746.51 34875.87,29683.60 34889.10,29615.48 34897.21,29573.72\" />\n  </edge>"
+    },
+    {
+      "key": [
+        "junction",
+        "8708814705"
+      ],
+      "text": "<junction id=\"8708814705\" type=\"priority\" x=\"34783.73\" y=\"30052.79\" incLanes=\"226346896#1_0 226346896#1_1 159026667#1~1_0 159026667#1~1_1\" intLanes=\":8708814705_0_0 :8708814705_0_1 :8708814705_2_0 :8708814705_3_0 :8708814705_3_1 :8708814705_5_0 :8708814705_5_1\" shape=\"34781.28,30048.13 34780.91,30049.16 34779.88,30056.38 34786.18,30057.45 34786.55,30056.42 34787.58,30049.20\" customShape=\"1\">\n        <request index=\"0\" response=\"0000000\" foes=\"1111000\" cont=\"0\"/>\n        <request index=\"1\" response=\"0000000\" foes=\"1111000\" cont=\"0\"/>\n        <request index=\"2\" response=\"0000000\" foes=\"1100000\" cont=\"0\"/>\n        <request index=\"3\" response=\"0000011\" foes=\"0000011\" cont=\"0\"/>\n        <request index=\"4\" response=\"0000011\" foes=\"0000011\" cont=\"0\"/>\n        <request index=\"5\" response=\"0000111\" foes=\"0000111\" cont=\"0\"/>\n        <request index=\"6\" response=\"0000111\" foes=\"0000111\" cont=\"0\"/>\n    </junction>"
+    },
+    {
+      "key": [
+        "junction",
+        "8708814706"
+      ],
+      "text": "<junction id=\"8708814706\" type=\"priority\" x=\"34785.43\" y=\"30043.10\" incLanes=\"134128746#0_0 134128746#0_1 159026667#2_0 159026667#2_1\" intLanes=\":8708814706_0_0 :8708814706_1_0 :8708814706_1_1 :8708814706_3_0 :8708814706_3_1 :8708814706_5_0\" shape=\"34783.10,30038.70 34782.57,30039.48 34781.50,30046.16 34787.76,30047.50 34788.29,30046.72 34789.36,30040.04\" customShape=\"1\">\n        <request index=\"0\" response=\"000000\" foes=\"011000\" cont=\"0\"/>\n        <request index=\"1\" response=\"000000\" foes=\"111000\" cont=\"0\"/>\n        <request index=\"2\" response=\"000000\" foes=\"111000\" cont=\"0\"/>\n        <request index=\"3\" response=\"000111\" foes=\"000111\" cont=\"0\"/>\n        <request index=\"4\" response=\"000111\" foes=\"000111\" cont=\"0\"/>\n        <request index=\"5\" response=\"000110\" foes=\"000110\" cont=\"0\"/>\n    </junction>"
+    },
+    {
+      "key": [
+        "junction",
+        "cluster_1054352853_200778875_2351898127_2351898128"
+      ],
+      "text": "<junction id=\"cluster_1054352853_200778875_2351898127_2351898128\" type=\"traffic_light\" x=\"34804.34\" y=\"30050.80\" incLanes=\"58487153#4~1_0 58487153#4~1_1 58487153#4~1_2 134128746#1_0 134128746#1_1 90810958#0~2_0 90810958#0~2_1 90810958#0~2_2\" intLanes=\":cluster_1054352853_200778875_2351898127_2351898128_0_0 :cluster_1054352853_200778875_2351898127_2351898128_0_1 :cluster_1054352853_200778875_2351898127_2351898128_0_2 :cluster_1054352853_200778875_2351898127_2351898128_12_0 :cluster_1054352853_200778875_2351898127_2351898128_4_0 :cluster_1054352853_200778875_2351898127_2351898128_4_1 :cluster_1054352853_200778875_2351898127_2351898128_6_0 :cluster_1054352853_200778875_2351898127_2351898128_6_1 :cluster_1054352853_200778875_2351898127_2351898128_8_0 :cluster_1054352853_200778875_2351898127_2351898128_9_0 :cluster_1054352853_200778875_2351898127_2351898128_9_1 :cluster_1054352853_200778875_2351898127_2351898128_9_2\" shape=\"34800.55,30045.20 34798.71,30054.56 34808.13,30056.40 34809.97,30047.04\" customShape=\"1\">\n        <request index=\"0\"  response=\"000000000000\" foes=\"000011000000\" cont=\"0\"/>\n        <request index=\"1\"  response=\"000000000000\" foes=\"000011000000\" cont=\"0\"/>\n        <request index=\"2\"  response=\"000000000000\" foes=\"000011000000\" cont=\"0\"/>\n        <request index=\"3\"  response=\"111000000000\" foes=\"111011000000\" cont=\"1\"/>\n        <request index=\"4\"  response=\"111000000000\" foes=\"111000000000\" cont=\"0\"/>\n        <request index=\"5\"  response=\"111000000000\" foes=\"111000000000\" cont=\"0\"/>\n        <request index=\"6\"  response=\"111000001111\" foes=\"111000001111\" cont=\"0\"/>\n        <request index=\"7\"  response=\"111000001111\" foes=\"111000001111\" cont=\"0\"/>\n        <request index=\"8\"  response=\"000000000000\" foes=\"000000000000\" cont=\"0\"/>\n        <request index=\"9\"  response=\"000000000000\" foes=\"000011111000\" cont=\"0\"/>\n        <request index=\"10\" response=\"000000000000\" foes=\"000011111000\" cont=\"0\"/>\n        <request index=\"11\" response=\"000000000000\" foes=\"000011111000\" cont=\"0\"/>\n    </junction>"
+    },
+    {
+      "key": [
+        "junction",
+        ":cluster_1054352853_200778875_2351898127_2351898128_12_0"
+      ],
+      "text": "<junction id=\":cluster_1054352853_200778875_2351898127_2351898128_12_0\" type=\"internal\" x=\"34804.56\" y=\"30051.91\" incLanes=\":cluster_1054352853_200778875_2351898127_2351898128_3_0 90810958#0~2_0 90810958#0~2_1 90810958#0~2_2\" intLanes=\":cluster_1054352853_200778875_2351898127_2351898128_6_0 :cluster_1054352853_200778875_2351898127_2351898128_6_1 :cluster_1054352853_200778875_2351898127_2351898128_9_0 :cluster_1054352853_200778875_2351898127_2351898128_9_1 :cluster_1054352853_200778875_2351898127_2351898128_9_2\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#0",
+        "0",
+        "159026667#3",
+        "0"
+      ],
+      "text": "<connection from=\"134128746#0\" to=\"159026667#3\" fromLane=\"0\" toLane=\"0\" via=\":8708814706_0_0\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#0",
+        "0",
+        "134128746#1",
+        "0"
+      ],
+      "text": "<connection from=\"134128746#0\" to=\"134128746#1\" fromLane=\"0\" toLane=\"0\" via=\":8708814706_1_0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#0",
+        "1",
+        "134128746#1",
+        "1"
+      ],
+      "text": "<connection from=\"134128746#0\" to=\"134128746#1\" fromLane=\"1\" toLane=\"1\" via=\":8708814706_1_1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#1",
+        "0",
+        "90810958#2",
+        "0"
+      ],
+      "text": "<connection from=\"134128746#1\" to=\"90810958#2\" fromLane=\"0\" toLane=\"0\" via=\":cluster_1054352853_200778875_2351898127_2351898128_4_0\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"4\" dir=\"r\" state=\"o\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#1",
+        "1",
+        "90810958#2",
+        "1"
+      ],
+      "text": "<connection from=\"134128746#1\" to=\"90810958#2\" fromLane=\"1\" toLane=\"1\" via=\":cluster_1054352853_200778875_2351898127_2351898128_4_1\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"5\" dir=\"r\" state=\"o\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#1",
+        "1",
+        "58487153#6",
+        "1"
+      ],
+      "text": "<connection from=\"134128746#1\" to=\"58487153#6\" fromLane=\"1\" toLane=\"1\" via=\":cluster_1054352853_200778875_2351898127_2351898128_6_0\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"6\" dir=\"l\" state=\"o\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "134128746#1",
+        "1",
+        "58487153#6",
+        "2"
+      ],
+      "text": "<connection from=\"134128746#1\" to=\"58487153#6\" fromLane=\"1\" toLane=\"2\" via=\":cluster_1054352853_200778875_2351898127_2351898128_6_1\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"7\" dir=\"l\" state=\"o\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#1~1",
+        "0",
+        "226346896#2",
+        "0"
+      ],
+      "text": "<connection from=\"159026667#1~1\" to=\"226346896#2\" fromLane=\"0\" toLane=\"0\" via=\":8708814705_3_0\" dir=\"r\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#1~1",
+        "1",
+        "226346896#2",
+        "1"
+      ],
+      "text": "<connection from=\"159026667#1~1\" to=\"226346896#2\" fromLane=\"1\" toLane=\"1\" via=\":8708814705_3_1\" dir=\"r\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#1~1",
+        "1",
+        "159026667#2",
+        "0"
+      ],
+      "text": "<connection from=\"159026667#1~1\" to=\"159026667#2\" fromLane=\"1\" toLane=\"0\" via=\":8708814705_5_0\" dir=\"s\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#1~1",
+        "1",
+        "159026667#2",
+        "1"
+      ],
+      "text": "<connection from=\"159026667#1~1\" to=\"159026667#2\" fromLane=\"1\" toLane=\"1\" via=\":8708814705_5_1\" dir=\"s\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#2",
+        "0",
+        "159026667#3",
+        "0"
+      ],
+      "text": "<connection from=\"159026667#2\" to=\"159026667#3\" fromLane=\"0\" toLane=\"0\" via=\":8708814706_3_0\" dir=\"s\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#2",
+        "1",
+        "159026667#3",
+        "1"
+      ],
+      "text": "<connection from=\"159026667#2\" to=\"159026667#3\" fromLane=\"1\" toLane=\"1\" via=\":8708814706_3_1\" dir=\"s\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "159026667#2",
+        "1",
+        "134128746#1",
+        "1"
+      ],
+      "text": "<connection from=\"159026667#2\" to=\"134128746#1\" fromLane=\"1\" toLane=\"1\" via=\":8708814706_5_0\" dir=\"l\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "226346896#1",
+        "0",
+        "226346896#2",
+        "0"
+      ],
+      "text": "<connection from=\"226346896#1\" to=\"226346896#2\" fromLane=\"0\" toLane=\"0\" via=\":8708814705_0_0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "226346896#1",
+        "1",
+        "226346896#2",
+        "1"
+      ],
+      "text": "<connection from=\"226346896#1\" to=\"226346896#2\" fromLane=\"1\" toLane=\"1\" via=\":8708814705_0_1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "226346896#1",
+        "1",
+        "159026667#2",
+        "1"
+      ],
+      "text": "<connection from=\"226346896#1\" to=\"159026667#2\" fromLane=\"1\" toLane=\"1\" via=\":8708814705_2_0\" dir=\"l\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "58487153#4~1",
+        "0",
+        "58487153#6",
+        "0"
+      ],
+      "text": "<connection from=\"58487153#4~1\" to=\"58487153#6\" fromLane=\"0\" toLane=\"0\" via=\":cluster_1054352853_200778875_2351898127_2351898128_0_0\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"0\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "58487153#4~1",
+        "1",
+        "58487153#6",
+        "1"
+      ],
+      "text": "<connection from=\"58487153#4~1\" to=\"58487153#6\" fromLane=\"1\" toLane=\"1\" via=\":cluster_1054352853_200778875_2351898127_2351898128_0_1\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"1\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "58487153#4~1",
+        "2",
+        "58487153#6",
+        "2"
+      ],
+      "text": "<connection from=\"58487153#4~1\" to=\"58487153#6\" fromLane=\"2\" toLane=\"2\" via=\":cluster_1054352853_200778875_2351898127_2351898128_0_2\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"2\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "58487153#4~1",
+        "2",
+        "226346896#1",
+        "1"
+      ],
+      "text": "<connection from=\"58487153#4~1\" to=\"226346896#1\" fromLane=\"2\" toLane=\"1\" via=\":cluster_1054352853_200778875_2351898127_2351898128_3_0\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"3\" dir=\"l\" state=\"o\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "90810958#0~2",
+        "0",
+        "226346896#1",
+        "0"
+      ],
+      "text": "<connection from=\"90810958#0~2\" to=\"226346896#1\" fromLane=\"0\" toLane=\"0\" via=\":cluster_1054352853_200778875_2351898127_2351898128_8_0\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"8\" dir=\"r\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "90810958#0~2",
+        "0",
+        "90810958#2",
+        "0"
+      ],
+      "text": "<connection from=\"90810958#0~2\" to=\"90810958#2\" fromLane=\"0\" toLane=\"0\" via=\":cluster_1054352853_200778875_2351898127_2351898128_9_0\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"9\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "90810958#0~2",
+        "1",
+        "90810958#2",
+        "1"
+      ],
+      "text": "<connection from=\"90810958#0~2\" to=\"90810958#2\" fromLane=\"1\" toLane=\"1\" via=\":cluster_1054352853_200778875_2351898127_2351898128_9_1\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"10\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        "90810958#0~2",
+        "2",
+        "90810958#2",
+        "2"
+      ],
+      "text": "<connection from=\"90810958#0~2\" to=\"90810958#2\" fromLane=\"2\" toLane=\"2\" via=\":cluster_1054352853_200778875_2351898127_2351898128_9_2\" tl=\"cluster_1054352853_200778875_2351898127_2351898128\" linkIndex=\"11\" dir=\"s\" state=\"O\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_0",
+        "0",
+        "226346896#2",
+        "0"
+      ],
+      "text": "<connection from=\":8708814705_0\" to=\"226346896#2\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_0",
+        "1",
+        "226346896#2",
+        "1"
+      ],
+      "text": "<connection from=\":8708814705_0\" to=\"226346896#2\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_2",
+        "0",
+        "159026667#2",
+        "1"
+      ],
+      "text": "<connection from=\":8708814705_2\" to=\"159026667#2\" fromLane=\"0\" toLane=\"1\" dir=\"l\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_3",
+        "0",
+        "226346896#2",
+        "0"
+      ],
+      "text": "<connection from=\":8708814705_3\" to=\"226346896#2\" fromLane=\"0\" toLane=\"0\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_3",
+        "1",
+        "226346896#2",
+        "1"
+      ],
+      "text": "<connection from=\":8708814705_3\" to=\"226346896#2\" fromLane=\"1\" toLane=\"1\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_5",
+        "0",
+        "159026667#2",
+        "0"
+      ],
+      "text": "<connection from=\":8708814705_5\" to=\"159026667#2\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814705_5",
+        "1",
+        "159026667#2",
+        "1"
+      ],
+      "text": "<connection from=\":8708814705_5\" to=\"159026667#2\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814706_0",
+        "0",
+        "159026667#3",
+        "0"
+      ],
+      "text": "<connection from=\":8708814706_0\" to=\"159026667#3\" fromLane=\"0\" toLane=\"0\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814706_1",
+        "0",
+        "134128746#1",
+        "0"
+      ],
+      "text": "<connection from=\":8708814706_1\" to=\"134128746#1\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814706_1",
+        "1",
+        "134128746#1",
+        "1"
+      ],
+      "text": "<connection from=\":8708814706_1\" to=\"134128746#1\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814706_3",
+        "0",
+        "159026667#3",
+        "0"
+      ],
+      "text": "<connection from=\":8708814706_3\" to=\"159026667#3\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814706_3",
+        "1",
+        "159026667#3",
+        "1"
+      ],
+      "text": "<connection from=\":8708814706_3\" to=\"159026667#3\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":8708814706_5",
+        "0",
+        "134128746#1",
+        "1"
+      ],
+      "text": "<connection from=\":8708814706_5\" to=\"134128746#1\" fromLane=\"0\" toLane=\"1\" dir=\"l\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_0",
+        "0",
+        "58487153#6",
+        "0"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_0\" to=\"58487153#6\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_0",
+        "1",
+        "58487153#6",
+        "1"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_0\" to=\"58487153#6\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_0",
+        "2",
+        "58487153#6",
+        "2"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_0\" to=\"58487153#6\" fromLane=\"2\" toLane=\"2\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_3",
+        "0",
+        "226346896#1",
+        "1"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_3\" to=\"226346896#1\" fromLane=\"0\" toLane=\"1\" via=\":cluster_1054352853_200778875_2351898127_2351898128_12_0\" dir=\"l\" state=\"m\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_12",
+        "0",
+        "226346896#1",
+        "1"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_12\" to=\"226346896#1\" fromLane=\"0\" toLane=\"1\" dir=\"l\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_4",
+        "0",
+        "90810958#2",
+        "0"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_4\" to=\"90810958#2\" fromLane=\"0\" toLane=\"0\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_4",
+        "1",
+        "90810958#2",
+        "1"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_4\" to=\"90810958#2\" fromLane=\"1\" toLane=\"1\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_6",
+        "0",
+        "58487153#6",
+        "1"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_6\" to=\"58487153#6\" fromLane=\"0\" toLane=\"1\" dir=\"l\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_6",
+        "1",
+        "58487153#6",
+        "2"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_6\" to=\"58487153#6\" fromLane=\"1\" toLane=\"2\" dir=\"l\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_8",
+        "0",
+        "226346896#1",
+        "0"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_8\" to=\"226346896#1\" fromLane=\"0\" toLane=\"0\" dir=\"r\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_9",
+        "0",
+        "90810958#2",
+        "0"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_9\" to=\"90810958#2\" fromLane=\"0\" toLane=\"0\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_9",
+        "1",
+        "90810958#2",
+        "1"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_9\" to=\"90810958#2\" fromLane=\"1\" toLane=\"1\" dir=\"s\" state=\"M\"/>"
+    },
+    {
+      "key": [
+        "connection",
+        ":cluster_1054352853_200778875_2351898127_2351898128_9",
+        "2",
+        "90810958#2",
+        "2"
+      ],
+      "text": "<connection from=\":cluster_1054352853_200778875_2351898127_2351898128_9\" to=\"90810958#2\" fromLane=\"2\" toLane=\"2\" dir=\"s\" state=\"M\"/>"
+    }
+  ],
+  "additions": []
+}
