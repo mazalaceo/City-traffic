@@ -1,0 +1,4 @@
+place,reported_total_lanes,reported_extent,verdict,candidate_edges,mapped_lane_counts,reason,source
+Саппорогийн уулзвар - Таван шарын уулзвар,6,3.5 km,cannot place,194,"2,3,4,5",Matching street names do not establish exact reported endpoints or bridge extent.,REPORTED search excerpt supplied by requester; original not opened
+Толгойт - Ард Аюуш (Гэмтлийн эмнэлэг - Содон хороолол),6,new road,cannot place,121,"1,2,3",Matching street names do not establish exact reported endpoints or bridge extent.,REPORTED search excerpt supplied by requester; original not opened
+Олимпийн гүүр,4,750 m,cannot place,24,"2,3,4,5",Matching street names do not establish exact reported endpoints or bridge extent.,REPORTED search excerpt supplied by requester; original not opened

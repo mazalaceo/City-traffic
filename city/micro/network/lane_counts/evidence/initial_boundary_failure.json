@@ -1,0 +1,8 @@
+{
+ "status": "VERIFIED SUMO failure during first N replay; extractor fixed before completion",
+ "command": "python3 city/micro/network/lane_counts/study.py",
+ "completed_before_failure": 15,
+ "error": "Vehicle 'v74528.visit0' has no valid route. No connection between edge '1000000043577' and edge '1000000049866'.",
+ "cause": "Two retained side roads meet at a cut fringe junction. They must be separate visits because the junction is outside the cut-out.",
+ "repair": "Split visits at every missing cut-out edge connection. Preserve every selected edge occurrence and use source upstream exit times for each entry. Never ignore a route error."
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "link": [
+   "-1000000043572",
+   "1010694249~10",
+   "0",
+   "0"
+  ],
+  "other": [
+   "-1000000043573",
+   "1010694249~10",
+   "0",
+   "0"
+  ],
+  "reason": "Previously separate receiving lanes now merge; neither represented link yielded."
+ },
+ {
+  "link": [
+   "-198680844#5~4",
+   "1428339672#1",
+   "0",
+   "0"
+  ],
+  "other": [
+   "443496061#4~16",
+   "1428339672#1",
+   "0",
+   "0"
+  ],
+  "reason": "Previously separate receiving lanes now merge; neither represented link yielded."
+ }
+]

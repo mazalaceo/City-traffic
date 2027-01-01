@@ -1,0 +1,7 @@
+demand,case,seeds,scheduled_per_seed,finished_min,finished_max,unfinished_share_max,delay_mean_s,delay_min_s,delay_max_s,paired_delay_delta_min_s,paired_delay_delta_max_s,collisions,teleports,warning_count,comparison_valid,reason
+D_s42,before,5,2935,2905,2917,0.010221465076660987,134.169,125.17312,144.30076,0.0,0.0,2,0,3,false,FAIL safety; see round2_verdict.json
+D_s42,two,5,2935,2905,2915,0.010221465076660987,181.57736,168.90393,199.70184,28.20137,74.45001,47,0,77,false,FAIL safety; see round2_verdict.json
+D_s42,flare,5,2935,2908,2926,0.009199318568994889,162.69604,139.71728,203.01554,-4.56567,77.84242,48,0,77,false,FAIL safety; see round2_verdict.json
+N_s42,before,5,2619,2523,2541,0.03665521191294387,201.54863,188.20837,218.17487,0.0,0.0,1,0,1,false,FAIL safety; see round2_verdict.json
+N_s42,two,5,2619,2485,2503,0.051164566628484155,299.84769,286.4019,312.80566,85.56306,119.22115,85,0,113,false,FAIL safety; see round2_verdict.json
+N_s42,flare,5,2619,2503,2523,0.044291714394807176,283.39467,263.47156,295.59667,54.48194,107.3883,74,0,104,false,FAIL safety; see round2_verdict.json

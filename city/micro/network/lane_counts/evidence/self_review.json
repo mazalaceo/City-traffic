@@ -1,0 +1,99 @@
+{
+ "status": "VERIFIED requirement-by-requirement review; candidates still fail",
+ "previous_audit": {
+  "status": "VERIFIED local file screen; MAPPED road claims; ASSUMED thresholds",
+  "inputs": {
+   "v25p": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+   "roads": "ed08e108f2b22c813968871d6d774e50dad020be02e09d940ae7c9ab33885f88"
+  },
+  "main_edges": 10827,
+  "wide_edges": 984,
+  "wide_ways": 291,
+  "wide_unknown_osm_ways": 1,
+  "wide_groups": {
+   "the map contradicts itself": 236,
+   "no contradiction": 726,
+   "contradicted by a city text": 22
+  },
+  "too_few_edges": 87,
+  "count_sources": {
+   "ASSUMED builder default 1/direction": 604,
+   "MAPPED tag matches": 9577,
+   "ASSUMED converter default; builder origin UNKNOWN": 453,
+   "UNKNOWN tag/map mismatch": 137,
+   "UNKNOWN untagged/converter-derived count": 56
+  },
+  "widths": {
+   "3.20 default": 16794,
+   "1.60": 2,
+   "2.33": 60
+  },
+  "geometry_incomplete_ways": 0,
+  "local_questions": 289
+ },
+ "revised_audit": {
+  "status": "VERIFIED local file screen; MAPPED road claims; ASSUMED thresholds",
+  "inputs": {
+   "v25p": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+   "roads": "ed08e108f2b22c813968871d6d774e50dad020be02e09d940ae7c9ab33885f88"
+  },
+  "main_edges": 10827,
+  "wide_edges": 984,
+  "wide_ways": 291,
+  "wide_unknown_osm_ways": 1,
+  "wide_groups": {
+   "the map contradicts itself": 243,
+   "no contradiction": 719,
+   "contradicted by a city text": 22
+  },
+  "too_few_edges": 87,
+  "count_sources": {
+   "ASSUMED default candidate; builder provenance UNKNOWN": 604,
+   "MAPPED tag matches": 9577,
+   "ASSUMED converter default; builder origin UNKNOWN": 453,
+   "UNKNOWN tag/map mismatch": 137,
+   "UNKNOWN untagged/converter-derived count": 56
+  },
+  "widths": {
+   "3.20 default": 16794,
+   "1.60": 2,
+   "2.33": 60
+  },
+  "geometry_incomplete_ways": 0,
+  "local_questions": 296
+ },
+ "archive_inputs_reproduced": 30,
+ "new_traffic_simulations": 0,
+ "initial_available_mb": 2776,
+ "static_checks": "both rejected; SUMO load not performed",
+ "requirements": "REVIEW.md",
+ "commit": "not attempted: AGENTS.md reserves read-only .git for runner",
+ "pytest_command": "python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts/test_lane_counts.py",
+ "pytest_output": ".................                                                        [100%]\n17 passed in 0.55s\n",
+ "load_checks": {
+  "two": {
+   "load_checked": true,
+   "admitted": false,
+   "errors": [
+    "33 disconnected lane endpoints; maximum 36.325 m"
+   ],
+   "warnings": {
+    "before": {},
+    "two": {}
+   }
+  },
+  "flare": {
+   "load_checked": true,
+   "admitted": false,
+   "errors": [
+    "39 disconnected lane endpoints; maximum 36.325 m"
+   ],
+   "warnings": {
+    "before": {},
+    "flare": {}
+   }
+  }
+ },
+ "zero_step_loads": 4,
+ "diff_check": "empty output; exit 0"
+}

@@ -1,0 +1,28 @@
+{
+ "status": "ASSUMED version A authorized in round 2; local painted lanes UNKNOWN",
+ "question": "On the approach to the avenue, are lanes 0/right and 3/left turn-only, with lanes 1 and 2 going straight?",
+ "map_link": "https://www.openstreetmap.org/way/1428339667",
+ "signs": [
+  {
+   "edge": "1428339667#0",
+   "street": "Ногоон нуурын гудамж",
+   "a_same_undivided_total": "yes",
+   "b_halves_do_not_fit": "yes",
+   "b_gap_m": "9.08",
+   "b_minimum_m": "12.8"
+  },
+  {
+   "edge": "1428339667#1",
+   "street": "Ногоон нуурын гудамж",
+   "a_same_undivided_total": "unknown",
+   "b_halves_do_not_fit": "yes",
+   "b_gap_m": "9.17",
+   "b_minimum_m": "12.8"
+  }
+ ],
+ "alternatives": [
+  "Four straight lanes into two need a protected merge: unsafe simultaneous entry.",
+  "Reduce this road too: no road-specific source authorizes that correction.",
+  "Change signal/yield phases: a different signal design, outside this candidate."
+ ]
+}

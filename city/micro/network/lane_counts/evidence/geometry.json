@@ -1,0 +1,7 @@
+{
+ "status": "VERIFIED osm/roads.json structure",
+ "ways": 1921,
+ "inline_geometry": 0,
+ "explanation": "Geometry reconstructed from referenced OSM nodes when all are present; missing nodes listed.",
+ "incomplete": []
+}

@@ -1,0 +1,29 @@
+{
+ "status": "VERIFIED SOFTWARE TEST failures; no correction admitted",
+ "candidates": {
+  "two": {
+   "admitted": false,
+   "geometry_errors": [
+    "33 disconnected lane endpoints; maximum 36.325 m"
+   ],
+   "collisions": 84,
+   "load_warnings": {},
+   "physical_free_driving_times": "UNKNOWN: disconnected geometry",
+   "right_of_way": "Index dimensions checked; physical conflict safety FAILED/UNKNOWN",
+   "comparison": "INVALID because geometry check failed"
+  },
+  "flare": {
+   "admitted": false,
+   "geometry_errors": [
+    "39 disconnected lane endpoints; maximum 36.325 m"
+   ],
+   "collisions": 1,
+   "load_warnings": {},
+   "physical_free_driving_times": "UNKNOWN: disconnected geometry",
+   "right_of_way": "Index dimensions checked; physical conflict safety FAILED/UNKNOWN",
+   "comparison": "INVALID because geometry check failed"
+  }
+ },
+ "baseline_collisions": 3,
+ "limitations": "Five seeds per demand of one learned morning; cut boundaries omit queues, internal boundary time and feedback."
+}

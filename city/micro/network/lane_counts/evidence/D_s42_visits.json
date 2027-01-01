@@ -1,0 +1,21 @@
+{
+ "status": "VERIFIED file extraction; ASSUMED fallback explicitly counted",
+ "run": "D_s42",
+ "source_trips": 26352,
+ "counts": {
+  "planned_visits": 2935,
+  "recorded_boundary_time": 2935,
+  "recorded_visit_exit": 2935,
+  "selected_edge_occurrences": 22947
+ },
+ "retained_visits": 2935,
+ "dropped_visits": 0,
+ "future_visits": 0,
+ "split_position_adjustments": 0,
+ "source_route_sha256": "9ed5106a9650d0b32bde5b40cdf83c7e3716fa30c98eb68204f6a27d59cdb550",
+ "source_observed_sha256": "11ac0ca9524579c301e97e9cc7aa5961c1058f9abd4b64524ddb62e3a0965de9",
+ "routes_sha256": "b650ed6404aee7eaf84413eea41b7814c92bd8721f64b9da07481ea19cc902e8",
+ "flare_routes_sha256": "e402c20a3cd29acb0d012af010936b8ed0b1afb81f721b13d35cbb192ae58694",
+ "boundary": "ASSUMED upstream exit time equals boundary entry (internal travel omitted); departLane best; clipped entries base position and speed 0; source origin settings retained; visits split at cut junctions",
+ "limitation": "Outside queues and feedback absent. All planned visits kept, including never observed ones."
+}

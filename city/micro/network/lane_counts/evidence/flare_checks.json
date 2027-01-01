@@ -1,0 +1,24 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "case": "flare",
+ "load_checked": true,
+ "admitted": false,
+ "errors": [
+  "2 new non-yielding receiving-lane merges"
+ ],
+ "source_sha256": "bb6a32204ae7ba681371be924d0601fb29e637219f5d1c65fc74f64da436b265",
+ "candidate_sha256": "835c18913ced5e2c49cdf6a1a262af801ab117f57b30a4a7d486eb04ce0cd86f",
+ "movements_before": 91,
+ "movements_after": 91,
+ "raw_movements_after": 92,
+ "unrelated_roads_changed": [],
+ "light_programs_unchanged": true,
+ "warnings": {
+  "before": {},
+  "flare": {}
+ },
+ "new_warnings": {},
+ "baseline_structure_errors": [],
+ "geometry_gaps": [],
+ "baseline_geometry_gaps": []
+}

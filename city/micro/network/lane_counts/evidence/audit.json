@@ -1,0 +1,31 @@
+{
+ "status": "VERIFIED local file screen; MAPPED road claims; ASSUMED thresholds",
+ "inputs": {
+  "v25p": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "roads": "ed08e108f2b22c813968871d6d774e50dad020be02e09d940ae7c9ab33885f88"
+ },
+ "main_edges": 10827,
+ "wide_edges": 984,
+ "wide_ways": 291,
+ "wide_unknown_osm_ways": 1,
+ "wide_groups": {
+  "the map contradicts itself": 243,
+  "no contradiction": 719,
+  "contradicted by a city text": 22
+ },
+ "too_few_edges": 87,
+ "count_sources": {
+  "ASSUMED default candidate; builder provenance UNKNOWN": 604,
+  "MAPPED tag matches": 9577,
+  "ASSUMED converter default; builder origin UNKNOWN": 453,
+  "UNKNOWN tag/map mismatch": 137,
+  "UNKNOWN untagged/converter-derived count": 56
+ },
+ "widths": {
+  "3.20 default": 16794,
+  "1.60": 2,
+  "2.33": 60
+ },
+ "geometry_incomplete_ways": 0,
+ "local_questions": 296
+}

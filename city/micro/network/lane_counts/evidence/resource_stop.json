@@ -1,0 +1,9 @@
+{
+ "status": "VERIFIED historical load attempt stopped before SUMO",
+ "available_mb": 2545,
+ "required_mb": 4000,
+ "command": "python3 city/micro/network/lane_counts/checks.py two",
+ "output": "RuntimeError: Available memory 2545 MB below 4000 MB; resume later",
+ "historical": true,
+ "latest_review": "self_review.json"
+}
