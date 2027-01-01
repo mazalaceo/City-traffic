@@ -3,7 +3,8 @@
 - The owner is learning to code. Explain what you do and why in plain language, and define technical words.
 - **Who does what (owner's choice).** The main session is architect, orchestrator and chief engineer: it
   plans, writes briefs, reviews all code and decides how things are built. Implementation and
-  other hands-on tasks go to the `builder` agent (Sonnet, high effort). The main session reads the diff
+  other hands-on tasks go to the `builder` agent (Sonnet, high effort). Since 1 January 2027 the owner wants developer
+  lanes on the owner's Codex subscription for this (`city/micro/handoff/lane_runner.py`; never the API key or another model). The main session reads the diff
   and reruns the key check itself before committing: a builder's "done" is not proof. Opening an exam
   and freezing settings stay with the main session. A fix of a few lines may be made directly.
 - **The board is run by the owner (owner's choice).** The owner discusses features and plans with a GPT
