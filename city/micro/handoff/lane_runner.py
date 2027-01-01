@@ -3,7 +3,7 @@ import datetime as dt, fcntl, glob, json, os, re, shutil, signal, subprocess, sy
 D = os.path.dirname(os.path.abspath(__file__)); H = "/home/lane"
 CUT = dt.datetime(2027, 1, 4, 10, 0, 0, tzinfo=dt.timezone.utc).timestamp()
 MODEL, EFFORT = "gpt-6.1-sol", "high"
-QUEUE, AT_ONCE, STEP_H, TOKENS = ["jams3", "compare_maps", "show_jams"], 2, 4.0, 60_000_000
+QUEUE, AT_ONCE, STEP_H, TOKENS = ["method", "stand300", "city_view", "left_turn", "building_gap"], 3, 4.0, 60_000_000
 WEEK, DISK_GB = 60, 2.5                         # start nothing above this share (%) of the weekly allowance, or with less free disk
 lock = open(D + "/runner.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)      # never two runners
 FIRST = "Read AGENTS.md and TASK.md, then do the whole task. Work until it is done and tested, write REPORT.md and commit locally."
@@ -40,7 +40,7 @@ def save(lane):
 def start(lane, step):
     w = f"{H}/work/{lane}"
     if not os.path.exists(w):
-        shutil.copytree(H + "/base5", w); shutil.copy(f"{H}/briefs/{lane}.md", w + "/TASK.md"); subprocess.run(["chown", "-R", "lane:lane", w], check=True)
+        shutil.copytree(H + "/base6", w); shutil.copy(f"{H}/briefs/{lane}.md", w + "/TASK.md"); subprocess.run(["chown", "-R", "lane:lane", w], check=True)
         subprocess.run(["su", "lane", "-s", "/bin/bash", "-c", f"cd {w} && git init -q && git config user.name lane && git config user.email lane@localhost && git add -A && git commit -qm base && git tag base"], check=True)
     tid = state().get(lane, {}).get("thread"); args = f"--json -m {MODEL} -c model_reasoning_effort={EFFORT}"
     text = {1: FIRST, 2: SECOND}[step]

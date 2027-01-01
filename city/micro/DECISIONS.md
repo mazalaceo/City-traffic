@@ -12,7 +12,7 @@ Newest first. Earlier verdicts stay as they are: a new rule never turns an old F
 3. **Cars standing 5 minutes:** count each car once, also if it recovers without being lifted. Diagnostic only, until its spread is known.
 4. **Trip ends:** main-road ends are the development reference for now, because the demand was calibrated that way. Building ends continue as a separate experimental track and stay the goal.
    Find out why they lift 4-6 times as many cars, and how to recalibrate with TRAINING observations only. Never lower the demand by hand.
-5. **Их тойруу / Самбуугийн гудамж:** whether the left turn is allowed and has its own arrow is UNKNOWN. Test three cases with the same demand: protected, permissive, prohibited (with new routes).
+5. **Их тойруу / Самбуугийн гудамж** (the Gesar Temple crossing, Гэсэр сүмийн уулзвар; the turn goes from Их тойруу left into Хувьсгалын зам): whether the left turn is allowed and has its own arrow is UNKNOWN. Test three cases with the same demand: protected, permissive, prohibited (with new routes).
    Show which conclusions depend on it. Do not choose the one with the least congestion. Make a map that a local person recognises.
 6. **Continue alone with:** comparison method; the three bottlenecks; corrections supported by evidence; corrected against reference network; route learning; building demand; the app.
    Goal of the app: explore the whole city, choose a car, follow its trip, look at jams, and understand why a car stands.

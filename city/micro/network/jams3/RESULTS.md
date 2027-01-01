@@ -12,7 +12,7 @@
 4. **The light at Самбуугийн is OUR CHOICE and part of the question** (`light_traps.py`, `inside_waits.py`, 1 January 2027).
    - First idea, NOT supported as the main cause: paths that get green at the first light but never at the same time at the second. They exist, but carry 23 of about 530 cars per morning over the middle road;
      the longest such wait belongs to a turn that no car makes.
-   - What the recordings show: cars turning LEFT from Их тойруу (from the south-west) into Самбуугийн гудамж (west) wait for a gap in the middle of the junction. Their only green is shared with oncoming
+   - What the recordings show: cars turning LEFT from Их тойруу (from the south-west) into Хувьсгалын зам (west; an earlier version of this text wrongly said Самбуугийн гудамж, which is the east side) wait for a gap in the middle of the junction. Their only green is shared with oncoming
      traffic; who misses it waits 64 s by the nominal program. They wait 60 s or more in all 3 bad recordings (2-3 cars) and in 1 of 3 good ones (2 cars). In the two recordings where the start of the waiting is
      visible (one bad, one good) such a car is the first. So this belongs to the jam, but is not enough to cause it. Six recordings; not a proof.
    - UNKNOWN: whether this left turn is allowed, has its own arrow, or where drivers wait. Do not change the light because traffic then flows better.
