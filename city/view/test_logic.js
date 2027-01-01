@@ -196,7 +196,7 @@ async function test(width) {
   assert.equal(corridor.marks.filter(m => m.colour === "#ff72cb").length, 3);
   back();
   n.questionTab.onclick();
-  assert.equal(n.questions.children.length, 9);
+  assert.equal(n.questions.children.length, 11);
   assert(!n.questionPins.hidden && n.pins.hidden);
   n.compareTab.onclick();
   n.watch.onclick();
