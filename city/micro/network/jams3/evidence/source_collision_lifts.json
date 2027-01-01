@@ -1,0 +1,10 @@
+[
+  {
+    "id": "N_s42/chance1000_20",
+    "vehicle": "v40964",
+    "reason": "junction collision",
+    "lane": ":3398626971_2_0",
+    "time": 1387.0,
+    "other_vehicle": "v53755"
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "place": "chingelt",
+    "role": "bad",
+    "id": "N_s7/chance1000_16",
+    "start": 494.0,
+    "stop": 934.0,
+    "paired": "N_s7/chance1000_16"
+  },
+  {
+    "place": "chingelt",
+    "role": "good",
+    "id": "D_s42/chance1000_18",
+    "start": 494.0,
+    "stop": 934.0,
+    "paired": "N_s7/chance1000_16",
+    "same_demand": false
+  },
+  {
+    "place": "chingelt",
+    "role": "bad",
+    "id": "N_s7/chance2000_19",
+    "start": 515.0,
+    "stop": 955.0,
+    "paired": "N_s7/chance2000_19"
+  },
+  {
+    "place": "chingelt",
+    "role": "good",
+    "id": "D_s42/chance1000_19",
+    "start": 515.0,
+    "stop": 955.0,
+    "paired": "N_s7/chance2000_19",
+    "same_demand": false
+  },
+  {
+    "place": "chingelt",
+    "role": "bad",
+    "id": "N_s7/chance1000_18",
+    "start": 519.0,
+    "stop": 959.0,
+    "paired": "N_s7/chance1000_18"
+  },
+  {
+    "place": "chingelt",
+    "role": "good",
+    "id": "D_s42/chance2000_16",
+    "start": 519.0,
+    "stop": 959.0,
+    "paired": "N_s7/chance1000_18",
+    "same_demand": false
+  },
+  {
+    "place": "sambuu",
+    "role": "bad",
+    "id": "N_s7/chance1000_17",
+    "start": 545.0,
+    "stop": 985.0,
+    "paired": "N_s7/chance1000_17"
+  },
+  {
+    "place": "sambuu",
+    "role": "good",
+    "id": "N_s7/chance2000_17",
+    "start": 545.0,
+    "stop": 985.0,
+    "paired": "N_s7/chance1000_17",
+    "same_demand": true
+  },
+  {
+    "place": "sambuu",
+    "role": "bad",
+    "id": "N_s7/chance2000_19",
+    "start": 570.0,
+    "stop": 1010.0,
+    "paired": "N_s7/chance2000_19"
+  },
+  {
+    "place": "sambuu",
+    "role": "good",
+    "id": "N_s7/day_019",
+    "start": 570.0,
+    "stop": 1010.0,
+    "paired": "N_s7/chance2000_19",
+    "same_demand": true
+  },
+  {
+    "place": "sambuu",
+    "role": "bad",
+    "id": "N_s7/chance1000_20",
+    "start": 623.0,
+    "stop": 1063.0,
+    "paired": "N_s7/chance1000_20"
+  },
+  {
+    "place": "sambuu",
+    "role": "good",
+    "id": "N_s7/chance1000_16",
+    "start": 623.0,
+    "stop": 1063.0,
+    "paired": "N_s7/chance1000_20",
+    "same_demand": false
+  },
+  {
+    "place": "zaluu",
+    "role": "bad",
+    "id": "N_s42/chance2000_18",
+    "start": 711.0,
+    "stop": 1151.0,
+    "paired": "N_s42/chance2000_18"
+  },
+  {
+    "place": "zaluu",
+    "role": "good",
+    "id": "N_s42/chance1000_18",
+    "start": 711.0,
+    "stop": 1151.0,
+    "paired": "N_s42/chance2000_18",
+    "same_demand": true
+  },
+  {
+    "place": "zaluu",
+    "role": "bad",
+    "id": "N_s42/chance1000_20",
+    "start": 859.0,
+    "stop": 1299.0,
+    "paired": "N_s42/chance1000_20"
+  },
+  {
+    "place": "zaluu",
+    "role": "good",
+    "id": "N_s42/chance2000_20",
+    "start": 859.0,
+    "stop": 1299.0,
+    "paired": "N_s42/chance1000_20",
+    "same_demand": true
+  },
+  {
+    "place": "zaluu",
+    "role": "bad",
+    "id": "N_s7/day_016",
+    "start": 1061.0,
+    "stop": 1501.0,
+    "paired": "N_s7/day_016"
+  },
+  {
+    "place": "zaluu",
+    "role": "good",
+    "id": "N_s7/chance1000_16",
+    "start": 1061.0,
+    "stop": 1501.0,
+    "paired": "N_s7/day_016",
+    "same_demand": true
+  }
+]
