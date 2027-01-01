@@ -9,7 +9,7 @@ Rules and expectations: [PLAN_v25p.md](PLAN_v25p.md). Words and places: [README.
   itself (another seed) would fail "new lock at a neighbour" in 69 of 72 comparisons.
 - With fewer cars, chosen from the unrepaired copies only, **places 8 and 10 lose every overlap and nothing gets worse**. The formal verdict is still
   INCONCLUSIVE, because the service test cannot judge a turn without a lasting queue. The same cars get through as before.
-- Seeds 49 and 50 have not been used.
+- Seeds 49 and 50 were used on 1 January 2027 for places 8 and 10 only (section "Experimental map").
 
 ## First round: all visits, one hour, seeds 42, 43, 44
 "Repeated overlaps" = collision pairs seen in at least two seeds, added up. "Locked" = runs with a lock at the junction itself.
@@ -58,10 +58,25 @@ expected to lock elsewhere as well; that expectation was wrong. Not shown: full 
 **This is not an accepted repair.** The two halves lie 9.5 and 19 m apart. Whether the opening exists, whether cars may cross or turn there, and whether a
 car can wait in the middle is UNKNOWN per place. A crossing with room to wait, or none at all, are alternatives that must be tested the same way.
 
+## Experimental map v25x: places 8 and 10, PROVISIONAL (1 January 2027)
+The owner allowed this (`../../DECISIONS.md`, 1 January, point 2): repairs tested only with reduced traffic may enter an experimental map, marked provisional, until full traffic is tested.
+Before that, the two reserved seeds 49 and 50 were run with the unchanged rules. All five seeds together:
+
+| place | share of visits | repeated overlaps before, after | cars through before | after | mean trip before | after | new pairs, locks | verdict |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 25 % | 7, 0 | 2,128-2,136 | 2,128-2,136 | 114.5-115.8 s | 116.6-118.2 s | none | INCONCLUSIVE (service only) |
+| 10 | 75 % | 43, 0 | 690-747 | 689-746 | 91.8-455.3 s | 91.8-457.4 s | none new; one seed locks with and without the repair | INCONCLUSIVE (service only) |
+
+Read with care: in seeds 49 and 50 alone place 8 had no repeated overlap to remove. Its repair costs about 2 seconds per car (waiting spots lie farther back). Only drawn lines and waiting spots
+change: no lane, light, turn, speed or length of road. Nothing was chosen because traffic flows better; both repairs were fixed earlier, on the frozen map.
+
+Make it: `python3 apply_v25p.py v25p/working.net.xml.gz v25x.net.xml.gz provisional_v25p.json` (SHA-256 of the unpacked content, `zcat FILE | sha256sum`: `800813b160da2530e9099961c1162dfc5e35862bd9ba3b29f47788d370e65392`; the packed file differs each time because it stores the time). Take one repair back: remove its
+number from the list and run it again; both single versions were built and every other byte compared, PASS. v25p and the old benchmark stay as they are.
+**Next test, needed before it can join the reference:** 20 learned mornings against v25p by `../../compare/METHOD_1.md`, then full traffic. Status until then: PROVISIONAL.
+
 ## Not done
 - The 90-minute comparison of the left turn at place 1 (the drawing it needs did not pass).
 - All accepted repairs together on one map (there are none). `apply_v25p.py` is ready for that; it needs a list `accepted_v25p.json`.
 
-## Open for the owner and the adviser
-May a repair that removes the fault and passes every other test at reduced traffic be used in the working map, marked "tested at reduced traffic only"?
-And does "the same cars get through as before" settle the service test when there is no queue? If yes to both, places 8 and 10 go to seeds 49 and 50 first.
+## Answered by the owner
+May such a repair be used in the working map? Yes, in an experimental map marked provisional (above).

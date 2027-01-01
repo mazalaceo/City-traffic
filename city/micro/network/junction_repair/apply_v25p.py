@@ -98,4 +98,6 @@ def apply(source, output, places):
 
 
 if __name__ == "__main__":
-    apply(Path(sys.argv[1]), Path(sys.argv[2]), json.loads(LIST.read_text()))
+    # python3 apply_v25p.py SOURCE.net.xml.gz NEW.net.xml.gz [LIST.json]; remove a number from the list to take that repair back
+    chosen = Path(sys.argv[3]) if len(sys.argv) > 3 else LIST
+    apply(Path(sys.argv[1]), Path(sys.argv[2]), json.loads(chosen.read_text()))
