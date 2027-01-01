@@ -12,7 +12,21 @@ You set the limits BEFORE the runs. The tool stores a fingerprint of them (a che
 It looks at four things: cars lifted (picked up by the simulator after standing 300 s), cars that stood 300 s anywhere, delay per car, and cars that did not finish.
 
 **What we learned about planning.** Different mornings count, repeats of the same morning help less: with five mornings there is never an answer, however often each is repeated. The number of lifted
-cars is so noisy that even two EQUAL maps mostly give CANNOT TELL with a limit of 1.25: with 20 mornings of 3 seeds each, 24 % MET and 76 % CANNOT TELL. How noisy the other three are is not yet known.
+cars is so noisy that even two EQUAL maps mostly give CANNOT TELL with a limit of 1.25: with 20 mornings of 3 seeds each, 24 % MET and 76 % CANNOT TELL.
+
+**How noisy are the others?** (`noise_runs.csv`: 90 finished mornings; `noise_plan.csv`; 1 January 2027; SOFTWARE TEST, no simulation has taken an exam.) Spread between mornings as a share of the mean,
+over six groups of 15 mornings: lifted cars 0.8-1.9, cars that do not finish 0.5-1.9, **delay per car 0.05-0.18**. Two EQUAL maps, example limit 1.25, chance of the answer MET (N_s42 / N_s7):
+
+| mornings x repeats | delay per car | not finished | lifted |
+|---|---|---|---|
+| 7 x 1 | 40 % / 44 % | 17 % / 22 % | 14 % / 8 % |
+| 10 x 1 | 54 % / 64 % | 14 % / 24 % | 5 % / 8 % |
+| 10 x 3 | 78 % / 96 % | 6 % / 34 % | 10 % / 17 % |
+| 20 x 1 | 83 % / 94 % | 9 % / 18 % | 14 % / 11 % |
+
+So delay can decide, the counts of lifted and unfinished cars almost never can, and a rule that needs MET on all four will practically never accept a map, even one just as good. Delay does not hide
+these cars: for MET each lifted or unfinished car of the new map is counted with all the time it could have lost. A limit of 1.1 for delay is too strict for 20 mornings (4-10 %), because those bounds
+alone differ by 8 %. ASSUMED: mornings independent, both maps equally noisy, 200 tries per number (error up to 4 points). Cars standing 300 s: still not measured. Limits are for owner and adviser.
 
 The rest of this page is the exact description.
 

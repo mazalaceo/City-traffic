@@ -11,6 +11,7 @@ Done since: D_s7 and its chance test (`learn/results_v25p/README.md`): on the ne
 trips CANNOT TELL. `jams3` is in `network/jams3/`. The app `city/view` shows the three jams (recordings 7-11). Running: lane `short_links`, crossing test seed 7. At most 5 city simulations at once (2 GB each): six filled the memory.
 Done by 13:40 UTC: `short_links` (no repair: too short for a car, one joined junction cannot keep the lights), crossing test seed 7 (no candidate; `closed` met all limits for seed 7 only), and the light at
 Самбуугийн (`network/jams3/RESULTS.md`, point 4): left turners wait inside the junction; real light and real turning rule UNKNOWN, needs someone who looks. No lane is running.
+Question 3 to owner and adviser now has numbers (`compare/README.md`): judge maps by delay per car, 20 different mornings; lifted and unfinished cars stay in the report and can only veto. Not decided.
 The computer shut down during the pause. `S/dev/resume.sh` (log `resume.log`) continues the learning run D_s7 + its chance test and the crossing test for seed 7. After another stop: start
 `resume.sh` and the runner once each; both continue. Judge the two tests only by the rules already written (`split_crossings/PLAN.md`, `learn/results_v25p/DECLARED.md`).
 
