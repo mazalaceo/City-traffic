@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from export_learned import lifts, options, require, trip_rows
 
 HERE = Path(__file__).resolve().parent
-SUMO_HOME = Path('/usr/local/lib/python3.13/site-packages/sumo')
+SUMO_HOME = Path('/usr/local/lib/python3.13/site-packages/sumo').resolve()    # follow a shortcut: the helper libraries lie beside the real folder
 
 
 def digest(path):
