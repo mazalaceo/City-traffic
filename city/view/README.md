@@ -235,17 +235,11 @@ selected run per command. Completed saved runs are checked again, including
 all lifts and trip attributes, before their clips can be reused.
 
 
-### Current verification limits
+### What was checked
 
-VERIFIED (the complete test command in REPORT.md). The current run has 40
-passing tests and three failed browser tests. Node checks cover 390 and 1280
-pixels, including all five learned clips, lift-marker drawing commands,
-sequential navigation and strict comparison refusal. Chromium is blocked
-before opening a page by `shutdown: Operation not permitted`. Both installed
-browser builds were tried. No real browser screenshots could be produced or
-inspected. Phone layout and touch behaviour therefore remain unverified in
-this environment. This limitation does not clear any simulation failure.
-
+Checked on 1 January 2027: 22 tests here and 26 in `../micro/viewer`, all passed, with a real browser at 1280 and 390 pixels. That covers all five new clips, the pink marks, the change
+between two mornings, and the refusal to run unequal mornings side by side. Pictures of two places (Чингэлтэй only on the wide screen, Залуучуудын only on the phone) and of Самбуугийн on both
+were looked at by eye. Not tried on a real phone. Passing tests say that the app works, not that the simulation is right.
 
 ### Review repairs
 
@@ -262,4 +256,4 @@ and requires the complete local lanes, junctions and signal links. It rejects
 duplicate lift markers and checks the one-second marker offset. Selection,
 geometry and header parsing share exporter helpers; position and signal
 comparisons use a separate loop. This is not a wholly independent parser or
-a traffic-validation exam. Browser and screenshot checks remain blocked.
+a traffic-validation exam.

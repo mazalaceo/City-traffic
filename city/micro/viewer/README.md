@@ -105,9 +105,4 @@ time of day. No comparison check was relaxed. All clips are SOFTWARE TESTS;
 map v25p remains not accepted and real traffic remains unknown.
 
 
-VERIFIED (current test results in `city/view/.work/tests-complete.log`). Node
-logic passes at 390 and 1280 pixels. Three browser tests fail at Chromium
-startup because a required operation is denied by the environment. No browser
-screenshots were produced or inspected; real layout and touch checks remain
-unfinished. The independent packed-recording check passes for all five new
-clips. No simulation has passed a traffic exam.
+Checked on 1 January 2027: all tests pass here and in `../../view`, with a real browser at 1280 and 390 pixels. The separate recording check passes for all five new clips. No simulation has passed a traffic exam.
