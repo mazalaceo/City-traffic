@@ -13,6 +13,7 @@ instead.  That shows how much of a difference comes from the map and how much fr
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -27,6 +28,20 @@ MARGIN = 1.25      # the new map may teleport this many times the control (PROVI
 def wanted_cars(sample):
     """The car numbers in a load test's route file."""
     return set(loadtest.vehicles(ET.parse(sample).getroot()))
+
+
+RAMP = re.compile(r"-Added(On|Off)RampEdge$")
+
+
+def new_name(road, found, end):
+    """An old road's first piece (`end` False) or last piece on the new map.  A piece the converter cut off the
+    old road for a guessed ramp, if the new map lacks it: the exit ramp's is at the road's end, the entry ramp's
+    at its start."""
+    ramp = RAMP.search(road)
+    if ramp and road not in found:
+        road, end = RAMP.sub("", road), ramp.group(1) == "Off"
+    n = len(found.get(road, ()))
+    return f"{road}~{n - 1}" if end and n > 1 else road
 
 
 def frozen_trips(bench_trips, cars, found=None):
@@ -44,8 +59,8 @@ def frozen_trips(bench_trips, cars, found=None):
         roads = route.get("edges").split()
         first, last = roads[0], roads[-1]
         if found is not None:
-            n = len(found.get(last, ()))
-            last = f"{last}~{n - 1}" if n > 1 else last
+            first = new_name(first, found, end=False)
+            last = new_name(last, found, end=True)
         out.append((name, car.attrib["depart"], first, last))
     return out
 
@@ -60,6 +75,14 @@ def write_and_route(trips, net, out_dir):
     subprocess.run([SUMO_HOME + "/bin/duarouter", "-n", net, "-r", path, "-o", routes, "--no-step-log",
                     "--precision", "3", "--ignore-errors", "--alternatives-output", os.path.join(out_dir, "alt.xml")],
                    check=True, capture_output=True, env=dict(os.environ, SUMO_HOME=SUMO_HOME))
+    ends = {c: (a, b) for c, _, a, b in trips}            # duarouter cuts a trip short if it lacks a road
+    short = []
+    for car in ET.parse(routes).getroot().findall("vehicle"):
+        roads = car.find("route").get("edges").split()
+        if (roads[0], roads[-1]) != ends[car.get("id")]:
+            short.append(car.get("id"))
+    if short:
+        raise ValueError(f"{len(short)} routes do not begin and end where the trip does, e.g. {short[:3]}")
     return routes, len(wanted_cars(routes))
 
 

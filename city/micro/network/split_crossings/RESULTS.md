@@ -113,7 +113,11 @@ The same cars; with `closed`, 87 of 2,170 (place 2) and 78 of 3,899 (place 6) ta
 | after learning, mornings 16-20, seed 42 only | 267 (14-130 per morning) | **111 (42 %)** | 186 (70 %) |
 
 So the test with planned routes hides these crossings: its lifts come mostly from everybody choosing the same roads. Step 4 was changed for that reason
-(PLAN.md, last section) and is running.
+(PLAN.md). Its first attempt was not valid: a plain rebuild of the city changes right of way at 58 turns. The second uses `patch.py`, which changes only the
+crossings (`patch_report.txt`).
+
+**Chance is large** (`chance.py`, `chance_N_s42.csv`): the same morning on the same map with another SUMO seed gave 24-393 lifts; over 15 such runs the mean is 111 and the
+standard deviation 105.
 
 ## Checks that failed
 | what | result |

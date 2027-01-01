@@ -96,6 +96,11 @@ def test_control_takes_the_same_cars_and_old_ends(tmp_path):
                       '<vehicle id="2" depart="6"><route edges="c b"/></vehicle>\n</routes>\n')
     assert control.frozen_trips(str(routes), {"1"}) == [("1", "5", "a", "c")]
     assert control.frozen_trips(str(routes), {"1"}, {"c": ["c", "c~1"]}) == [("1", "5", "a", "c~1")]
+    # a ramp piece the new map lacks: the exit ramp's is the last piece of its road, the entry ramp's the first
+    cut = {"c": ["c", "c~1"], "d-AddedOffRampEdge": ["d-AddedOffRampEdge"]}
+    assert control.new_name("c-AddedOffRampEdge", cut, end=False) == "c~1"
+    assert control.new_name("c-AddedOnRampEdge", cut, end=True) == "c"
+    assert control.new_name("d-AddedOffRampEdge", cut, end=False) == "d-AddedOffRampEdge"      # kept by the new map
 
 
 def test_control_gate_allows_a_quarter_more():
