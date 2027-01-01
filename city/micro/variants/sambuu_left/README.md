@@ -1,7 +1,7 @@
 # One unknown left turn at Гэсэр сүмийн уулзвар
 
 > **Chief engineer's summary (1 January 2027).** Three whole mornings (two with main-road trips, one with building trips), each with the same cars under: give-way left turn, own arrow 8 s, own arrow 12 s, no left turn.
-> Which rule gives the worst jam at this crossing changes from morning to morning (8 s arrow: 67 lifts in one, none in the other two; 12 s arrow: 24 in another; give-way: 3 in that one). So nothing may be concluded, and no rule is chosen.
+> Which rule gives the worst jam at this crossing changes from morning to morning (8 s arrow: 67 lifts in one, none in the other two; 12 s arrow: 24, 9 and none; give-way: 3, none and none; no left turn: none). So nothing may be concluded, and no rule is chosen.
 > Only 17-38 simulated cars per morning (30 % of the demand) want this left turn; without it they drive 124 m less to 87 m more on average. It matters little for the city, much for the light's timing here.
 > The automatic check for overlapping cars fails in all 18 runs, in the unchanged map too. To decide more, 20 matched mornings are needed (`../../compare/METHOD_1.md`) and, better, someone who looks at the real light.
 > In the tests the rule "no other simulation may run" was removed for one-car trials only.
