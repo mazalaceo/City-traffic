@@ -1,5 +1,12 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
+**PAUSED 1 January 2027, about 04:30 UTC (Claude usage at its limit). Wait for the owner to say that usage has reset.** Owner's instruction: from then on use the owner's
+**Codex subscription, gpt-6.1-sol, high effort**, as developer lanes (not the API key, no other model). First check the sign-in and the exact model with one tiny job.
+Running without Claude (`S/dev`): crossing test seed 7 (`queue4.sh` -> `split/matched_s7.log`), learning run D_s7 and its chance test (`queue3.sh` -> `queue3.log`,
+`split/learned/chance_D_s7.csv`). Judge both only by the rules already written (`split_crossings/PLAN.md`, `learn/results_v25p/DECLARED.md`).
+Next lane job: why three places jam after learning (Чингэлтэйн `198680844#1~6_1`; Их тойруу at Самбуугийн `1653176512` / `200778676`; at Залуучуудын `159026667#2_1`);
+list: `S/dev/where.py`, partial work, if any: `S/dev/jams`.
+
 For a **fresh architect session** with no memory of the earlier work. Read `/CLAUDE.md` first (roles and rules), then
 `city/micro/ARCHITECTURE.md`, then this file. The owner is learning to code: explain everything in plain words.
 
