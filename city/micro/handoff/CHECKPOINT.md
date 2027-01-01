@@ -6,7 +6,7 @@
   Nothing in the copy, the maps or the trip tables may be changed until then. The number of simulations at once (`--jobs`) may change; it does not change the result.
   Known before the start: the tool often cannot tell for a map that is really 40 % worse (it said FAILED in 52 and 80 of 300 made-up trials, otherwise CANNOT TELL); it never accepted one that is 25 % worse (0 of 300, twice).
 - Lane `reported_lights`: DONE as far as useful, in the project (`../network/reported_lights/`). Missing in our map: 11-р сургууль, ХААИС, Гэмтлийн эмнэлэг, Хайлааст. City runs stopped at 9 of 80: repeat on the map with corrected lanes.
-  Next for the app: update the text of the Гэсэр question and add the three new places (ХААИС, Гэмтэл, 11-р сургууль) to the question list (`junction_facts.csv`, then `view/build.py`; the number 11 is fixed in two test files).
+  The app's question list has 14 places now (three missing lights added). The owner's private page does not show this list.
 - Lane `stand300`: DONE, in the project (`../learn/stands/`). 0-8 cars per morning stand 5 minutes (15 runs, 5 learned days x 3 seeds, v25p, main-road trips); diagnostic only. Comparison 1 uses an earlier copy of the counter with the same counting rule.
 - Lane `lane_counts`: list in the project (`../network/lane_counts/`): only Чингэлтэйн өргөн чөлөө and 90 m of Ногоон нуурын гудамж are strong cases, no fault in the whole city. Round 3: give-way rule works, 1-2 collisions left at the northern crossing, both drawings rejected. Round 4 (last) running (`lane_briefs/lane_counts_round4.md`).
 - Older, 15:45 UTC:

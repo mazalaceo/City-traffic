@@ -184,7 +184,7 @@ async function exercise(browser, width) {
   await shot("pair");
   await back();
   await click("#questionTab");
-  assert.equal(await page.locator(".questionPin").count(), 11);
+  assert.equal(await page.locator(".questionPin").count(), 14);
   await page.waitForFunction(() => [...document.querySelectorAll(".questionPin")].every(p => {
     const b = p.getBoundingClientRect();
     return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2) === p;
