@@ -1,0 +1,92 @@
+[
+ {
+  "status": "ASSUMED ordinary traffic rule, specified before runs",
+  "streams": [
+   {
+    "link": [
+     "-1000000043572",
+     "1010694249~10",
+     "0",
+     "0"
+    ],
+    "road_class": "residential",
+    "heading_deg": -172.33952466553168,
+    "name": "UNKNOWN",
+    "synthetic": true
+   },
+   {
+    "link": [
+     "-1000000043573",
+     "1010694249~10",
+     "0",
+     "0"
+    ],
+    "road_class": "residential",
+    "heading_deg": 169.37160604392585,
+    "name": "UNKNOWN",
+    "synthetic": true
+   }
+  ],
+  "loser": [
+   "-1000000043573",
+   "1010694249~10",
+   "0",
+   "0"
+  ],
+  "winner": [
+   "-1000000043572",
+   "1010694249~10",
+   "0",
+   "0"
+  ],
+  "reason": "same class: stream with other on its right yields",
+  "lights": "none on these links; both may arrive together",
+  "local_street_truth": "Synthetic identifiers are builder-generated; real-street identity UNKNOWN. Not proven converter artefacts; neither deleted.",
+  "angle_between_approaches_deg": 18.288869290542493
+ },
+ {
+  "status": "ASSUMED ordinary traffic rule, specified before runs",
+  "streams": [
+   {
+    "link": [
+     "-198680844#5~4",
+     "1428339672#1",
+     "0",
+     "0"
+    ],
+    "road_class": "secondary",
+    "heading_deg": -24.623564785764874,
+    "name": "UNKNOWN",
+    "synthetic": false
+   },
+   {
+    "link": [
+     "443496061#4~16",
+     "1428339672#1",
+     "0",
+     "0"
+    ],
+    "road_class": "primary",
+    "heading_deg": -100.75796708831759,
+    "name": "Чингэлтэйн өргөн чөлөө",
+    "synthetic": false
+   }
+  ],
+  "loser": [
+   "-198680844#5~4",
+   "1428339672#1",
+   "0",
+   "0"
+  ],
+  "winner": [
+   "443496061#4~16",
+   "1428339672#1",
+   "0",
+   "0"
+  ],
+  "reason": "lower road class yields",
+  "lights": "none on these links; both may arrive together",
+  "local_street_truth": "Synthetic identifiers are builder-generated; real-street identity UNKNOWN. Not proven converter artefacts; neither deleted.",
+  "angle_between_approaches_deg": 76.13440230255272
+ }
+]

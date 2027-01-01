@@ -1,0 +1,8 @@
+{
+ "status": "VERIFIED regression tests, control geometric gates FAILED",
+ "command": "PYTHONPATH=/opt/pylib python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts",
+ "output": "...........................................                              [100%]\n43 passed in 0.64s\n",
+ "new_vehicle_runs": 0,
+ "scope": "37 archived regressions and six complete-redraw tests",
+ "old_tables_compression": "lossless gzip; archive readers updated"
+}

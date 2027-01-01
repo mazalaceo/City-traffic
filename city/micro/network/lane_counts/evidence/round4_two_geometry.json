@@ -1,0 +1,301 @@
+{
+ "status": "VERIFIED geometric audit; no vehicle run yet",
+ "case": "two",
+ "pairs": 280,
+ "worse": 79,
+ "repairs": [
+  {
+   "link": [
+    "1010694249~4",
+    "1000000043590",
+    "1",
+    "0"
+   ],
+   "before": 1.1027682050350287,
+   "after": 0.8027682050350287,
+   "foes": [
+    [
+     "-1000000043590",
+     "1010694249~5",
+     "0",
+     "1"
+    ],
+    [
+     "1428339672#1~1",
+     "1000000043590",
+     "0",
+     "0"
+    ],
+    [
+     "1428339672#1~1",
+     "1428339672#1~2",
+     "0",
+     "0"
+    ],
+    [
+     "1428339672#1~1",
+     "1428339672#1~2",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "link": [
+    "1010694249~13",
+    "198680844#4",
+    "1",
+    "1"
+   ],
+   "before": 13.166695580764015,
+   "after": 7.866695580764015,
+   "foes": [
+    [
+     "-198680844#5~4",
+     "-198680844#1",
+     "0",
+     "0"
+    ],
+    [
+     "-198680844#5~4",
+     "-198680844#1",
+     "1",
+     "1"
+    ],
+    [
+     "-198680844#5~4",
+     "-443496061#5",
+     "1",
+     "1"
+    ],
+    [
+     "198680844#1~6",
+     "198680844#4",
+     "1",
+     "1"
+    ],
+    [
+     "198680844#1~6",
+     "1428339672#1",
+     "1",
+     "1"
+    ],
+    [
+     "443496061#4~16",
+     "1428339672#1",
+     "0",
+     "0"
+    ],
+    [
+     "443496061#4~16",
+     "1428339672#1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "link": [
+    "443496061#4~16",
+    "-198680844#1",
+    "1",
+    "1"
+   ],
+   "before": 4.251411738560611,
+   "after": 2.751411738560611,
+   "foes": [
+    [
+     "-198680844#5~4",
+     "-198680844#1",
+     "1",
+     "1"
+    ],
+    [
+     "-198680844#5~4",
+     "-443496061#5",
+     "1",
+     "1"
+    ],
+    [
+     "1010694249~13",
+     "-443496061#5",
+     "0",
+     "0"
+    ],
+    [
+     "1010694249~13",
+     "-443496061#5",
+     "1",
+     "1"
+    ],
+    [
+     "198680844#1~6",
+     "198680844#4",
+     "0",
+     "0"
+    ],
+    [
+     "198680844#1~6",
+     "198680844#4",
+     "1",
+     "1"
+    ],
+    [
+     "198680844#1~6",
+     "1428339672#1",
+     "1",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "blocked": [
+  {
+   "link": [
+    "-1000000043573",
+    "1000000043572",
+    "0",
+    "0"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 2,
+   "latest_allowed_wait": -2.737574263286106
+  },
+  {
+   "link": [
+    "-198680844#5~4",
+    "-198680844#1",
+    "0",
+    "0"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 7,
+   "latest_allowed_wait": -0.7227471308418814
+  },
+  {
+   "link": [
+    "-198680844#5~4",
+    "-198680844#1",
+    "1",
+    "1"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 7,
+   "latest_allowed_wait": -0.5847035032652457
+  },
+  {
+   "link": [
+    "-198680844#5~4",
+    "-443496061#5",
+    "1",
+    "1"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 7,
+   "latest_allowed_wait": -0.2833547190438228
+  },
+  {
+   "link": [
+    "198680844#1~6",
+    "198680844#4",
+    "0",
+    "0"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 7,
+   "latest_allowed_wait": -0.18410576137885215
+  },
+  {
+   "link": [
+    "198680844#1~6",
+    "198680844#4",
+    "1",
+    "1"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 8,
+   "latest_allowed_wait": -0.054754313117321374
+  },
+  {
+   "link": [
+    "198680844#1~6",
+    "1428339672#1",
+    "1",
+    "1"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 7,
+   "latest_allowed_wait": -2.8418027368318945
+  },
+  {
+   "link": [
+    "1428339670#1",
+    "1428339668#0",
+    "0",
+    "0"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 7,
+   "latest_allowed_wait": -0.8849173072511203
+  },
+  {
+   "link": [
+    "1447107709#1",
+    "666140126#0",
+    "0",
+    "0"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 9,
+   "latest_allowed_wait": -0.26498479823008836
+  },
+  {
+   "link": [
+    "1447107709#1",
+    "666140126#0",
+    "1",
+    "1"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 9,
+   "latest_allowed_wait": -0.7391400761418687
+  },
+  {
+   "link": [
+    "666140129",
+    "441122069#1",
+    "0",
+    "0"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 9,
+   "latest_allowed_wait": -2.724658499448225
+  },
+  {
+   "link": [
+    "666140129",
+    "441122069#1",
+    "1",
+    "1"
+   ],
+   "reason": "No sampled internal solution with fixed curves/road ends; external stop or new waiting topology would be needed",
+   "old_wait": 0,
+   "constraints": 10,
+   "latest_allowed_wait": -3.8172528540006425
+  }
+ ],
+ "admitted": false,
+ "priorities_changed": false,
+ "speeds_changed": false
+}

@@ -1,0 +1,116 @@
+{
+ "status": "VERIFIED SOFTWARE TEST; no drawing passes both demands",
+ "passing_cases": [],
+ "events": [
+  {
+   "demand": "D_s42",
+   "case": "two",
+   "seed": 42016,
+   "place": "cluster_13131463703_13830563348_2083723203_2083723205_#1more",
+   "streams": {
+    "collider": [
+     [
+      "443496061#4~16",
+      "-198680844#1"
+     ]
+    ],
+    "victim": [
+     [
+      "-198680844#5~4",
+      "-443496061#5"
+     ]
+    ]
+   },
+   "collision": {
+    "time": "2432.00",
+    "type": "junction",
+    "lane": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_3_0",
+    "pos": "4.13",
+    "collider": "v61087.visit0",
+    "victim": "v19025.visit0",
+    "colliderType": "DEFAULT_VEHTYPE",
+    "victimType": "DEFAULT_VEHTYPE",
+    "colliderSpeed": "0.08",
+    "victimSpeed": "7.44",
+    "colliderFront": "32638.43,32801.79",
+    "colliderBack": "32637.89,32806.72",
+    "victimFront": "32640.88,32805.29",
+    "victimBack": "32639.40,32800.51"
+   }
+  },
+  {
+   "demand": "N_s42",
+   "case": "two",
+   "seed": 42017,
+   "place": "cluster_13131463703_13830563348_2083723203_2083723205_#1more",
+   "streams": {
+    "collider": [
+     [
+      "-198680844#5~4",
+      "-443496061#5"
+     ]
+    ],
+    "victim": [
+     [
+      "1010694249~13",
+      "198680844#4"
+     ]
+    ]
+   },
+   "collision": {
+    "time": "3851.00",
+    "type": "junction",
+    "lane": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_15_0",
+    "pos": "15.13",
+    "collider": "v76189.visit0",
+    "victim": "v5689.visit0",
+    "colliderType": "DEFAULT_VEHTYPE",
+    "victimType": "DEFAULT_VEHTYPE",
+    "colliderSpeed": "6.89",
+    "victimSpeed": "9.24",
+    "colliderFront": "32638.75,32799.27",
+    "colliderBack": "32635.06,32796.03",
+    "victimFront": "32633.80,32796.08",
+    "victimBack": "32637.63,32792.89"
+   }
+  },
+  {
+   "demand": "N_s42",
+   "case": "flare",
+   "seed": 42019,
+   "place": "cluster_13131463703_13830563348_2083723203_2083723205_#1more",
+   "streams": {
+    "collider": [
+     [
+      "1010694249~13",
+      "198680844#4"
+     ]
+    ],
+    "victim": [
+     [
+      "-198680844#5~4",
+      "-198680844#1"
+     ]
+    ]
+   },
+   "collision": {
+    "time": "3521.00",
+    "type": "junction",
+    "lane": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_11_0",
+    "pos": "12.78",
+    "collider": "v48180.visit0",
+    "victim": "v13357.visit0",
+    "colliderType": "DEFAULT_VEHTYPE",
+    "victimType": "DEFAULT_VEHTYPE",
+    "colliderSpeed": "1.45",
+    "victimSpeed": "8.71",
+    "colliderFront": "32642.94,32785.59",
+    "colliderBack": "32645.05,32781.09",
+    "victimFront": "32646.99,32785.34",
+    "victimBack": "32642.30,32787.09"
+   }
+  }
+ ],
+ "interpretation": "Gate conservatively covers either merge junction, not only the declared receiving-lane pair; all three residual events are other turning streams.",
+ "exact_declared_pair_collisions": 0
+}

@@ -1,0 +1,39 @@
+{
+ "status": "VERIFIED SOFTWARE TEST static/load control",
+ "gates": {
+  "same_movements": true,
+  "same_yielding": true,
+  "lane_ends": true,
+  "structure": true,
+  "lights": true,
+  "free_times": true,
+  "load_without_new_warnings": true,
+  "outside_bytes": true
+ },
+ "admitted": true,
+ "old_links": 176,
+ "new_links": 176,
+ "yielding_pairs": 1778,
+ "yielding_differences": 0,
+ "free_time_failures": 0,
+ "maximum_free_time_change": 0.0016133523068131612,
+ "endpoint_gaps": [],
+ "structure_errors": [],
+ "light_mapping_differences": [],
+ "programmes_unchanged": true,
+ "warnings": {
+  "before": [
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 0 has no controlling detector.",
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 2 has no controlling detector.",
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 4 has no controlling detector."
+  ],
+  "control": [
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 0 has no controlling detector.",
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 2 has no controlling detector.",
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 4 has no controlling detector."
+  ]
+ },
+ "new_vehicle_runs": 0,
+ "control_sha256": "755965c03c2dce8be5385bf7391137b36efff7dc0fc80a459d7c0235efcda93a",
+ "source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598"
+}

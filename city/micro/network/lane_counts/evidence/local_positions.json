@@ -1,0 +1,375 @@
+{
+ "status": "VERIFIED corrected numeric origin/destination mapping",
+ "count": 35,
+ "rows": [
+  {
+   "demand": "N_s42",
+   "vehicle": "v81103.visit0",
+   "field": "departPos",
+   "original": 29.6,
+   "first_piece_length": 24.47,
+   "actual": 5.130000000000003,
+   "offset": 24.47,
+   "component": "198680844#4"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v65788.visit0",
+   "field": "arrivalPos",
+   "original": 28.2,
+   "first_piece_length": 33.38652974338007,
+   "actual": 28.2,
+   "offset": 0,
+   "component": "-198680844#5~4"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v16634.visit0",
+   "field": "departPos",
+   "original": 14.1,
+   "first_piece_length": 33.38652974338007,
+   "actual": 14.1,
+   "offset": 0,
+   "component": "-198680844#5~4"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v61864.visit0",
+   "field": "departPos",
+   "original": 18.4,
+   "first_piece_length": 43.36,
+   "actual": 18.4,
+   "offset": 0,
+   "component": "1000000043574.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v4860.visit1",
+   "field": "arrivalPos",
+   "original": 88.4,
+   "first_piece_length": 186.16,
+   "actual": 88.4,
+   "offset": 0,
+   "component": "1000000043577.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v57722.visit0",
+   "field": "departPos",
+   "original": 15.1,
+   "first_piece_length": 24.47,
+   "actual": 15.1,
+   "offset": 0,
+   "component": "198680844#4.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v19741.visit0",
+   "field": "departPos",
+   "original": 1.9,
+   "first_piece_length": 37.01476110160817,
+   "actual": 1.9,
+   "offset": 0,
+   "component": "-1000000043576"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v59295.visit0",
+   "field": "arrivalPos",
+   "original": 22.9,
+   "first_piece_length": 137.54,
+   "actual": 22.9,
+   "offset": 0,
+   "component": "-198680844#1.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v72435.visit0",
+   "field": "departPos",
+   "original": 114.6,
+   "first_piece_length": 137.54,
+   "actual": 114.6,
+   "offset": 0,
+   "component": "-198680844#1.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v25571.visit0",
+   "field": "departPos",
+   "original": 57.1,
+   "first_piece_length": 186.0500602331219,
+   "actual": 57.1,
+   "offset": 0,
+   "component": "-1000000043577"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v22798.visit0",
+   "field": "arrivalPos",
+   "original": 228.4,
+   "first_piece_length": 186.16,
+   "actual": 42.24000000000001,
+   "offset": 186.16,
+   "component": "1000000043577"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v71768.visit0",
+   "field": "arrivalPos",
+   "original": 0.6,
+   "first_piece_length": 24.47,
+   "actual": 0.6,
+   "offset": 0,
+   "component": "198680844#4.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v18902.visit0",
+   "field": "arrivalPos",
+   "original": 65.5,
+   "first_piece_length": 186.16,
+   "actual": 65.5,
+   "offset": 0,
+   "component": "1000000043577.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v19095.visit0",
+   "field": "arrivalPos",
+   "original": 103.0,
+   "first_piece_length": 137.54,
+   "actual": 103.0,
+   "offset": 0,
+   "component": "-198680844#1.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v1438.visit0",
+   "field": "arrivalPos",
+   "original": 61.2,
+   "first_piece_length": 35.43,
+   "actual": 25.770000000000003,
+   "offset": 35.43,
+   "component": "1000000043576"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v19016.visit0",
+   "field": "departPos",
+   "original": 210.6,
+   "first_piece_length": 137.54,
+   "actual": 73.06,
+   "offset": 137.54,
+   "component": "-198680844#1"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v3106.visit0",
+   "field": "arrivalPos",
+   "original": 0.1,
+   "first_piece_length": 188.29,
+   "actual": 0.1,
+   "offset": 0,
+   "component": "-1000000049866.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v72990.visit0",
+   "field": "departPos",
+   "original": 304.5,
+   "first_piece_length": 190.7531004468241,
+   "actual": 113.7468995531759,
+   "offset": 190.7531004468241,
+   "component": "1000000049866.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v35124.visit0",
+   "field": "departPos",
+   "original": 40.1,
+   "first_piece_length": 25.28,
+   "actual": 14.82,
+   "offset": 25.28,
+   "component": "-443496061#5"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v37746.visit0",
+   "field": "departPos",
+   "original": 15.1,
+   "first_piece_length": 24.47,
+   "actual": 15.1,
+   "offset": 0,
+   "component": "198680844#4.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v28518.visit0",
+   "field": "departPos",
+   "original": 31.9,
+   "first_piece_length": 43.36,
+   "actual": 31.9,
+   "offset": 0,
+   "component": "1000000043574.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v901.visit0",
+   "field": "arrivalPos",
+   "original": 349.1,
+   "first_piece_length": 190.7531004468241,
+   "actual": 158.34689955317592,
+   "offset": 190.7531004468241,
+   "component": "1000000049866.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v46260.visit0",
+   "field": "arrivalPos",
+   "original": 373.9,
+   "first_piece_length": 190.7531004468241,
+   "actual": 183.14689955317587,
+   "offset": 190.7531004468241,
+   "component": "1000000049866.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v37368.visit0",
+   "field": "arrivalPos",
+   "original": 0.6,
+   "first_piece_length": 24.47,
+   "actual": 0.6,
+   "offset": 0,
+   "component": "198680844#4.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v51834.visit1",
+   "field": "arrivalPos",
+   "original": 373.9,
+   "first_piece_length": 190.7531004468241,
+   "actual": 183.14689955317587,
+   "offset": 190.7531004468241,
+   "component": "1000000049866.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v35488.visit0",
+   "field": "arrivalPos",
+   "original": 361.5,
+   "first_piece_length": 190.7531004468241,
+   "actual": 170.7468995531759,
+   "offset": 190.7531004468241,
+   "component": "1000000049866.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v21864.visit1",
+   "field": "arrivalPos",
+   "original": 45.7,
+   "first_piece_length": 132.74453228817674,
+   "actual": 45.7,
+   "offset": 0,
+   "component": "198680844#1~6"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v74528.visit0",
+   "field": "departPos",
+   "original": 346.9,
+   "first_piece_length": 186.16,
+   "actual": 160.73999999999998,
+   "offset": 186.16,
+   "component": "1000000043577"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v34438.visit0",
+   "field": "departPos",
+   "original": 15.1,
+   "first_piece_length": 24.47,
+   "actual": 15.1,
+   "offset": 0,
+   "component": "198680844#4.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v30385.visit0",
+   "field": "departPos",
+   "original": 17.4,
+   "first_piece_length": 19.432274885701563,
+   "actual": 17.4,
+   "offset": 0,
+   "component": "443496061#4~16"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v1785.visit0",
+   "field": "departPos",
+   "original": 171.9,
+   "first_piece_length": 186.0500602331219,
+   "actual": 171.9,
+   "offset": 0,
+   "component": "-1000000043577"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v56441.visit0",
+   "field": "arrivalPos",
+   "original": 101.5,
+   "first_piece_length": 186.16,
+   "actual": 101.5,
+   "offset": 0,
+   "component": "1000000043577.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v51237.visit1",
+   "field": "arrivalPos",
+   "original": 28.1,
+   "first_piece_length": 24.81054514739824,
+   "actual": 3.289454852601761,
+   "offset": 24.81054514739824,
+   "component": "-1000000043573.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v699.visit1",
+   "field": "arrivalPos",
+   "original": 372.1,
+   "first_piece_length": 186.0500602331219,
+   "actual": 186.0499397668781,
+   "offset": 186.0500602331219,
+   "component": "-1000000043577.redraw"
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v16589.visit1",
+   "field": "arrivalPos",
+   "original": 339.0,
+   "first_piece_length": 190.7531004468241,
+   "actual": 148.2468995531759,
+   "offset": 190.7531004468241,
+   "component": "1000000049866.redraw"
+  }
+ ],
+ "flare_count": 2,
+ "flare_rows": [
+  {
+   "demand": "N_s42",
+   "vehicle": "v40926.visit0",
+   "field": "arrivalPos",
+   "original": 0.1,
+   "actual": 0.1,
+   "offset": 0
+  },
+  {
+   "demand": "N_s42",
+   "vehicle": "v81053.visit0",
+   "field": "arrivalPos",
+   "original": 56.6,
+   "actual": 56.6,
+   "offset": 0
+  }
+ ]
+}

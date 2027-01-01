@@ -1,0 +1,12 @@
+{
+ "status": "VERIFIED final corrected SOFTWARE TEST grid; both drawings REJECTED",
+ "command": "PYTHONPATH=/opt/pylib python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts",
+ "output": "........................................................                 [100%]\n56 passed in 0.73s\n",
+ "valid_instrumented_runs": 80,
+ "matching_reference_replays": 40,
+ "invalid_records": 50,
+ "simulations_in_pytest": 0,
+ "regression_before": "1 failed, 3 deselected in 0.32s",
+ "regression_after": "1 passed, 3 deselected in 0.27s",
+ "release": "NONE; collision gates failed"
+}

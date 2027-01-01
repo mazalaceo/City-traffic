@@ -1,0 +1,71 @@
+{
+ "status": "VERIFIED SOFTWARE TEST candidate static gates",
+ "case": "flare",
+ "gates": {
+  "movements": true,
+  "yielding": true,
+  "merge_priorities": true,
+  "lane_ends": true,
+  "structure": true,
+  "light_links": true,
+  "free_times": true,
+  "load": true
+ },
+ "admitted": true,
+ "merge_rules": [
+  {
+   "winner": [
+    "-1000000043572",
+    "1010694249~10",
+    "0",
+    "0"
+   ],
+   "loser": [
+    "-1000000043573.redraw",
+    "1010694249~10",
+    "0",
+    "0"
+   ],
+   "loser_waits": true,
+   "winner_waits": false,
+   "loser_state": "m"
+  },
+  {
+   "winner": [
+    "443496061#4~16.redraw",
+    "1428339672#1",
+    "0",
+    "0"
+   ],
+   "loser": [
+    "-198680844#5~4.redraw",
+    "1428339672#1",
+    "0",
+    "0"
+   ],
+   "loser_waits": true,
+   "winner_waits": false,
+   "loser_state": "m"
+  }
+ ],
+ "unexpected_yielding": [],
+ "gaps": [],
+ "errors": [],
+ "light_errors": [],
+ "time_failures": [],
+ "warnings": {
+  "control": {
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 0 has no controlling detector.": 1,
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 2 has no controlling detector.": 1,
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 4 has no controlling detector.": 1
+  },
+  "flare": {
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 0 has no controlling detector.": 1,
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 2 has no controlling detector.": 1,
+   "Warning: At actuated tlLogic 'joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more', actuated phase 4 has no controlling detector.": 1
+  }
+ },
+ "clearance_pairs": 250,
+ "clearance_regressions": 99,
+ "candidate_sha256": "49fdcc0af5948f02950eda7fcdfe2b28b61a398b2df10fae151906799547779a"
+}

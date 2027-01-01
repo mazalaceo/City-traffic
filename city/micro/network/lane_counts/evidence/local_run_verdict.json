@@ -1,0 +1,38 @@
+{
+ "status": "VERIFIED corrected control SOFTWARE TEST",
+ "groups": [
+  {
+   "demand": "D_s42",
+   "first_seed": 42016,
+   "old_limit": 0,
+   "collisions": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "D_s42",
+   "first_seed": 45016,
+   "old_limit": 0,
+   "collisions": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "N_s42",
+   "first_seed": 42016,
+   "old_limit": 0,
+   "collisions": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "N_s42",
+   "first_seed": 45016,
+   "old_limit": 0,
+   "collisions": 0,
+   "joining": 0,
+   "passed": true
+  }
+ ],
+ "passed": true
+}

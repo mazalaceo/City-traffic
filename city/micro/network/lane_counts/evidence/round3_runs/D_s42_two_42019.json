@@ -1,0 +1,111 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "D_s42",
+ "case": "two",
+ "seed": 42019,
+ "signature": {
+  "net": "bd14c0ae288d44215b8ed259507ba87be020d6297d80d882562e87ed79670a00",
+  "routes": "b650ed6404aee7eaf84413eea41b7814c92bd8721f64b9da07481ea19cc902e8",
+  "seed": 42019,
+  "code": "5cf09a822e5411fb7beb18f9662d403be4d77f06258e4753fb29b73f11d1cf45"
+ },
+ "scheduled": 2935,
+ "entered": 2906,
+ "finished": 2901,
+ "unfinished": 5,
+ "never_entered": 29,
+ "unfinished_share": 0.011584327086882453,
+ "delay_s": 550788.82,
+ "delay_per_scheduled_s": 187.66229,
+ "stuck_cars": 0,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 1.01167,
+   "maximum": 2
+  },
+  "1447107709#1": {
+   "mean": 2.74866,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 2.0639,
+   "maximum": 13
+  },
+  "198680844#1~6": {
+   "mean": 2.30487,
+   "maximum": 12
+  },
+  "1428339668#0": {
+   "mean": 0.18263,
+   "maximum": 2
+  },
+  "1428339667#1": {
+   "mean": 3.59159,
+   "maximum": 6
+  },
+  "198672863~6": {
+   "mean": 0.45119,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.62437,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 3.70402,
+   "maximum": 16
+  },
+  "443496061#4~16": {
+   "mean": 0.10946,
+   "maximum": 2
+  },
+  "666133729#0": {
+   "mean": 0.45916,
+   "maximum": 2
+  },
+  "666140126#0": {
+   "mean": 0.23523,
+   "maximum": 3
+  },
+  "1428339663~1": {
+   "mean": 10.21541,
+   "maximum": 36
+  },
+  "1428339663": {
+   "mean": 1.21263,
+   "maximum": 25
+  },
+  "666133731#0": {
+   "mean": 0.1854,
+   "maximum": 2
+  },
+  "-1000000043663": {
+   "mean": 0.11076,
+   "maximum": 1
+  },
+  "1010694249~13": {
+   "mean": 0.06816,
+   "maximum": 6
+  },
+  "441122069#1": {
+   "mean": 0.00315,
+   "maximum": 1
+  },
+  "-1000000043590": {
+   "mean": 0.0363,
+   "maximum": 1
+  },
+  "1000000049884": {
+   "mean": 0.0013,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.01056,
+   "maximum": 1
+  }
+ },
+ "collisions": [],
+ "merge_collisions": 0,
+ "wall_s": 12.98
+}

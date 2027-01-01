@@ -1,0 +1,19 @@
+{
+ "status": "VERIFIED byte copying outside declared complete area",
+ "copied_bytes": 221928469,
+ "source_outside_sha256": "a97c63b69d917ab62b608216aed6e4c8bda7b4e00e3d4c9e32554e9019dc5b34",
+ "output_outside_sha256": "a97c63b69d917ab62b608216aed6e4c8bda7b4e00e3d4c9e32554e9019dc5b34",
+ "replaced_blocks": 547,
+ "output_sha256": "9f30ddc0798a17451575680bc7af820fbfd99ea09db8a7a38280c54b3a660eb7",
+ "independent_source": {
+  "sha256": "a7170bc85698e2aaf135acb0d4950874e433510fe6738e6906f6e001f73341a9",
+  "bytes": 221927117,
+  "roads": 98898
+ },
+ "independent_output": {
+  "sha256": "a7170bc85698e2aaf135acb0d4950874e433510fe6738e6906f6e001f73341a9",
+  "bytes": 221927117,
+  "roads": 98920
+ },
+ "independently_verified": true
+}

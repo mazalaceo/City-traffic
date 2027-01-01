@@ -1,0 +1,23 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "signature": {
+  "net": "755965c03c2dce8be5385bf7391137b36efff7dc0fc80a459d7c0235efcda93a",
+  "routes": "cd1b4f27e3895a20b5937f52168da3cc175ef748e9455c831b56fbc99ee82b76",
+  "code": "a1d5b5f10be329d121cc3a72abfd2633bd1908d5788e78f48278b1f447413953",
+  "seed": 45017
+ },
+ "demand": "D_s42",
+ "case": "control",
+ "seed": 45017,
+ "scheduled": 2754,
+ "entered": 2754,
+ "finished": 2754,
+ "unfinished": 0,
+ "never_entered": 0,
+ "unfinished_share": 0.0,
+ "delay_s": 157610.52,
+ "delay_per_scheduled_s": 57.22967,
+ "collisions": [],
+ "joining_collisions": 0,
+ "wall_s": 2.2376498150006228
+}

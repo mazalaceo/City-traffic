@@ -1,0 +1,119 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "D_s42",
+ "case": "flare",
+ "seed": 42020,
+ "signature": {
+  "net": "89d6c3f4157e749f08c9086125c4b4b5f592f71b061f2972d8e2295f6c500b8e",
+  "routes": "e402c20a3cd29acb0d012af010936b8ed0b1afb81f721b13d35cbb192ae58694",
+  "seed": 42020,
+  "code": "5cf09a822e5411fb7beb18f9662d403be4d77f06258e4753fb29b73f11d1cf45"
+ },
+ "scheduled": 2935,
+ "entered": 2917,
+ "finished": 2912,
+ "unfinished": 5,
+ "never_entered": 18,
+ "unfinished_share": 0.007836456558773424,
+ "delay_s": 614502.81,
+ "delay_per_scheduled_s": 209.37063,
+ "stuck_cars": 2,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 2.01315,
+   "maximum": 4
+  },
+  "1447107709#1": {
+   "mean": 2.65864,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 2.05557,
+   "maximum": 17
+  },
+  "198680844#1~6": {
+   "mean": 1.48509,
+   "maximum": 9
+  },
+  "1428339667#1": {
+   "mean": 3.46694,
+   "maximum": 6
+  },
+  "198672863~6": {
+   "mean": 0.76551,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.61882,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 3.2769,
+   "maximum": 16
+  },
+  "666133729#0": {
+   "mean": 0.44193,
+   "maximum": 2
+  },
+  "443496061#4~16": {
+   "mean": 0.11021,
+   "maximum": 2
+  },
+  "666140126#0": {
+   "mean": 0.01093,
+   "maximum": 1
+  },
+  "1428339663~1.tail60": {
+   "mean": 6.92999,
+   "maximum": 24
+  },
+  "1428339663~1": {
+   "mean": 6.00593,
+   "maximum": 22
+  },
+  "441122069#1": {
+   "mean": 0.00296,
+   "maximum": 1
+  },
+  "1428339663": {
+   "mean": 4.52325,
+   "maximum": 32
+  },
+  "666133731#0": {
+   "mean": 0.18337,
+   "maximum": 2
+  },
+  "1010694249~13": {
+   "mean": 0.13484,
+   "maximum": 7
+  },
+  "-1000000043663": {
+   "mean": 0.13132,
+   "maximum": 1
+  },
+  "1428339668#0": {
+   "mean": 0.02037,
+   "maximum": 1
+  },
+  "-1000000043590": {
+   "mean": 0.05019,
+   "maximum": 1
+  },
+  "1428339672#1~4": {
+   "mean": 0.97629,
+   "maximum": 23
+  },
+  "1000000049884": {
+   "mean": 0.00352,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.01797,
+   "maximum": 1
+  }
+ },
+ "collisions": [],
+ "merge_collisions": 0,
+ "wall_s": 22.352
+}

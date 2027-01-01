@@ -1,0 +1,20 @@
+{
+ "status": "VERIFIED geometric rejection; not a real traffic result",
+ "verdicts": {
+  "two": "REJECTED",
+  "flare": "REJECTED"
+ },
+ "proposals_per_case": 3,
+ "blocked_links": {
+  "two": 12,
+  "flare": 9
+ },
+ "new_vehicle_runs": 0,
+ "tiny_tests": "NOT RUN: no complete candidate passed the static geometric gate",
+ "seed_groups": {
+  "42016-42020": "NOT RUN: blocked",
+  "45016-45020": "NOT RUN: blocked"
+ },
+ "advice": "Retain v25p; reconstruct full junction geometry and stop-line positions from evidence. No further trial round of this drawing.",
+ "limitation": "Blocked under fixed curves/road ends and existing waiting topology; not proof that every other design is impossible."
+}

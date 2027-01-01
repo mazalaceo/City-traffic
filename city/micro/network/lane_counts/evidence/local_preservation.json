@@ -1,0 +1,31 @@
+{
+ "control": {
+  "attributes_preserved": true,
+  "differences": [],
+  "programmes_byte_identical": true,
+  "programme_proof": {
+   "sha256": "a0c61e79e8bf8999fac111fcfd638c601187764e191ffde96e0f760f7f8a1aab",
+   "programmes": 80
+  }
+ },
+ "two": {
+  "attributes_preserved": true,
+  "differences": [],
+  "programmes_byte_identical": true,
+  "programme_proof": {
+   "sha256": "a0c61e79e8bf8999fac111fcfd638c601187764e191ffde96e0f760f7f8a1aab",
+   "programmes": 80
+  }
+ },
+ "flare": {
+  "attributes_preserved": true,
+  "differences": [],
+  "programmes_byte_identical": true,
+  "programme_proof": {
+   "sha256": "a0c61e79e8bf8999fac111fcfd638c601187764e191ffde96e0f760f7f8a1aab",
+   "programmes": 80
+  }
+ },
+ "status": "VERIFIED source speed/permission/width and whole-map programme byte checks",
+ "internal_speed_sets_preserved": true
+}

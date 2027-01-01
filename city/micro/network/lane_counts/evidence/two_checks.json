@@ -2,12 +2,10 @@
  "status": "VERIFIED SOFTWARE TEST",
  "case": "two",
  "load_checked": true,
- "admitted": false,
- "errors": [
-  "2 new non-yielding receiving-lane merges"
- ],
+ "admitted": true,
+ "errors": [],
  "source_sha256": "bb6a32204ae7ba681371be924d0601fb29e637219f5d1c65fc74f64da436b265",
- "candidate_sha256": "50f3933dca6689b02a23fa3cfea44ddfe33520e4ee0f8129a1d905a13a0b4f42",
+ "candidate_sha256": "bd14c0ae288d44215b8ed259507ba87be020d6297d80d882562e87ed79670a00",
  "movements_before": 91,
  "movements_after": 91,
  "raw_movements_after": 91,

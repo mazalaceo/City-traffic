@@ -1,0 +1,9 @@
+{
+ "status": "VERIFIED unit/regression tests; geometric gate FAILED",
+ "command": "PYTHONPATH=/opt/pylib python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts/test_lane_counts.py city/micro/network/lane_counts/test_round2.py city/micro/network/lane_counts/test_round3.py city/micro/network/lane_counts/test_clearance.py",
+ "output": ".....................................                                    [100%]\n37 passed in 0.57s\n",
+ "new_vehicle_tests": 0,
+ "new_seed_runs": 0,
+ "reason": "Both complete candidates blocked at the pre-run geometric gate",
+ "scope": "All represented interacting ordered path pairs within each changed SUMO junction; same-input-lane alternatives excluded"
+}

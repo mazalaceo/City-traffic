@@ -1,7 +1,0 @@
-demand,case,seeds,scheduled_per_seed,finished_min,finished_max,unfinished_share_max,delay_mean_s,delay_min_s,delay_max_s,paired_delay_delta_min_s,paired_delay_delta_max_s,collisions,teleports,warning_count,comparison_valid,reason
-D_s42,before,5,2935,2905,2917,0.010221465076660987,134.169,125.17312,144.30076,0.0,0.0,2,0,3,false,INVALID: candidate endpoint geometry failed
-D_s42,two,5,2935,2904,2918,0.010562180579216355,272.12448,255.30321,317.08928,114.57903,185.25293,72,0,72,false,INVALID: candidate endpoint geometry failed
-D_s42,flare,5,2935,2927,2935,0.00272572402044293,123.13683,113.55993,133.7722,-21.54856,8.59908,0,0,1,false,INVALID: candidate endpoint geometry failed
-N_s42,before,5,2619,2523,2541,0.03665521191294387,201.54863,188.20837,218.17487,0.0,0.0,1,0,1,false,INVALID: candidate endpoint geometry failed
-N_s42,two,5,2619,2440,2454,0.0683466972126766,455.09262,418.14862,486.47577,209.159,292.89126,12,0,12,false,INVALID: candidate endpoint geometry failed
-N_s42,flare,5,2619,2518,2539,0.038564337533409696,256.21329,245.56181,263.97252,45.79765,67.49865,1,0,1,false,INVALID: candidate endpoint geometry failed

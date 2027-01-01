@@ -1,6 +1,7 @@
 """A transparent lane screen, not a score or a list of authorized repairs."""
 import collections
 import csv
+import gzip
 import json
 import math
 import re
@@ -71,7 +72,9 @@ def lane_tag(tags, negative=False):
 
 def write_csv(name, rows, fields=None):
     path = HERE / 'evidence' / name
-    with path.open('w', newline='') as f:
+    compressed=name in ('wide.csv','count_sources.csv','local_questions.csv')
+    stream=gzip.open(str(path)+'.gz','wt',newline='') if compressed else path.open('w',newline='')
+    with stream as f:
         writer = csv.DictWriter(f, fieldnames=fields or list(rows[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)

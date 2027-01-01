@@ -1,0 +1,78 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "groups": [
+  {
+   "demand": "D_s42",
+   "case": "two",
+   "first_seed": 42016,
+   "limit": 0,
+   "total": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "D_s42",
+   "case": "two",
+   "first_seed": 45016,
+   "limit": 0,
+   "total": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "D_s42",
+   "case": "flare",
+   "first_seed": 42016,
+   "limit": 0,
+   "total": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "D_s42",
+   "case": "flare",
+   "first_seed": 45016,
+   "limit": 0,
+   "total": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "N_s42",
+   "case": "two",
+   "first_seed": 42016,
+   "limit": 0,
+   "total": 1,
+   "joining": 1,
+   "passed": false
+  },
+  {
+   "demand": "N_s42",
+   "case": "two",
+   "first_seed": 45016,
+   "limit": 0,
+   "total": 0,
+   "joining": 0,
+   "passed": true
+  },
+  {
+   "demand": "N_s42",
+   "case": "flare",
+   "first_seed": 42016,
+   "limit": 0,
+   "total": 1,
+   "joining": 1,
+   "passed": false
+  },
+  {
+   "demand": "N_s42",
+   "case": "flare",
+   "first_seed": 45016,
+   "limit": 0,
+   "total": 1,
+   "joining": 0,
+   "passed": false
+  }
+ ],
+ "passing_cases": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "VERIFIED partial drafts only; NOT admitted",
+ "checks": {
+  "two": {
+   "speeds_unchanged": true,
+   "requests_unchanged": true,
+   "external_roads_unchanged": true,
+   "connections_unchanged": true,
+   "ends_meet": true
+  },
+  "flare": {
+   "speeds_unchanged": true,
+   "requests_unchanged": true,
+   "external_roads_unchanged": true,
+   "connections_unchanged": true,
+   "ends_meet": true
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "status": "VERIFIED STOP at mandatory AREA gate; not a drawing or traffic rejection",
+ "required_junctions": 21,
+ "limit": 15,
+ "extra_junctions": 6,
+ "reason": "Three principal crossings plus eighteen distinct mapped priority crossings/forks between them on the lane-changing ways",
+ "source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+ "nodes_and_reasons": "round6_area.csv",
+ "cuts": "NOT BUILT: area cap",
+ "redraw_control": "NOT BUILT: area cap",
+ "two": "NOT BUILT: area cap",
+ "flare": "NOT BUILT: area cap",
+ "new_vehicle_runs": 0,
+ "seed_groups": {
+  "42016-42020": "NOT RUN",
+  "45016-45020": "NOT RUN"
+ },
+ "priority_options_and_fallback": "NOT TESTED: area cap",
+ "free_times_clearance_and_byte_proof": "NOT RUN: area cap",
+ "v25l": "NOT RELEASED",
+ "advice": "Keep v25p and the documented lane-count fault; stop this final attempt."
+}

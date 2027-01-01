@@ -1,89 +1,59 @@
-# Lane counts, round 2
+# Approved-area redraw: both lane drawings rejected
 
-> **Chief engineer's check (1 January 2027).** I measured the distance between the two halves of five streets again with a separate script.
-> Strong: Чингэлтэйн өргөн чөлөө and a short piece (about 90 m) of Ногоон нуурын гудамж; four lanes each way do not fit there even if the map lines are 2 m wrong.
-> Weak: Товчооны зам (9.1 m, needed 9.6 m; a slightly misplaced line explains it). Ард Аюушийн өргөн чөлөө has room (21 m). So this does NOT show a fault in the whole city.
-> Both corrected drawings are REJECTED (two places where cars join without anybody giving way; 132 and 122 collisions against 3). No map was changed. SOFTWARE TEST; no simulation has passed an exam.
+> **Chief engineer's summary (1 January 2027). Closed; no further rounds.** Our map probably has four lanes each way on part of Чингэлтэйн өргөн чөлөө where the city's text says four in all. Six rounds did not give a drawing without collisions: "two" 1 and "flare" 2 collisions, each in 10 runs with building trips, where the old map has none (limit: none, fixed beforehand). The fault stays in the map and is listed as a known fault.
+>
+> **The delay figures of this cut-out must not be read as traffic.** The redraw with unchanged lanes seems to cut the mean delay from 196 to 63 s. I split it for one run (main-road trips, seed 42016, `departDelay` and `timeLoss` in the trip file): delay on the road is 54.2 s on both maps; waiting to *enter* the cut-out falls from 149 to 12 s. Nearly all of that is one entrance, `1447107709#1`, 17 m long: 348 cars wait 1,122 s on average on the old cut-out and 20 s on the redraw, where that road is cut in two pieces. In the whole city cars drive onto this road and do not start there. The delays of rounds 1-5 ("134 to about 180 s with fewer lanes") contain the same fault and are withdrawn. The verdict rests on collisions only, so it does not change.
+> Rule for later cut-outs: always report "waiting to enter" and "delay on the road" separately, and start cars far enough outside.
 
-Both drawings close the old gaps, but FAIL the new merge safety check. Do not use
-them as corrected maps. Every replay is a SOFTWARE TEST, not city traffic; none
-has passed an exam. The old 30 runs remain INVALID. Fresh results are separate.
+The 21-junction redraw control passes the structural and collision gates. Both
+lane-change drawings fail: two has one northern-crossing collision; flare has
+one there and one at fork 13131426183. Keep v25p and its documented lane fault.
+No v25l is released. These are SOFTWARE TESTS, not measured city traffic; no
+simulation has passed an exam. The lane arrangement at crossings is ASSUMED.
+The city quotation of 29 August 2024 says four lanes total (the chief engineer read
+the same text; nobody confirmed it on the street). Ногоон нуурын гудамж keeps its lane count; neighbouring geometry is
+included only where the approved crossing redraw requires it.
 
-MAPPED means OpenStreetMap, not a street observation. VERIFIED names a file/test
-or requester verification. REPORTED means a public statement. ASSUMED means our
-choice. Unknown road facts stay UNKNOWN.
+The area is exactly round6_area.csv: 21 existing crossings, no added neighbours.
+There are 22 interpolated middle cuts and 21 short roads cut at their outer end.
+Only the inner side is blended over 5 m when needed; outside stop lines stay put.
+Plain XML retains old centre/lane lines, side placement, widths, custom outlines,
+stored lengths, permissions and speeds as input. Netconvert draws all inner
+roads and crossings together. Stored simulation lengths can differ from drawn
+arc lengths. Source request tables are restored only after explicit edge-pair
+prohibitions cannot reproduce selective lane responses. New merge rules remain
+converter-enforced. Active light programmes and whole-map programme text stay
+unchanged. Six exported signal-off defaults differ in the lane variants; off
+mode was not tested, and neither variant is released.
 
-The requester opened the city page dated 29 August 2024 and confirmed:
-“Нэг км урттай, 14-16 метрийн өргөнтэй дөрвөн эгнээтэй”. This confirms the old
-statement of four total lanes, 14–16 m, 1 km. Present street condition is UNKNOWN.
+MAPPED means a map claim; VERIFIED means the named check/source supports it;
+REPORTED means a public statement; ASSUMED means our choice. Unknown stays unknown.
+The accepted physical street questions remain in evidence/questions_short.csv.
+HISTORY.md contains earlier rounds. Their code and diagnostic snapshots are in
+old_method/. Fifty INVALID N records preserve two position-mapping mistakes;
+the final 80-run grid uses corrected routes, checked against actual cut lengths.
 
-A lane link joins one lane to another. Internal lanes trace its path inside a
-crossing. A request table says which conflicting link must wait. A seed fixes
-random choices. A cut-out removes outside queues, blocked exits and route choice.
+To reproduce from the project root, run these scripts in order with
+`PYTHONPATH=/opt/pylib python3 city/micro/network/lane_counts/NAME.py`:
+`local_redraw`, `local_checks`, `local_runs`, `local_positions`,
+`local_candidates`, `local_admit`, `local_tiny`, `local_proof`, `local_compare`,
+`local_finish`, `local_review`, `local_verify`, `local_boundary`. Saved runs resume only when their
+input/code hashes match. One simulation runs at a time; low memory waits for
+4,000 MB; each run has a 20-minute limit. No trips are dropped or demand fitted.
+The handover command refuses because neither drawing passes every seed group.
 
-The two-lane drawing keeps old central lanes 1/2, renumbered 0/1. The flare drawing
-keeps four lanes over the last ASSUMED 60 model metres before the southern light.
-Version A on approach 1428339667#1 is ASSUMED: outer lanes turn, central lanes go
-straight. It is authorized as a declared design, not established painted arrows.
-Alternatives and a simple local question are in `evidence/approach_A_question.csv`
-and `approach_A.json`. That street has signs (a) and (b); it is NOT corrected.
+Read local_summary.csv for five-seed delay/stuck spreads and local_queues.csv
+for every approach, including zero queues. Queues are stopped cars sampled each
+second; stuck means 300 consecutive halted samples. Cut halves and the flare
+piece are counted together under the original road name. local_collisions.csv
+lists every event and planned streams; actual lane choice remains UNKNOWN.
+local_91_movements.csv proves all old movements: 85 rebuilt, six outside unchanged.
+The compressed clearance tables compare every interacting pair, waiting distance,
+angle, body clearance and protrusion; each regression names changed lane inputs.
+Outside feedback, other mornings/seeds and current street conditions are UNKNOWN.
 
-Paths now follow the represented OLD link, never the converter's new internal
-shape. Shared-tangent cubic segments interpolate old vertices; smoothstep moves
-the endpoints to the retained lanes. This makes the mathematical curve C1 (no
-interior derivative kink). Samples use at most 0.5 m of old arc parameter; physical spacing after displacement can vary. Self-crossing
-paths are rejected. New waiting splits use equal arc fractions. Length is sampled
-arc length; speed is at most the old minimum and at most new length / old free
-time. Thus old ideal driving time cannot decrease. The new flare fan has no old
-path: it is straight at the unchanged model-road speed 16.67 m/s. This rule is
-ASSUMED; it is not road evidence or a measured driver speed.
-
-All represented ordered yielding pairs are checked: 1,030 for two and 1,046 for
-flare, zero final differences. The converter changed 48 per drawing; old response
-and conflict bits are restored. Every converter difference and reason is listed
-in `*_converter_priority.json`. Mapping is in `*_path_mapping.json`. Signal
-programs and external speeds stay unchanged. Both cut-outs load without warnings.
-Lane ends meet within the unchanged 0.1 m gate. Physical safety still fails:
-two previously independent streams now share receiving lanes without yielding.
-Those two pairs are listed in `*_new_merges.json`; one is at the northern end.
-No extra yielding or turn restriction was silently invented to make cars flow.
-
-Read these compact files in `evidence/`:
-
-- `questions_short.csv`: ten streets, sorted by flagged metres for sign b only.
-  Metres are ASSUMED half of directed flagged lengths, not a surveyed corridor.
-  From/to are bounds of flagged segment midpoint coordinates. Lanes each way,
-  median centre distance, minimum needed (zero median strip) and map link are given.
-  Line-placement error is UNKNOWN. Adding 1 m or 2 m to the measured separation
-  is a sensitivity test, not a confidence bound. “Stays” means at least one flagged
-  span remains, using the same 0.5 m margin; remaining metres are also shown.
-- `lane_jumps_weak.csv`: weaker lane-jump-only flags, kept out of the short list.
-- `lane_statements_comparison.csv`: three REPORTED excerpts compared with map-name
-  candidates. All are “cannot place”: precise reported endpoints/bridge footprint
-  are not established by street names. Candidate lane counts are shown, not used
-  to fabricate contradictions. The named project statement file was absent;
-  requester-provided excerpts were used. Originals were not fetched.
-- `round2_summary.csv`, `round2_verdict.json`: fresh five-seed results. Collision
-  failures block both candidates. `round2_collisions.csv` preserves each event.
-- `runs/`, `study.json`, `verdict.json`: historical INVALID results, not overwritten.
-- `*_bytes.json`: whole-map byte proof outside the explicit local edit scope.
-  Byte identity outside that scope does not prove physical safety inside it.
-
-Useful commands from the project root (all generated files stay here):
-
+Tests start no simulators and impose no memory/process-idle gate:
 ```sh
-P=city/micro/network/lane_counts
-python3 "$P/people.py"
-python3 "$P/checks.py" two
-python3 "$P/checks.py" flare
-python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache "$P/test_lane_counts.py" "$P/test_round2.py"
+PYTHONPATH=/opt/pylib python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts
 ```
-
-The check commands currently exit 1 for unsafe merges. No new replay is allowed
-until they pass and the current whole-map byte proof matches. `PLAN.md` records
-the rules and expectation written before replay. `round2_results.py` only reads
-finished records. One simulation runs at a time, one thread, with a 20-minute
-limit and at least 4,000 MB available checked before each start. Finished records
-are flushed to disk and saved atomically. No data download/install or city run.
-Kept evidence is below 2 MB. Large own temporary files are removed after review.
-The runner owns commits; `.git` stays read only.
+Evidence uses gzip for larger tables. Supplied files and .git stay read only.

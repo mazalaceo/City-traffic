@@ -1,0 +1,140 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "D_s42",
+ "case": "before",
+ "seed": 42028,
+ "signature": {
+  "net": "bb6a32204ae7ba681371be924d0601fb29e637219f5d1c65fc74f64da436b265",
+  "routes": "b650ed6404aee7eaf84413eea41b7814c92bd8721f64b9da07481ea19cc902e8",
+  "seed": 42028,
+  "code": "5cf09a822e5411fb7beb18f9662d403be4d77f06258e4753fb29b73f11d1cf45"
+ },
+ "scheduled": 2935,
+ "entered": 2918,
+ "finished": 2914,
+ "unfinished": 4,
+ "never_entered": 17,
+ "unfinished_share": 0.007155025553662692,
+ "delay_s": 381472.21,
+ "delay_per_scheduled_s": 129.9735,
+ "stuck_cars": 0,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 1.89665,
+   "maximum": 4
+  },
+  "1447107709#1": {
+   "mean": 2.44434,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 1.85664,
+   "maximum": 13
+  },
+  "198680844#1~6": {
+   "mean": 2.72717,
+   "maximum": 16
+  },
+  "1428339668#0": {
+   "mean": 0.03816,
+   "maximum": 1
+  },
+  "1428339667#1": {
+   "mean": 3.5301,
+   "maximum": 8
+  },
+  "198672863~6": {
+   "mean": 0.34747,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.59104,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 3.32988,
+   "maximum": 16
+  },
+  "666133729#0": {
+   "mean": 0.41619,
+   "maximum": 2
+  },
+  "443496061#4~16": {
+   "mean": 0.10984,
+   "maximum": 2
+  },
+  "1428339663~1": {
+   "mean": 4.10076,
+   "maximum": 32
+  },
+  "666133731#0": {
+   "mean": 0.12039,
+   "maximum": 2
+  },
+  "441122069#1": {
+   "mean": 0.02297,
+   "maximum": 1
+  },
+  "-1000000043663": {
+   "mean": 0.08316,
+   "maximum": 1
+  },
+  "1010694249~13": {
+   "mean": 0.05168,
+   "maximum": 4
+  },
+  "-1000000043590": {
+   "mean": 0.03427,
+   "maximum": 1
+  },
+  "1000000049884": {
+   "mean": 0.00148,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.00352,
+   "maximum": 1
+  },
+  "666140126#0": {
+   "mean": 0.03186,
+   "maximum": 1
+  }
+ },
+ "collisions": [
+  {
+   "time": "1248.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_2",
+   "pos": "10.02",
+   "collider": "v69815.visit0",
+   "victim": "v57068.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "7.46",
+   "victimSpeed": "3.46",
+   "colliderFront": "32743.77,31755.90",
+   "colliderBack": "32743.07,31760.82",
+   "victimFront": "32742.45,31757.17",
+   "victimBack": "32740.10,31752.75"
+  },
+  {
+   "time": "1723.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "2.41",
+   "collider": "v10270.visit0",
+   "victim": "v3500.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "2.41",
+   "victimSpeed": "8.08",
+   "colliderFront": "32745.92,31763.76",
+   "colliderBack": "32745.35,31768.69",
+   "victimFront": "32744.84,31773.10",
+   "victimBack": "32744.55,31768.12"
+  }
+ ],
+ "merge_collisions": 0,
+ "wall_s": 12.014
+}

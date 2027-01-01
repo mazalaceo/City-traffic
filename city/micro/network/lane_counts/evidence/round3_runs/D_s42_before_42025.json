@@ -1,0 +1,124 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "D_s42",
+ "case": "before",
+ "seed": 42025,
+ "signature": {
+  "net": "bb6a32204ae7ba681371be924d0601fb29e637219f5d1c65fc74f64da436b265",
+  "routes": "b650ed6404aee7eaf84413eea41b7814c92bd8721f64b9da07481ea19cc902e8",
+  "seed": 42025,
+  "code": "5cf09a822e5411fb7beb18f9662d403be4d77f06258e4753fb29b73f11d1cf45"
+ },
+ "scheduled": 2935,
+ "entered": 2913,
+ "finished": 2908,
+ "unfinished": 5,
+ "never_entered": 22,
+ "unfinished_share": 0.009199318568994889,
+ "delay_s": 425754.34,
+ "delay_per_scheduled_s": 145.0611,
+ "stuck_cars": 0,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 1.96685,
+   "maximum": 4
+  },
+  "1447107709#1": {
+   "mean": 2.62493,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 1.70087,
+   "maximum": 12
+  },
+  "198680844#1~6": {
+   "mean": 2.37933,
+   "maximum": 12
+  },
+  "1428339668#0": {
+   "mean": 0.0339,
+   "maximum": 1
+  },
+  "1428339667#1": {
+   "mean": 3.45286,
+   "maximum": 8
+  },
+  "198672863~6": {
+   "mean": 0.23189,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.48027,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 4.71921,
+   "maximum": 16
+  },
+  "666133729#0": {
+   "mean": 0.40785,
+   "maximum": 2
+  },
+  "443496061#4~16": {
+   "mean": 0.10984,
+   "maximum": 2
+  },
+  "1428339663~1": {
+   "mean": 3.93425,
+   "maximum": 29
+  },
+  "666140126#0": {
+   "mean": 0.10984,
+   "maximum": 2
+  },
+  "666133731#0": {
+   "mean": 0.12465,
+   "maximum": 2
+  },
+  "-1000000043663": {
+   "mean": 0.0602,
+   "maximum": 1
+  },
+  "1010694249~13": {
+   "mean": 0.02649,
+   "maximum": 4
+  },
+  "441122069#1": {
+   "mean": 0.0113,
+   "maximum": 1
+  },
+  "-1000000043590": {
+   "mean": 0.04686,
+   "maximum": 1
+  },
+  "1000000049884": {
+   "mean": 0.00333,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.00352,
+   "maximum": 1
+  }
+ },
+ "collisions": [
+  {
+   "time": "1776.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "0.20",
+   "collider": "v37417.visit0",
+   "victim": "v66594.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "6.79",
+   "victimSpeed": "8.16",
+   "colliderFront": "32745.65,31765.92",
+   "colliderBack": "32745.11,31770.89",
+   "victimFront": "32744.41,31767.35",
+   "victimBack": "32743.50,31762.43"
+  }
+ ],
+ "merge_collisions": 0,
+ "wall_s": 9.126
+}

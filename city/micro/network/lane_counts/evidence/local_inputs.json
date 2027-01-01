@@ -1,0 +1,34 @@
+{
+ "D_s42_before": {
+  "routes_sha256": "01e25e10cb280f438357c6e2d80f4b389bb93fef744a7c48892cc6c8dc228d26",
+  "vehicles": 2754
+ },
+ "D_s42_control": {
+  "routes_sha256": "cd1b4f27e3895a20b5937f52168da3cc175ef748e9455c831b56fbc99ee82b76",
+  "vehicles": 2754
+ },
+ "D_s42_two": {
+  "routes_sha256": "cd1b4f27e3895a20b5937f52168da3cc175ef748e9455c831b56fbc99ee82b76",
+  "vehicles": 2754
+ },
+ "D_s42_flare": {
+  "routes_sha256": "20d952de3f2910c3885651afadfde464ed4df2ffeabf85b3cd931fef3904c44d",
+  "vehicles": 2754
+ },
+ "N_s42_before": {
+  "routes_sha256": "d4d0b79dde1418897b8a2b5ebef2e5a1113cadb0229fee512e8a7a3129ab6440",
+  "vehicles": 2572
+ },
+ "N_s42_control": {
+  "routes_sha256": "ea995d11da2d9fa21a85ceb69afbd4fc4c874f9f14ff5fceca095c553557ba02",
+  "vehicles": 2572
+ },
+ "N_s42_two": {
+  "routes_sha256": "ea995d11da2d9fa21a85ceb69afbd4fc4c874f9f14ff5fceca095c553557ba02",
+  "vehicles": 2572
+ },
+ "N_s42_flare": {
+  "routes_sha256": "f9a95b7697af7d96ab89f7c46ad3e083fb287998ca1ce3ede2ac74c868f4a579",
+  "vehicles": 2572
+ }
+}

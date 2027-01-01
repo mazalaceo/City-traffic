@@ -1,0 +1,194 @@
+[
+ {
+  "case": "two",
+  "merge": 0,
+  "reverse_order": false,
+  "solo_arrival": {
+   "winner": 4.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 0.0
+  },
+  "unimpeded_merge_arrival": 4.0,
+  "entered": {
+   "winner": 4.0,
+   "loser": 7.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "two",
+  "merge": 0,
+  "reverse_order": true,
+  "solo_arrival": {
+   "winner": 4.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 0.0
+  },
+  "unimpeded_merge_arrival": 4.0,
+  "entered": {
+   "winner": 4.0,
+   "loser": 7.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "two",
+  "merge": 1,
+  "reverse_order": false,
+  "solo_arrival": {
+   "winner": 5.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 1.0
+  },
+  "unimpeded_merge_arrival": 5.0,
+  "entered": {
+   "winner": 5.0,
+   "loser": 8.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "two",
+  "merge": 1,
+  "reverse_order": true,
+  "solo_arrival": {
+   "winner": 5.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 1.0
+  },
+  "unimpeded_merge_arrival": 5.0,
+  "entered": {
+   "winner": 5.0,
+   "loser": 8.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "merge": 0,
+  "reverse_order": false,
+  "solo_arrival": {
+   "winner": 4.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 0.0
+  },
+  "unimpeded_merge_arrival": 4.0,
+  "entered": {
+   "winner": 4.0,
+   "loser": 7.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "merge": 0,
+  "reverse_order": true,
+  "solo_arrival": {
+   "winner": 4.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 0.0
+  },
+  "unimpeded_merge_arrival": 4.0,
+  "entered": {
+   "winner": 4.0,
+   "loser": 7.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "merge": 1,
+  "reverse_order": false,
+  "solo_arrival": {
+   "winner": 5.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 1.0
+  },
+  "unimpeded_merge_arrival": 5.0,
+  "entered": {
+   "winner": 5.0,
+   "loser": 8.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "merge": 1,
+  "reverse_order": true,
+  "solo_arrival": {
+   "winner": 5.0,
+   "loser": 4.0
+  },
+  "depart": {
+   "winner": 0.0,
+   "loser": 1.0
+  },
+  "unimpeded_merge_arrival": 5.0,
+  "entered": {
+   "winner": 5.0,
+   "loser": 8.0
+  },
+  "yield_delay_s": {
+   "winner": 0.0,
+   "loser": 3.0
+  },
+  "collisions": 0,
+  "passed": true
+ }
+]

@@ -1,0 +1,87 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "signature": {
+  "net": "39dcc106096159f32f349927a737fba48ceccdec7d748e946d27701ab23208cf",
+  "routes": "cd1b4f27e3895a20b5937f52168da3cc175ef748e9455c831b56fbc99ee82b76",
+  "code": "166fdeccdd511f61a0cb47b412f65ed45bb2150b08e9ae63e80b084fa1efe078",
+  "seed": 45019
+ },
+ "demand": "D_s42",
+ "case": "two",
+ "seed": 45019,
+ "scheduled": 2754,
+ "entered": 2734,
+ "finished": 2724,
+ "unfinished": 10,
+ "never_entered": 20,
+ "unfinished_share": 0.010893246187363835,
+ "delay_s": 594348.21,
+ "delay_per_scheduled_s": 215.81271,
+ "stuck_cars": 1,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 1.21245,
+   "maximum": 2
+  },
+  "1447107709#1": {
+   "mean": 1.62086,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 1.56307,
+   "maximum": 8
+  },
+  "198680844#1~6": {
+   "mean": 2.16762,
+   "maximum": 11
+  },
+  "1428339667#1": {
+   "mean": 4.60159,
+   "maximum": 6
+  },
+  "198672863~6": {
+   "mean": 0.4273,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 3.56566,
+   "maximum": 16
+  },
+  "443496061#4~16": {
+   "mean": 0.10946,
+   "maximum": 2
+  },
+  "1428339663~1": {
+   "mean": 5.09298,
+   "maximum": 31
+  },
+  "-1000000043663": {
+   "mean": 0.09428,
+   "maximum": 1
+  },
+  "1010694249~13": {
+   "mean": 0.01574,
+   "maximum": 3
+  },
+  "-1000000043590": {
+   "mean": 0.0326,
+   "maximum": 1
+  },
+  "1000000049884": {
+   "mean": 0.00093,
+   "maximum": 1
+  },
+  "1428339663": {
+   "mean": 0.00056,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.01204,
+   "maximum": 1
+  }
+ },
+ "collisions": [],
+ "joining_collisions": 0,
+ "wall_s": 6.1439887569977145
+}

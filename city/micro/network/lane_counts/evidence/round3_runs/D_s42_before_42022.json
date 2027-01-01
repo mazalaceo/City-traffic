@@ -1,0 +1,111 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "D_s42",
+ "case": "before",
+ "seed": 42022,
+ "signature": {
+  "net": "bb6a32204ae7ba681371be924d0601fb29e637219f5d1c65fc74f64da436b265",
+  "routes": "b650ed6404aee7eaf84413eea41b7814c92bd8721f64b9da07481ea19cc902e8",
+  "seed": 42022,
+  "code": "2e69c03cb688079d6a0deb445aaa8aebfd7c2c3ecb8857c601fbbcc29556dc7c"
+ },
+ "scheduled": 2935,
+ "entered": 2930,
+ "finished": 2928,
+ "unfinished": 2,
+ "never_entered": 5,
+ "unfinished_share": 0.002385008517887564,
+ "delay_s": 348870.81,
+ "delay_per_scheduled_s": 118.86569,
+ "stuck_cars": 0,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 1.94592,
+   "maximum": 4
+  },
+  "1447107709#1": {
+   "mean": 2.40081,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 1.53177,
+   "maximum": 12
+  },
+  "198680844#1~6": {
+   "mean": 2.54047,
+   "maximum": 12
+  },
+  "1428339668#0": {
+   "mean": 0.04742,
+   "maximum": 1
+  },
+  "1428339667#1": {
+   "mean": 3.53399,
+   "maximum": 8
+  },
+  "198672863~6": {
+   "mean": 0.2443,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.47564,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 4.95796,
+   "maximum": 16
+  },
+  "666133729#0": {
+   "mean": 0.37007,
+   "maximum": 2
+  },
+  "443496061#4~16": {
+   "mean": 0.10946,
+   "maximum": 2
+  },
+  "666140126#0": {
+   "mean": 0.08539,
+   "maximum": 2
+  },
+  "1428339663~1": {
+   "mean": 4.32691,
+   "maximum": 30
+  },
+  "666133731#0": {
+   "mean": 0.09187,
+   "maximum": 2
+  },
+  "-1000000043663": {
+   "mean": 0.08335,
+   "maximum": 1
+  },
+  "1428339663": {
+   "mean": 0.00167,
+   "maximum": 1
+  },
+  "441122069#1": {
+   "mean": 0.00352,
+   "maximum": 1
+  },
+  "1010694249~13": {
+   "mean": 0.02426,
+   "maximum": 3
+  },
+  "-1000000043590": {
+   "mean": 0.02074,
+   "maximum": 1
+  },
+  "1000000049884": {
+   "mean": 0.00093,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.00759,
+   "maximum": 1
+  }
+ },
+ "collisions": [],
+ "merge_collisions": 0,
+ "wall_s": 9.286
+}

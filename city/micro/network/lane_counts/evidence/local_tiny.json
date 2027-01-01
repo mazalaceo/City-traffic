@@ -1,0 +1,130 @@
+[
+ {
+  "case": "two",
+  "pair": 0,
+  "order": 0,
+  "scheduled_free_entry": 6.2,
+  "departures": {
+   "0": 2.4,
+   "1": 2.0
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.3
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "two",
+  "pair": 0,
+  "order": 1,
+  "scheduled_free_entry": 6.2,
+  "departures": {
+   "0": 2.4,
+   "1": 2.0
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.3
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "two",
+  "pair": 1,
+  "order": 0,
+  "scheduled_free_entry": 7.1,
+  "departures": {
+   "0": 2.0,
+   "1": 2.9
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.700000000000001
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "two",
+  "pair": 1,
+  "order": 1,
+  "scheduled_free_entry": 7.1,
+  "departures": {
+   "0": 2.0,
+   "1": 2.9
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.700000000000001
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "pair": 0,
+  "order": 0,
+  "scheduled_free_entry": 6.2,
+  "departures": {
+   "0": 2.4,
+   "1": 2.0
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.3
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "pair": 0,
+  "order": 1,
+  "scheduled_free_entry": 6.2,
+  "departures": {
+   "0": 2.4,
+   "1": 2.0
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.3
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "pair": 1,
+  "order": 0,
+  "scheduled_free_entry": 7.1,
+  "departures": {
+   "0": 2.0,
+   "1": 2.9
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.700000000000001
+  },
+  "collisions": 0,
+  "passed": true
+ },
+ {
+  "case": "flare",
+  "pair": 1,
+  "order": 1,
+  "scheduled_free_entry": 7.1,
+  "departures": {
+   "0": 2.0,
+   "1": 2.9
+  },
+  "delay": {
+   "0": 0.0,
+   "1": 2.700000000000001
+  },
+  "collisions": 0,
+  "passed": true
+ }
+]

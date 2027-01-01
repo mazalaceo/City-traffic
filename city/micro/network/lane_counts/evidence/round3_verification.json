@@ -1,0 +1,13 @@
+{
+ "status": "VERIFIED SOFTWARE TEST only",
+ "pytest_command": "python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts/test_lane_counts.py city/micro/network/lane_counts/test_round2.py city/micro/network/lane_counts/test_round3.py",
+ "pytest_output": ".................................                                        [100%]\n33 passed in 0.26s\n",
+ "runs": 50,
+ "maximum_job_wall_s": 23.729,
+ "new_vehicle_simulations": 50,
+ "tiny_probes": "eight paired tests plus solo controls; all pass",
+ "handover": "refused: no case passes both demands",
+ "known_limits": "whole-junction conservative gate; residual events not exact declared receiving pairs; no whole-city exam",
+ "handover_refusal": "No passing drawing selected; see round3_verdict.json",
+ "new_maps_released": 0
+}

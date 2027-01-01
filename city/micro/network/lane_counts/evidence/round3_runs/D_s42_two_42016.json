@@ -1,0 +1,128 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "D_s42",
+ "case": "two",
+ "seed": 42016,
+ "signature": {
+  "net": "bd14c0ae288d44215b8ed259507ba87be020d6297d80d882562e87ed79670a00",
+  "routes": "b650ed6404aee7eaf84413eea41b7814c92bd8721f64b9da07481ea19cc902e8",
+  "seed": 42016,
+  "code": "5cf09a822e5411fb7beb18f9662d403be4d77f06258e4753fb29b73f11d1cf45"
+ },
+ "scheduled": 2935,
+ "entered": 2913,
+ "finished": 2909,
+ "unfinished": 4,
+ "never_entered": 22,
+ "unfinished_share": 0.008858603066439524,
+ "delay_s": 495468.6,
+ "delay_per_scheduled_s": 168.81383,
+ "stuck_cars": 2,
+ "steps": 5399,
+ "queues": {
+  "1428339670#1": {
+   "mean": 0.9185,
+   "maximum": 2
+  },
+  "1447107709#1": {
+   "mean": 2.69865,
+   "maximum": 4
+  },
+  "666140129": {
+   "mean": 1.69013,
+   "maximum": 12
+  },
+  "198680844#1~6": {
+   "mean": 2.73884,
+   "maximum": 13
+  },
+  "1428339667#1": {
+   "mean": 3.52454,
+   "maximum": 6
+  },
+  "198672863~6": {
+   "mean": 0.36099,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.599,
+   "maximum": 2
+  },
+  "-198680844#5~4": {
+   "mean": 4.93721,
+   "maximum": 16
+  },
+  "666133729#0": {
+   "mean": 0.43545,
+   "maximum": 2
+  },
+  "443496061#4~16": {
+   "mean": 0.10984,
+   "maximum": 2
+  },
+  "1428339663~1": {
+   "mean": 6.54584,
+   "maximum": 36
+  },
+  "666140126#0": {
+   "mean": 0.10817,
+   "maximum": 2
+  },
+  "1428339668#0": {
+   "mean": 0.16096,
+   "maximum": 2
+  },
+  "1010694249~13": {
+   "mean": 0.05983,
+   "maximum": 6
+  },
+  "666133731#0": {
+   "mean": 0.12224,
+   "maximum": 2
+  },
+  "1428339663": {
+   "mean": 0.16447,
+   "maximum": 13
+  },
+  "-1000000043663": {
+   "mean": 0.10798,
+   "maximum": 1
+  },
+  "441122069#1": {
+   "mean": 0.00519,
+   "maximum": 1
+  },
+  "-1000000043590": {
+   "mean": 0.03519,
+   "maximum": 1
+  },
+  "1000000049884": {
+   "mean": 0.00093,
+   "maximum": 1
+  },
+  "-1000000043641": {
+   "mean": 0.00019,
+   "maximum": 1
+  }
+ },
+ "collisions": [
+  {
+   "time": "2432.00",
+   "type": "junction",
+   "lane": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_3_0",
+   "pos": "4.13",
+   "collider": "v61087.visit0",
+   "victim": "v19025.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "0.08",
+   "victimSpeed": "7.44",
+   "colliderFront": "32638.43,32801.79",
+   "colliderBack": "32637.89,32806.72",
+   "victimFront": "32640.88,32805.29",
+   "victimBack": "32639.40,32800.51"
+  }
+ ],
+ "merge_collisions": 1,
+ "wall_s": 9.41
+}

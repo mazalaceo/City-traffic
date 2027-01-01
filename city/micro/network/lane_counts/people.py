@@ -1,6 +1,7 @@
 """Small physical-evidence list. These are questions, not road corrections."""
 import collections
 import csv
+import gzip
 import json
 import statistics
 from common import HERE,DATA,attrs,blocks,way,save
@@ -39,7 +40,7 @@ def shortlist(rows):
 
 
 def main():
-    with (HERE/'evidence/wide.csv').open() as f:rows=list(csv.DictReader(f))
+    with gzip.open(HERE/'evidence/wide.csv.gz','rt') as f:rows=list(csv.DictReader(f))
     lane_counts={}
     for tag,text in blocks(DATA/'v25p/working.net.xml.gz'):
         if tag=='edge' and not attrs(text).get('function'):

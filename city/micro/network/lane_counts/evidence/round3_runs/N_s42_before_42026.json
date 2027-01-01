@@ -1,0 +1,236 @@
+{
+ "status": "VERIFIED SOFTWARE TEST",
+ "demand": "N_s42",
+ "case": "before",
+ "seed": 42026,
+ "signature": {
+  "net": "bb6a32204ae7ba681371be924d0601fb29e637219f5d1c65fc74f64da436b265",
+  "routes": "79daf8091ae0c3eb3df5f74a44af60ef180ad0ac0144d58b4323b3f83e049f92",
+  "seed": 42026,
+  "code": "5cf09a822e5411fb7beb18f9662d403be4d77f06258e4753fb29b73f11d1cf45"
+ },
+ "scheduled": 2619,
+ "entered": 2525,
+ "finished": 2520,
+ "unfinished": 5,
+ "never_entered": 94,
+ "unfinished_share": 0.037800687285223365,
+ "delay_s": 558699.19,
+ "delay_per_scheduled_s": 213.32539,
+ "stuck_cars": 5,
+ "steps": 5399,
+ "queues": {
+  "666140129": {
+   "mean": 2.23893,
+   "maximum": 13
+  },
+  "198680844#1~6": {
+   "mean": 1.59733,
+   "maximum": 7
+  },
+  "443496061#4~16": {
+   "mean": 0.17318,
+   "maximum": 3
+  },
+  "198672863~6": {
+   "mean": 0.42434,
+   "maximum": 2
+  },
+  "1447107709#1": {
+   "mean": 2.54251,
+   "maximum": 4
+  },
+  "1428339667#1": {
+   "mean": 4.40322,
+   "maximum": 8
+  },
+  "1428339670#1": {
+   "mean": 1.76459,
+   "maximum": 4
+  },
+  "-198680844#5~4": {
+   "mean": 3.05946,
+   "maximum": 16
+  },
+  "666133731#0": {
+   "mean": 0.1328,
+   "maximum": 2
+  },
+  "666133732#0": {
+   "mean": 0.39637,
+   "maximum": 2
+  },
+  "1428339663~1": {
+   "mean": 4.74366,
+   "maximum": 32
+  },
+  "1000000043588": {
+   "mean": 0.00333,
+   "maximum": 1
+  },
+  "666133729#0": {
+   "mean": 0.56918,
+   "maximum": 2
+  },
+  "1000000049884": {
+   "mean": 0.01741,
+   "maximum": 1
+  },
+  "-1000000043608": {
+   "mean": 0.00574,
+   "maximum": 1
+  },
+  "-1000000043574": {
+   "mean": 0.00667,
+   "maximum": 1
+  },
+  "-1000000043590": {
+   "mean": 0.20541,
+   "maximum": 1
+  },
+  "-1000000043605": {
+   "mean": 0.01723,
+   "maximum": 1
+  },
+  "-1000000043572": {
+   "mean": 0.00463,
+   "maximum": 1
+  },
+  "-1000000043663": {
+   "mean": 0.0865,
+   "maximum": 1
+  },
+  "441122069#1": {
+   "mean": 0.03593,
+   "maximum": 1
+  },
+  "1000000043574": {
+   "mean": 0.00037,
+   "maximum": 1
+  },
+  "1000000049866": {
+   "mean": 0.00426,
+   "maximum": 1
+  },
+  "1010694249~13": {
+   "mean": 0.07372,
+   "maximum": 4
+  },
+  "-1000000043641": {
+   "mean": 0.02889,
+   "maximum": 1
+  },
+  "-1000000043576": {
+   "mean": 0.00389,
+   "maximum": 1
+  },
+  "666140126#0": {
+   "mean": 0.05371,
+   "maximum": 1
+  },
+  "-1000000043577": {
+   "mean": 0.00074,
+   "maximum": 1
+  },
+  "1428339668#0": {
+   "mean": 0.01463,
+   "maximum": 1
+  },
+  "1000000043643": {
+   "mean": 0.00445,
+   "maximum": 1
+  },
+  "1000000043577": {
+   "mean": 0.00019,
+   "maximum": 1
+  },
+  "-1000000043573": {
+   "mean": 0.00019,
+   "maximum": 1
+  }
+ },
+ "collisions": [
+  {
+   "time": "2851.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "3.91",
+   "collider": "v26078.visit0",
+   "victim": "v76922.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "13.31",
+   "victimSpeed": "6.65",
+   "colliderFront": "32746.11,31762.30",
+   "colliderBack": "32745.51,31767.20",
+   "victimFront": "32744.15,31765.92",
+   "victimBack": "32743.24,31761.00"
+  },
+  {
+   "time": "2854.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "2.27",
+   "collider": "v82548.visit0",
+   "victim": "v61402.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "2.44",
+   "victimSpeed": "8.68",
+   "colliderFront": "32745.91,31763.89",
+   "colliderBack": "32745.33,31768.82",
+   "victimFront": "32744.72,31769.59",
+   "victimBack": "32743.91,31764.66"
+  },
+  {
+   "time": "3331.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "1.43",
+   "collider": "v21820.visit0",
+   "victim": "v41025.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "13.36",
+   "victimSpeed": "7.03",
+   "colliderFront": "32745.80,31764.71",
+   "colliderBack": "32745.24,31769.66",
+   "victimFront": "32744.73,31770.07",
+   "victimBack": "32744.00,31765.13"
+  },
+  {
+   "time": "3333.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "2.34",
+   "collider": "v21681.visit0",
+   "victim": "v42902.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "8.02",
+   "victimSpeed": "7.78",
+   "colliderFront": "32745.91,31763.83",
+   "colliderBack": "32745.34,31768.76",
+   "victimFront": "32744.26,31766.52",
+   "victimBack": "32743.35,31761.60"
+  },
+  {
+   "time": "3658.00",
+   "type": "junction",
+   "lane": ":cluster_13131426197_14108944894_14108944895_14108971943_#5more_15_3",
+   "pos": "2.26",
+   "collider": "v48387.visit0",
+   "victim": "v25361.visit0",
+   "colliderType": "DEFAULT_VEHTYPE",
+   "victimType": "DEFAULT_VEHTYPE",
+   "colliderSpeed": "2.96",
+   "victimSpeed": "8.17",
+   "colliderFront": "32745.90,31763.91",
+   "colliderBack": "32745.33,31768.84",
+   "victimFront": "32744.71,31769.51",
+   "victimBack": "32743.90,31764.59"
+  }
+ ],
+ "merge_collisions": 0,
+ "wall_s": 13.363
+}

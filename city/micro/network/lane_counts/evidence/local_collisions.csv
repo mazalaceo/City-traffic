@@ -1,0 +1,4 @@
+case,demand,seed,time,junction,lane,type,collider_stream,victim_stream,status
+flare,N_s42,42019,782.00,cluster_13131463703_13830563348_2083723203_2083723205_#1more,:cluster_13131463703_13830563348_2083723203_2083723205_#1more_16_0,junction,443496061#4~16.redraw -> -198680844#1.redraw,1010694249~13 -> -443496061#5.redraw,VERIFIED event; MAPPED planned streams; actual lane choice UNKNOWN
+two,N_s42,42018,2712.00,cluster_13131463703_13830563348_2083723203_2083723205_#1more,:cluster_13131463703_13830563348_2083723203_2083723205_#1more_16_0,junction,443496061#4~16.redraw -> -198680844#1.redraw,1010694249~13 -> -443496061#5.redraw,VERIFIED event; MAPPED planned streams; actual lane choice UNKNOWN
+flare,N_s42,45020,3318.00,13131426183,:13131426183_1_0,side,1428339672#1~4 -> -1007600324,1428339672#1~4 -> 1428339663,VERIFIED event; MAPPED planned streams; actual lane choice UNKNOWN

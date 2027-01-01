@@ -1,0 +1,10 @@
+{
+ "status": "VERIFIED saved before runs only; no new baseline simulations",
+ "baseline_runs": 30,
+ "collision_events": 18,
+ "locations": {
+  "cluster_13131426197_14108944894_14108944895_14108971943_#5more": 18
+ },
+ "same_northern_pairs_observed": false,
+ "limitation": "No absence claim for seeds not run. No 45016-45020 runs: geometric gate failed."
+}

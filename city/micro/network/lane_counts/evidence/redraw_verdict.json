@@ -1,0 +1,19 @@
+{
+ "status": "VERIFIED SOFTWARE TEST; unchanged-lane control REJECTED",
+ "new_vehicle_runs": 0,
+ "two": "NOT BUILT: control static gate failed",
+ "flare": "NOT BUILT: control static gate failed",
+ "seed_groups": {
+  "42016-42020": "NOT RUN",
+  "45016-45020": "NOT RUN"
+ },
+ "collision_performance": "UNKNOWN: no vehicle comparison admitted",
+ "clearance_comparison": "NOT RUN: no lane-change drawing admitted",
+ "approach_A_and_merge_priorities": "RETAINED declarations; no candidate built to test them",
+ "boundary_gaps": {
+  "count": 955,
+  "all_at_artificial_cuts": true,
+  "maximum_m": 4.3722
+ },
+ "advice": "Keep v25p and the documented lane-count fault. No v25l release; stop this attempt."
+}

@@ -1,0 +1,7 @@
+{
+ "status": "VERIFIED regression tests; AREA gate failed",
+ "command": "PYTHONPATH=/opt/pylib python3 -m pytest -q -o cache_dir=city/micro/network/lane_counts/work/pytest_cache city/micro/network/lane_counts",
+ "output": "..............................................                           [100%]\n46 passed in 0.67s\n",
+ "scope": "43 archived tests and three new area tests; no simulation, free-memory gate or process-idle dependency",
+ "actual_concurrent_simulation_benchmark": "NOT RUN; no external process inspected or started"
+}
