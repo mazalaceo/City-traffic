@@ -18,3 +18,12 @@ Expectations (NOT blind: I have seen the wrong-speed runs): F 20 - 90, N 60 - 30
 - New condition, set before running: a run is only judged if every morning's sampled search error is known (method and misses printed)
   and all 20 mornings are complete.
 - Expectation of the main session (not blind): N/F between 1.2 and 4 because the new map's trips start at buildings; PASS about 1 in 6.
+
+# Addendum, after D_s42 finished (2027-01-01 03:05 UTC), before the runs named here
+D_s42 (v25p, main-road trip ends): mornings 16-20: 8, 4, 28, 19, 14 lifts, mean 14.6. F_s42 69.2, N_s42 53.4. One seed and five mornings are weak (chance test), so:
+- the same chance test for D_s42 (mornings 16-20, SUMO seed + 1000 and + 2000), and one more learning run D_s7 with its chance test. Exploratory: the gate verdict stays FAIL.
+- Reading, 15 runs per arm, 90 % range of the ratio of sums (bootstrap as in split_crossings/matched.py), both seeds needed:
+  D / F whole range at most 1.25: "with the old trip ends the new map lifts no more cars than the old map, after learning".
+  N / D whole range above 1.25: "the building trips, on this map, are what lifts more cars". Anything else: cannot tell.
+- It would NOT show that the map is right or accepted, and not that main-road trip ends are more realistic: real trips do start at buildings.
+- Expectation: both hold for seed 42; for seed 7 about 2 in 3.
