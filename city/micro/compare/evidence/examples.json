@@ -1,0 +1,16 @@
+{
+  "status": "ASSUMED",
+  "source": "chance_N_s42 empirical lift variation",
+  "examples_not_proposals": true,
+  "repeats": 300,
+  "draws": 1000,
+  "seed": 8041,
+  "inputs_sha256": {
+    "chance_D_s42.csv": "356f7e86c9f39a2044b77b6344cc4a48dd5cc56b487accf7ef1619bba90f7906",
+    "chance_F_s42.csv": "0c47ad22a0892f33cd140a10276d895752e07fd84cefb6e340ddbd2805d8bc38",
+    "chance_F_s7.csv": "7e1e7b023aa46799ec2b7a45561f7275d2a990e4e51894eb0ff02a62bc0854aa",
+    "chance_N_s42.csv": "5550cea0538eec0e8691e76a0d20371b7ef7fedb02222955dad72ab8c43549b9",
+    "chance_N_s7.csv": "0abd6483a120009d090613eb1d8ec485be378c6a46b41022da7424458361c0d3",
+    "matched_N_s42.csv": "5c61cae8d7f2c3743b666941891a48bfbef514a0d5649e349c3fdb9677779ec1"
+  }
+}

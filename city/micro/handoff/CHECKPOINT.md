@@ -5,6 +5,8 @@
 (`runner.log`, `state.json`, `results/`), briefs in `handoff/lane_briefs/`. It starts nothing new above 60 % of the weekly allowance or below 2.5 GB free disk.
 Lanes work in `/home/lane/work/<lane>` on a filtered copy; since today the project folder and the scratch folder are locked for their account (before, the sealed tables could be read;
 the recorded commands of all earlier lanes show that none did, except one test of the lock by the main session).
+`compare_maps` is reviewed, corrected once and in the project: `city/micro/compare/`. Five mornings can never decide under its rule; lifts are too noisy a measure on their own.
+Owner and adviser must set the limits; nothing is set.
 The computer shut down during the pause. `S/dev/resume.sh` (log `resume.log`) continues the learning run D_s7 + its chance test and the crossing test for seed 7. After another stop: start
 `resume.sh` and the runner once each; both continue. Judge the two tests only by the rules already written (`split_crossings/PLAN.md`, `learn/results_v25p/DECLARED.md`).
 

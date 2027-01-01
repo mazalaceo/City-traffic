@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2027-01-01T11:02:04.635230+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="city/micro/compare/evidence/review/tiny/pieces1_minimal/net.xml"/>
+        <route-files value="city/micro/compare/evidence/review/early/routes.xml"/>
+    </input>
+
+    <output>
+        <precision value="17"/>
+        <fcd-output value="city/micro/compare/evidence/review/early/fcd.xml.gz"/>
+        <fcd-output.attributes value="id,speed"/>
+        <tripinfo-output value="city/micro/compare/evidence/review/early/tripinfo.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <tripinfo-output.write-undeparted value="true"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="301"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <threads value="1"/>
+    </processing>
+
+    <report>
+        <log value="city/micro/compare/evidence/review/early/sumo.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="a" depart="0.000" departLane="e0_0" departPos="5.09999999999999964" departSpeed="0.94830000000000003" departDelay="0.000" arrival="132.000" arrivalLane="e0_0" arrivalPos="100.00000000000000000" arrivalSpeed="0.81743498701709327" duration="132.000" routeLength="94.90000000000000568" waitingTime="0.000" waitingCount="0" stopTime="0.000" timeLoss="31.713" rerouteNo="0" devices="tripinfo_a fcd_a" vType="DEFAULT_VEHTYPE" speedFactor="0.94830000000000003" vaporized=""/>
+</tripinfos>

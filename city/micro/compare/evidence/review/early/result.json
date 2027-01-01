@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED",
+  "source": "SUMO output; SOFTWARE TEST",
+  "scheduled": 1,
+  "never_entered": 0,
+  "lifted_cars": 0,
+  "censored_delay_cars": 0,
+  "values": {
+    "lifts": 0,
+    "stand300": 0,
+    "delay": 31.713,
+    "not_finished": 0
+  },
+  "delay_lower": 31.713,
+  "delay_upper": 31.713,
+  "stand300_ids": [],
+  "inputs": {
+    "city/micro/compare/evidence/review/early/routes.xml": "7d1d9f370b35bf094c6b7c49c2aad2518f2e8242ecd936d2addeeb5d35dfc7d9",
+    "city/micro/compare/evidence/review/early/tripinfo.xml": "c1ab1bab3c8ef9f6dd8444e5f8e6aa8c4372016b2e9159abc6b33c9ddea89fcf",
+    "city/micro/compare/evidence/review/early/fcd.xml.gz": "7663c1434f5db450daa8d7a5812df0f222b16acf5846d4a6a4f6c111a8e47df3",
+    "city/micro/compare/evidence/review/early/sumo.log": "b6e52c46a23f0ff9c48d966b8436ed9c9b3b4741bba00918d453b8b90d22569c"
+  }
+}

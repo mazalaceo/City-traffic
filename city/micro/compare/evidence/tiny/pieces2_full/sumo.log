@@ -1,0 +1,14 @@
+Loading net-file from 'city/micro/compare/evidence/tiny/pieces2_full/net.xml' ... done (0ms).
+Loading route-files incrementally from 'city/micro/compare/evidence/tiny/pieces2_full/routes.xml'
+Loading done.
+Simulation version 1.29.0 started with time: 0.000.
+Simulation ended at time: 301.000.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 0.005s
+ Real time factor: 60200
+ UPS: 174600.000000
+Vehicles:
+ Inserted: 3
+ Running: 3
+ Waiting: 0

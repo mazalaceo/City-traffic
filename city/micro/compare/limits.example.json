@@ -1,0 +1,14 @@
+{
+  "status": "ASSUMED",
+  "source": "template only; owner must fill every null before freezing",
+  "limits": {
+    "lifts": null,
+    "stand300": null,
+    "delay": null,
+    "not_finished": null
+  },
+  "begin": null,
+  "end": null,
+  "step": null,
+  "split_allowance": true
+}

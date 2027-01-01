@@ -1,0 +1,281 @@
+[
+  {
+    "pieces": 1,
+    "minimal": false,
+    "stand300": 2,
+    "stand300_ids": [
+      "front",
+      "rear"
+    ],
+    "compressed_bytes": 10966,
+    "fcd_sha256": "5bbd6f1d24fbd172d5a25346ebf9e811bc014992d6d99557f3d28b3054a1b0d6",
+    "lanes": {
+      "front": [
+        "e0_0"
+      ],
+      "rear": [
+        "e0_0"
+      ],
+      "late": [
+        "e0_0"
+      ]
+    },
+    "rear_behind_on_same_lane": true,
+    "result": {
+      "status": "VERIFIED",
+      "source": "SUMO output; SOFTWARE TEST",
+      "scheduled": 3,
+      "never_entered": 0,
+      "lifted_cars": 0,
+      "censored_delay_cars": 3,
+      "values": {
+        "lifts": 0,
+        "stand300": 2,
+        "delay": 0.0,
+        "not_finished": 3
+      },
+      "delay_lower": 0.0,
+      "delay_upper": 291.0,
+      "stand300_ids": [
+        "front",
+        "rear"
+      ],
+      "inputs": {
+        "city/micro/compare/evidence/tiny/pieces1_full/routes.xml": "8db77653e5e1a5e350b77a528100e7f0d1c1db31077cb4532728441dc299aa1d",
+        "city/micro/compare/evidence/tiny/pieces1_full/tripinfo.xml": "ca0d75a105329f22c5fa0900716690a859c56fb41667a88476e842adb3d7c20e",
+        "city/micro/compare/evidence/tiny/pieces1_full/fcd.xml.gz": "5bbd6f1d24fbd172d5a25346ebf9e811bc014992d6d99557f3d28b3054a1b0d6",
+        "city/micro/compare/evidence/tiny/pieces1_full/sumo.log": "3d155a47591ae5e30283cc019560d8dad0a3090c2d56daab40fd8c2e6bbd3227"
+      }
+    }
+  },
+  {
+    "pieces": 1,
+    "minimal": true,
+    "stand300": 2,
+    "stand300_ids": [
+      "front",
+      "rear"
+    ],
+    "compressed_bytes": 1741,
+    "fcd_sha256": "1155b9cb98fa9733042d5d78bc9ce62f79d29dff697a3543daf42417d5f18b90",
+    "lanes": {
+      "front": [],
+      "rear": [],
+      "late": []
+    },
+    "rear_behind_on_same_lane": false,
+    "result": {
+      "status": "VERIFIED",
+      "source": "SUMO output; SOFTWARE TEST",
+      "scheduled": 3,
+      "never_entered": 0,
+      "lifted_cars": 0,
+      "censored_delay_cars": 3,
+      "values": {
+        "lifts": 0,
+        "stand300": 2,
+        "delay": 0.0,
+        "not_finished": 3
+      },
+      "delay_lower": 0.0,
+      "delay_upper": 291.0,
+      "stand300_ids": [
+        "front",
+        "rear"
+      ],
+      "inputs": {
+        "city/micro/compare/evidence/tiny/pieces1_minimal/routes.xml": "8db77653e5e1a5e350b77a528100e7f0d1c1db31077cb4532728441dc299aa1d",
+        "city/micro/compare/evidence/tiny/pieces1_minimal/tripinfo.xml": "d6627dfb4722e9f0eea1b0bf536ac2479def0e0a0a8509cbff26dd9dafe183a9",
+        "city/micro/compare/evidence/tiny/pieces1_minimal/fcd.xml.gz": "1155b9cb98fa9733042d5d78bc9ce62f79d29dff697a3543daf42417d5f18b90",
+        "city/micro/compare/evidence/tiny/pieces1_minimal/sumo.log": "af2c19b377ed7bb94e2985e72d737914253b42b4b32752eeade8e84cfd44cb99"
+      }
+    }
+  },
+  {
+    "pieces": 2,
+    "minimal": false,
+    "stand300": 2,
+    "stand300_ids": [
+      "front",
+      "rear"
+    ],
+    "compressed_bytes": 10874,
+    "fcd_sha256": "befcf41a0c0c3e2255e4894a978eff0f4d1f6a31f164013af66e90bf1ef01a22",
+    "lanes": {
+      "front": [
+        "e0_0",
+        "e1_0"
+      ],
+      "rear": [
+        "e0_0"
+      ],
+      "late": [
+        "e0_0"
+      ]
+    },
+    "rear_behind_on_same_lane": true,
+    "result": {
+      "status": "VERIFIED",
+      "source": "SUMO output; SOFTWARE TEST",
+      "scheduled": 3,
+      "never_entered": 0,
+      "lifted_cars": 0,
+      "censored_delay_cars": 3,
+      "values": {
+        "lifts": 0,
+        "stand300": 2,
+        "delay": 0.0,
+        "not_finished": 3
+      },
+      "delay_lower": 0.0,
+      "delay_upper": 291.0,
+      "stand300_ids": [
+        "front",
+        "rear"
+      ],
+      "inputs": {
+        "city/micro/compare/evidence/tiny/pieces2_full/routes.xml": "3d483fca7fbcbe3ed3f6c63e4823a7138fb9c2947093bcfe2178f197778883f6",
+        "city/micro/compare/evidence/tiny/pieces2_full/tripinfo.xml": "0c78535b850ac301c6212bc0d010a68ce9dbab901ab179a3989601845e72a076",
+        "city/micro/compare/evidence/tiny/pieces2_full/fcd.xml.gz": "befcf41a0c0c3e2255e4894a978eff0f4d1f6a31f164013af66e90bf1ef01a22",
+        "city/micro/compare/evidence/tiny/pieces2_full/sumo.log": "780c8528f574a2def7f5a16fe1234abf483a2c5bbbde9fa619fa6ed6d037e306"
+      }
+    }
+  },
+  {
+    "pieces": 2,
+    "minimal": true,
+    "stand300": 2,
+    "stand300_ids": [
+      "front",
+      "rear"
+    ],
+    "compressed_bytes": 1741,
+    "fcd_sha256": "9c6c855a0a8700d52c96ed5dfd0bec0e34433227af8f76395962453b19194a4c",
+    "lanes": {
+      "front": [],
+      "rear": [],
+      "late": []
+    },
+    "rear_behind_on_same_lane": false,
+    "result": {
+      "status": "VERIFIED",
+      "source": "SUMO output; SOFTWARE TEST",
+      "scheduled": 3,
+      "never_entered": 0,
+      "lifted_cars": 0,
+      "censored_delay_cars": 3,
+      "values": {
+        "lifts": 0,
+        "stand300": 2,
+        "delay": 0.0,
+        "not_finished": 3
+      },
+      "delay_lower": 0.0,
+      "delay_upper": 291.0,
+      "stand300_ids": [
+        "front",
+        "rear"
+      ],
+      "inputs": {
+        "city/micro/compare/evidence/tiny/pieces2_minimal/routes.xml": "3d483fca7fbcbe3ed3f6c63e4823a7138fb9c2947093bcfe2178f197778883f6",
+        "city/micro/compare/evidence/tiny/pieces2_minimal/tripinfo.xml": "22c144dbe6bf3971aa09512855aaecb43f831d8352d0be382804b00bddba996e",
+        "city/micro/compare/evidence/tiny/pieces2_minimal/fcd.xml.gz": "9c6c855a0a8700d52c96ed5dfd0bec0e34433227af8f76395962453b19194a4c",
+        "city/micro/compare/evidence/tiny/pieces2_minimal/sumo.log": "cbc840f987292d1b3525e58f8c1537b9756adb251da0e0f6e18fd6770eec54dd"
+      }
+    }
+  },
+  {
+    "pieces": 5,
+    "minimal": false,
+    "stand300": 2,
+    "stand300_ids": [
+      "front",
+      "rear"
+    ],
+    "compressed_bytes": 9396,
+    "fcd_sha256": "ea264ab2fd1c6c9524f94fc4dcc80a7b6291b4f8c096718871a2757bf5a2bec2",
+    "lanes": {
+      "front": [
+        "e2_0",
+        "e3_0"
+      ],
+      "rear": [
+        "e1_0",
+        "e2_0"
+      ],
+      "late": [
+        "e0_0"
+      ]
+    },
+    "rear_behind_on_same_lane": false,
+    "result": {
+      "status": "VERIFIED",
+      "source": "SUMO output; SOFTWARE TEST",
+      "scheduled": 3,
+      "never_entered": 0,
+      "lifted_cars": 0,
+      "censored_delay_cars": 3,
+      "values": {
+        "lifts": 0,
+        "stand300": 2,
+        "delay": 0.0,
+        "not_finished": 3
+      },
+      "delay_lower": 0.0,
+      "delay_upper": 291.0,
+      "stand300_ids": [
+        "front",
+        "rear"
+      ],
+      "inputs": {
+        "city/micro/compare/evidence/tiny/pieces5_full/routes.xml": "b685147f5ab110484d02880a7feb8b3581a504038e7c5bcf96174b3a03b235b4",
+        "city/micro/compare/evidence/tiny/pieces5_full/tripinfo.xml": "e463cbf08952ee14b5bc02f13190c3e3533237b7b0baa2e4675874cb28f08b48",
+        "city/micro/compare/evidence/tiny/pieces5_full/fcd.xml.gz": "ea264ab2fd1c6c9524f94fc4dcc80a7b6291b4f8c096718871a2757bf5a2bec2",
+        "city/micro/compare/evidence/tiny/pieces5_full/sumo.log": "7d2c87050ad8036d7540c86e8568bc03cdb7c889c19ee5be25fcf46364bce059"
+      }
+    }
+  },
+  {
+    "pieces": 5,
+    "minimal": true,
+    "stand300": 2,
+    "stand300_ids": [
+      "front",
+      "rear"
+    ],
+    "compressed_bytes": 1741,
+    "fcd_sha256": "5888b1427158f093841c55bbc78e9598f5a0676e403ca47ccf7028e486f03471",
+    "lanes": {
+      "front": [],
+      "rear": [],
+      "late": []
+    },
+    "rear_behind_on_same_lane": false,
+    "result": {
+      "status": "VERIFIED",
+      "source": "SUMO output; SOFTWARE TEST",
+      "scheduled": 3,
+      "never_entered": 0,
+      "lifted_cars": 0,
+      "censored_delay_cars": 3,
+      "values": {
+        "lifts": 0,
+        "stand300": 2,
+        "delay": 0.0,
+        "not_finished": 3
+      },
+      "delay_lower": 0.0,
+      "delay_upper": 291.0,
+      "stand300_ids": [
+        "front",
+        "rear"
+      ],
+      "inputs": {
+        "city/micro/compare/evidence/tiny/pieces5_minimal/routes.xml": "b685147f5ab110484d02880a7feb8b3581a504038e7c5bcf96174b3a03b235b4",
+        "city/micro/compare/evidence/tiny/pieces5_minimal/tripinfo.xml": "3883665997da175cb3eed5e62c01d88e78446a76f4b1f47cd7f70a7efc0728b8",
+        "city/micro/compare/evidence/tiny/pieces5_minimal/fcd.xml.gz": "5888b1427158f093841c55bbc78e9598f5a0676e403ca47ccf7028e486f03471",
+        "city/micro/compare/evidence/tiny/pieces5_minimal/sumo.log": "c6521260a1b44bae667eea649a801448afe9e22775637a1da45e3e2ae9e7ac11"
+      }
+    }
+  }
+]

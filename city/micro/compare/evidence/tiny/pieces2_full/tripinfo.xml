@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2027-01-01T10:54:32.211825+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="city/micro/compare/evidence/tiny/pieces2_full/net.xml"/>
+        <route-files value="city/micro/compare/evidence/tiny/pieces2_full/routes.xml"/>
+    </input>
+
+    <output>
+        <precision value="17"/>
+        <fcd-output value="city/micro/compare/evidence/tiny/pieces2_full/fcd.xml.gz"/>
+        <tripinfo-output value="city/micro/compare/evidence/tiny/pieces2_full/tripinfo.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <tripinfo-output.write-undeparted value="true"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="301"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <threads value="1"/>
+    </processing>
+
+    <report>
+        <log value="city/micro/compare/evidence/tiny/pieces2_full/sumo.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="front" depart="0.000" departLane="e0_0" departPos="46.00000000000000000" departSpeed="0.05000000000000000" departDelay="0.000" arrival="-1.000" arrivalLane="" arrivalPos="-1.00000000000000000" arrivalSpeed="-1.00000000000000000" duration="301.000" routeLength="14.99999999999979217" waitingTime="300.000" waitingCount="1" stopTime="0.000" timeLoss="0.000" rerouteNo="0" devices="tripinfo_front fcd_front" vType="slow" speedFactor="0.94830000000000003" vaporized=""/>
+    <tripinfo id="rear" depart="0.000" departLane="e0_0" departPos="26.00000000000000000" departSpeed="0.05000000000000000" departDelay="0.000" arrival="-1.000" arrivalLane="" arrivalPos="-1.00000000000000000" arrivalSpeed="-1.00000000000000000" duration="301.000" routeLength="14.99999999999957367" waitingTime="300.000" waitingCount="1" stopTime="0.000" timeLoss="0.000" rerouteNo="0" devices="tripinfo_rear fcd_rear" vType="slow" speedFactor="1.07210000000000005" vaporized="end"/>
+    <tripinfo id="late" depart="30.000" departLane="e0_0" departPos="0.00000000000000000" departSpeed="0.05000000000000000" departDelay="0.000" arrival="-1.000" arrivalLane="" arrivalPos="-1.00000000000000000" arrivalSpeed="-1.00000000000000000" duration="271.000" routeLength="13.50000000000005684" waitingTime="270.000" waitingCount="1" stopTime="0.000" timeLoss="0.000" rerouteNo="0" devices="tripinfo_late fcd_late" vType="slow" speedFactor="1.16179999999999994" vaporized="end"/>
+</tripinfos>
