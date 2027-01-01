@@ -1,0 +1,12 @@
+........................................................................ [ 66%]
+.....................................                                    [100%]
+============================= slowest 8 durations ==============================
+17.16s call     test_dispatch.py::test_two_arms_and_worker_sigkill
+17.12s call     test_inference.py::test_equal_maps_four_measure_family
+6.30s call     test_sequence_restart.py::test_stop_and_continue_is_byte_identical
+4.45s call     test_inference.py::test_equal_population_false_broken
+2.90s call     test_method1_files.py::test_reference_import_checks_receipts_and_same_cars
+1.72s setup    test_method1_files.py::test_bad_finished_files_are_refused[end]
+1.70s setup    test_method1_files.py::test_bad_finished_files_are_refused[departure]
+1.69s setup    test_method1_files.py::test_bad_finished_files_are_refused[missing_car]
+109 passed in 74.71s (0:01:14)

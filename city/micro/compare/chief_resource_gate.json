@@ -1,0 +1,8 @@
+{
+  "failed_files": 0,
+  "reason": "operator stopped waiting setup before lowering admission to chief-permitted 3500 MB",
+  "status": "VERIFIED",
+  "waiting_file_at_capture": false,
+  "waiting_seen_in_stdout": true,
+  "workers_launched": true
+}

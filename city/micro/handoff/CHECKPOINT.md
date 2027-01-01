@@ -1,6 +1,12 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
-**NOW (1 January 2027, 15:45 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`. The comparison has NOT run yet.
+**NOW (1 January 2027, 17:00 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`.
+- **COMPARISON 1 starts from this checkpoint** (bench60 against v25p, 20 learning sequences on each map, 480 mornings of driving in the computer). Fixed copy of the project: `/home/cmp/repo`, results: `/home/cmp/comparison_1`, start and restart: `bash /home/cmp/start.sh`
+  (continues after the last finished morning). Look only at health: `python3 city/micro/learn/sequences/status.py /home/cmp/comparison_1` inside the copy; it hides all traffic numbers. Judge ONCE at the end: `python3 city/micro/compare/method1.py /home/cmp/comparison_1`.
+  Nothing in the copy, the maps or the trip tables may be changed until then. The number of simulations at once (`--jobs`) may change; it does not change the result.
+  Known before the start: the tool often cannot tell for a map that is really 40 % worse (it said FAILED in 52 and 80 of 300 made-up trials, otherwise CANNOT TELL); it never accepted one that is 25 % worse (0 of 300, twice).
+- Lane `lane_counts`: list of suspicious roads good, its corrected road rejected by its own checks (gaps in the crossings); round 2 running (`lane_briefs/lane_counts_round2.md`).
+- Older, 15:45 UTC:
 - Lane `city_view`: reviewed, two rounds, in the project (`city/view/CITY_PLAN.md`, `UNKNOWN_REVIEW.md`; player in `city/micro/viewer/city_*`). Whole morning, 26,352 cars, follow a car, longest queues, reason for standing (33 % of stops: cause not recorded).
   The full recording (54 MB) is not in git; rebuild: `record_city.py`, `pack_city.py`. The owner has a private page with it.
 - Lane `method` (tool, resumable runner): judge is sound; second round for three simulations at once, waiting instead of failing when memory or disk is short, standing cars (`handoff/lane_briefs/method_round2.md`). Then comparison 1.

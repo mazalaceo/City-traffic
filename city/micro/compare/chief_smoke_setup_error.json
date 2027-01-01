@@ -1,0 +1,5 @@
+{
+  "error": "NameError: fd was not bound in queue entry; no simulation started",
+  "lock_sha256": "6ac83e60a775bb98c9931a30105ebe0564455aad8805eab0373155b92231feaf",
+  "status": "VERIFIED"
+}

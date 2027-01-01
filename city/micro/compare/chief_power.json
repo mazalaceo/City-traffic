@@ -1,0 +1,48 @@
+{
+  "bootstrap_draws": 4000,
+  "equal_map_failure_bound": 0.08774917217635375,
+  "limitations": "five serial mornings from each planning sequence cannot establish future sequence variation or demand error; cyclic wrap is assumed; fractional event counts are synthetic",
+  "model": "20 shared sequence starts; three consecutive cyclic empirical mornings; independent seed responses on both maps; same spread on both maps; scale candidate delay and event counts",
+  "model_status": "ASSUMED",
+  "results": [
+    {
+      "ACCEPTED": 300,
+      "FAILED": 0,
+      "INCONCLUSIVE": 0,
+      "accepted_share": 1.0,
+      "boundary_acceptance_pass": null,
+      "failed_share": 0.0,
+      "population": "N_s42",
+      "tries": 300,
+      "true_ratio": 0.8
+    },
+    {
+      "ACCEPTED": 300,
+      "FAILED": 0,
+      "INCONCLUSIVE": 0,
+      "accepted_share": 1.0,
+      "boundary_acceptance_pass": null,
+      "failed_share": 0.0,
+      "population": "N_s42",
+      "tries": 300,
+      "true_ratio": 1.0
+    },
+    {
+      "ACCEPTED": 105,
+      "FAILED": 0,
+      "INCONCLUSIVE": 195,
+      "accepted_share": 0.35,
+      "boundary_acceptance_pass": null,
+      "failed_share": 0.0,
+      "population": "N_s42",
+      "tries": 300,
+      "true_ratio": 1.1
+    }
+  ],
+  "seed": 91031,
+  "source": "synthetic experiments from noise_runs.csv; SOFTWARE TEST",
+  "source_sha256": "3f49a4aa1cdae0d1cba0d169e1ddf21d5f76adacb68d66758d8b295413b32903",
+  "status": "VERIFIED",
+  "tries": 300,
+  "worst_sampling_standard_error": 0.02886751345948129
+}

@@ -1,5 +1,61 @@
 # Comparing maps: SOFTWARE TESTS
 
+## Frozen Method 1
+
+VERIFIED (self-review regressions): the reader rejects negative entered-car delay
+components and standing-count files absent from the morning receipt. The full
+requirement audit and remaining scope limits are in `SELF_REVIEW.md`.
+
+ASSUMED: `METHOD_1.md` stays frozen. `method1.py` is the separate judge for
+that method; the older commands and old verdicts below retain their meaning.
+Start from the repository root with the command in
+[`../learn/sequences/README.md`](../learn/sequences/README.md).
+After all 20 pairs are terminal, judge once with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 city/micro/compare/method1.py city/micro/learn/sequences/work
+```
+
+ASSUMED: a sequence seed, rather than a morning, is one independent observation.
+The outer bootstrap draws whole sequences, the inner draw selects three
+matched mornings inside each selected sequence. A bootstrap means drawing
+the observations again with replacement to estimate how much the answer varies.
+The sign check reverses whole-sequence differences, never individual mornings.
+The fixed 4,000 draws, 1.25 limit and 1.25 percent sign allowance cannot be set
+on the command line. Main delay decides acceptance; secondary counts can only
+reject. Reference zero events mean that secondary measure is not judged.
+
+ASSUMED: reports contain morning and sequence absolute counts and shares of
+scheduled cars, with equal weights within and across sequences. Overall
+counts in `overall` mean cars/events per morning; `totals` also gives their
+absolute sum across car-mornings. Shared IDs on different mornings count again.
+Delay has lower and upper bounds over every scheduled car. Trip time and
+distance include unfinished cars' observed progress and are lower bounds
+when any car is censored. Standing-car counts stay unknown unless a receipt
+contains `standing.json`, a list of distinct scheduled car IDs. The current
+pipe recorder is described in sequences/README.md. No count is inferred from lifts.
+
+ASSUMED original predeclared synthetic proof (expanded below): use 300 experiments for each of the
+N_s42 and N_s7 noise populations, true ratios 0.8 and 1.0, 20 sequences and
+three measured mornings each, 4,000 draws. Pass if false FAILED for equal
+maps is at most 0.05 plus three binomial standard errors: 0.08775.
+Expectation: delay often accepts both ratios; noisy secondary events rarely
+reject equal maps. The model preserves consecutive empirical mornings
+(cyclic wrap is an assumption), shares sequence starts between maps and
+draws their seed responses independently. It cannot establish real-world
+power or errors in demand. Exact settings and results go in
+`method1_power.json`; run `python3 city/micro/compare/method1_power.py
+city/micro/compare/method1_power.json` with the same one-thread environment.
+
+ASSUMED original real smoke proof: seed 101, both maps, 30 percent of all 87,841
+scheduled trips, one morning each. Require unchanged matched IDs, departures
+and translated ends, every car in tripinfo, simulator end 5399, saved memory
+and retained evidence under 20 MB per arm. Expect both mornings to finish
+within 20 minutes and need roughly 2 GB each; memory and time are measured.
+This checks execution only; no map verdict or ratio is drawn. Delete only
+this newly created proof folder after recording its measurements. The real
+20-pair comparison must start in a fresh empty folder.
+
 ## In plain words
 You have an old map and a new one and want to know: does traffic jam more on the new one? Simulated mornings differ a lot by chance, so one morning on each map proves nothing.
 This tool compares many mornings with the same cars, and answers one of three things:
@@ -230,3 +286,28 @@ compares bounds; tool.py freezes and evaluates; study.py implements the
 original model; examples.py makes the beginner table; test files cover
 inputs, inference, finite bounds and retained real output. Geometry is
 ASSUMED; no street evidence is introduced. Git commits belong to the runner.
+
+## Chief engineer runner revision
+
+ASSUMED updated operational limits are authorized in the current brief: up to
+three simulations concurrently, three hours per morning, 1.2 GB per result folder.
+The fixed statistical METHOD_1.md is unchanged. See sequences/README.md for the
+single start command, external data/copy paths and reference-run import.
+
+ASSUMED expanded power predeclaration: same 300 trials, 4,000 bootstrap draws,
+seed 91031 and empirical model; true ratios 0.8, 1, 1.10, 1.25 and 1.40.
+At 1.25 the ACCEPTED share must be <= 0.087749 (5% plus three sampling errors).
+Expect few accepts at the boundary and more failures at 1.40. Report any failure
+of this rule, without changing limits, seeds, trial counts or the method.
+
+ASSUMED current city smoke rule: seed 101, full
+30-percent paired sample, one morning per map, --jobs 2 from a fixed repository
+copy with external data/results. Both engines must overlap; receipts, car
+accounting, file locks and <20 MB retained per arm must pass. Expect completion
+inside the chief's three-hour limit. No traffic outcome is a pass condition.
+
+VERIFIED (chief_power_fast.json): boundary acceptance 0/300 for each population;
+equal maps never FAILED. At 1.40 only 52/300 and 80/300 FAILED; the remaining
+trials were INCONCLUSIVE. This is weak rejection power, not a validated traffic
+test. The study caches the exact production resampling indices as multiplicity
+weights (how often each morning was drawn); production inference is unchanged.
