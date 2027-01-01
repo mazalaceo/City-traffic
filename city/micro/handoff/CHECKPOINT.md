@@ -1,5 +1,8 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
+**NOW (1 January 2027, 14:10 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`. Next: lanes `method` (tool + resumable runner),
+`stand300` (count standing cars while simulating), `left_turn`, `building_gap`, `city_view`; then comparison 1 (20 sequences, two maps; about 16 hours of computing). Older notes follow.
+
 **RUNNING since 1 January 2027, 10:44 UTC.** Developer lanes on the owner's Codex subscription (signed in by the owner; model and effort checked in the tool's own record; no API key):
 `jams3` (how three jams begin), `compare_maps` (comparison tool for noisy runs), then `show_jams` (recordings for the app). Two at a time. Runner `S/dev/lanes6/runner.py`
 (`runner.log`, `state.json`, `results/`), briefs in `handoff/lane_briefs/`. It starts nothing new above 60 % of the weekly allowance or below 2.5 GB free disk.
