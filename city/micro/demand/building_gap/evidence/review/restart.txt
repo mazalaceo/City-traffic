@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/lane/work/building_gap/city/micro/demand/building_gap/mixtures.py", line 219, in <module>
+    main()
+    ~~~~^^
+  File "/home/lane/work/building_gap/city/micro/demand/building_gap/mixtures.py", line 194, in main
+    require(10800 - spent - 30 >= 60, "3 h budget leaves less than 60 seconds")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lane/work/building_gap/city/micro/demand/building_gap/common.py", line 19, in require
+    raise ValueError(message)
+ValueError: 3 h budget leaves less than 60 seconds

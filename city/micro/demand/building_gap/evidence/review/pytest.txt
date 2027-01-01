@@ -1,0 +1,43 @@
+................................F..                                      [100%]
+=================================== FAILURES ===================================
+__________ test_retained_mixtures_have_all_cases_and_source_controls ___________
+
+    def test_retained_mixtures_have_all_cases_and_source_controls():
+        all_paths = list((HERE / "evidence/mixtures").glob("N_*.json"))
+        if not all_paths:
+            pytest.skip("controlled simulations not yet run")
+        paths = [p for p in all_paths if not p.name.endswith(".failed.json")]
+        rows = [json.loads(p.read_text()) for p in paths]
+        require_cases = {(family, arm, offset) for family in ("N_s42", "N_s7")
+                         for arm in ("starts", "ends", "both") for offset in (0, 1000, 2000)}
+        require_cases.add(("N_s42", "replay", 0))
+        actual_cases = {(r["family"], r["arm"], r["offset"]) for r in rows}
+        assert actual_cases <= require_cases
+        for row in rows:
+            assert row["totals"]["cars"] == row["baseline"]["cars"] == 26352
+            assert row["memory"]["available_mb"] >= 4000
+            assert row["sumo_wall_s"] < 1190
+            assert row["command"][row["command"].index("--threads") + 1] == "1"
+            assert row["settings"]["end"] == 5399 and row["settings"]["time-to-teleport"] == 300
+            if row["arm"] == "replay":
+                assert row["replay_equal"] and row["totals"] == row["baseline"]
+            source = json.loads((HERE / "evidence" / f"morning_s{row['family'].split('s')[-1]}_20.json").read_text())
+            control = next(r for r in source["arms"]["N"]["runs"] if r["offset"] == row["offset"])
+            assert row["baseline"] == control["totals"]
+>       assert actual_cases == require_cases, f"incomplete controlled coverage: missing {sorted(require_cases - actual_cases)}"
+E       AssertionError: incomplete controlled coverage: missing [('N_s7', 'both', 1000), ('N_s7', 'both', 2000), ('N_s7', 'ends', 1000), ('N_s7', 'ends', 2000), ('N_s7', 'starts', 1000), ('N_s7', 'starts', 2000)]
+E       assert {('N_s42', 'b...', 2000), ...} == {('N_s42', 'b...', 2000), ...}
+E         
+E         Extra items in the right set:
+E         ('N_s7', 'both', 2000)
+E         ('N_s7', 'both', 1000)
+E         ('N_s7', 'starts', 2000)
+E         ('N_s7', 'starts', 1000)
+E         ('N_s7', 'ends', 2000)
+E         ('N_s7', 'ends', 1000)
+E         Use -v to get more diff
+
+city/micro/demand/building_gap/test_building_gap.py:292: AssertionError
+=========================== short test summary info ============================
+FAILED city/micro/demand/building_gap/test_building_gap.py::test_retained_mixtures_have_all_cases_and_source_controls
+1 failed, 34 passed in 0.24s

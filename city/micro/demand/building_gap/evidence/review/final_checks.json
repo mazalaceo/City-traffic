@@ -1,0 +1,16 @@
+{
+  "all_owned_limit_bytes": 400000000,
+  "all_owned_under_limit": true,
+  "evidence_json_files_read_before_this_record": 41,
+  "evidence_limit_bytes": 2000000,
+  "evidence_under_limit": true,
+  "fact_status": "VERIFIED",
+  "git_commit": "Runner responsibility: .git is read only.",
+  "historical_tripinfo_reparse": false,
+  "new_city_simulations": 0,
+  "physical_power_cut_test": false,
+  "pytest_output": "1 failed, 34 passed in 0.24s",
+  "python_modules_parsed": 8,
+  "report_lines": 113,
+  "scope": "SOFTWARE TEST review"
+}

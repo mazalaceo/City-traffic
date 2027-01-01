@@ -1,0 +1,17 @@
+{
+  "analysis_reservation_s": 2100,
+  "completed_case_wall_s": 8623.786,
+  "completed_mixtures": 12,
+  "completed_simulations": 13,
+  "completed_sumo_s": 8473.438,
+  "counter_note": "Includes a conservative analysis reservation, not measured analysis seconds. Final unstarted-route preparation is not in the last saved counter. The process gate also reserves 30 seconds for collection.",
+  "fact_status": "VERIFIED",
+  "max_sumo_wall_s": 733.849,
+  "min_available_mb": 4756,
+  "next_unstarted_case": "N_s7_starts_1000",
+  "scope": "SOFTWARE TEST computing only",
+  "status": "STOPPED_AT_BUDGET_GATE",
+  "stop_message": "3 h budget leaves less than 60 seconds",
+  "stored_counter_s": 10745.319967885998,
+  "total_limit_s": 10800
+}

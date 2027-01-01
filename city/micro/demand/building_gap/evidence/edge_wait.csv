@@ -1,0 +1,17 @@
+family,category,waiting_s,source_runs
+N_s42,local,820395.1799999999,5
+N_s42,main,7719603.67,5
+N_s42,other,320592.7,5
+N_s42,internal,1236930.93,5
+D_s42,local,179951.89,5
+D_s42,main,5965780.0600000005,5
+D_s42,other,294361.25,5
+D_s42,internal,857199.26,5
+N_s7,local,913338.44,5
+N_s7,main,8366168.890000001,5
+N_s7,other,330251.28,5
+N_s7,internal,1362577.65,5
+D_s7,local,193240.14,5
+D_s7,main,6215682.6899999995,5
+D_s7,other,294528.28,5
+D_s7,internal,832637.01,5

@@ -1,0 +1,6 @@
+N_s42: lifts=1667/15; delay=191.511..206.650 s; wait=82.644 s; unfinished=2329/15
+D_s42: lifts=291/15; delay=120.076..122.595 s; wait=51.576 s; unfinished=78/15
+N_s7: lifts=1673/15; delay=193.997..210.294 s; wait=83.176 s; unfinished=1585/15
+D_s7: lifts=403/15; delay=121.521..124.636 s; wait=52.556 s; unfinished=118/15
+saved 68 feature rows, 141 group rows; mixture results=12
+verified: 13 regenerated summary artifacts are byte-identical

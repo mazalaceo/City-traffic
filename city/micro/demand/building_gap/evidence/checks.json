@@ -1,0 +1,20 @@
+{
+  "completed_record_checks": "All thirteen completed records were checked before the completeness assertion.",
+  "coverage_gate": "FAIL; unchanged",
+  "fact_status": "VERIFIED",
+  "failed_test": "test_retained_mixtures_have_all_cases_and_source_controls",
+  "power_loss_test": "Not performed; atomic checkpoints and input-change guards were exercised without a physical power cut.",
+  "pytest_failed": 1,
+  "pytest_passed": 20,
+  "pytest_reported_seconds": 0.19,
+  "reason": "Six planned N_s7 repeat cases were not run before the computing gate.",
+  "review": {
+    "coverage_gate": "FAIL; unchanged",
+    "new_city_simulations": 0,
+    "output": "review/pytest.txt",
+    "physical_power_cut_test": "not performed",
+    "pytest_failed": 1,
+    "pytest_passed": 34
+  },
+  "scope": "SOFTWARE TEST checks"
+}
