@@ -64,7 +64,7 @@ Ten mornings with the same map, cars and routes and another SUMO seed: 24-393 li
 So the difference between 267 and 1,026 lifts in the first attempt may be chance, and five mornings cannot decide a limit such as 1.25 times.
 The same test is run for the other three learning runs, seeds + 1000 and + 2000, for information. It does not change any verdict that was declared before.
 
-## Step 4, second attempt: the rule (written 1 January 2027, 01:10 UTC, before its runs)
+## Step 4, second attempt: the rule (written 1 January 2027, 00:56 UTC, before its runs)
 Maps: `untouched` (v25p as it is), `joined`, `closed` made by `patch.py` (16 pairs; nothing else in the file differs; the 17th is named in a roundabout record).
 Runs: each of the mornings 16-20 with three SUMO seeds (the finished one, + 1000, + 2000) = 15 matched runs per map, same cars and routes. `untouched` exists already
 (the learning run and `chance.py`). Seed 42 first, then seed 7.

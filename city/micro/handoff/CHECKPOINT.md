@@ -169,6 +169,16 @@ mean hangs on one bad morning; without lifted cars as the yardstick the new map 
 **Junctions:** the main session took the lane over. The lane's plan, drawings and judging code are used as they are; remaining trials run from
 `/home/lane/work/junctions` (list `S/dev/junction_jobs.txt`, log `S/dev/junction_runs.log`). Seeds 49 and 50 only for repairs that pass seeds 42-44.
 
+**1 January 2027, 01:00 UTC: learning gate FAILED** (rule fixed before the runs: mean lifted cars of mornings 16-20, new map at most 1.25 times the old map, both seeds).
+Seed 42: 53.4 against a limit of 86.5, within. **Seed 7: 79.0 (90, 131, 65, 27, 82) against 53.5, over.** SOFTWARE TEST. The one follow-up run the rule asks for
+(D_s42: new map, old trip ends) is running; its trips had 350 start roads missing and were repaired first.
+**Chance is large:** learned morning on the same map, same cars and routes, other SUMO seed: 24-393 lifts. Five mornings cannot carry a limit of 1.25 times. The verdict stays; the next
+comparison needs more runs. The same test for the other three runs is running.
+**Mistake found:** in `control.py --on` (tests "new map, old trips", 116 / 166 cars lifted) 350 of 26,352 trips lost their start road and drove only their last road. Repaired, now an
+error; both tests run again (`load60/map_fixed_s*`). Old-map numbers and building-trip numbers are not affected.
+**Split crossings** (`network/split_crossings/`): cause of the locks at places 2 and 6 at a quarter of the traffic; 22 in the city; 42 % of the lifts left after learning (seed 42).
+First whole-city attempt not valid; second attempt with a clean patch is queued (`S/dev/queue2.sh`, log `S/dev/queue2.log`).
+
 **Decision coming for the owner and advisor (after N_s42):** the number of trips and the zone table were calibrated with trips that start on main roads.
 With trips from buildings, busy junctions get up to 50 % more cars, so the calibration no longer holds. Choices: keep main-road ends for now, or
 calibrate again with building ends on training data only. Lowering the demand by hand is not a choice.
