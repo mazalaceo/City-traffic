@@ -1,0 +1,22 @@
+{
+  "ARROW_12.net.xml.gz": {
+    "mtime_hex": "5cbf376b",
+    "compression_level": 1
+  },
+  "ARROW_8.net.xml.gz": {
+    "mtime_hex": "40bf376b",
+    "compression_level": 1
+  },
+  "BAN_KEEP.net.xml.gz": {
+    "mtime_hex": "79bf376b",
+    "compression_level": 1
+  },
+  "BAN_REUSE.net.xml.gz": {
+    "mtime_hex": "98bf376b",
+    "compression_level": 1
+  },
+  "PERMISSIVE.net.xml.gz": {
+    "mtime_hex": "23bf376b",
+    "compression_level": 1
+  }
+}

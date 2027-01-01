@@ -1,0 +1,105 @@
+{
+  "status": "VERIFIED SOFTWARE TEST single-car paths",
+  "trials": 207,
+  "all_entered_and_finished": true,
+  "lifts": 0,
+  "collisions": 0,
+  "runs": [
+    {
+      "case": "PERMISSIVE",
+      "seed": 1042,
+      "trials": 18,
+      "net_sha256": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+      "results_sha256": "1e3ad9739e9c6c60e5f9d6866e5b00dd517e54e6b57c33b9634d2e3766f837c0",
+      "longest_stop_s": 33
+    },
+    {
+      "case": "PERMISSIVE",
+      "seed": 42,
+      "trials": 18,
+      "net_sha256": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+      "results_sha256": "ad10aab6dcc61a43f7be18967ba7ff96b8eaf6a68272aa5bc2ba839764973766",
+      "longest_stop_s": 34
+    },
+    {
+      "case": "PERMISSIVE",
+      "seed": 7,
+      "trials": 18,
+      "net_sha256": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+      "results_sha256": "dbd173656aa744e4516813bcc403eadd71365c32c8880a6c867a324f113c35a8",
+      "longest_stop_s": 34
+    },
+    {
+      "case": "ARROW_8",
+      "seed": 1042,
+      "trials": 18,
+      "net_sha256": "f217b25632ccd25b9df0adf72e2506793b1a165f21352fb3cbfb7853b31c2640",
+      "results_sha256": "8f9dab30d4376faf9ea688a708553086c7866e9236eb7791c8da1abfdd1359b9",
+      "longest_stop_s": 38
+    },
+    {
+      "case": "ARROW_8",
+      "seed": 42,
+      "trials": 18,
+      "net_sha256": "f217b25632ccd25b9df0adf72e2506793b1a165f21352fb3cbfb7853b31c2640",
+      "results_sha256": "509efaad8bb840d60b13a6a9491ee12d9da2bb5596d93e9178d8ae2ee4514bb7",
+      "longest_stop_s": 39
+    },
+    {
+      "case": "ARROW_8",
+      "seed": 7,
+      "trials": 18,
+      "net_sha256": "f217b25632ccd25b9df0adf72e2506793b1a165f21352fb3cbfb7853b31c2640",
+      "results_sha256": "54935cc23d56848782e68f6905946262f8ab4261c77374a8b06ea21e22bd48b4",
+      "longest_stop_s": 40
+    },
+    {
+      "case": "ARROW_12",
+      "seed": 1042,
+      "trials": 18,
+      "net_sha256": "ce9d8efa594995bf8f307fede01293e118d6309282b9459cd24a0e61f5afe2a4",
+      "results_sha256": "00a3561e153678dbcef552bd8c7081ce818729b7e04ea64d919b3e5ddbfb3cca",
+      "longest_stop_s": 40
+    },
+    {
+      "case": "ARROW_12",
+      "seed": 42,
+      "trials": 18,
+      "net_sha256": "ce9d8efa594995bf8f307fede01293e118d6309282b9459cd24a0e61f5afe2a4",
+      "results_sha256": "2c8a364a4afeaad6710526c3576c2fee05fcebea4886ef071033eb6f6778c3bb",
+      "longest_stop_s": 40
+    },
+    {
+      "case": "ARROW_12",
+      "seed": 7,
+      "trials": 18,
+      "net_sha256": "ce9d8efa594995bf8f307fede01293e118d6309282b9459cd24a0e61f5afe2a4",
+      "results_sha256": "7593839f9cc9cafbc7bc84cfb637da1fd168c46a46fe90f10e5e141231d15adb",
+      "longest_stop_s": 40
+    },
+    {
+      "case": "BAN_KEEP",
+      "seed": 1042,
+      "trials": 15,
+      "net_sha256": "8d6360b7b14750ef872b0492b307a0badb9affc614f12fca92352e908688e0c5",
+      "results_sha256": "dba386f6bd35fa5df05efb3af4b4681007f0b7999e10576069262b45d79d1292",
+      "longest_stop_s": 28
+    },
+    {
+      "case": "BAN_KEEP",
+      "seed": 42,
+      "trials": 15,
+      "net_sha256": "8d6360b7b14750ef872b0492b307a0badb9affc614f12fca92352e908688e0c5",
+      "results_sha256": "0f0a3e6e64012f30cec93366dc8c4475ab167c1548a0b4ab8c1cf394f7c351e7",
+      "longest_stop_s": 32
+    },
+    {
+      "case": "BAN_KEEP",
+      "seed": 7,
+      "trials": 15,
+      "net_sha256": "8d6360b7b14750ef872b0492b307a0badb9affc614f12fca92352e908688e0c5",
+      "results_sha256": "9856ba3257d1b0d70a053c39df1269e2a803466775c6f03dbb0504a440679d33",
+      "longest_stop_s": 33
+    }
+  ]
+}

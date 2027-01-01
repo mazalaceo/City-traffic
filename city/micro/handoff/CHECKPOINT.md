@@ -5,6 +5,7 @@
   (continues after the last finished morning). Look only at health: `python3 city/micro/learn/sequences/status.py /home/cmp/comparison_1` inside the copy; it hides all traffic numbers. Judge ONCE at the end: `python3 city/micro/compare/method1.py /home/cmp/comparison_1`.
   Nothing in the copy, the maps or the trip tables may be changed until then. The number of simulations at once (`--jobs`) may change; it does not change the result.
   Known before the start: the tool often cannot tell for a map that is really 40 % worse (it said FAILED in 52 and 80 of 300 made-up trials, otherwise CANNOT TELL); it never accepted one that is 25 % worse (0 of 300, twice).
+- Lane `left_turn`: DONE, in the project (`../variants/sambuu_left/`): CANNOT TELL; the order of the four rules changes from morning to morning (3 mornings). Real rule still UNKNOWN.
 - Lane `reported_lights`: DONE as far as useful, in the project (`../network/reported_lights/`). Missing in our map: 11-р сургууль, ХААИС, Гэмтлийн эмнэлэг, Хайлааст. City runs stopped at 9 of 80: repeat on the map with corrected lanes.
   The app's question list has 14 places now (three missing lights added). The owner's private page does not show this list.
 - Lane `stand300`: DONE, in the project (`../learn/stands/`). 0-8 cars per morning stand 5 minutes (15 runs, 5 learned days x 3 seeds, v25p, main-road trips); diagnostic only. Comparison 1 uses an earlier copy of the counter with the same counting rule.

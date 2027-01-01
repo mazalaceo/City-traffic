@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="680" viewBox="0 0 850 680">
+<rect width="850" height="680" fill="white"/>
+<g font-family="sans-serif" font-size="16"><text x="20" y="28">Гэсэр сүмийн уулзвар · MAPPED (OpenStreetMap / v25p)</text>
+<text x="20" y="55">47.9214 N, 106.9003 E · timing and turn rule UNKNOWN</text>
+<polyline points="330.6,424.2 329.7,424.7" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="346.1,433.6 345.0,434.1" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="218.2,506.3 211.0,510.7 162.2,539.9" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="272.3,407.9 208.7,397.6 196.3,393.9" fill="none" stroke="#bf3030" stroke-width="3"/>
+<polyline points="274.9,421.8 200.4,409.7 179.9,403.6" fill="none" stroke="#bf3030" stroke-width="3"/>
+<polyline points="608.6,80.9 600.2,91.7 582.8,152.9 564.4,213.3 545.2,251.6 506.9,299.0 475.8,328.6" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="634.0,80.0 622.0,95.4 605.0,155.1 586.4,216.2 566.3,256.1 526.9,305.1 492.7,337.5" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="375.8,453.0 376.9,452.5" fill="none" stroke="#bf3030" stroke-width="3"/>
+<polyline points="360.5,443.6 361.5,443.0" fill="none" stroke="#bf3030" stroke-width="3"/>
+<polyline points="287.8,501.8 288.8,501.2" fill="none" stroke="#bf3030" stroke-width="3"/>
+<polyline points="176.5,550.0 227.4,519.5 234.6,515.2" fill="none" stroke="#bf3030" stroke-width="3"/>
+<polyline points="533.8,359.3 545.8,351.5 576.1,330.1 604.6,301.4" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="517.2,350.6 528.6,343.2 557.3,322.7 583.5,296.5" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="80.0,411.1 142.3,455.7 164.8,471.7 205.9,479.1" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="94.1,400.5 160.0,447.6 178.1,460.6 212.7,466.8" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="108.3,390.0 177.6,439.5 191.4,449.4 219.4,454.5" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="122.5,379.4 195.2,431.5 204.7,438.3 226.2,442.1" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="436.3,478.1 530.2,472.8" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="434.1,465.2 527.6,459.9" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="431.8,452.4 525.1,447.1" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="711.0,361.1 674.0,365.4 553.5,379.0" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="715.6,373.8 678.5,378.1 558.2,391.7" fill="none" stroke="#777" stroke-width="3"/>
+<polyline points="720.0,386.5 682.9,390.8 562.9,404.3" fill="none" stroke="#777" stroke-width="3"/>
+<text x="20" y="300">Хувьсгалын зам (west)</text>
+<text x="540" y="420">Ж.Самбуугийн гудамж (east)</text>
+<text x="25" y="580">Их тойруу (south-west)</text>
+<text x="500" y="95">Их тойруу (north-east)</text>
+<path d="M790 180V110l-6 12m6-12 6 12" stroke="black" fill="none"/><text x="783" y="100">N</text>
+<text x="20" y="630">Red: questioned left-turn route. Lane lines are model geometry, not surveyed kerbs.</text>
+<text x="20" y="657">VERIFIED SOFTWARE TEST drawing; actual waiting position UNKNOWN.</text></g></svg>

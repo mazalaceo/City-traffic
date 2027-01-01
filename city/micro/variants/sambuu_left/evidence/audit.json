@@ -1,0 +1,72 @@
+{
+  "status": "VERIFIED SOFTWARE TEST record audit",
+  "records": 18,
+  "city_blocks": 3,
+  "complete_city_blocks": 3,
+  "all_blocks_complete": true,
+  "evidence_bytes": 187688,
+  "route_mornings": 3,
+  "unchanged_city_lift_replays": 3,
+  "shared_checks": [
+    {
+      "check": "accounting",
+      "status": "PASS",
+      "runs": 18
+    },
+    {
+      "check": "blocked turns",
+      "status": "INCONCLUSIVE",
+      "runs": 18
+    },
+    {
+      "check": "city-wide position coverage",
+      "status": "INCONCLUSIVE",
+      "runs": 12
+    },
+    {
+      "check": "gridlock",
+      "status": "INCONCLUSIVE",
+      "runs": 14
+    },
+    {
+      "check": "gridlock",
+      "status": "PASS",
+      "runs": 4
+    },
+    {
+      "check": "overlaps",
+      "status": "FAIL",
+      "runs": 18
+    },
+    {
+      "check": "slow strangling",
+      "status": "FAIL",
+      "runs": 8
+    },
+    {
+      "check": "slow strangling",
+      "status": "INCONCLUSIVE",
+      "runs": 6
+    },
+    {
+      "check": "slow strangling",
+      "status": "PASS",
+      "runs": 4
+    },
+    {
+      "check": "stuck cars",
+      "status": "INCONCLUSIVE",
+      "runs": 14
+    },
+    {
+      "check": "stuck cars",
+      "status": "PASS",
+      "runs": 4
+    },
+    {
+      "check": "traffic lights",
+      "status": "PASS",
+      "runs": 18
+    }
+  ]
+}

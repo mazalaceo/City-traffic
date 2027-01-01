@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED checked prepared routes",
+  "morning": [
+    "D",
+    7,
+    18
+  ],
+  "source_sha256": "a199e82c95f647ad50b9a77d1c6524dc0e9ac60a76f5ad2e6a0e95e2a086cf76",
+  "banned_sha256": "a72476279ca648563b42d30b4b81c3e9f4dcf9d0d9b27848097e8f4428f60b3b",
+  "scheduler_sha256": "961dd482145f06f777f6cd060f10d956c29e205b07150dca8b87cca6ead9cb7a"
+}

@@ -1,0 +1,188 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "id": "city_D_42_16_0_PERMISSIVE",
+  "scope": "city",
+  "track": "D",
+  "family": 42,
+  "day": 16,
+  "offset": 0,
+  "case": "PERMISSIVE",
+  "seed": 42016,
+  "fingerprint": {
+    "net": "4fb20974208dce7e05823af2364d5a0eb1b24915dca0b850d4bb3a8742971bf4",
+    "routes": "9ed5106a9650d0b32bde5b40cdf83c7e3716fa30c98eb68204f6a27d59cdb550",
+    "original": "9ed5106a9650d0b32bde5b40cdf83c7e3716fa30c98eb68204f6a27d59cdb550",
+    "code": "8e4da6fdb6e793c18defaf71bedc86a9848472c9c6a39bb5f8d998238b8594bb",
+    "seed": 42016,
+    "end": 5399.0
+  },
+  "command": [
+    "/usr/local/lib/python3.13/site-packages/sumo/bin/sumo",
+    "-n",
+    "city/micro/variants/sambuu_left/.work/PERMISSIVE.net.xml.gz",
+    "-r",
+    "$DATA/learned/D_s42/day_016/routes.rou.xml",
+    "-a",
+    "city/micro/variants/sambuu_left/.work/run/measure.add.xml",
+    "--begin",
+    "0",
+    "--end",
+    "5399.0",
+    "--seed",
+    "42016",
+    "--threads",
+    "1",
+    "--time-to-teleport",
+    "300",
+    "--no-step-log",
+    "true",
+    "--log",
+    "city/micro/variants/sambuu_left/.work/run/sumo.log",
+    "--summary-output",
+    "city/micro/variants/sambuu_left/.work/run/summary.xml.gz",
+    "--tripinfo-output",
+    "city/micro/variants/sambuu_left/.work/run/tripinfo.xml.gz",
+    "--tripinfo-output.write-unfinished",
+    "true",
+    "--tripinfo-output.write-undeparted",
+    "true",
+    "--vehroute-output",
+    "city/micro/variants/sambuu_left/.work/run/vehroutes.xml.gz",
+    "--vehroute-output.exit-times",
+    "true",
+    "--vehroute-output.write-unfinished",
+    "true",
+    "--collision-output",
+    "city/micro/variants/sambuu_left/.work/run/collisions.xml.gz",
+    "--fcd-output",
+    "city/micro/variants/sambuu_left/.work/run/fcd.xml.gz",
+    "--fcd-output.filter-edges.input-file",
+    "city/micro/variants/sambuu_left/.work/edges.txt"
+  ],
+  "seconds": 500.875,
+  "available_mb": 11732,
+  "source_site_lift_lanes": [],
+  "metrics": {
+    "scheduled": 26352,
+    "entered": 26352,
+    "finished": 26347,
+    "unfinished": 5,
+    "outside": 0,
+    "lifts": 8,
+    "site_lifts": 0,
+    "site_standing_300s": 0,
+    "site_stop_lanes": [],
+    "city": {
+      "n": 26352,
+      "delay_lower_s": 187.545,
+      "elapsed_lower_s": 579.089,
+      "unfinished": 5,
+      "upper_unbounded": true
+    },
+    "junction": {
+      "n": 811,
+      "delay_lower_s": 275.102,
+      "elapsed_lower_s": 761.117,
+      "unfinished": 0,
+      "upper_unbounded": true
+    },
+    "turners": {
+      "n": 17,
+      "delay_lower_s": 219.51,
+      "elapsed_lower_s": 696.647,
+      "unfinished": 0,
+      "upper_unbounded": true
+    }
+  },
+  "checks": [
+    {
+      "check": "traffic lights",
+      "status": "PASS",
+      "lines": [
+        "info     wrong-priority       2"
+      ]
+    },
+    {
+      "check": "accounting",
+      "status": "PASS",
+      "lines": [
+        "at second 5398: scheduled 26352 = entered 26352 + waiting outside 0",
+        "entered 26352 = finished 26347 + still driving 5 + removed 0",
+        "finished by teleport (included in finished): 0; teleports: 8 {'waited too long (yield)': 8}"
+      ]
+    },
+    {
+      "check": "overlaps",
+      "status": "FAIL",
+      "lines": [
+        "19 overlapping pairs: 2 lane-change clips, 17 other, 0 seen by SUMO only (SUMO's own list: 0)",
+        "  depth: middle 1.09 m, deepest 1.69 m",
+        "  e.g. v45701 and v7724 at second 956, 1.69 m, junction 950346736",
+        "  e.g. v26042 and v27280 at second 945, 1.40 m, road 356298476#1",
+        "  e.g. v49256 and v71882 at second 1039, 1.28 m, junction 1653176512, lane-change clip",
+        "  junction 950346736: 9",
+        "  junction 1653176512: 6",
+        "  road 356298476#1: 2",
+        "  junction 200778676: 1",
+        "  road -356298468: 1",
+        "21 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.90 m)",
+        "positions looked at: second 0 to 5398, step up to 1 s"
+      ]
+    },
+    {
+      "check": "gridlock",
+      "status": "INCONCLUSIVE",
+      "lines": [
+        "second 0: 0 positions but 10 cars running"
+      ]
+    },
+    {
+      "check": "stuck cars",
+      "status": "INCONCLUSIVE",
+      "lines": [
+        "second 0: 0 positions but 10 cars running"
+      ]
+    },
+    {
+      "check": "slow strangling",
+      "status": "FAIL",
+      "lines": [
+        "6 places (road entries, light approaches) had lasting queues, 4 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)",
+        "BOTTLENECK LOST FLOW: 356298472 -> 356298468: its own flow 79 -> 30 cars/15 min (-61 %) from second 1440 for 2520 s",
+        "    down behind it: light approach 356298472 -> 356298468: 79 -> 30 cars/15 min (-61 %) from second 1440 for 2520 s; up to 25 waiting",
+        "BOTTLENECK LOST FLOW: 1553860617 -> -356298468: its own flow 50 -> 18 cars/15 min (-64 %) from second 1440 for 1440 s",
+        "    down behind it: light approach 1553860617 -> -356298468: 50 -> 18 cars/15 min (-64 %) from second 1440 for 1440 s; up to 12 waiting",
+        "BOTTLENECK UNCLEAR: 109266197#2~40 (too few cars or waiting windows)",
+        "    down behind it: light approach 356298476#1 -> 81528745#0: 148 -> 45 cars/15 min (-69 %) from second 1800 for 1080 s; up to 23 waiting",
+        "    down behind it: light approach 81528773#4 -> 134370583: 69 -> 20 cars/15 min (-72 %) from second 1800 for 2160 s; up to 14 waiting",
+        "8 teleports: SUMO lifts stuck cars away. Run with teleport -1"
+      ]
+    },
+    {
+      "check": "blocked turns",
+      "status": "INCONCLUSIVE",
+      "lines": [
+        "cannot match lane :2496989315_2_0 to the recorded route"
+      ]
+    },
+    {
+      "check": "city-wide position coverage",
+      "status": "INCONCLUSIVE",
+      "lines": [
+        "Only site edges recorded; distant overlaps, locks and service UNKNOWN."
+      ]
+    }
+  ],
+  "baseline_lift_reproduction": true,
+  "raw_sha256": {
+    "vehroutes.xml.gz": "0e918c742e30524b29250c217ad7919bf50fee365eb2029f03df523d5c62f7e1",
+    "console.txt": "fe8c87dc92f04dba0177a27facf214d830b3275726947e68df88a6b0696d9615",
+    "fcd.xml.gz": "cd53127a7754f28e64d213bfe3e079502cd1d02ebc9cec7907d639a68af26e72",
+    "tripinfo.xml.gz": "444f1e606bbe1d03d6e47333f2942d0122568ae4f35ce61444fd0dc9e55893ae",
+    "tls_states.xml.gz": "d13fa05c5c6f960126859fcb022d2809235570075a5ef1f696156b1ccaf44d52",
+    "measure.add.xml": "c3dcbe4eb7d335d05ac469a724a36d8884951099004ba89c3c30e493263cf07b",
+    "summary.xml.gz": "9ca4a27d8df52eba4a2adfcea4a227844307d01f47d9d7e7e6a5bf0b854555c8",
+    "collisions.xml.gz": "e6b4c8f68088817d93cc69b10e094a997861a220f48bc3f549922a62db48d053",
+    "sumo.log": "2b0198c46d65fde89ca2e8dac170ea4401415b0fea74309506f96a803ca2c3b7"
+  }
+}

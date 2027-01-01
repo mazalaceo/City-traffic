@@ -1,0 +1,20 @@
+{
+  "status": "VERIFIED SOFTWARE TEST compute admission",
+  "block": [
+    "N",
+    7,
+    18,
+    1000
+  ],
+  "pending": [
+    "PERMISSIVE",
+    "ARROW_8",
+    "ARROW_12",
+    "BAN_KEEP"
+  ],
+  "remaining_s": 1928.744,
+  "estimate_s": 4099.328,
+  "admitted": false,
+  "scheduler_sha256": "209081fe147c83167924a37f7aa134ca5cc041907a25f3e8abc0a06b20df6d14",
+  "checkpoint_writer_sha256": "209081fe147c83167924a37f7aa134ca5cc041907a25f3e8abc0a06b20df6d14"
+}

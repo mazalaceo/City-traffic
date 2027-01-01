@@ -1,0 +1,12 @@
+{
+  "source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "replacements": [
+    {
+      "key": [
+        "tlLogic",
+        "joinedS_1653176512_200778676"
+      ],
+      "text": "<tlLogic id=\"joinedS_1653176512_200778676\" type=\"actuated\" programID=\"0\" offset=\"0\">\n        <phase duration=\"14.0\" state=\"GGGrrrGGrGrrGGrrrr\" minDur=\"7\" maxDur=\"38.0\" />\n        <phase duration=\"4\" state=\"yyyrrryyryrryyrrrr\" />\n        <phase duration=\"8\" state=\"rrrrrrrrGrrrGGrrrr\" />\n        <phase duration=\"4\" state=\"rrrrrrrryrrryyrrrr\" />\n        <phase duration=\"26\" state=\"rrrGGGrrrrrrrrGGGG\" minDur=\"13\" maxDur=\"50\" />\n        <phase duration=\"4\" state=\"rrryyyrrrrrrrryyyy\" />\n        <phase duration=\"26\" state=\"GGGrrrGGrGGGrrrrrr\" minDur=\"13\" maxDur=\"50\" />\n        <phase duration=\"4\" state=\"GGGrrrGGrGyyrrrrrr\" />\n    </tlLogic>"
+    }
+  ]
+}

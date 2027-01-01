@@ -1,0 +1,39 @@
+{
+  "source_route_sha256": "9ed5106a9650d0b32bde5b40cdf83c7e3716fa30c98eb68204f6a27d59cdb550",
+  "scheduled": 26352,
+  "affected": 17,
+  "no_route": 0,
+  "same_attributes_and_ends": true,
+  "unaffected_routes_identical": true,
+  "detour_m": [
+    -40.18999999999869,
+    -99.31999999999971,
+    -40.18999999999869,
+    95.39000000000306,
+    -40.18999999999869,
+    -61.789999999997235,
+    -40.18999999999869,
+    -71.79999999999927,
+    -99.31999999999971,
+    -40.18999999999869,
+    -40.19000000000051,
+    -45.539999999997235,
+    -40.18999999999869,
+    -943.9299999999985,
+    -171.88999999999942,
+    -40.18999999999869,
+    -393.6300000000019
+  ],
+  "added_neighbour_visits": {
+    "1707027309": -17,
+    "950346736": -11,
+    "cluster_1653176526_8049208694": 6
+  },
+  "local_demand": {
+    "source_cars": 26352,
+    "unique_local_cars": 811,
+    "local_visits": 811,
+    "one_edge_visits": 0
+  },
+  "routing": "learner Router.best; empty-road costs; taste .05; U-turn 30 s"
+}

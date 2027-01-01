@@ -1,0 +1,188 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "id": "local_N_42_16_0_PERMISSIVE",
+  "scope": "local",
+  "track": "N",
+  "family": 42,
+  "day": 16,
+  "offset": 0,
+  "case": "PERMISSIVE",
+  "seed": 42016,
+  "fingerprint": {
+    "net": "c71278c1e06b1a32272b4d3d3ab361eb88c643178904f461ec1d84af78b767c7",
+    "routes": "2c45d28f22157dca8e955632d386226f74b20f088c26ff703cf17910d4f40dab",
+    "original": "2c45d28f22157dca8e955632d386226f74b20f088c26ff703cf17910d4f40dab",
+    "code": "8e4da6fdb6e793c18defaf71bedc86a9848472c9c6a39bb5f8d998238b8594bb",
+    "seed": 42016,
+    "end": 5399.0
+  },
+  "command": [
+    "/usr/local/lib/python3.13/site-packages/sumo/bin/sumo",
+    "-n",
+    "city/micro/variants/sambuu_left/.work/PERMISSIVE.local.xml",
+    "-r",
+    "city/micro/variants/sambuu_left/.work/local.rou.xml",
+    "-a",
+    "city/micro/variants/sambuu_left/.work/run/measure.add.xml",
+    "--begin",
+    "0",
+    "--end",
+    "5399.0",
+    "--seed",
+    "42016",
+    "--threads",
+    "1",
+    "--time-to-teleport",
+    "300",
+    "--no-step-log",
+    "true",
+    "--log",
+    "city/micro/variants/sambuu_left/.work/run/sumo.log",
+    "--summary-output",
+    "city/micro/variants/sambuu_left/.work/run/summary.xml.gz",
+    "--tripinfo-output",
+    "city/micro/variants/sambuu_left/.work/run/tripinfo.xml.gz",
+    "--tripinfo-output.write-unfinished",
+    "true",
+    "--tripinfo-output.write-undeparted",
+    "true",
+    "--vehroute-output",
+    "city/micro/variants/sambuu_left/.work/run/vehroutes.xml.gz",
+    "--vehroute-output.exit-times",
+    "true",
+    "--vehroute-output.write-unfinished",
+    "true",
+    "--collision-output",
+    "city/micro/variants/sambuu_left/.work/run/collisions.xml.gz",
+    "--fcd-output",
+    "city/micro/variants/sambuu_left/.work/run/fcd.xml.gz"
+  ],
+  "seconds": 2.756,
+  "available_mb": 10313,
+  "source_site_lift_lanes": [
+    "81528773#4_2",
+    ":1653176512_3_0",
+    ":200778676_1_0"
+  ],
+  "metrics": {
+    "scheduled": 1474,
+    "entered": 1474,
+    "finished": 1474,
+    "unfinished": 0,
+    "outside": 0,
+    "lifts": 0,
+    "site_lifts": 0,
+    "site_standing_300s": 0,
+    "site_stop_lanes": [],
+    "city": {
+      "n": 1474,
+      "delay_lower_s": 22.844,
+      "elapsed_lower_s": 25.343,
+      "unfinished": 0,
+      "upper_unbounded": false
+    },
+    "junction": {
+      "n": 1472,
+      "delay_lower_s": 22.868,
+      "elapsed_lower_s": 25.368,
+      "unfinished": 0,
+      "upper_unbounded": false
+    },
+    "turners": {
+      "n": 38,
+      "delay_lower_s": 30.567,
+      "elapsed_lower_s": 31.711,
+      "unfinished": 0,
+      "upper_unbounded": false
+    }
+  },
+  "checks": [
+    {
+      "check": "traffic lights",
+      "status": "PASS",
+      "lines": [
+        "info     wrong-priority       2"
+      ]
+    },
+    {
+      "check": "accounting",
+      "status": "PASS",
+      "lines": [
+        "at second 5398: scheduled 1474 = entered 1474 + waiting outside 0",
+        "entered 1474 = finished 1474 + still driving 0 + removed 0",
+        "finished by teleport (included in finished): 0; teleports: 0 "
+      ]
+    },
+    {
+      "check": "overlaps",
+      "status": "FAIL",
+      "lines": [
+        "37 overlapping pairs: 7 lane-change clips, 30 other, 0 seen by SUMO only (SUMO's own list: 0)",
+        "  depth: middle 0.85 m, deepest 1.35 m",
+        "  e.g. v20809.191 and v37277.127 at second 2893, 1.35 m, junction 1653176512",
+        "  e.g. v4470.59 and v55207.9 at second 766, 1.34 m, junction 1653176512",
+        "  e.g. v28000.24 and v63614.17 at second 3364, 1.31 m, junction 1653176512",
+        "  junction 1653176512: 35",
+        "  road -356298468: 2",
+        "12 more pairs overlap only BETWEEN recorded steps (straight-line guess, deepest 1.50 m)",
+        "positions looked at: second 0 to 5398, step up to 1 s",
+        "collision.action was 'teleport': SUMO moved or removed cars, so the run itself was changed",
+        "SUMO's list needs --collision.check-junctions true --collision.action warn"
+      ]
+    },
+    {
+      "check": "gridlock",
+      "status": "PASS",
+      "lines": [
+        "0 rings of standing cars at the end; longest any ring lasted 0 s"
+      ]
+    },
+    {
+      "check": "stuck cars",
+      "status": "PASS",
+      "lines": [
+        "a long wait is 300 s (cycle 90 s; PROVISIONAL, ASSUMED); looked at second 0 to 5390",
+        "no car at the front of a queue stood to the end longer than that",
+        "longest queue standing on one road: 9 cars on 356298476#1 at second 70 (a result)"
+      ]
+    },
+    {
+      "check": "slow strangling",
+      "status": "PASS",
+      "lines": [
+        "0 places (road entries, light approaches) had lasting queues, 0 could be judged (limits PROVISIONAL, ASSUMED; see choke.py)",
+        "no lasting queues"
+      ]
+    },
+    {
+      "check": "blocked turns",
+      "status": "INCONCLUSIVE",
+      "lines": [
+        "11 turns looked at, 1 seed(s); legality unconfirmed; rule is PROVISIONAL",
+        "  11 INCONCLUSIVE",
+        "  INCONCLUSIVE -356298468 -> -356298472: INCONCLUSIVE jam; scheduled 296, cars [0], floor [0.0], exit blocked [0.0]",
+        "  INCONCLUSIVE -356298468 -> 81528745#0: INCONCLUSIVE jam; scheduled 13, cars [0], floor [0.0], exit blocked [0.0]",
+        "  INCONCLUSIVE 1553860617 -> -356298468: INCONCLUSIVE jam; scheduled 269, cars [0], floor [0.0], exit blocked [0.59]",
+        "  INCONCLUSIVE 1553860617 -> 134370583: INCONCLUSIVE jam; scheduled 10, cars [0], floor [0.0], exit blocked [0.0]",
+        "  INCONCLUSIVE 356298468 -> 134370583: INCONCLUSIVE jam; scheduled 38, cars [0], floor [0.0], exit blocked [0.0]",
+        "  INCONCLUSIVE 356298468 -> 356298474: INCONCLUSIVE jam; scheduled 277, cars [0], floor [0.0], exit blocked [0.0]",
+        "  INCONCLUSIVE 356298472 -> 356298468: INCONCLUSIVE jam; scheduled 293, cars [98], floor [6.5], exit blocked [0.5]",
+        "  INCONCLUSIVE 356298476#1 -> 356298468: INCONCLUSIVE jam; scheduled 22, cars [0], floor [0.0], exit blocked [0.0]",
+        "  INCONCLUSIVE 356298476#1 -> 81528745#0: INCONCLUSIVE jam; scheduled 627, cars [275], floor [70.5], exit blocked [0.0]",
+        "  INCONCLUSIVE 81528773#4 -> -356298468: INCONCLUSIVE jam; scheduled 40, cars [0], floor [0.0], exit blocked [0.0]"
+      ]
+    }
+  ],
+  "baseline_lift_reproduction": null,
+  "raw_sha256": {
+    "vehroutes.xml.gz": "afc4ca557087233995dd9b5ec483548c31edf0023570dd0bf3b40c4a6df101dd",
+    "console.txt": "e2483f3a246a6b2a86bc35f65df4fcc6e4c9032f557789c125801c683083169f",
+    "fcd.xml.gz": "043ddb1d676bb81bda1e75e30789ad00885a9c2d3a10f74f043365ea247d553b",
+    "tripinfo.xml.gz": "3a600df80ad1e34ef1ef5a51dd2b8b3cfc0b78944cbe15a62f7d6575f4715daf",
+    "tls_states.xml.gz": "7eaa2642a11fa881f7dc406afcdba6faab90fb5c7695b1205a52fe50553f1a62",
+    "measure.add.xml": "c3dcbe4eb7d335d05ac469a724a36d8884951099004ba89c3c30e493263cf07b",
+    "summary.xml.gz": "a66ebc3dd39f0de59dde74c38158396d632fec454064206613bb0a6003c3152c",
+    "collisions.xml.gz": "8b8e91c4ecbc231dec4a81b095ae9719860873a10c87ed784921a3bb28d1eb83",
+    "sumo.log": "97ee313a6c29b47b089d776c349d56e517de11995dbd11ab8059f10771881e72"
+  }
+}

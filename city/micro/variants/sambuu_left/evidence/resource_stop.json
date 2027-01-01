@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED SOFTWARE TEST resource guard",
+  "source": "batch terminal output and fresh-run START output",
+  "case": "city_N_42_16_0_BAN_KEEP",
+  "available_mb_at_stop": 3930,
+  "required_mb": 4000,
+  "simulation_started_at_stop": false,
+  "finished_city_records_at_stop": 7,
+  "available_mb_on_fresh_start": 4679,
+  "action": "Reused already checked saved routes in a fresh process; memory rule unchanged"
+}

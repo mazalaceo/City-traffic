@@ -1,0 +1,102 @@
+{
+  "status": "VERIFIED source.local.xml topology; names MAPPED from source attributes or TASK.md",
+  "nodes": [
+    {
+      "node": "14137260706",
+      "model_x": 31756.89,
+      "model_y": 29776.88,
+      "roads": [
+        {
+          "edge": "1553860617",
+          "direction": "toward site",
+          "name": "Их тойруу",
+          "name_source": "source.local.xml name attribute"
+        }
+      ]
+    },
+    {
+      "node": "1653176508",
+      "model_x": 31753.6,
+      "model_y": 29723.9,
+      "roads": [
+        {
+          "edge": "356298474",
+          "direction": "away from site",
+          "name": "Их тойруу",
+          "name_source": "source.local.xml name attribute"
+        }
+      ]
+    },
+    {
+      "node": "1707027309",
+      "model_x": 31688.98,
+      "model_y": 29653.71,
+      "roads": [
+        {
+          "edge": "-356298472",
+          "direction": "away from site",
+          "name": "Их тойруу",
+          "name_source": "source.local.xml name attribute"
+        },
+        {
+          "edge": "356298472",
+          "direction": "toward site",
+          "name": "Их тойруу",
+          "name_source": "source.local.xml name attribute"
+        }
+      ]
+    },
+    {
+      "node": "2496989315",
+      "model_x": 31744.63,
+      "model_y": 29675.54,
+      "roads": [
+        {
+          "edge": "81528745#0",
+          "direction": "away from site",
+          "name": "Ж.Самбуугийн гудамж",
+          "name_source": "source.local.xml name attribute"
+        }
+      ]
+    },
+    {
+      "node": "3617523261",
+      "model_x": 31677.19,
+      "model_y": 29694.15,
+      "roads": [
+        {
+          "edge": "356298476#1",
+          "direction": "toward site",
+          "name": "Хувьсгалын зам",
+          "name_source": "TASK.md west-side road name; absent on the supplied edge"
+        }
+      ]
+    },
+    {
+      "node": "950346736",
+      "model_x": 31670.8,
+      "model_y": 29708.78,
+      "roads": [
+        {
+          "edge": "134370583",
+          "direction": "away from site",
+          "name": "Хувьсгалын зам",
+          "name_source": "TASK.md west-side road name; absent on the supplied edge"
+        }
+      ]
+    },
+    {
+      "node": "cluster_1653176526_8049208694",
+      "model_x": 31784.57,
+      "model_y": 29689.34,
+      "roads": [
+        {
+          "edge": "81528773#4",
+          "direction": "toward site",
+          "name": "Ж.Самбуугийн гудамж",
+          "name_source": "source.local.xml name attribute"
+        }
+      ]
+    }
+  ]
+}

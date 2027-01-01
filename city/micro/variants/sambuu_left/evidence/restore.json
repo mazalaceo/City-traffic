@@ -1,0 +1,32 @@
+{
+  "PERMISSIVE": {
+    "outside_bytes_identical": true,
+    "outside_sha256": "66ee119ceb6c66eb4ee13d5066dde227c94dfb57fffc71950fa5f1a81daf7c26",
+    "changed_elements": 0,
+    "city_and_local_fingerprints_match": true
+  },
+  "ARROW_8": {
+    "outside_bytes_identical": true,
+    "outside_sha256": "aa4c3e07039e22a6e89894a98d2855e981ca4c9b2ede5f9f18897f8217e7782e",
+    "changed_elements": 1,
+    "city_and_local_fingerprints_match": true
+  },
+  "ARROW_12": {
+    "outside_bytes_identical": true,
+    "outside_sha256": "aa4c3e07039e22a6e89894a98d2855e981ca4c9b2ede5f9f18897f8217e7782e",
+    "changed_elements": 1,
+    "city_and_local_fingerprints_match": true
+  },
+  "BAN_KEEP": {
+    "outside_bytes_identical": true,
+    "outside_sha256": "d56553a434f762003d38563b5fe80848557bb4701243a2f07d86b767d29e9618",
+    "changed_elements": 14,
+    "city_and_local_fingerprints_match": true
+  },
+  "BAN_REUSE": {
+    "outside_bytes_identical": true,
+    "outside_sha256": "d56553a434f762003d38563b5fe80848557bb4701243a2f07d86b767d29e9618",
+    "changed_elements": 14,
+    "city_and_local_fingerprints_match": true
+  }
+}
