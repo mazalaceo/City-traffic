@@ -6,7 +6,7 @@ from collections import Counter
 from itertools import groupby
 from xml.etree import ElementTree as ET
 
-from routes import OLD, SEEDS, WORK, elements, folder, sample, write
+from routes import NEW, OLD, SEEDS, WORK, elements, folder, sample, write
 
 
 def events(log):
@@ -70,7 +70,8 @@ def distinct(rows):
 
 
 def main(full):
-    ends = {e.get("id"): e.get("to") for e in elements(OLD) if e.tag == "edge" and e.get("to")}
+    ends = {e.get("id"): e.get("to") for net in (NEW, OLD) for e in elements(net)      # the old map's end where both have the road
+            if e.tag == "edge" and e.get("to")}
     # One lift inside a newly inserted junction on this approach.
     cuts = {"10206859667": ends["386644347#2"]}
     details, jams, places = [], [], []

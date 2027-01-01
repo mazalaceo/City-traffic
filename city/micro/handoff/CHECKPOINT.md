@@ -174,9 +174,9 @@ Seed 42: 53.4 against a limit of 86.5, within. **Seed 7: 79.0 (90, 131, 65, 27, 
 (D_s42: new map, old trip ends) is running; its trips had 350 start roads missing and were repaired first.
 **Chance is large:** learned morning on the same map, same cars and routes, other SUMO seed: 24-393 lifts. Five mornings cannot carry a limit of 1.25 times. The verdict stays; the next
 comparison needs more runs. The same test for the other three runs is running.
-**Mistake found and mostly corrected:** in both tests "new map, old trips" 350 of 26,352 trips (1.3 %) drove only their last road, because their start ramp has no name on the new map.
-Corrected: routes planned on the new map 203 / 203 cars lifted (was 160 / 152, still FAIL). Frozen routes (was 116 / 166) and the analysis of `network/mapgap` run again:
-`S/dev/gap_fixed` (`go.log`); then correct `mapgap/FINDINGS.md` and its csv files. Old map and building trips not affected.
+**Mistake found and corrected:** in both tests "new map, old trips" 350 of 26,352 trips (1.3 %) drove only their last road, because their start ramp has no name on the new map.
+Cars lifted, seeds 42 / 7, limit 60 / 88: routes planned on the new map 203 / 203 (was 160 / 152); frozen routes 170 / 181 (was 116 / 166). Still FAIL, a little worse. The conclusions
+of `network/mapgap/FINDINGS.md` stay. Old map and building trips not affected.
 **Split crossings** (`network/split_crossings/`): cause of the locks at places 2 and 6 at a quarter of the traffic; 22 in the city; 42 % of the lifts left after learning (seed 42).
 First whole-city attempt not valid; second attempt with a clean patch is queued (`S/dev/queue2.sh`, log `S/dev/queue2.log`).
 
