@@ -15,8 +15,18 @@ The extra condition is met: 20 complete mornings each, route search error known 
 Also seen, without a limit: trips on the new map take 14.0-14.2 minutes against 10.3-10.4 (many trips are longer); 73-77 cars per morning do not finish against 27-43; 20-24 % of the
 drivers could still save time against 13-14 %: N has settled less. Lifts are spread over 29-33 places; on the old map one place (Самбуугийн / Их тойруу) has most of them.
 
-**How far to trust it.** Little: the same learned morning with another SUMO seed gives 24-393 lifts (`../../network/split_crossings/chance_N_s42.csv`), so a mean of five mornings is weak.
-The verdict stays as declared; the within of seed 42 and the over of seed 7 may both be partly chance. The next comparison needs more runs and the answer "cannot tell".
+## How far to trust it: the same mornings with other dice
+Mornings 16-20 of every run were simulated again with two other SUMO seeds each (chosen beforehand; same map, cars and routes; no further learning). For information, done after
+the verdict; files `../../network/split_crossings/chance_*.csv`.
+
+| run | lifts per morning, lowest-highest of 15 | mean | median |
+|---|---|---|---|
+| old map, 42 / 7 | 10-278 / 9-150 | 39 / 43 | 15 / 21 |
+| new map, 42 / 7 | 14-393 / 18-295 | 111 / 112 | 71 / 82 |
+
+New map against old map: **2.8 times (90 % range 1.4-7.1) for seed 42, 2.6 times (1.6-4.3) for seed 7.** Both ranges lie above the limit of 1.25. So the "within" of seed 42 was luck,
+and the FAIL is supported by more than seed 7. The ranges treat the 15 runs as independent, which is not quite true: three share each morning's routes.
+
 The one follow-up the rule asks for (`D_s42`: new map, old trip ends) is running.
 
 `mornings.csv`: every morning. `report.txt`: places and junctions.
