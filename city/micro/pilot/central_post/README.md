@@ -177,3 +177,5 @@ them (the other 7 turns with traffic pass). West-south and south-east have no ca
 - Buses and bus stops.
 - The south arm's real number of lanes; whether U-turns are allowed.
 - Right turn on red (not allowed here).
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** "The north arm does not fit" holds for this small model only: 428-471 cars never got in, so it is not a measured limit of the street.

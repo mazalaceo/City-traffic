@@ -156,3 +156,5 @@ north waited 340 s at the front of its lane.
 6. Is the 2022 plan still running?
 
 Pedestrians are not simulated. Drivers, arrivals and lane changes are as in junction 1.
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** "The junction does not cope on any arm" holds for this small model only: 1,182-1,363 cars never got in, and the cut roads are short. It is not a measured capacity.

@@ -61,3 +61,5 @@ For the next comparison of maps, fix beforehand a measure that does not depend o
 per car, and cars not finished. Keep the count of lifted cars next to it. This would be a new rule for new runs, not a second chance for old ones.
 
 The learning study also compares lifted cars between the two maps. Its rule stays as declared; read its result with point 4 in mind.
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** "Cut out alone, they do not jam" does not rule out the drawing as a cause in the whole city: at the east place cars waited 141-186 s outside, so the piece was tested with a different flow of cars.

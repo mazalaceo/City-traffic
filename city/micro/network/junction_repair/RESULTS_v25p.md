@@ -80,3 +80,5 @@ number from the list and run it again; both single versions were built and every
 
 ## Answered by the owner
 May such a repair be used in the working map? Yes, in an experimental map marked provisional (above).
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** Two sentences are weaker: "nothing gets worse" at places 8 and 10 on reduced traffic (they stay PROVISIONAL), and the middle piece as "THE cause" of the locks (the locks do go away, but entering traffic was not held equal). At full traffic ten of twelve places left thousands of cars outside.

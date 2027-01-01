@@ -792,3 +792,5 @@ valuable first:
 | 5 | The avenue between junction 2 and junction 1: 3 lanes (as mapped) or 4 | the lane that only turns back |
 
 Not a street fact: the trips that start or end on very short pieces go away with the trips of the new city map.
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** Step 2 ("made things worse") stays refused because of its overlaps. It says nothing about delay inside the corridor: 906 cars started on a 4.8 m road piece.

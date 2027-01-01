@@ -389,3 +389,5 @@ ASSUMED follow-up. Expect each offline replay to produce the live run's exact fi
 both live runs to agree. Compare process CPU seconds again, expecting lower startup and daily
 CPU for the reviewed code. Keep the live measurements separate. Elapsed times include waiting
 on a shared host. These tests cannot isolate the cause of time spent waiting.
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../audit/entry_check/README.md)).** The old medium-area comparison of causes used one seed and its entrance settings were not kept. Read it as a hint only.

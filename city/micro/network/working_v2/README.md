@@ -330,3 +330,5 @@ the count of different starting roads in the XML. A recorded fault still fails.
 A missing unsupported-light count or incomplete trip evidence gives INCONCLUSIVE, which stops a
 clean exit. An optional confirmed-light audit without a count gives INFO. An audit with confirmed entries now
 writes a zero explicitly when it found no missing lights.
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** "Joining from small streets is NOT the main cause" rests on one seed and a change that also moved starts and ends. Read it as an observation, not as an exclusion.

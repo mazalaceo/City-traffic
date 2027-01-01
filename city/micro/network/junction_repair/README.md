@@ -213,3 +213,5 @@ roads leave no clear spot there; so place 11 is only partly repaired on that map
 - The test copies insert cars at their edges, so they queue differently from the city, and some jam as built.
 - Seeds differ a lot at some places. No whole-city simulation has been run with the repairs.
 - Lane width 3.2 m, the 30 m shift length and 30 m taper, car length 5 m and the 1.8 m clearance are ASSUMED.
+
+**Note of 1 January 2027 (entrance check, [audit/entry_check](../../audit/entry_check/README.md)).** The overlaps really disappear at places 1, 2, 6, 8, 10 and 11, but how many cars entered every five minutes was not recorded. Do not read these old acceptances as proof for the whole city.
