@@ -1,0 +1,491 @@
+{
+  "status": "VERIFIED supplied network; MAPPED topology; ASSUMED paths",
+  "target": "cluster_13131463703_13830563348_2083723203_2083723205_#1more",
+  "turns": [
+    {
+      "from": "443496061#4~16",
+      "to": "198680844#4",
+      "fromLane": "0",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_0_0",
+      "dir": "r",
+      "state": "M",
+      "index": 0
+    },
+    {
+      "from": "443496061#4~16",
+      "to": "1428339672#1",
+      "fromLane": "0",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_0",
+      "dir": "s",
+      "state": "M",
+      "index": 1
+    },
+    {
+      "from": "443496061#4~16",
+      "to": "1428339672#1",
+      "fromLane": "1",
+      "toLane": "2",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_1",
+      "dir": "s",
+      "state": "M",
+      "index": 2
+    },
+    {
+      "from": "443496061#4~16",
+      "to": "1428339672#1",
+      "fromLane": "1",
+      "toLane": "3",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_2",
+      "dir": "s",
+      "state": "M",
+      "index": 3
+    },
+    {
+      "from": "443496061#4~16",
+      "to": "-198680844#1",
+      "fromLane": "1",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_4_0",
+      "dir": "l",
+      "state": "m",
+      "index": 4
+    },
+    {
+      "from": "198680844#1~6",
+      "to": "-443496061#5",
+      "fromLane": "0",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_5_0",
+      "dir": "r",
+      "state": "m",
+      "index": 5
+    },
+    {
+      "from": "198680844#1~6",
+      "to": "198680844#4",
+      "fromLane": "0",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_0",
+      "dir": "s",
+      "state": "m",
+      "index": 6
+    },
+    {
+      "from": "198680844#1~6",
+      "to": "198680844#4",
+      "fromLane": "1",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_1",
+      "dir": "s",
+      "state": "m",
+      "index": 7
+    },
+    {
+      "from": "198680844#1~6",
+      "to": "1428339672#1",
+      "fromLane": "1",
+      "toLane": "3",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_8_0",
+      "dir": "l",
+      "state": "m",
+      "index": 8
+    },
+    {
+      "from": "1010694249~13",
+      "to": "-198680844#1",
+      "fromLane": "0",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_9_0",
+      "dir": "r",
+      "state": "M",
+      "index": 9
+    },
+    {
+      "from": "1010694249~13",
+      "to": "-443496061#5",
+      "fromLane": "1",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_0",
+      "dir": "s",
+      "state": "M",
+      "index": 10
+    },
+    {
+      "from": "1010694249~13",
+      "to": "-443496061#5",
+      "fromLane": "2",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_1",
+      "dir": "s",
+      "state": "M",
+      "index": 11
+    },
+    {
+      "from": "1010694249~13",
+      "to": "198680844#4",
+      "fromLane": "3",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_12_0",
+      "dir": "l",
+      "state": "m",
+      "index": 12
+    },
+    {
+      "from": "-198680844#5~4",
+      "to": "1428339672#1",
+      "fromLane": "0",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_13_0",
+      "dir": "r",
+      "state": "M",
+      "index": 13
+    },
+    {
+      "from": "-198680844#5~4",
+      "to": "-198680844#1",
+      "fromLane": "0",
+      "toLane": "0",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_0",
+      "dir": "s",
+      "state": "m",
+      "index": 14
+    },
+    {
+      "from": "-198680844#5~4",
+      "to": "-198680844#1",
+      "fromLane": "1",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_1",
+      "dir": "s",
+      "state": "m",
+      "index": 15
+    },
+    {
+      "from": "-198680844#5~4",
+      "to": "-443496061#5",
+      "fromLane": "1",
+      "toLane": "1",
+      "via": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_16_0",
+      "dir": "l",
+      "state": "m",
+      "index": 16
+    }
+  ],
+  "requests": [
+    {
+      "index": "0",
+      "response": "00000000000000000",
+      "foes": "00000000011000000",
+      "cont": "0"
+    },
+    {
+      "index": "1",
+      "response": "00000000000000000",
+      "foes": "11101000111000000",
+      "cont": "0"
+    },
+    {
+      "index": "2",
+      "response": "00000000000000000",
+      "foes": "11101000111000000",
+      "cont": "0"
+    },
+    {
+      "index": "3",
+      "response": "00000000000000000",
+      "foes": "11101000111000000",
+      "cont": "0"
+    },
+    {
+      "index": "4",
+      "response": "00000110000000000",
+      "foes": "11100110111000000",
+      "cont": "1"
+    },
+    {
+      "index": "5",
+      "response": "00000110000000000",
+      "foes": "00000110000000000",
+      "cont": "0"
+    },
+    {
+      "index": "6",
+      "response": "00001110000011111",
+      "foes": "10001110000011111",
+      "cont": "0"
+    },
+    {
+      "index": "7",
+      "response": "00001110000011111",
+      "foes": "10001110000011111",
+      "cont": "0"
+    },
+    {
+      "index": "8",
+      "response": "01101110000011110",
+      "foes": "01101110000011110",
+      "cont": "0"
+    },
+    {
+      "index": "9",
+      "response": "00000000000000000",
+      "foes": "01100000000000000",
+      "cont": "0"
+    },
+    {
+      "index": "10",
+      "response": "00000000000000000",
+      "foes": "11100000111110000",
+      "cont": "0"
+    },
+    {
+      "index": "11",
+      "response": "00000000000000000",
+      "foes": "11100000111110000",
+      "cont": "0"
+    },
+    {
+      "index": "12",
+      "response": "00000000000001110",
+      "foes": "11100000111001110",
+      "cont": "1"
+    },
+    {
+      "index": "13",
+      "response": "00000000000000000",
+      "foes": "00000000000000000",
+      "cont": "0"
+    },
+    {
+      "index": "14",
+      "response": "00001111000011110",
+      "foes": "00001111100011110",
+      "cont": "0"
+    },
+    {
+      "index": "15",
+      "response": "00001111000011110",
+      "foes": "00001111100011110",
+      "cont": "0"
+    },
+    {
+      "index": "16",
+      "response": "00001110011011110",
+      "foes": "00001110011011110",
+      "cont": "0"
+    }
+  ],
+  "internal": {
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_0_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_0_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "6.02",
+      "length": "9.02",
+      "shape": "32634.58,32806.45 32633.75,32804.03 32632.38,32802.67 32630.45,32802.37 32627.98,32803.13"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "32.42",
+      "shape": "32634.58,32806.45 32633.42,32799.51 32632.68,32792.60 32632.35,32784.47 32632.39,32773.88"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_1": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_1",
+      "index": "1",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "32.42",
+      "shape": "32637.73,32805.86 32636.57,32798.96 32635.86,32792.15 32635.54,32784.18 32635.59,32773.76"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_2": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_2",
+      "index": "2",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "32.42",
+      "shape": "32637.73,32805.86 32637.07,32798.94 32637.46,32792.11 32638.25,32784.09 32638.79,32773.65"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_4_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_4_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.25",
+      "length": "4.25",
+      "shape": "32637.73,32805.86 32638.45,32801.67"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_17_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_17_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.25",
+      "length": "57.26",
+      "shape": "32638.45,32801.67 32639.33,32796.50 32647.90,32788.37 32663.44,32781.47 32685.93,32775.79"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_5_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_5_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "14.93",
+      "length": "51.76",
+      "shape": "32687.16,32782.07 32667.32,32786.83 32653.52,32792.18 32645.75,32798.13 32644.02,32804.67"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "63.24",
+      "shape": "32687.16,32782.07 32675.05,32785.57 32657.29,32791.73 32639.67,32798.32 32627.98,32803.13"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_1": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_1",
+      "index": "1",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "63.24",
+      "shape": "32686.55,32778.93 32674.32,32782.47 32656.30,32788.71 32638.43,32795.38 32626.63,32800.23"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_8_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_8_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "13.91",
+      "length": "52.26",
+      "shape": "32686.55,32778.93 32668.00,32781.98 32652.76,32782.78 32642.48,32780.34 32638.79,32773.65"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_9_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_9_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "11.52",
+      "length": "34.05",
+      "shape": "32652.45,32773.15 32654.59,32775.32 32660.79,32775.95 32671.03,32775.07 32685.32,32772.65"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "32.30",
+      "shape": "32649.25,32773.26 32648.45,32783.50 32646.19,32791.25 32644.15,32797.86 32644.02,32804.67"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_1": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_1",
+      "index": "1",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "32.30",
+      "shape": "32646.05,32773.38 32645.26,32783.79 32643.02,32791.69 32640.99,32798.41 32640.87,32805.26"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_12_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_12_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "14.33",
+      "length": "12.83",
+      "shape": "32642.85,32773.50 32642.13,32782.21 32640.61,32786.00"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_18_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_18_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "14.33",
+      "length": "20.50",
+      "shape": "32640.61,32786.00 32639.18,32789.57 32634.01,32795.57 32626.63,32800.23"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_13_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_13_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "12.03",
+      "length": "21.76",
+      "shape": "32623.91,32794.44 32626.10,32792.29 32627.70,32788.17 32628.73,32782.07 32629.19,32774.00"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "64.81",
+      "shape": "32623.91,32794.44 32635.95,32789.51 32654.33,32782.67 32672.86,32776.26 32685.32,32772.65"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_1": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_1",
+      "index": "1",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "16.67",
+      "length": "64.81",
+      "shape": "32625.27,32797.33 32637.19,32792.45 32655.32,32785.69 32673.59,32779.37 32685.93,32775.79"
+    },
+    ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_16_0": {
+      "id": ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_16_0",
+      "index": "0",
+      "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+      "speed": "8.93",
+      "length": "21.38",
+      "shape": "32625.27,32797.33 32631.11,32795.55 32635.65,32796.28 32638.91,32799.52 32640.87,32805.26"
+    }
+  },
+  "paths": {
+    "13": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_13_0"
+    ],
+    "14": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_0"
+    ],
+    "15": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_14_1"
+    ],
+    "16": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_16_0"
+    ],
+    "9": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_9_0"
+    ],
+    "10": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_0"
+    ],
+    "11": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_10_1"
+    ],
+    "12": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_12_0",
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_18_0"
+    ],
+    "5": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_5_0"
+    ],
+    "6": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_0"
+    ],
+    "7": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_6_1"
+    ],
+    "8": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_8_0"
+    ],
+    "0": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_0_0"
+    ],
+    "1": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_0"
+    ],
+    "2": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_1"
+    ],
+    "3": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_1_2"
+    ],
+    "4": [
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_4_0",
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_17_0"
+    ]
+  },
+  "clearance": 6,
+  "moving_clearance_s": 4.187762447510497
+}

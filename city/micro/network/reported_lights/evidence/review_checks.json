@@ -1,0 +1,30 @@
+[
+  {
+    "case": "baseline",
+    "elapsed_s": 17.651826864999748
+  },
+  {
+    "case": "permissive",
+    "elapsed_s": 17.785539696000342
+  },
+  {
+    "case": "protected",
+    "elapsed_s": 16.35034127200015
+  },
+  {
+    "case": "equal",
+    "elapsed_s": 16.746509501999753
+  },
+  {
+    "case": "permissive_west_right",
+    "elapsed_s": 15.799700133000442
+  },
+  {
+    "case": "protected_west_right",
+    "elapsed_s": 16.00562182199974
+  },
+  {
+    "case": "equal_west_right",
+    "elapsed_s": 16.637109282999518
+  }
+]

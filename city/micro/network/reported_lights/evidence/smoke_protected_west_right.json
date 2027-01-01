@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "name": "protected_west_right",
+  "passed": true,
+  "movements": 17,
+  "finished": 17,
+  "lifts": [],
+  "collisions": false,
+  "available_mb": 8836,
+  "elapsed_s": 17.888,
+  "net_sha256": "dc3348407b2b45a7c90d722715ffc75856c8c9ecbb4a60dc7e44e21c25e8436f",
+  "trip_sha256": "c6a9152ef0acda088a836bb096d134547e5e4eb45dc7712972387317cc2f0082",
+  "returncode": 0,
+  "internal_signal_gate": "one junction, external stop lines only"
+}

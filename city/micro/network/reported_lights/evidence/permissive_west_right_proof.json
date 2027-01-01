@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED byte comparison; ASSUMED programme",
+  "programme": "permissive",
+  "west_right": true,
+  "phases": [
+    {
+      "duration": 35.0,
+      "state": "GGGGgrrrrGGGggrrr"
+    },
+    {
+      "duration": 4,
+      "state": "yyyyyrrrryyyygrrr"
+    },
+    {
+      "duration": 6.0,
+      "state": "rrrrrrrrrrrrrgrrr"
+    },
+    {
+      "duration": 35.0,
+      "state": "rrrrrGGGgrrrrgGGg"
+    },
+    {
+      "duration": 4,
+      "state": "rrrrryyyyrrrrgyyy"
+    },
+    {
+      "duration": 6.0,
+      "state": "rrrrrrrrrrrrrgrrr"
+    }
+  ],
+  "changed": {
+    "junction": 1,
+    "connection": 17
+  },
+  "untouched_sha256": "0e988b1c2dc46a82d4ec170b004cd2bf33936f2c2694589f6626b81a1d832467",
+  "original_blocks_checked": 787137,
+  "byte_proof_passed": true,
+  "source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "patched_sha256": "0ca04499312540c78a16bac840d091101b75aced1a51f005b3910c306eddf362"
+}

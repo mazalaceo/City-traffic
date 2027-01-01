@@ -1,0 +1,281 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "scope": "cut",
+  "family": "N_s7",
+  "day": 20,
+  "case": "equal",
+  "fingerprint": {
+    "net": "539923911491a9b026f277de6cdae5065920a9ae5e617a3581050927c61ae8fe",
+    "routes": "473100614286960ed17a9b4f27e696711b885de22fc517cc31b7fb48bf68cb55",
+    "options": {
+      "tripinfo-output.write-unfinished": "true",
+      "tripinfo-output.write-undeparted": "true",
+      "vehroute-output.exit-times": "true",
+      "vehroute-output.write-unfinished": "true",
+      "begin": "0.0",
+      "end": "5399.0",
+      "time-to-teleport": "300",
+      "no-step-log": "true",
+      "seed": "7020"
+    },
+    "source_tripinfo": "2ed9b8ff75c6d55cb38f1a75bc6b15637a3e8e1ea448cd77c29b733f607b2a77",
+    "source_log": "2900ba5b3cb894fd26c1c5722443e9e6c15fdfe6cd62cc5947a0a080bcfb8f38",
+    "runner": "7a59f90813d48fef5957259b0821019691632c667929f22de5f8e066d84a7d8d",
+    "common": "6f101a9121944b2a51efeb58ccb238c6b709fcb5265ff25a375b8e493c406fce",
+    "probe": "5475f09ab57f7636bba2740d6668cd9ad3b736b6d85bf94527bd61a6f401ee07",
+    "area": "909b8ef484619e76e5b68b92dab8b3f665c11fb94007e3b1db917f5416fe1197",
+    "geometry": "d4fc22c43e835f3d3df0cf7437b3a45ef93015a6d5d3c27753a34177753da97f"
+  },
+  "elapsed_s": 24.722,
+  "available_mb": 9692,
+  "seed": "7020",
+  "scheduled": 2100,
+  "crossing_cohort": 1957,
+  "main_demand": {
+    "443496061#4~16": 691,
+    "1010694249~13": 452
+  },
+  "metrics": {
+    "city": {
+      "cars": 2100,
+      "unfinished": 259,
+      "never_entered": 161,
+      "lifted": 21,
+      "censored": 280,
+      "lower": 1293126.27,
+      "upper": 1336982.0499999998,
+      "delay_lower_s": 615.7744142857143,
+      "delay_upper_s": 636.6581190476189,
+      "eventual_delay_upper": "infinity",
+      "unfinished_share": 0.12333333333333334,
+      "lifted_share": 0.01
+    },
+    "crossing": {
+      "cars": 1957,
+      "unfinished": 257,
+      "never_entered": 160,
+      "lifted": 21,
+      "censored": 278,
+      "lower": 1277584.5299999998,
+      "upper": 1321438.6199999996,
+      "delay_lower_s": 652.8280684721511,
+      "delay_upper_s": 675.2369034236074,
+      "eventual_delay_upper": "infinity",
+      "unfinished_share": 0.1313234542667348,
+      "lifted_share": 0.010730710270822688
+    }
+  },
+  "probe": {
+    "status": "VERIFIED SOFTWARE TEST",
+    "standing_local": [],
+    "standing_nearby": [
+      "v11777_visit_227",
+      "v15176_visit_3",
+      "v15346_visit_0",
+      "v24528_visit_63",
+      "v25036_visit_0",
+      "v31817_visit_93",
+      "v43583_visit_21",
+      "v48588_visit_111",
+      "v50079_visit_0",
+      "v50708_visit_1",
+      "v52593_visit_2",
+      "v54127_visit_0",
+      "v56106_visit_0",
+      "v56716_visit_28",
+      "v5698_visit_1",
+      "v60735_visit_0",
+      "v61313_visit_2",
+      "v66546_visit_0",
+      "v68328_visit_2",
+      "v69332_visit_4",
+      "v71379_visit_0",
+      "v72364_visit_3",
+      "v74837_visit_2"
+    ],
+    "standing_internal": [],
+    "collision_cars": [],
+    "main_service": {
+      "1010694249~13": 452,
+      "443496061#4~16": 488
+    },
+    "standing_by_lane": {
+      "-1000000049839_0": [
+        "v15176_visit_3",
+        "v25036_visit_0",
+        "v50708_visit_1",
+        "v52593_visit_2",
+        "v5698_visit_1",
+        "v61313_visit_2",
+        "v68328_visit_2",
+        "v72364_visit_3",
+        "v74837_visit_2"
+      ],
+      "-1000000049853_0": [
+        "v66546_visit_0",
+        "v71379_visit_0"
+      ],
+      "-1000000049875_0": [
+        "v11777_visit_227",
+        "v15346_visit_0",
+        "v24528_visit_63",
+        "v31817_visit_93",
+        "v43583_visit_21",
+        "v48588_visit_111",
+        "v50079_visit_0",
+        "v54127_visit_0",
+        "v56106_visit_0",
+        "v56716_visit_28",
+        "v69332_visit_4"
+      ],
+      "-1000000049895_0": [
+        "v60735_visit_0"
+      ]
+    },
+    "max_wait_by_lane": {
+      "-1000000049839_0": 300,
+      "-1000000049851_0": 127,
+      "-1000000049853_0": 300,
+      "-1000000049872#1_0": 186,
+      "-1000000049873_0": 127,
+      "-1000000049875_0": 371,
+      "-1000000049895_0": 300,
+      "1000000049870#1_0": 135,
+      "1000000049871_0": 176,
+      "1000000049875_0": 209
+    }
+  },
+  "lifts": 21,
+  "local_lifts": [],
+  "nearby_lifts": [
+    {
+      "vehicle": "v43583_visit_21",
+      "lane": "-1000000049875_0",
+      "time": 1736.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v60735_visit_0",
+      "lane": "-1000000049895_0",
+      "time": 1779.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v66546_visit_0",
+      "lane": "-1000000049853_0",
+      "time": 1782.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v25036_visit_0",
+      "lane": "-1000000049839_0",
+      "time": 2065.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v71379_visit_0",
+      "lane": "-1000000049853_0",
+      "time": 2321.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v50708_visit_1",
+      "lane": "-1000000049839_0",
+      "time": 2371.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v69332_visit_4",
+      "lane": "-1000000049875_0",
+      "time": 2378.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v61313_visit_2",
+      "lane": "-1000000049839_0",
+      "time": 2677.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v50079_visit_0",
+      "lane": "-1000000049875_0",
+      "time": 2919.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v74837_visit_2",
+      "lane": "-1000000049839_0",
+      "time": 2983.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v54127_visit_0",
+      "lane": "-1000000049875_0",
+      "time": 3224.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v15176_visit_3",
+      "lane": "-1000000049839_0",
+      "time": 3289.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v24528_visit_63",
+      "lane": "-1000000049875_0",
+      "time": 3528.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v72364_visit_3",
+      "lane": "-1000000049839_0",
+      "time": 3595.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v5698_visit_1",
+      "lane": "-1000000049839_0",
+      "time": 3900.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v15346_visit_0",
+      "lane": "-1000000049875_0",
+      "time": 3908.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v52593_visit_2",
+      "lane": "-1000000049839_0",
+      "time": 4206.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v11777_visit_227",
+      "lane": "-1000000049875_0",
+      "time": 4358.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v68328_visit_2",
+      "lane": "-1000000049839_0",
+      "time": 4510.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v31817_visit_93",
+      "lane": "-1000000049875_0",
+      "time": 4663.0,
+      "reason": "yield"
+    },
+    {
+      "vehicle": "v56106_visit_0",
+      "lane": "-1000000049875_0",
+      "time": 4968.0,
+      "reason": "yield"
+    }
+  ],
+  "lift_event_sha256": "7975db58c545c6279b48eea58504aae920ed00595e820d895c601110044eab26",
+  "trip_outcome_sha256": "6e02ac0b30f4dbc4d011248a44d5d53ad0ea5429851efbcb0ba5986eaaaa5f58",
+  "diagnostic_teleport_setting": "300"
+}

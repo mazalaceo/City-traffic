@@ -1,0 +1,14 @@
+lane,edge,road_name,lat,lon,centre_distance_m,runs_with_stand300,cases,status,source
+-1000000043577_0,-1000000043577,,47.9484405,106.9164876,206.0,1,equal,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+-1000000049839_0,-1000000049839,,47.9528703,106.9130063,412.8,24,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+-1000000049853_0,-1000000049853,,47.9522219,106.9144741,336.2,19,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+-1000000049855_0,-1000000049855,,47.95164,106.9142316,270.1,2,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+-1000000049875_0,-1000000049875,,47.9500644,106.9138553,94.8,29,equal;permissive;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+-1000000049895_0,-1000000049895,,47.9523133,106.9140367,344.4,11,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+-198680844#5~4_1,-198680844#5~4,,47.9494542,106.913326,55.7,3,baseline,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+1000000049866_0,1000000049866,,47.9487109,106.9164524,192.8,15,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+1000000049870#1_0,1000000049870#1,,47.949761,106.9145148,72.5,1,protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+1000000049871_0,1000000049871,,47.950531,106.9138846,146.4,5,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+1000000049875_0,1000000049875,,47.9500656,106.9138761,94.8,16,equal;protected,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+198680844#1~6_1,198680844#1~6,,47.9494287,106.9161759,165.5,14,baseline,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz
+:10000000171274_5_0,:10000000171274_5,,47.9522446,106.9143799,338.0,1,equal,VERIFIED midpoint of generated lane endpoints; physical stop position UNKNOWN,v25p/working.net.xml.gz

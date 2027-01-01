@@ -1,0 +1,64 @@
+{
+  "status": "VERIFIED byte comparison; ASSUMED programme",
+  "programme": "equal",
+  "west_right": true,
+  "phases": [
+    {
+      "duration": 12,
+      "state": "GGGGGrrrrrrrrgrrr"
+    },
+    {
+      "duration": 4,
+      "state": "yyyyyrrrrrrrrgrrr"
+    },
+    {
+      "duration": 6.5,
+      "state": "rrrrrrrrrrrrrgrrr"
+    },
+    {
+      "duration": 12,
+      "state": "rrrrrGGGGrrrrgrrr"
+    },
+    {
+      "duration": 4,
+      "state": "rrrrryyyyrrrrgrrr"
+    },
+    {
+      "duration": 6.5,
+      "state": "rrrrrrrrrrrrrgrrr"
+    },
+    {
+      "duration": 12,
+      "state": "rrrrrrrrrGGGGgrrr"
+    },
+    {
+      "duration": 4,
+      "state": "rrrrrrrrryyyygrrr"
+    },
+    {
+      "duration": 6.5,
+      "state": "rrrrrrrrrrrrrgrrr"
+    },
+    {
+      "duration": 12,
+      "state": "rrrrrrrrrrrrrgGGG"
+    },
+    {
+      "duration": 4,
+      "state": "rrrrrrrrrrrrrgyyy"
+    },
+    {
+      "duration": 6.5,
+      "state": "rrrrrrrrrrrrrgrrr"
+    }
+  ],
+  "changed": {
+    "junction": 1,
+    "connection": 17
+  },
+  "untouched_sha256": "0e988b1c2dc46a82d4ec170b004cd2bf33936f2c2694589f6626b81a1d832467",
+  "original_blocks_checked": 787137,
+  "byte_proof_passed": true,
+  "source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "patched_sha256": "bb433b3ebb631f68e1c7e4f9586f0dcf2916c131d2e3f1cf20269e692e8566df"
+}

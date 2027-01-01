@@ -1,0 +1,5 @@
+controller,junctions,lat,lon,mapped_nodes,streets,reported_candidate,status,bench60_near_light,origin
+cluster_1178858954_1178858956_6561403432_6561403433,cluster_1178858954_1178858956_6561403432_6561403433,47.9038157,106.8559648,,Ажилчны гудамж;Баруун үйлдвэрийн гудамж;Эрчим хүчний гудамж,no,VERIFIED network; MAPPED source screen,no,UNKNOWN; inspect build rules
+cluster_1268520144_13807785842,cluster_1268520144_13807785842,47.9022759,107.0290012,,Гачууртын зам;Улиастайн гүүр,no,VERIFIED network; MAPPED source screen,no,UNKNOWN; inspect build rules
+cluster_280742186_5171766269,cluster_280742186_5171766269,47.929869,106.9270319,,Их тойруу;Цагдаагийн гудамж;Эрхүүгийн гудамж,no,VERIFIED network; MAPPED source screen,no,UNKNOWN; inspect build rules
+cluster_6672603722_8386220275_8386220277_936483541,cluster_6672603722_8386220275_8386220277_936483541,47.9073748,106.7858901,,Сонсголонгийн зам;Товчооны зам,no,VERIFIED network; MAPPED source screen,no,UNKNOWN; inspect build rules

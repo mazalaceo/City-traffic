@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED SOFTWARE TEST; no independent-morning acceptance",
+  "planned": 160,
+  "complete": 89,
+  "missing": 71,
+  "complete_matched_groups": {
+    "cut": 20,
+    "city": 2
+  },
+  "n_cut_baselines_reproducing_fault": 10,
+  "cut_reproduction_gate": "PASS",
+  "full_city_matrix_complete": false,
+  "baseline_validations": {
+    "D_s42/16": true,
+    "N_s42/16": true,
+    "N_s7/16": true
+  },
+  "elapsed_simulation_s": 9528.617,
+  "charged_experiment_s": 10522.291,
+  "clock_check_s": 196.902,
+  "retired_cut_runs": 14,
+  "stop_reason": "INCOMPLETE: insufficient remaining budget for a bounded run"
+}

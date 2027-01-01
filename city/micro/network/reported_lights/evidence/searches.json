@@ -1,0 +1,2857 @@
+{
+  "R01": {
+    "street": "Их тойруу",
+    "second_street": null,
+    "landmark_ids": [
+      3901469947
+    ],
+    "named_candidate_groups": 27,
+    "name_hits": [
+      {
+        "source": "node/3901469947",
+        "name": "Өлзий төв"
+      },
+      {
+        "source": "node/3910440586",
+        "name": "Өлзийт"
+      },
+      {
+        "source": "node/4771109343",
+        "name": "Өлзийт | Өлзийт"
+      },
+      {
+        "source": "node/4771109349",
+        "name": "Өлзий | Өлзий"
+      },
+      {
+        "source": "node/4771118821",
+        "name": "Өлзий | Өлзий"
+      },
+      {
+        "source": "node/4831292223",
+        "name": "Өлзий арвижих | Өлзий арвижих"
+      },
+      {
+        "source": "node/4846755121",
+        "name": "Өлзийт хайрхан | Өлзийт хайрхан"
+      },
+      {
+        "source": "node/4846755422",
+        "name": "Өлзий арвижих | Өлзий арвижих"
+      },
+      {
+        "source": "node/4867306442",
+        "name": "Өлзий | Өлзий"
+      },
+      {
+        "source": "node/4867307021",
+        "name": "Өлзий | Өлзий"
+      },
+      {
+        "source": "node/4907708729",
+        "name": "хишигт өлзий | хишигт өлзий"
+      },
+      {
+        "source": "node/4907708772",
+        "name": "зайсан Өлзий | зайсан Өлзий"
+      },
+      {
+        "source": "node/4907708877",
+        "name": "Өлзий | Өлзий"
+      },
+      {
+        "source": "node/4907716150",
+        "name": "өлзийт | өлзийт"
+      },
+      {
+        "source": "node/4907724173",
+        "name": "өлзий | өлзий"
+      },
+      {
+        "source": "node/4919186225",
+        "name": "өлзийт ус | өлзийт ус"
+      },
+      {
+        "source": "node/5215776727",
+        "name": "Чандмань өлзийт | Чандмань өлзийт"
+      },
+      {
+        "source": "node/8058852985",
+        "name": "Ulzii jargalan | Өлзий жаргалан"
+      },
+      {
+        "source": "node/8498642812",
+        "name": "Ulziit manal | Өлзийт манал-ӨЭМТ"
+      },
+      {
+        "source": "node/8498642815",
+        "name": "Jargal-Ulzii-2 | Жаргал-Өлзий-2-ӨЭМТ"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 846.3,
+        "junctions": [
+          "950347195"
+        ]
+      },
+      {
+        "distance_m": 861.4,
+        "junctions": [
+          "1653176512",
+          "1707027309",
+          "200778676"
+        ]
+      },
+      {
+        "distance_m": 873.2,
+        "junctions": [
+          "3973275896",
+          "cluster_305119856_3973275895"
+        ]
+      },
+      {
+        "distance_m": 881.1,
+        "junctions": [
+          "9295641798"
+        ]
+      }
+    ]
+  },
+  "R02": {
+    "street": "Ж.Самбуугийн гудамж",
+    "second_street": "Их тойруу",
+    "landmark_ids": [
+      678764043
+    ],
+    "named_candidate_groups": 1,
+    "name_hits": [
+      {
+        "source": "node/678764043",
+        "name": "Гэсэр сүм | Gesar Temple"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "1653176512",
+          "200778676"
+        ]
+      }
+    ]
+  },
+  "R03": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      3931596658
+    ],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/3895254405",
+        "name": "Бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3896730057",
+        "name": "silver pen бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3900996297",
+        "name": "\"Morning Glory\" бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3902573672",
+        "name": "Magic pen бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3904772865",
+        "name": "Эталон Бичиг Хэргийн Дэлгүүр"
+      },
+      {
+        "source": "node/3910595234",
+        "name": "Алтан түлхүүр ном, бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3910634895",
+        "name": "Тод Өнгө Бичиг Хэргийн Дэлгүүр"
+      },
+      {
+        "source": "node/3914025028",
+        "name": "бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3914030583",
+        "name": "бичиг хэргийн дэлгүүр"
+      },
+      {
+        "source": "node/3931596658",
+        "name": "Гадаад хэргийн яам"
+      },
+      {
+        "source": "node/7591162987",
+        "name": "Баянзүрх дүүргийн иргэний хэргийн анхан шатны шүүх | Baynzurh duurgiin irgenii hergiin anhan shatnii shuuh"
+      },
+      {
+        "source": "way/219908964",
+        "name": "Нийслэл дэх Захиргааны хэргийн анхан шатны шүүх"
+      },
+      {
+        "source": "way/222783750",
+        "name": "Гадаад хэргийн яам | Ministry of Foreign Affairs, Mongolia"
+      },
+      {
+        "source": "way/906834899",
+        "name": "Хууль зүй, дотоод хэргийн яам"
+      },
+      {
+        "source": "way/971872620",
+        "name": "Гадаад хэргийн яам | Ministry of Foreign Affairs, Mongolia"
+      },
+      {
+        "source": "way/1302566122",
+        "name": "Дотоод хэргийн их сургууль | University of Internal affairs"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 47.9,
+        "junctions": [
+          "14002450296",
+          "cluster_1054352912_3911981611"
+        ]
+      },
+      {
+        "distance_m": 135.5,
+        "junctions": [
+          "cluster_1268520278_2499240117_8420542693"
+        ]
+      },
+      {
+        "distance_m": 150.3,
+        "junctions": [
+          "4201638999"
+        ]
+      },
+      {
+        "distance_m": 230.3,
+        "junctions": [
+          "cluster_1054352964_57677290"
+        ]
+      }
+    ]
+  },
+  "R04": {
+    "street": "Ж.Самбуугийн гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      386177910,
+      1323226373
+    ],
+    "named_candidate_groups": 11,
+    "name_hits": [
+      {
+        "source": "node/4540845402",
+        "name": "МУИС-ийн 98 айл | МУИС-ийн 98 айл"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 167.0,
+        "junctions": [
+          "3913061711"
+        ]
+      },
+      {
+        "distance_m": 176.0,
+        "junctions": [
+          "280742383"
+        ]
+      },
+      {
+        "distance_m": 282.9,
+        "junctions": [
+          "3913061715"
+        ]
+      },
+      {
+        "distance_m": 308.0,
+        "junctions": [
+          "2496907426",
+          "2498065898"
+        ]
+      }
+    ]
+  },
+  "R05": {
+    "street": "Сөүлийн гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      6282287385
+    ],
+    "named_candidate_groups": 10,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": 204.7,
+        "junctions": [
+          "281052570",
+          "395232771"
+        ]
+      },
+      {
+        "distance_m": 221.2,
+        "junctions": [
+          "8137133426"
+        ]
+      },
+      {
+        "distance_m": 293.8,
+        "junctions": [
+          "947443904"
+        ]
+      },
+      {
+        "distance_m": 388.1,
+        "junctions": [
+          "3913834187"
+        ]
+      }
+    ]
+  },
+  "R06": {
+    "street": "Их тойруу",
+    "second_street": "Сансарын Тойрог",
+    "landmark_ids": [],
+    "named_candidate_groups": 2,
+    "name_hits": [
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      },
+      {
+        "source": "node/2309565655",
+        "name": "сансарын колонкын буудал"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "5186401742",
+          "725016806",
+          "725017320"
+        ]
+      },
+      {
+        "distance_m": 0,
+        "junctions": [
+          "725017319"
+        ]
+      }
+    ]
+  },
+  "R07": {
+    "street": "Бага тойруу",
+    "second_street": null,
+    "landmark_ids": [
+      4029414089
+    ],
+    "named_candidate_groups": 9,
+    "name_hits": [
+      {
+        "source": "node/4029414089",
+        "name": "Ус цаг уурын орчны шинжилгээний хүрээлэн"
+      },
+      {
+        "source": "node/4785962322",
+        "name": "Нуурын ус | Нуурын ус"
+      },
+      {
+        "source": "node/4907715974",
+        "name": "нуурын сэрвээн | нуурын сэрвээн"
+      },
+      {
+        "source": "way/386737439",
+        "name": "Уурын зуух"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 44.1,
+        "junctions": [
+          "305119956"
+        ]
+      },
+      {
+        "distance_m": 213.5,
+        "junctions": [
+          "6236425319"
+        ]
+      },
+      {
+        "distance_m": 405.4,
+        "junctions": [
+          "cluster_57677289_8420678194"
+        ]
+      },
+      {
+        "distance_m": 669.6,
+        "junctions": [
+          "200777982"
+        ]
+      }
+    ]
+  },
+  "R08": {
+    "street": "Их тойруу",
+    "second_street": "Дарь эхийн гудамж",
+    "landmark_ids": [],
+    "named_candidate_groups": 1,
+    "name_hits": [
+      {
+        "source": "node/4907716166",
+        "name": "Дарь эхийн мандал | Дарь эхийн мандал"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "cluster_1712421366_5472989220"
+        ]
+      }
+    ]
+  },
+  "R09": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/3893538021",
+        "name": "Төмөр Замын Дуу Бүжгийн Чуулга"
+      },
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      },
+      {
+        "source": "way/177856640",
+        "name": "Төмөр замын их сургууль"
+      },
+      {
+        "source": "way/198246638",
+        "name": "Замын цагдаагийн алба"
+      },
+      {
+        "source": "node/13280001232",
+        "name": "Замын цагдаа пост"
+      },
+      {
+        "source": "node/13280001234",
+        "name": "Замын цагдаа пост"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352762",
+          "4038646299"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352894"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353075",
+          "57677291"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353169",
+          "1477522676"
+        ]
+      }
+    ]
+  },
+  "R10": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/3893538021",
+        "name": "Төмөр Замын Дуу Бүжгийн Чуулга"
+      },
+      {
+        "source": "way/177856640",
+        "name": "Төмөр замын их сургууль"
+      },
+      {
+        "source": "way/198246638",
+        "name": "Замын цагдаагийн алба"
+      },
+      {
+        "source": "node/13280001232",
+        "name": "Замын цагдаа пост"
+      },
+      {
+        "source": "node/13280001234",
+        "name": "Замын цагдаа пост"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352762",
+          "4038646299"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352894"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353075",
+          "57677291"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353169",
+          "1477522676"
+        ]
+      }
+    ]
+  },
+  "R11": {
+    "street": "Олимпийн гудамж",
+    "second_street": "П.Гэндэнгийн гудамж",
+    "landmark_ids": [],
+    "named_candidate_groups": 1,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "281051608"
+        ]
+      }
+    ]
+  },
+  "R12": {
+    "street": "Энгельсийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 3,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1987283815"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "cluster_13276245896_13276245897_14131069069_5541811327"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "cluster_6582117909_8838466512_8838466513"
+        ]
+      }
+    ]
+  },
+  "R13": {
+    "street": "Б.Доржийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 7,
+    "name_hits": [
+      {
+        "source": "node/3902478816",
+        "name": "Нацагдоржийн номын сан"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353245"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2332671373"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2371479928"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "382804657"
+        ]
+      }
+    ]
+  },
+  "R14": {
+    "street": "Б.Доржийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 7,
+    "name_hits": [
+      {
+        "source": "node/3902478816",
+        "name": "Нацагдоржийн номын сан"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353245"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2332671373"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2371479928"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "382804657"
+        ]
+      }
+    ]
+  },
+  "R15": {
+    "street": "Их тойруу",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 27,
+    "name_hits": [
+      {
+        "source": "node/3900125417",
+        "name": "Дөлгөөн цайны газар"
+      },
+      {
+        "source": "node/3912181471",
+        "name": "Дөлгөөн"
+      },
+      {
+        "source": "node/4776556631",
+        "name": "Дөлгөөн | Дөлгөөн"
+      },
+      {
+        "source": "node/4785962322",
+        "name": "Нуурын ус | Нуурын ус"
+      },
+      {
+        "source": "node/4791792324",
+        "name": "дөлгөөн | дөлгөөн"
+      },
+      {
+        "source": "node/4867307224",
+        "name": "дөлгөөн мөнх оргил | дөлгөөн мөнх оргил"
+      },
+      {
+        "source": "node/4907708733",
+        "name": "Дөлгөөндөө | Дөлгөөндөө"
+      },
+      {
+        "source": "node/4907713703",
+        "name": "дөлгөөн | дөлгөөн"
+      },
+      {
+        "source": "node/4907715974",
+        "name": "нуурын сэрвээн | нуурын сэрвээн"
+      },
+      {
+        "source": "node/5865641786",
+        "name": "Тээврийн хэрэгслийн бүртгэл, шилжилт хөдөлгөөн, татварын нэг цэгийн үйлчилгээ"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352774",
+          "1054352922",
+          "1054353054",
+          "2925789096"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1055337600",
+          "1055337864",
+          "305119844",
+          "950346830"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "13533679509",
+          "2086224559",
+          "2531768655",
+          "722658340"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "14137260706",
+          "1653176508"
+        ]
+      }
+    ]
+  },
+  "R16": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      2321950628
+    ],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/2522937345",
+        "name": "Хүмүүнлэгийн их сургуулийн харьяа Билиг дээд сургууль"
+      },
+      {
+        "source": "node/3084001869",
+        "name": "Их засаг олон улсын сургуулийн Монгол бизнес дээд сургууль | Mongolian Business Institute of Ikh Zasag University"
+      },
+      {
+        "source": "node/3890435364",
+        "name": "Батлан хамгаалахын их сургуулийн АТМ"
+      },
+      {
+        "source": "node/3901552153",
+        "name": "17-р сургуулийн буудал"
+      },
+      {
+        "source": "node/10539946233",
+        "name": "Сайн Ломбард 3-р сургуулийн салбар"
+      },
+      {
+        "source": "way/219638223",
+        "name": "Монгол Улсын Боловсролын Их Сургууль, Сургуулийн өмнөх боловсролын сургууль"
+      },
+      {
+        "source": "way/243999061",
+        "name": "Монгол Улсын Их Сургуулийн Эмнэлэг | National University of Mongolia Hospital"
+      },
+      {
+        "source": "way/255749657",
+        "name": "Үй-Цай дунд сургуулийн зогсоол"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 57.0,
+        "junctions": [
+          "cluster_1054352960_305120738"
+        ]
+      },
+      {
+        "distance_m": 200.8,
+        "junctions": [
+          "1055337383",
+          "1055337637",
+          "cluster_1055337678_1055337687_305119842_8047231656"
+        ]
+      },
+      {
+        "distance_m": 275.6,
+        "junctions": [
+          "1055337618",
+          "1055337887"
+        ]
+      },
+      {
+        "distance_m": 307.9,
+        "junctions": [
+          "305120749"
+        ]
+      }
+    ]
+  },
+  "R17": {
+    "street": "Их тойруу",
+    "second_street": null,
+    "landmark_ids": [
+      11635238281
+    ],
+    "named_candidate_groups": 27,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": 50.7,
+        "junctions": [
+          "9673611410",
+          "cluster_2086224569_8951027542"
+        ]
+      },
+      {
+        "distance_m": 337.2,
+        "junctions": [
+          "3908852632",
+          "5099654737"
+        ]
+      },
+      {
+        "distance_m": 340.6,
+        "junctions": [
+          "cluster_2086224568_280742184"
+        ]
+      },
+      {
+        "distance_m": 404.7,
+        "junctions": [
+          "5171766263",
+          "cluster_280742186_5171766269"
+        ]
+      }
+    ]
+  },
+  "R18": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/4776553329",
+        "name": "цэцэг | цэцэг"
+      },
+      {
+        "source": "node/4799949134",
+        "name": "Алтан зул цэцэг | Алтан зул цэцэг"
+      },
+      {
+        "source": "node/4853797728",
+        "name": "цэцэглэн | цэцэглэн"
+      },
+      {
+        "source": "node/4907716129",
+        "name": "цэцэглэн | цэцэглэн"
+      },
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/5215777022",
+        "name": "Мөнх цэцэглэх | Мөнх цэцэглэх"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      },
+      {
+        "source": "node/8486224364",
+        "name": "Tsetsegkhairkhan | Цэцэгхайрхан-ӨЭМТ"
+      },
+      {
+        "source": "node/10694494602",
+        "name": "Цэцэглэг"
+      },
+      {
+        "source": "node/11682991943",
+        "name": "Старт төвийн CU"
+      },
+      {
+        "source": "way/913060513",
+        "name": "Сэлбэ дэд төвийн дулааны станц | Selbe subcenter heating plant"
+      },
+      {
+        "source": "way/1411236801",
+        "name": "34-р цэцэглэг"
+      },
+      {
+        "source": "way/1545955409",
+        "name": "Сонгинохайрхан зорчигч үйлчилгээний төвийн авто зогсоол"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352762",
+          "4038646299"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054352894"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353075",
+          "57677291"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353169",
+          "1477522676"
+        ]
+      }
+    ]
+  },
+  "R19": {
+    "street": "Бага тойруу",
+    "second_street": "Ж.Самбуугийн гудамж",
+    "landmark_ids": [],
+    "named_candidate_groups": 2,
+    "name_hits": [
+      {
+        "source": "node/1091559080",
+        "name": "Барс хүнсний зах"
+      },
+      {
+        "source": "node/1273184956",
+        "name": "Хүнсний Технологийн Дээд Сургууль"
+      },
+      {
+        "source": "node/2522918907",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/2614448340",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/2614448345",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/2615895787",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3886060515",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3886119926",
+        "name": "888 хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3893455080",
+        "name": "\"Энхжин\" хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3893487187",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3893539464",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3893539465",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3893539466",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3894793785",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3894800083",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3896114767",
+        "name": "Ундрам хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3896143144",
+        "name": "Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3896333947",
+        "name": "33 Хүнсний дэлгүүр."
+      },
+      {
+        "source": "node/3896334018",
+        "name": "Баян Хүнсний дэлгүүр"
+      },
+      {
+        "source": "node/3898586944",
+        "name": "Ээждээ Хүнсний Дэлгүүр"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "280742383"
+        ]
+      },
+      {
+        "distance_m": 0,
+        "junctions": [
+          "6236425319"
+        ]
+      }
+    ]
+  },
+  "R20": {
+    "street": "Ж.Самбуугийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 11,
+    "name_hits": [
+      {
+        "source": "node/2492506197",
+        "name": "Чингис хаан банк | Chinggis Khaan Bank"
+      },
+      {
+        "source": "node/2624471066",
+        "name": "Чингис Системс ХХК | Chinggis Systems GmbH | Chinggis Systems LLC"
+      },
+      {
+        "source": "node/3809499618",
+        "name": "Чингис хаан- Их засаг сургууль"
+      },
+      {
+        "source": "node/4907715430",
+        "name": "чингис мэйжик тур | чингис мэйжик тур"
+      },
+      {
+        "source": "node/8302221150",
+        "name": "Монос Чингис | Monos Chingis"
+      },
+      {
+        "source": "way/394198639",
+        "name": "музейн дэлгүүр | Museum shop"
+      },
+      {
+        "source": "node/13960622461",
+        "name": "Чингис Соосэ автобусны зогсоол"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1204976158",
+          "1204976257"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1653176512",
+          "200778676",
+          "2496989315"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1897728625"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2496907426",
+          "2498065898"
+        ]
+      }
+    ]
+  },
+  "R21": {
+    "street": "Токиогийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 4,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1712421091"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "3948989660",
+          "cluster_14075209120_6236433290_6236433296",
+          "cluster_1712421366_5472989220"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "6030025292"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "cluster_1054352917_3911981332"
+        ]
+      }
+    ]
+  },
+  "R22": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      8333302052,
+      8689926206
+    ],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/8333302052",
+        "name": "Хүрмэн Бөхийн өргөө | Khurmen Bukhiin urgoo"
+      },
+      {
+        "source": "node/8689926206",
+        "name": "Азифарм Бөхийн өргөө | Asiapharm Bukhiin urgoo"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 59.4,
+        "junctions": [
+          "cluster_1710975831_1710976097"
+        ]
+      },
+      {
+        "distance_m": 111.2,
+        "junctions": [
+          "1710976247",
+          "cluster_1054352917_3911981332"
+        ]
+      },
+      {
+        "distance_m": 366.2,
+        "junctions": [
+          "1630732981"
+        ]
+      },
+      {
+        "distance_m": 475.2,
+        "junctions": [
+          "1706888011"
+        ]
+      }
+    ]
+  },
+  "R23": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      3846205058
+    ],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 74.1,
+        "junctions": [
+          "cluster_1054352964_57677290"
+        ]
+      },
+      {
+        "distance_m": 143.0,
+        "junctions": [
+          "4201638999"
+        ]
+      },
+      {
+        "distance_m": 330.0,
+        "junctions": [
+          "14002450296",
+          "cluster_1054352912_3911981611"
+        ]
+      },
+      {
+        "distance_m": 406.0,
+        "junctions": [
+          "cluster_1268520278_2499240117_8420542693"
+        ]
+      }
+    ]
+  },
+  "R24": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      154431812
+    ],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/1247498315",
+        "name": "Шуудангийн 44-р салбар | Post office branch 44 | 44e bureau de poste"
+      },
+      {
+        "source": "node/3913949100",
+        "name": "шуудангийн 46а салбар"
+      },
+      {
+        "source": "way/387547260",
+        "name": "Шуудангийн газар"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 61.1,
+        "junctions": [
+          "8420678184"
+        ]
+      },
+      {
+        "distance_m": 80.1,
+        "junctions": [
+          "1245746484",
+          "cluster_1270396026_2513512815"
+        ]
+      },
+      {
+        "distance_m": 319.4,
+        "junctions": [
+          "14002450296",
+          "cluster_1054352912_3911981611"
+        ]
+      },
+      {
+        "distance_m": 2820.4,
+        "junctions": [
+          "9220720109"
+        ]
+      }
+    ]
+  },
+  "R25": {
+    "street": "Энх тайваны өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      154431812
+    ],
+    "named_candidate_groups": 40,
+    "name_hits": [
+      {
+        "source": "node/1247498315",
+        "name": "Шуудангийн 44-р салбар | Post office branch 44 | 44e bureau de poste"
+      },
+      {
+        "source": "node/3913949100",
+        "name": "шуудангийн 46а салбар"
+      },
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      },
+      {
+        "source": "way/387547260",
+        "name": "Шуудангийн газар"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 272.9,
+        "junctions": [
+          "cluster_57677289_8420678194"
+        ]
+      },
+      {
+        "distance_m": 513.5,
+        "junctions": [
+          "395217442"
+        ]
+      },
+      {
+        "distance_m": 624.1,
+        "junctions": [
+          "395217440",
+          "8959728449"
+        ]
+      },
+      {
+        "distance_m": 719.9,
+        "junctions": [
+          "1054352762",
+          "4038646299"
+        ]
+      }
+    ]
+  },
+  "R26": {
+    "street": "Их тойруу",
+    "second_street": null,
+    "landmark_ids": [
+      3897537224
+    ],
+    "named_candidate_groups": 27,
+    "name_hits": [
+      {
+        "source": "node/1477522514",
+        "name": "Натур худалдааны төв | Nature supermarket"
+      },
+      {
+        "source": "node/2280865539",
+        "name": "Баянзүрх худалдааны төв | Local Market"
+      },
+      {
+        "source": "node/2285507361",
+        "name": "Хөрс Худалдааны Төв"
+      },
+      {
+        "source": "node/2389170353",
+        "name": "Барс 2 худалдааны төв"
+      },
+      {
+        "source": "node/2530252504",
+        "name": "Эвт худалдааны төв"
+      },
+      {
+        "source": "node/2651201358",
+        "name": "Марс худалдааны төв"
+      },
+      {
+        "source": "node/3891961554",
+        "name": "Бүрд худалдааны төв"
+      },
+      {
+        "source": "node/3892290845",
+        "name": "Алтжин бөмбөгөр худалдааны төв"
+      },
+      {
+        "source": "node/3892306375",
+        "name": "Монгол элимпекс Бөмбөгөр"
+      },
+      {
+        "source": "node/3894694257",
+        "name": "Баянзүрх худалдааны төв"
+      },
+      {
+        "source": "node/3895167465",
+        "name": "Солонгос худалдааны төв"
+      },
+      {
+        "source": "node/3897537224",
+        "name": "Бөмбөгөр худалдааны төв"
+      },
+      {
+        "source": "node/3900079637",
+        "name": "10000 Нэрийн Бараа Худалдааны Төв | 10000 Neriin Baraa Hudaldaanii Tuv"
+      },
+      {
+        "source": "node/3900210892",
+        "name": "Мерси худалдааны төв"
+      },
+      {
+        "source": "node/3900837688",
+        "name": "Зенгэр оёдлийн машины худалдааны төв"
+      },
+      {
+        "source": "node/4029439098",
+        "name": "БНУУ-н худалдааны төлөөлөгчийн газар"
+      },
+      {
+        "source": "node/4472149792",
+        "name": "Авто худалдааны цогцолбор"
+      },
+      {
+        "source": "node/4738069123",
+        "name": "Гэгээ худалдааны төв | Гэгээ худалдааны төв"
+      },
+      {
+        "source": "node/4738093721",
+        "name": "Бөмбөгөр түц | Бөмбөгөр түц"
+      },
+      {
+        "source": "node/4767238875",
+        "name": "Абу худалдааны төв | Абу худалдааны төв"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 130.5,
+        "junctions": [
+          "950347195"
+        ]
+      },
+      {
+        "distance_m": 138.9,
+        "junctions": [
+          "1653176512",
+          "1707027309",
+          "200778676"
+        ]
+      },
+      {
+        "distance_m": 168.7,
+        "junctions": [
+          "3973275896",
+          "cluster_305119856_3973275895"
+        ]
+      },
+      {
+        "distance_m": 215.6,
+        "junctions": [
+          "14137260706",
+          "1653176508"
+        ]
+      }
+    ]
+  },
+  "R27": {
+    "street": "Олимпийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 6,
+    "name_hits": [
+      {
+        "source": "way/155550806",
+        "name": "Улаанбаатар зочид буудал зогсоол | Ulaanbaatar Hotel Parking"
+      },
+      {
+        "source": "way/242449340",
+        "name": "Буудлын жижүүрийн байр"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1055337888"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2499240111",
+          "cluster_1054352912_3911981611"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "281051608"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "7885702092"
+        ]
+      }
+    ]
+  },
+  "R28": {
+    "street": "Зайсангийн гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      4316553792,
+      5093492121
+    ],
+    "named_candidate_groups": 8,
+    "name_hits": [
+      {
+        "source": "node/5093488523",
+        "name": "Зайсангийн автобусны эцсийн зогсоол | Zaisan the last stop | Зайсангийн автобусны эцсийн зогсоол"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 169.8,
+        "junctions": [
+          "13068207336"
+        ]
+      },
+      {
+        "distance_m": 453.1,
+        "junctions": [
+          "13827317941",
+          "1601410428",
+          "1709516939"
+        ]
+      },
+      {
+        "distance_m": 721.7,
+        "junctions": [
+          "13068207349"
+        ]
+      },
+      {
+        "distance_m": 861.6,
+        "junctions": [
+          "11048905057",
+          "12229814895"
+        ]
+      }
+    ]
+  },
+  "R29": {
+    "street": "Зайсангийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 8,
+    "name_hits": [
+      {
+        "source": "node/5093488523",
+        "name": "Зайсангийн автобусны эцсийн зогсоол | Zaisan the last stop | Зайсангийн автобусны эцсийн зогсоол"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "11048905057",
+          "12229814895"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "13068207336"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "13068207349"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "13827317941",
+          "1601410428",
+          "1709516939"
+        ]
+      }
+    ]
+  },
+  "R30": {
+    "street": "Энгельсийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 3,
+    "name_hits": [
+      {
+        "source": "node/2522937345",
+        "name": "Хүмүүнлэгийн их сургуулийн харьяа Билиг дээд сургууль"
+      },
+      {
+        "source": "node/3084001869",
+        "name": "Их засаг олон улсын сургуулийн Монгол бизнес дээд сургууль | Mongolian Business Institute of Ikh Zasag University"
+      },
+      {
+        "source": "node/3890435364",
+        "name": "Батлан хамгаалахын их сургуулийн АТМ"
+      },
+      {
+        "source": "node/3901552153",
+        "name": "17-р сургуулийн буудал"
+      },
+      {
+        "source": "node/4815391430",
+        "name": "\"Автотээврийн үндэсний төв\" ТӨҮГ | National road transport authority | \"Автотээврийн үндэсний төв\" ТӨҮГ"
+      },
+      {
+        "source": "node/5864203651",
+        "name": "Тээврийн дээд сургууль | Transport Institute"
+      },
+      {
+        "source": "node/5865641786",
+        "name": "Тээврийн хэрэгслийн бүртгэл, шилжилт хөдөлгөөн, татварын нэг цэгийн үйлчилгээ"
+      },
+      {
+        "source": "node/6351595985",
+        "name": "Тээврийн бүрдгүүлэх газар | Car registration"
+      },
+      {
+        "source": "node/10539946233",
+        "name": "Сайн Ломбард 3-р сургуулийн салбар"
+      },
+      {
+        "source": "node/11251277309",
+        "name": "Зорчигч Тээврийн Төв Bus Terminal"
+      },
+      {
+        "source": "node/13392709675",
+        "name": "Тээврийн прокурорын газар"
+      },
+      {
+        "source": "way/219638223",
+        "name": "Монгол Улсын Боловсролын Их Сургууль, Сургуулийн өмнөх боловсролын сургууль"
+      },
+      {
+        "source": "way/223251465",
+        "name": "Зам, тээврийн хөгжлийн яам"
+      },
+      {
+        "source": "way/243999061",
+        "name": "Монгол Улсын Их Сургуулийн Эмнэлэг | National University of Mongolia Hospital"
+      },
+      {
+        "source": "way/255749657",
+        "name": "Үй-Цай дунд сургуулийн зогсоол"
+      },
+      {
+        "source": "way/280167932",
+        "name": "Автотээврийн үндэсний төв | National transport center"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1987283815"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "cluster_13276245896_13276245897_14131069069_5541811327"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "cluster_6582117909_8838466512_8838466513"
+        ]
+      }
+    ]
+  },
+  "R31": {
+    "street": "Ажилчны гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 10,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "2498113384",
+          "2697621687"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "5099630042",
+          "6561403468"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "5099634258",
+          "6561403448",
+          "6561403459",
+          "8390293689"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "6561403428",
+          "cluster_1178858954_1178858956_6561403432_6561403433"
+        ]
+      }
+    ]
+  },
+  "R32": {
+    "street": "Чингисийн өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 23,
+    "name_hits": [
+      {
+        "source": "node/2615905874",
+        "name": "хув цагаан од | хув цагаан од"
+      },
+      {
+        "source": "node/3902488616",
+        "name": "Цагаан алт"
+      },
+      {
+        "source": "node/4029472089",
+        "name": "Цагаан гантиг"
+      },
+      {
+        "source": "node/4728650089",
+        "name": "есөн цагаан хайрхан"
+      },
+      {
+        "source": "node/4732053622",
+        "name": "Цагаан суврага | Цагаан суврага"
+      },
+      {
+        "source": "node/4750883941",
+        "name": "Урт цагаан түц | Урт цагаан түц"
+      },
+      {
+        "source": "node/4772937622",
+        "name": "Цагаан далай | Цагаан далай"
+      },
+      {
+        "source": "node/4776553322",
+        "name": "Анир цагаан | Анир цагаан"
+      },
+      {
+        "source": "node/4785736627",
+        "name": "цагаан тэрэм | цагаан тэрэм"
+      },
+      {
+        "source": "node/4791787138",
+        "name": "цагаан шувуут | цагаан шувуут"
+      },
+      {
+        "source": "node/4802447526",
+        "name": "Цагаан суварга | Цагаан суварга"
+      },
+      {
+        "source": "node/4802449621",
+        "name": "цагаан дэлгий | цагаан дэлгий"
+      },
+      {
+        "source": "node/4804811033",
+        "name": "цагаан шанд | цагаан шанд"
+      },
+      {
+        "source": "node/4831303621",
+        "name": "есөн цагаан суварга | есөн цагаан суварга"
+      },
+      {
+        "source": "node/4846755132",
+        "name": "ант цагаан булаг | хүнс барааны дэлгүүр"
+      },
+      {
+        "source": "node/4853802327",
+        "name": "Баян цагаан | Баян цагаан"
+      },
+      {
+        "source": "node/4867307050",
+        "name": "цагаан нуур | цагаан нуур"
+      },
+      {
+        "source": "node/4907708751",
+        "name": "баян цагаан | баян цагаан"
+      },
+      {
+        "source": "node/4907708881",
+        "name": "цагаан хаалга | цагаан хаалга"
+      },
+      {
+        "source": "node/4907713528",
+        "name": "цагаан хулгана | цагаан хулгана"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "11121215323"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1193607641"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1193607643",
+          "305121022",
+          "5382334389"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1241686844",
+          "1241687100"
+        ]
+      }
+    ]
+  },
+  "R33": {
+    "street": "Чингисийн өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 23,
+    "name_hits": [
+      {
+        "source": "node/4424522892",
+        "name": "Номин Цахилгаан барааны дэлгүүр | Nomin Electronics | Номин Цахилгаан барааны дэлгүүр | Nomin Electronics"
+      },
+      {
+        "source": "way/108195352",
+        "name": "Дулааны 3-р цахилгаан станц | Ulaanbaatar Thermal Power Plant 3"
+      },
+      {
+        "source": "way/365433118",
+        "name": "Цахилгаан Дамжуулах Үндэсний Сүлжэ ТӨХК"
+      },
+      {
+        "source": "way/583896343",
+        "name": "Дулааны 4-р цахилгаан станц ᠳᠤᠯᠠᠭᠠᠨ ᠤ ᠳᠥᠷᠪᠡᠳᠦᠭᠡᠷ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠥᠷᠲᠡᠭᠡ | Ulaanbaatar Thermal Power Plant 4 | Дулааны 4-р цахил"
+      },
+      {
+        "source": "way/1001513814",
+        "name": "Дулааны 2-р цахилгаан станц | Ulaanbaatar Thermal Power Plant 2"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "11121215323"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1193607641"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1193607643",
+          "305121022",
+          "5382334389"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1241686844",
+          "1241687100"
+        ]
+      }
+    ]
+  },
+  "R34": {
+    "street": "Дунд голын гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      669477938
+    ],
+    "named_candidate_groups": 5,
+    "name_hits": [
+      {
+        "source": "node/2512378882",
+        "name": "Монголын Нийгмийн Эрүүл Мэндийн Мэргэжилтнүүдийн Нийгэмлэг | Mongolian Public Health Professionals Association"
+      },
+      {
+        "source": "node/2513546959",
+        "name": "Монголын лектор төв | Mongoliin Lektor Tov"
+      },
+      {
+        "source": "node/2513546983",
+        "name": "Монголын оюутны холбоо"
+      },
+      {
+        "source": "node/2614448344",
+        "name": "ентүм алтай"
+      },
+      {
+        "source": "node/3887646336",
+        "name": "Саруул тэнгэр хотхон 2 (үйлчилгээний байр)"
+      },
+      {
+        "source": "node/3888642996",
+        "name": "Хотхон"
+      },
+      {
+        "source": "node/3893467621",
+        "name": "Голомт банк Голомт хотхон салбар"
+      },
+      {
+        "source": "node/3893538021",
+        "name": "Төмөр Замын Дуу Бүжгийн Чуулга"
+      },
+      {
+        "source": "node/3894774520",
+        "name": "чандмань алтай"
+      },
+      {
+        "source": "node/3894816466",
+        "name": "Монголын Үндэсний Их Сургууль"
+      },
+      {
+        "source": "node/3912519353",
+        "name": "маргад хотхоны үрс"
+      },
+      {
+        "source": "node/3931651768",
+        "name": "Монголын залуучуудын холбоо"
+      },
+      {
+        "source": "node/3931703457",
+        "name": "Алтай төв"
+      },
+      {
+        "source": "node/4370538689",
+        "name": "Монголын Бахайчуудын Үндэсний Оюун Санааны Чуулгын газар | The Office of the National Spiritual Assembly of the Baha'is "
+      },
+      {
+        "source": "node/4525732589",
+        "name": "Түвшин Өргөө Хотхон | Түвшин Өргөө Хотхон"
+      },
+      {
+        "source": "node/4656550091",
+        "name": "Цэлмэг хотхон | Цэлмэг хотхон"
+      },
+      {
+        "source": "node/4693514890",
+        "name": "Монголын урчуудын эвлэлийн байр | Office of the Union of Mongolian Artists | Oficina de Unión de Artistas Mongolic | Мон"
+      },
+      {
+        "source": "node/4767238867",
+        "name": "Хотхон | Хотхон"
+      },
+      {
+        "source": "node/4767248744",
+        "name": "Саруул алтай | Саруул алтай"
+      },
+      {
+        "source": "node/4785734432",
+        "name": "Мөнгөлөг алтай | Мөнгөлөг алтай"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 333.2,
+        "junctions": [
+          "cluster_6582117909_8838466512_8838466513"
+        ]
+      },
+      {
+        "distance_m": 685.5,
+        "junctions": [
+          "11335127095"
+        ]
+      },
+      {
+        "distance_m": 825.8,
+        "junctions": [
+          "1241686804"
+        ]
+      },
+      {
+        "distance_m": 1340.1,
+        "junctions": [
+          "1245746635"
+        ]
+      }
+    ]
+  },
+  "R35": {
+    "street": "Товчооны зам",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 14,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "10000000033366",
+          "12431189241",
+          "cluster_11597080925_12925244105_1477527661"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "12431189240",
+          "2194246323"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "4265397061"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "5214810947",
+          "5214810949"
+        ]
+      }
+    ]
+  },
+  "R36": {
+    "street": "Сонсголонгийн зам",
+    "second_street": null,
+    "landmark_ids": [
+      583896343
+    ],
+    "named_candidate_groups": 9,
+    "name_hits": [
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 1466.3,
+        "junctions": [
+          "cluster_2194246307_8386220264"
+        ]
+      },
+      {
+        "distance_m": 1535.1,
+        "junctions": [
+          "13830160335",
+          "cluster_462742134_8386220261"
+        ]
+      },
+      {
+        "distance_m": 1566.7,
+        "junctions": [
+          "13830189717"
+        ]
+      },
+      {
+        "distance_m": 1861.7,
+        "junctions": [
+          "cluster_6605821262_8386220257"
+        ]
+      }
+    ]
+  },
+  "R37": {
+    "street": "Л.Энэбишийн өргөн чөлөө",
+    "second_street": "Эх нялхасын гудамж",
+    "landmark_ids": [],
+    "named_candidate_groups": 1,
+    "name_hits": [
+      {
+        "source": "way/177861277",
+        "name": "Нялхасын Клиник Сувилал"
+      },
+      {
+        "source": "way/387761021",
+        "name": "Эх нялхасын эрүүл мэндийг хамгаалах үндэсний төв"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "cluster_2531768604_5610483518_5610483519_947444122"
+        ]
+      }
+    ]
+  },
+  "R38": {
+    "street": "Хасбаатарын гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      387761021
+    ],
+    "named_candidate_groups": 7,
+    "name_hits": [
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      },
+      {
+        "source": "way/177861277",
+        "name": "Нялхасын Клиник Сувилал"
+      },
+      {
+        "source": "way/387761021",
+        "name": "Эх нялхасын эрүүл мэндийг хамгаалах үндэсний төв"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 228.1,
+        "junctions": [
+          "2531768645",
+          "6540866487"
+        ]
+      }
+    ]
+  },
+  "R39": {
+    "street": "Ард Аюушийн өргөн чөлөө",
+    "second_street": "Энх тайваны өргөн чөлөө",
+    "landmark_ids": [],
+    "named_candidate_groups": 1,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "cluster_2533599357_3279696277_4088707925_947444119"
+        ]
+      }
+    ]
+  },
+  "R40": {
+    "street": "Ард Аюушийн өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      3901498601
+    ],
+    "named_candidate_groups": 14,
+    "name_hits": [
+      {
+        "source": "node/3901498601",
+        "name": "Гэмтэлийн эмнэлэг"
+      },
+      {
+        "source": "node/4907728846",
+        "name": "баруун түрүүн | баруун түрүүн"
+      },
+      {
+        "source": "node/7922903486",
+        "name": "Тип Топ Баруун Салбар | Tip Top West Branch"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 121.5,
+        "junctions": [
+          "1774294551",
+          "6218999807"
+        ]
+      },
+      {
+        "distance_m": 359.9,
+        "junctions": [
+          "6218999817"
+        ]
+      },
+      {
+        "distance_m": 413.0,
+        "junctions": [
+          "14124971814",
+          "14124971815",
+          "cluster_1653199016_1774294503"
+        ]
+      },
+      {
+        "distance_m": 484.0,
+        "junctions": [
+          "6218999825"
+        ]
+      }
+    ]
+  },
+  "R41": {
+    "street": "Ард Аюушийн өргөн чөлөө",
+    "second_street": "Өнөр хорооллын гудамж",
+    "landmark_ids": [],
+    "named_candidate_groups": 1,
+    "name_hits": [
+      {
+        "source": "node/8308222168",
+        "name": "Монос Хорооллын эцэс | Monos Khoroolliin etses"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "cluster_12247627891_12904010807_12904010808_2697594932_#2more"
+        ]
+      }
+    ]
+  },
+  "R42": {
+    "street": "Чингэлтэйн өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      13131426197
+    ],
+    "named_candidate_groups": 8,
+    "name_hits": [
+      {
+        "source": "node/4853785929",
+        "name": "тойрог | тойрог"
+      },
+      {
+        "source": "node/5215776722",
+        "name": "Тойрог | Тойрог"
+      },
+      {
+        "source": "node/4388844219",
+        "name": "32-н тойрог"
+      },
+      {
+        "source": "node/13131426197",
+        "name": "32-н тойрог"
+      },
+      {
+        "source": "node/3074975172",
+        "name": "цахлайн тойрог"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 16.5,
+        "junctions": [
+          "6236499870",
+          "cluster_13131426197_14108944894_14108944895_14108971943_#5more"
+        ]
+      },
+      {
+        "distance_m": 291.4,
+        "junctions": [
+          "13131426183"
+        ]
+      },
+      {
+        "distance_m": 582.7,
+        "junctions": [
+          "cluster_13131426177_2087847371"
+        ]
+      },
+      {
+        "distance_m": 1031.9,
+        "junctions": [
+          "cluster_13131463703_13830563348_2083723203_2083723205_#1more"
+        ]
+      }
+    ]
+  },
+  "R43": {
+    "street": "Чингэлтэйн өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [
+      1430331996
+    ],
+    "named_candidate_groups": 8,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": 1528.0,
+        "junctions": [
+          "8481472771"
+        ]
+      },
+      {
+        "distance_m": 1560.0,
+        "junctions": [
+          "cluster_2083723232_2091184873"
+        ]
+      },
+      {
+        "distance_m": 1599.1,
+        "junctions": [
+          "2091185187",
+          "4755847656"
+        ]
+      },
+      {
+        "distance_m": 1692.1,
+        "junctions": [
+          "cluster_13824095129_2083723234"
+        ]
+      }
+    ]
+  },
+  "R44": {
+    "street": "Москвагийн гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      8304971473,
+      4731580021
+    ],
+    "named_candidate_groups": 8,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": 813.7,
+        "junctions": [
+          "6606013270",
+          "7238292526"
+        ]
+      },
+      {
+        "distance_m": 1309.1,
+        "junctions": [
+          "9001029892"
+        ]
+      },
+      {
+        "distance_m": 1863.5,
+        "junctions": [
+          "937575772"
+        ]
+      },
+      {
+        "distance_m": 2155.1,
+        "junctions": [
+          "cluster_937575788_937575916"
+        ]
+      }
+    ]
+  },
+  "R45": {
+    "street": "Чингисийн өргөн чөлөө",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 23,
+    "name_hits": [],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "11121215323"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1193607641"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1193607643",
+          "305121022",
+          "5382334389"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "1241686844",
+          "1241687100"
+        ]
+      }
+    ]
+  },
+  "R46": {
+    "street": "Нарны зам",
+    "second_street": null,
+    "landmark_ids": [
+      2492506227
+    ],
+    "named_candidate_groups": 25,
+    "name_hits": [
+      {
+        "source": "node/4767238852",
+        "name": "Нарны зам түц | Нарны зам түц"
+      },
+      {
+        "source": "node/4799953421",
+        "name": "Олон нарны цацраг | Олон нарны цацраг"
+      },
+      {
+        "source": "node/8305169978",
+        "name": "Ази Фарм Нарны зам | Azi Pharma Narnii zam"
+      },
+      {
+        "source": "way/671229422",
+        "name": "Нарны хороолол"
+      },
+      {
+        "source": "way/1393774910",
+        "name": "Narnii khuukhduud tsetserleg by Veloo Foundation | Children of the Peak Sanctuary Kindergarten | Нарны хүүхдүүд цэцэрлэг"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 44.1,
+        "junctions": [
+          "cluster_305769946_950346853"
+        ]
+      },
+      {
+        "distance_m": 289.9,
+        "junctions": [
+          "cluster_947443789_950347046"
+        ]
+      },
+      {
+        "distance_m": 302.5,
+        "junctions": [
+          "280739912",
+          "8047231637"
+        ]
+      },
+      {
+        "distance_m": 469.8,
+        "junctions": [
+          "1719477066"
+        ]
+      }
+    ]
+  },
+  "R47": {
+    "street": "Нарны зам",
+    "second_street": null,
+    "landmark_ids": [
+      4750883934
+    ],
+    "named_candidate_groups": 25,
+    "name_hits": [
+      {
+        "source": "node/4767238852",
+        "name": "Нарны зам түц | Нарны зам түц"
+      },
+      {
+        "source": "node/4799953421",
+        "name": "Олон нарны цацраг | Олон нарны цацраг"
+      },
+      {
+        "source": "node/8305169978",
+        "name": "Ази Фарм Нарны зам | Azi Pharma Narnii zam"
+      },
+      {
+        "source": "way/671229422",
+        "name": "Нарны хороолол"
+      },
+      {
+        "source": "way/1393774910",
+        "name": "Narnii khuukhduud tsetserleg by Veloo Foundation | Children of the Peak Sanctuary Kindergarten | Нарны хүүхдүүд цэцэрлэг"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 68.8,
+        "junctions": [
+          "cluster_947443789_950347046"
+        ]
+      },
+      {
+        "distance_m": 276.6,
+        "junctions": [
+          "cluster_305769946_950346853"
+        ]
+      },
+      {
+        "distance_m": 319.8,
+        "junctions": [
+          "cluster_9950828945_9950828951"
+        ]
+      },
+      {
+        "distance_m": 538.6,
+        "junctions": [
+          "280739912",
+          "8047231637"
+        ]
+      }
+    ]
+  },
+  "R48": {
+    "street": "Л.Энэбишийн өргөн чөлөө",
+    "second_street": "Хувьсгалын зам",
+    "landmark_ids": [
+      950346793
+    ],
+    "named_candidate_groups": 1,
+    "name_hits": [
+      {
+        "source": "node/950346793",
+        "name": "Тасганы овоо"
+      },
+      {
+        "source": "node/13960612733",
+        "name": "Алтан овооны 1"
+      },
+      {
+        "source": "node/13960609859",
+        "name": "Алтан овооны 42-р гудамж"
+      },
+      {
+        "source": "node/2124300970",
+        "name": "Алтан овооны 2"
+      },
+      {
+        "source": "node/13960612725",
+        "name": "Алтан овооны 2"
+      },
+      {
+        "source": "node/13960612739",
+        "name": "Алтан овооны 1"
+      },
+      {
+        "source": "node/13960609853",
+        "name": "Алтан овооны 4"
+      },
+      {
+        "source": "node/13960609838",
+        "name": "Алтан овооны 5"
+      },
+      {
+        "source": "node/13960609840",
+        "name": "Алтан овооны 5"
+      },
+      {
+        "source": "node/13960609825",
+        "name": "Алтан овооны завсар 2"
+      },
+      {
+        "source": "node/13960609828",
+        "name": "Алтан овооны завсар 2"
+      },
+      {
+        "source": "node/13960609850",
+        "name": "Алтан овооны 4"
+      },
+      {
+        "source": "node/13960609831",
+        "name": "Алтан овооны завсар 3"
+      },
+      {
+        "source": "node/13960609834",
+        "name": "Алтан овооны 6"
+      },
+      {
+        "source": "node/13960609836",
+        "name": "Алтан овооны 6"
+      },
+      {
+        "source": "node/13960609829",
+        "name": "Алтан овооны завсар 3"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0,
+        "junctions": [
+          "cluster_4265853627_4265853628"
+        ]
+      }
+    ]
+  },
+  "R49": {
+    "street": "Үндсэн хуулийн гудамж",
+    "second_street": null,
+    "landmark_ids": [
+      1245746539
+    ],
+    "named_candidate_groups": 5,
+    "name_hits": [
+      {
+        "source": "way/158629031",
+        "name": "Үндсэн хуулийн цэцийн ордон | Constitutional Court | Үндсэн хуулийн цэцийн ордон"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 188.9,
+        "junctions": [
+          "14128788408",
+          "cluster_8047231639_8233770964"
+        ]
+      },
+      {
+        "distance_m": 210.8,
+        "junctions": [
+          "1055337473",
+          "1055337570",
+          "cluster_1055337678_1055337687_305119842_8047231656"
+        ]
+      },
+      {
+        "distance_m": 287.6,
+        "junctions": [
+          "1987283846"
+        ]
+      },
+      {
+        "distance_m": 382.0,
+        "junctions": [
+          "1987283862",
+          "1987283863"
+        ]
+      }
+    ]
+  },
+  "R50": {
+    "street": "Б.Доржийн гудамж",
+    "second_street": null,
+    "landmark_ids": [],
+    "named_candidate_groups": 7,
+    "name_hits": [
+      {
+        "source": "node/3902478816",
+        "name": "Нацагдоржийн номын сан"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": null,
+        "junctions": [
+          "1054353245"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2332671373"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "2371479928"
+        ]
+      },
+      {
+        "distance_m": null,
+        "junctions": [
+          "382804657"
+        ]
+      }
+    ]
+  },
+  "R51": {
+    "street": "Их Монгол улсын гудамж",
+    "second_street": "Нийслэл хүрээ өргөн чөлөө",
+    "landmark_ids": [],
+    "named_candidate_groups": 1,
+    "name_hits": [
+      {
+        "source": "node/2512378882",
+        "name": "Монголын Нийгмийн Эрүүл Мэндийн Мэргэжилтнүүдийн Нийгэмлэг | Mongolian Public Health Professionals Association"
+      },
+      {
+        "source": "node/2513546959",
+        "name": "Монголын лектор төв | Mongoliin Lektor Tov"
+      },
+      {
+        "source": "node/2513546983",
+        "name": "Монголын оюутны холбоо"
+      },
+      {
+        "source": "node/3894816466",
+        "name": "Монголын Үндэсний Их Сургууль"
+      },
+      {
+        "source": "node/3931651768",
+        "name": "Монголын залуучуудын холбоо"
+      },
+      {
+        "source": "node/4370538689",
+        "name": "Монголын Бахайчуудын Үндэсний Оюун Санааны Чуулгын газар | The Office of the National Spiritual Assembly of the Baha'is "
+      },
+      {
+        "source": "node/4693514890",
+        "name": "Монголын урчуудын эвлэлийн байр | Office of the Union of Mongolian Artists | Oficina de Unión de Artistas Mongolic | Мон"
+      },
+      {
+        "source": "node/6022754885",
+        "name": "Монголын Адвентист Чуулган | Mongolia Mission"
+      },
+      {
+        "source": "node/7136570385",
+        "name": "Монголын Мянганы сорилтын сан | Millennium Challenge Account Mongolia"
+      },
+      {
+        "source": "node/10038866717",
+        "name": "Монголын Мянганы сорилтын сан | Millennium Challenge Account Mongolia"
+      },
+      {
+        "source": "node/11659253547",
+        "name": "Монголын Оюун Ухааны Академи"
+      },
+      {
+        "source": "way/155550794",
+        "name": "Монголын хөрөнгийн бирж | Mongolian Stock Exchange | Bourse de Mongolie"
+      },
+      {
+        "source": "way/245031296",
+        "name": "Монголын Хүүхдийн Зөвлөл"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 0.3,
+        "junctions": [
+          "cluster_14041902230_14045785011_1423579049"
+        ]
+      }
+    ]
+  },
+  "R52": {
+    "street": "Наадамчдын зам",
+    "second_street": null,
+    "landmark_ids": [
+      894732836
+    ],
+    "named_candidate_groups": 19,
+    "name_hits": [
+      {
+        "source": "node/3091950389",
+        "name": "Хүннү | Hunnu"
+      },
+      {
+        "source": "node/4656568289",
+        "name": "Хүннү хороолол | Хүннү хороолол"
+      },
+      {
+        "source": "node/4771109327",
+        "name": "Дэлгэрлэн | Дэлгэрлэн"
+      },
+      {
+        "source": "node/4837600726",
+        "name": "хүннүн гол | хүннүн гол"
+      },
+      {
+        "source": "node/4907713673",
+        "name": "умард хүннү | умард хүннү"
+      },
+      {
+        "source": "node/4907728828",
+        "name": "дэлгэрлэн | дэлгэрлэн"
+      },
+      {
+        "source": "node/4919167621",
+        "name": "хүннү кино театр | Hunnu cinema"
+      },
+      {
+        "source": "node/4942810421",
+        "name": "Дохиолол холбооны 2р анги | Dohiolol holbooni 2r angi | Дохиолол холбооны 2р анги"
+      },
+      {
+        "source": "node/13123727705",
+        "name": "Хүннү апартмент"
+      },
+      {
+        "source": "way/894732836",
+        "name": "Хүннү молл"
+      },
+      {
+        "source": "way/1002073626",
+        "name": "Хүннү вилла хотхон"
+      },
+      {
+        "source": "way/1301510381",
+        "name": "Хүннү 2222 | Hunnu 2222 Residence | Хүннү 2222"
+      },
+      {
+        "source": "node/13276108107",
+        "name": "Хүннү их дэлгүүр"
+      },
+      {
+        "source": "node/13276108108",
+        "name": "Хүннү их дэлгүүр"
+      }
+    ],
+    "alternatives": [
+      {
+        "distance_m": 329.5,
+        "junctions": [
+          "cluster_6496741262_6496741265_6496741266_6496741270"
+        ]
+      },
+      {
+        "distance_m": 613.5,
+        "junctions": [
+          "13807842478",
+          "13807842479"
+        ]
+      },
+      {
+        "distance_m": 685.5,
+        "junctions": [
+          "9323768950",
+          "9323768954"
+        ]
+      },
+      {
+        "distance_m": 1007.4,
+        "junctions": [
+          "cluster_12280422006_12280422007_12299252404"
+        ]
+      }
+    ]
+  }
+}

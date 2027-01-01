@@ -1,0 +1,11 @@
+{
+  "elapsed_s": 10522.291381142999,
+  "in_progress": null,
+  "clock_check_s": 196.90216303700117,
+  "stop_reason": "INCOMPLETE: insufficient remaining budget for a bounded run",
+  "review_in_progress": null,
+  "review_smoke_s": 116.9766485729997,
+  "initial_smoke_s": 163.422,
+  "safety_in_progress": null,
+  "safety_check_s": 210.23890435199974
+}

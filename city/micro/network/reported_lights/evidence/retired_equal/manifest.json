@@ -1,0 +1,28 @@
+{
+  "status": "VERIFIED retired SOFTWARE TEST files; original equal timing gate failed",
+  "files": {
+    "cut_D_s42_016_equal.json": "79b8673f61abe286e3cb874402ba47bb8196772a4ed7e8122488ed4d450dc435",
+    "cut_D_s42_017_equal.json": "50da0b4a2743218a31a132cf370426b8adef42f6d5ee043f3c9e5ff4be0d56ac",
+    "cut_D_s42_018_equal.json": "1dcb81f085322a564d27d67d916b51f48d8d94f9aba9751c59ee11bb0eff44ed",
+    "cut_D_s42_019_equal.json": "e8c5ac3b79bfc3150fb30c3da8f6ef3e91ee16b8a3acccd4b9a84b21ecbbbada",
+    "cut_N_s42_016_equal.json": "81e22e3bdf300f873b97d49f8367327b27a096546edf1622b0c3f3f92505c6d5",
+    "cut_N_s42_017_equal.json": "fc646e813cf1a1ec8016dd5ae27eb577d31e3e2fbfc9f56a2c116bb8828150ab",
+    "cut_N_s42_018_equal.json": "538b8b94f073341cd0485ee52a5f15cbff7665c9b29f16a46cc6ab5237fa1e09",
+    "cut_N_s42_019_equal.json": "c71fe5bb334a3befe5a555fde0032543003664dc7b08d48587d52f8326e8cc37",
+    "cut_N_s42_020_equal.json": "bb5974a3d25bf73bce2cfdb0727d9b8413352916a72d73959d0de6d55bdfce5a",
+    "cut_N_s7_016_equal.json": "1ae19b21a239392e49bcf5da353c7898bae243a5d7125c3df67b5732c22ce6ea",
+    "cut_N_s7_017_equal.json": "ba6d64b64a9f9e537bd92c41bce151ab9487fffc1d5a93e99d92ffea5c0d4181",
+    "cut_N_s7_018_equal.json": "62b32f595847e9f037ab455012aca1835ca570d9f5851114af07bd299c305c65",
+    "cut_N_s7_019_equal.json": "09ccf223b9376c5e7c12b6080351dd54d9745fcd083b829f4b9ebafdaf2676fb",
+    "cut_N_s7_020_equal.json": "c9cf1814c34d42dc3df1d78f45337cb1d1bb976cb9e003f4d66e530779c09a8c",
+    "equal_proof.json": "962cddd412dd11d5bc07a2d04b2a3ec99e54220b8fa485230871788e4b6125f7",
+    "equal_west_right_proof.json": "569969574ca91ede076f6ed2abd4dc7196d80cb67bad5d653d85f08f1444d1dc",
+    "smoke_equal.json": "060e4f174ac7066bf54a869af69eab8806aa0f0c22aa1cc7717601741af2fbee",
+    "smoke_equal_west_right.json": "6ec91bbd962d0e5c942a5ef3ff3a7093c26b17f4175b0b2574e06cdaf57c37b2",
+    "clock_checks.json": "9694f859b92de1576919fd4ffe7e718e4ed07d24a76a686102c76aa8b629af68"
+  },
+  "maps": {
+    "equal.nominal12p5.net.xml.gz": "539923911491a9b026f277de6cdae5065920a9ae5e617a3581050927c61ae8fe",
+    "equal_west_right.nominal12p5.net.xml.gz": "a4a16d967613f4cba75fb6f396857fda4843819b3693cc18d24d37974715e68f"
+  }
+}

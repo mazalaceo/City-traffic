@@ -1,0 +1,4 @@
+work/
+probe
+__pycache__/
+.pytest_cache/

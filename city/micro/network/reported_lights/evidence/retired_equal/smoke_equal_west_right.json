@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "name": "equal_west_right",
+  "passed": true,
+  "movements": 17,
+  "finished": 17,
+  "lifts": [],
+  "collisions": false,
+  "available_mb": 9866,
+  "elapsed_s": 18.856,
+  "net_sha256": "a4a16d967613f4cba75fb6f396857fda4843819b3693cc18d24d37974715e68f",
+  "trip_sha256": "312dd3e03d631afd088e479c16b8fc1e62cbf58162fb775e9b3027cafffd91f7",
+  "returncode": 0,
+  "internal_signal_gate": "one junction, external stop lines only"
+}

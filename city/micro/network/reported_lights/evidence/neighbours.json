@@ -1,0 +1,61 @@
+{
+  "status": "VERIFIED supplied v25p programmes; real cycles UNKNOWN",
+  "nearest_controllers": [
+    {
+      "controller": "joinedS_13131426196_6236502691_6236574719_cluster_13131426197_14108944894_14108944895_14108971943_#5more",
+      "distance_m": 1033.7,
+      "type": "actuated",
+      "nominal_cycle_s": 90.0,
+      "yellow_durations": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "controller": "cluster_13824095129_2083723234",
+      "distance_m": 2230.0,
+      "type": "actuated",
+      "nominal_cycle_s": 90.0,
+      "yellow_durations": [
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "controller": "cluster_2086224568_280742184",
+      "distance_m": 2258.7,
+      "type": "actuated",
+      "nominal_cycle_s": 90.0,
+      "yellow_durations": [
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "controller": "cluster_2086224567_280738469",
+      "distance_m": 2269.7,
+      "type": "actuated",
+      "nominal_cycle_s": 90.0,
+      "yellow_durations": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "controller": "cluster_2086224569_8951027542",
+      "distance_m": 2277.2,
+      "type": "actuated",
+      "nominal_cycle_s": 90.0,
+      "yellow_durations": [
+        4.0,
+        4.0
+      ]
+    }
+  ]
+}

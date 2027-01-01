@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "name": "permissive",
+  "passed": true,
+  "movements": 17,
+  "finished": 17,
+  "lifts": [],
+  "collisions": false,
+  "available_mb": 9107,
+  "elapsed_s": 24.561,
+  "net_sha256": "502c2b7bb514aedd80204c5492028f232305c5a20ebf93625258b5e6dc966720",
+  "trip_sha256": "bc27e67328f8d441ae721dcb168d1968e9fbae4876b603c54998eb1f5eec41a0",
+  "returncode": 0,
+  "internal_signal_gate": "one junction, external stop lines only"
+}

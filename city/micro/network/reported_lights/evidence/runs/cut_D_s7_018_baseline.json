@@ -1,0 +1,94 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "scope": "cut",
+  "family": "D_s7",
+  "day": 18,
+  "case": "baseline",
+  "fingerprint": {
+    "net": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+    "routes": "aef1a3d5409b98a74b1214966f82f19b28cc9946163d647bd893c42cd6e425fd",
+    "options": {
+      "tripinfo-output.write-unfinished": "true",
+      "tripinfo-output.write-undeparted": "true",
+      "vehroute-output.exit-times": "true",
+      "vehroute-output.write-unfinished": "true",
+      "begin": "0.0",
+      "end": "5399.0",
+      "time-to-teleport": "300",
+      "no-step-log": "true",
+      "seed": "7018"
+    },
+    "source_tripinfo": "7d63c66a8c6b68d1b45ae6c9dbc3d01923fad447db78b61df4b7fc70f321e418",
+    "source_log": "f673afd8fd270927f9d6e14b90c18a83f416134f873ed492bdd078452cf15058",
+    "runner": "7a59f90813d48fef5957259b0821019691632c667929f22de5f8e066d84a7d8d",
+    "common": "6f101a9121944b2a51efeb58ccb238c6b709fcb5265ff25a375b8e493c406fce",
+    "probe": "5475f09ab57f7636bba2740d6668cd9ad3b736b6d85bf94527bd61a6f401ee07",
+    "area": "909b8ef484619e76e5b68b92dab8b3f665c11fb94007e3b1db917f5416fe1197",
+    "geometry": "d4fc22c43e835f3d3df0cf7437b3a45ef93015a6d5d3c27753a34177753da97f"
+  },
+  "elapsed_s": 30.132,
+  "available_mb": 7232,
+  "seed": "7018",
+  "scheduled": 2114,
+  "crossing_cohort": 1741,
+  "main_demand": {
+    "443496061#4~16": 468,
+    "1010694249~13": 267
+  },
+  "metrics": {
+    "city": {
+      "cars": 2114,
+      "unfinished": 0,
+      "never_entered": 0,
+      "lifted": 0,
+      "censored": 0,
+      "lower": 57348.69,
+      "upper": 57348.69,
+      "delay_lower_s": 27.128046357615894,
+      "delay_upper_s": 27.128046357615894,
+      "eventual_delay_upper": 27.128046357615894,
+      "unfinished_share": 0.0,
+      "lifted_share": 0.0
+    },
+    "crossing": {
+      "cars": 1741,
+      "unfinished": 0,
+      "never_entered": 0,
+      "lifted": 0,
+      "censored": 0,
+      "lower": 54489.04000000001,
+      "upper": 54489.04000000001,
+      "delay_lower_s": 31.29755313038484,
+      "delay_upper_s": 31.29755313038484,
+      "eventual_delay_upper": 31.29755313038484,
+      "unfinished_share": 0.0,
+      "lifted_share": 0.0
+    }
+  },
+  "probe": {
+    "status": "VERIFIED SOFTWARE TEST",
+    "standing_local": [],
+    "standing_nearby": [],
+    "standing_internal": [],
+    "collision_cars": [],
+    "main_service": {
+      "1010694249~13": 267,
+      "443496061#4~16": 468
+    },
+    "standing_by_lane": {},
+    "max_wait_by_lane": {
+      "-198680844#5~3_1": 100,
+      "-198680844#5~4_0": 105,
+      "-198680844#5~4_1": 144,
+      "198680844#1~6_0": 109,
+      "198680844#1~6_1": 288,
+      ":cluster_13131463703_13830563348_2083723203_2083723205_#1more_8_0": 106
+    }
+  },
+  "lifts": 0,
+  "local_lifts": [],
+  "nearby_lifts": [],
+  "lift_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "trip_outcome_sha256": "7889ce3c5ec422a06d1073067678555685e35f404ad3650ebe0884ce1b232f02",
+  "diagnostic_teleport_setting": "300"
+}
