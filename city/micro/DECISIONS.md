@@ -18,3 +18,7 @@ Newest first. Earlier verdicts stay as they are: a new rule never turns an old F
    Goal of the app: explore the whole city, choose a car, follow its trip, look at jams, and understand why a car stands.
 7. **Checkpoints** saved and pushed before each large experiment and regularly. Next report: progress per part, open problems, computing speed, use of the subscription, newest demonstration, next milestones.
 Work lanes: the owner's subscription, GPT-6.1 Sol, high. No API billing and no other model without approval. Validation data stay sealed.
+
+## Kept closed on purpose (1 January 2027)
+The public report of the traffic control centre for 2022 mentions car counts at 50 crossings. They were NOT opened or read; only the names of the crossings were seen. Counts we have never used could later serve as a fresh exam.
+Owner and adviser decide if and how. Until then nobody, lanes included, opens those pages.
