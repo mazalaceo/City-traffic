@@ -147,3 +147,119 @@ recordings to agree with the fresh output, and every count and light state in
 the three clips to agree with the corresponding source second. Expect all
 viewer tests to pass, including rejection of mixed files. A software test of
 playback cannot clear a simulation failure.
+
+
+## Learned v25p mornings
+
+VERIFIED (the source logs, `learned-selection.json`, and `learned-proof.json`).
+Recordings 7–11 add three places and two mornings without local lifts. All five
+are twelve minutes long and retain 30% of the model's cars. They are SOFTWARE
+TESTS. Map v25p is not accepted; real traffic and causes remain unknown.
+
+| MAPPED place (OpenStreetMap via v25p) | VERIFIED local lifts in the N_s42 cohort | Recordings |
+|---|---|---|
+| Чингэлтэйн өргөн чөлөө / Chingeltei Avenue | 15 of 15 runs | 7 |
+| Их тойруу / Самбуугийн / Ikh Toiruu / Sambuu | 3 of 15 runs | 8, then 9 |
+| Их тойруу / Залуучуудын / Ikh Toiruu / Zaluuchuud | 6 of 15 runs | 10, then 11 |
+
+ASSUMED display definition. “Jams here” means a logged car removal on a named
+junction or its incoming roads. It includes every removal reason, not only
+SUMO's reason named “jam”. “Calm” means no local logged removals over the full
+morning; it does not mean no queues. These 15 runs are five N_s42 learned
+mornings and two extra simulator seeds for each. They are related repeats,
+not fifteen independent mornings, not the N_s7 cohort, and not street counts.
+The selection and clock rules were written in [LEARNED_PLAN.md](LEARNED_PLAN.md)
+before pictures or replay. No window was chosen by how it looked.
+
+VERIFIED (the player and schedule fingerprints). Open a recording in the usual
+list and press **Play**. Each learned clip opens paused at the declared first
+second. The two paired places also appear under **Compare**. Different seeds
+fail the unchanged matching rule. Choose **Watch jam then calm**, then **Next:
+morning with no local lifts** in the player. The second recording starts at
+the same model time of day. The return button offers the other morning again.
+This is sequential playback, not evidence that the difference has a cause.
+
+VERIFIED (exact replay and recorded positions). Pink squares mark the last
+recorded front-bumper position of each locally lifted car, one second before
+its removal. **Jump to the first jam** explains the actual logged removal
+time and reason. Yellow rings still mean only a continuous stop over two
+minutes (ASSUMED display rule). Leaving the recorded area and returning makes
+a new car segment; it does not itself prove a teleport. Outside-area waits
+and full-run overlap checks are unknown in these clips and are not invented.
+
+### Reproduce and check
+
+ASSUMED command setup. Set `DATA` to the supplied read-only data directory.
+Keep the project root as the working directory. Run one command at a time;
+the commands run four full schedules sequentially with a 20-minute timeout
+per schedule and one simulator thread. The `--run` option limits a command to
+one selected source run. It records nearby roads only. Every
+original behaviour option must be recognized; unknown options stop the build.
+A replay runs the same trip schedule again. Only recording outputs are
+added. All source lift IDs, reasons, lanes and
+times, and all trip attributes except the list of output devices must match.
+The original 300-second lift setting repeats the failure; it is no repair.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 city/view/export_learned.py "$DATA/learned" "$DATA/v25p/working.net.xml.gz" city/view/.work/learned --run chance1000_19
+python3 city/view/export_learned.py "$DATA/learned" "$DATA/v25p/working.net.xml.gz" city/view/.work/learned --run chance2000_16
+python3 city/view/export_learned.py "$DATA/learned" "$DATA/v25p/working.net.xml.gz" city/view/.work/learned --run chance1000_16
+python3 city/view/export_learned.py "$DATA/learned" "$DATA/v25p/working.net.xml.gz" city/view/.work/learned --run chance1000_20
+python3 city/view/build.py city/view --learned-clips city/view/.work/learned
+python3 city/view/verify_learned.py "$DATA/learned" "$DATA/v25p/working.net.xml.gz" city/view/.work/learned
+python3 -m pytest -q -p no:cacheprovider city/view city/micro/viewer/tests
+```
+
+VERIFIED (`verify_learned.py`). The independent check unpacks the shipped
+scripts and compares every car's position, direction, speed, lane and lamps,
+car presence, carried standing time, signal movements, fingerprints and lift
+markers against the replay and original sources. A fingerprint is a compact
+identifier of the complete trip schedule, including cars outside the clip.
+It includes the seed, so a different simulator seed cannot masquerade as a
+matching schedule. Exact repetition is a software check; no clip has passed
+an exam of real traffic.
+
+VERIFIED (the four selected source folders). The supplied chance runs contain
+logs and trip outcomes, not old car-position recordings. The positions and
+lights shown here come from the checked replay. They can be checked against
+that replay's raw output, while the original log and trip outcomes provide
+the full-run repetition check. Matching them does not validate street traffic.
+
+VERIFIED (export interruption, exit 137). The first long export command was
+killed by the environment during the shared calm replay; the reason is
+unknown. Its unfinished output was kept separately and was not shipped.
+The same schedule was restarted from zero, with unchanged inputs and checks.
+The exporter now frees the large map drawing before SUMO and supports one
+selected run per command. Completed saved runs are checked again, including
+all lifts and trip attributes, before their clips can be reused.
+
+
+### Current verification limits
+
+VERIFIED (the complete test command in REPORT.md). The current run has 40
+passing tests and three failed browser tests. Node checks cover 390 and 1280
+pixels, including all five learned clips, lift-marker drawing commands,
+sequential navigation and strict comparison refusal. Chromium is blocked
+before opening a page by `shutdown: Operation not permitted`. Both installed
+browser builds were tried. No real browser screenshots could be produced or
+inspected. Phone layout and touch behaviour therefore remain unverified in
+this environment. This limitation does not clear any simulation failure.
+
+
+### Review repairs
+
+VERIFIED (`check_recorded_sources`, `verify_learned.py`, and review tests).
+Saved position-output settings must match the replay settings, including seed,
+time window and original behaviour options. Replay headers must name the
+supplied map and route files. Saved map and route byte fingerprints must still
+match; a cached result without those fingerprints is refused. Use a fresh work
+folder to repeat a run whose saved evidence is incomplete.
+
+VERIFIED (the separate recording checker). The checker recalculates selection
+and frequencies from all 15 logs, requires every selected clip exactly once,
+and requires the complete local lanes, junctions and signal links. It rejects
+duplicate lift markers and checks the one-second marker offset. Selection,
+geometry and header parsing share exporter helpers; position and signal
+comparisons use a separate loop. This is not a wholly independent parser or
+a traffic-validation exam. Browser and screenshot checks remain blocked.

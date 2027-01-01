@@ -83,6 +83,21 @@ if (!panel && meta.diagnostic) {
   $("warning").textContent = meta.warning || "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.";
 }
 
+if (!panel && meta.learned) {
+  $("recordingContext").hidden = false;
+  $("recordingSummary").textContent = meta.context;
+  $("recordingGuide").textContent = meta.description;
+  const files = Array.isArray(window.recordings) ? window.recordings : [];
+  const other = files.find(r => r.learned?.slug === meta.learned.slug && r.learned.mood !== meta.learned.mood);
+  if (other) {
+    $("nextRecording").hidden = false;
+    $("nextRecording").textContent = other.learned.mood === "calm" ? "Now watch a calmer morning" : "Now watch a morning with a jam";
+    $("nextRecording").onclick = () => { location.href = "viewer.html?recording=" + encodeURIComponent(other.file); };
+    $("pairReason").hidden = false;
+    $("pairReason").textContent = "The two mornings do not run side by side: the cars make different trips or chance was different, so it would not be a fair comparison. Watch them one after the other.";
+  }
+}
+
 // ------------------------------------------------------------ roads
 
 // length of a line and distance helpers
@@ -195,14 +210,14 @@ for (const car of cars) {
   car.turn = first ? first.link.dir : null;
 }
 
-// standing time so far (a car that was teleported carries its waiting on)
+// Standing time observed so far; later segments retain earlier recorded stops.
 const byId = new Map(cars.map(c => [c.id, c]));
 for (const car of cars) {
   // Only a flagged continuation has a synthetic suffix. IDs can contain '#'.
-  const base = car.after_teleport ? car.id.replace(/#\d+$/, "") : car.id;
+  const base = (car.after_teleport || car.recording_gap) ? car.id.replace(/#\d+$/, "") : car.id;
   car.base = base;
   let total = 0;
-  const part = car.after_teleport && Number(car.id.slice(base.length + 1));
+  const part = (car.after_teleport || car.recording_gap) && Number(car.id.slice(base.length + 1));
   if (part) {
     const earlier = byId.get(part > 2 ? base + "#" + (part - 1) : base);
     if (earlier && earlier.waited) total = earlier.waited[earlier.waited.length - 1];
@@ -247,7 +262,7 @@ function findJams() {
     let best = 1;
     for (const c of carsAt(e.step)) {
       const distance = Math.hypot(c.x - e.x, c.y - e.y);
-      if (c.v < STANDING && distance <= best) { best = distance; e.car = c.car; }
+      if ((!e.vehicle || c.car.base === e.vehicle) && c.v < STANDING && distance <= best) { best = distance; e.car = c.car; }
     }
   }
   return events.sort((a, b) => a.second - b.second);
@@ -386,7 +401,8 @@ function fit(points, margin, top = 0) {          // show all these points, with 
 const allPoints = lanes.flatMap(l => l.shape);
 const home = () => {
   view.follow = false;
-  if (links.length) fit(links.map(l => [l.x, l.y]), W < 600 ? 18 : 30); else fit(allPoints, 5);
+  if (meta.learned && meta.view_bounds) fit(meta.view_bounds, 5);
+  else if (links.length) fit(links.map(l => [l.x, l.y]), W < 600 ? 18 : 30); else fit(allPoints, 5);
 };
 function zoomAt(factor, sx, sy) {                 // zoom while the point under (sx,sy) stays put
   const [x, y] = toWorld(sx, sy);
@@ -883,7 +899,8 @@ function findMoments() {
     const first = jams.filter(e => e.step === jams[0].step);
     $("jamKey").hidden = false;
     $("jamKey").textContent = "Yellow ring · standing continuously for over 2 minutes (ASSUMED). " +
-      (meta.jams?.length ? "Pink square · lock event supplied in the recording." :
+      (meta.learned && meta.jams?.length ? "Pink square · car that stood for 5 minutes, one second before it is lifted out." :
+       meta.jams?.length ? "Pink square · lock event supplied in the recording." :
         "Pink square · first long stop. No lock events supplied. A long stop alone cannot prove gridlock.");
     found.jJam = () => {
       const why = [...new Set(first.map(e => e.reason))].join(" ");
@@ -1107,8 +1124,8 @@ const moments = findMoments();
 new ResizeObserver(() => { resize(); shownKey = ""; }).observe(canvas);
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { readStyle(); shownKey = ""; });
 
-// begin where the road has started to fill: the first step with half of the most cars
-{
+// Older clips open where roads fill. Learned clips start at their declared window.
+if (!meta.learned) {
   const on = new Int32Array(meta.n_steps + 1);
   for (const car of cars) { on[car.start]++; on[car.end + 1]--; }
   for (let k = 1; k < meta.n_steps; k++) on[k] += on[k - 1];
@@ -1130,7 +1147,7 @@ function frame(now) {
 }
 $("loading").hidden = true;
 draw();
-setPlaying(true);
+setPlaying(!meta.learned);
 requestAnimationFrame(frame);
 
 // a small window into the page for the automatic tests

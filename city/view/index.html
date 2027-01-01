@@ -170,7 +170,7 @@ select { max-width: 100%; }
   <p>SOFTWARE TEST · Unvalidated<span id="jamCaution">. Jams may be artificial.</span></p>
   <div id="records"></div>
   <div id="picker" hidden>
-    <h2>Choose two or three ASSUMED rules</h2>
+    <h2>Choose two or three recordings</h2>
     <small id="groupInfo"></small>
     <div id="choices"></div>
     <div id="action">
@@ -816,11 +816,12 @@ for (const [i, row] of catalogue.entries()) {
   const number = document.createElement('span'), label = document.createElement('span');
   number.className = 'number';
   number.textContent = i + 1;
-  label.textContent = row.rule ? 'ASSUMED · ' + row.rule + ' · ' + row.place : row.place || 'Unknown place';
+  label.textContent = row.learned ? row.place + ' · ' + row.rule : row.rule ? 'ASSUMED · ' + row.rule + ' · ' + row.place : row.place || 'Unknown place';
   const info = document.createElement('small');
   const share = row.share == null ? 'unknown share' : Number((100 * row.share).toPrecision(12)) + '% of cars';
   info.textContent = [row.run_version ?? 'Unknown run version', 'SUMO ' + (row.sumo_version || 'unknown'),
                       'ubtrace v' + row.version, share, 'seed ' + (row.seed ?? 'unknown'), row.seconds + ' s'].join(' · ');
+  if (row.context) info.append(' · ' + row.context);
   label.append(info);
   button.append(number, label);
   button.onclick = () => openRecording(row);
@@ -845,8 +846,11 @@ for (const [i, row] of catalogue.entries()) {
   pin.setAttribute('aria-label', 'Open recording ' + (i + 1) + ' · ' + (row.place || 'Unknown place'));
   pin.textContent = i + 1;
   pin.onclick = button.onclick;
-  get('pins').append(pin);
-  pins.push({ pin, button, x, y, numbers: [i + 1] });
+  const leader = document.createElement('span');
+  leader.className = 'leader';
+  leader.hidden = true;
+  get('pins').append(pin, leader);
+  pins.push({ pin, leader, button, x, y, numbers: [i + 1] });
 }
 if (!records.children.length) records.textContent = 'No recordings found. Copy the whole folder, including manifest.js.';
 
@@ -879,6 +883,16 @@ for (const [i, row] of catalogue.entries()) {
 for (const c of choices.filter(c => inGroup(c.row))) get('choices').append(c.label);
 for (const c of choices.filter(c => !inGroup(c.row))) get('choices').append(c.label);
 updateSelection();
+for (const row of catalogue.filter(r => r.learned?.mood === 'jam' && r.learned.slug !== 'chingeltei')) {
+  const other = catalogue.find(r => r.learned?.slug === row.learned.slug && r.learned.mood === 'calm');
+  if (!other) continue;
+  const note = document.createElement('p'), button = document.createElement('button');
+  note.textContent = row.place +
+    ' · These two mornings cannot run side by side: the cars make different trips or chance was different. Watch them one after the other.';
+  button.textContent = 'Jam first, then a calmer morning · ' + row.place;
+  button.onclick = () => openRecording(row);
+  get('choices').append(note, button);
+}
 get('watch').onclick = () => {
   const group = choices.filter(c => c.input.checked).map(c => c.row);
   const problem = get('problem');

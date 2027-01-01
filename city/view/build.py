@@ -99,7 +99,7 @@ def recording(source, file):
         trace["meta"].setdefault("diagnostic", True)
     data = make_page.checked_data(trace)
     m = trace["meta"]
-    row = {key: m.get(key) for key in ("place", "lat", "lon", "run_version", "share", "seed", "sumo_version")}
+    row = {key: m.get(key) for key in ("place", "lat", "lon", "run_version", "share", "seed", "sumo_version", "description", "context", "learned")}
     if "rule" in m:
         row.update(rule=m["rule"], schedule_sha256=m["schedule_sha256"])
     row.update(file=file, version=trace["version"], seconds=m["n_steps"] * m["step_s"])
@@ -117,7 +117,7 @@ def write_recordings(folder, sources, refresh_place=False):
         manifest = (HERE / "manifest.js").read_text(encoding="utf-8")
         rows = json.loads(manifest.removeprefix(PREFIX).rstrip(";\n"))
         if refresh_place:
-            if len(rows) not in (3, 6):
+            if len(rows) not in (3, 6, 11):
                 raise ValueError("Use --place-clips with the bundled collection")
             rows = rows[:3]
         for row in rows:
@@ -128,15 +128,21 @@ def write_recordings(folder, sources, refresh_place=False):
     return rows
 
 
-def build(out, sources, place_clips=None):
+def build(out, sources, place_clips=None, learned_clips=None):
     page = city_page()
-    viewer = make_page.render("Vehicle simulation", "")
+    viewer = make_page.render("Vehicle simulation", "").replace(
+        '<script type="application/octet-stream" id="data">',
+        '<script src="manifest.js"></script>\n<script type="application/octet-stream" id="data">')
     out.mkdir(parents=True, exist_ok=True)
     # A bad input must not replace a clip under the previous manifest.
     with TemporaryDirectory(dir=out) as temp:
         folder = Path(temp)
         if sources and place_clips:
             raise ValueError("Use --place-clips with the bundled collection")
+        preserved = []
+        if place_clips and not learned_clips:
+            previous = json.loads((HERE / "manifest.js").read_text().removeprefix(PREFIX).rstrip(";\n"))
+            preserved = [r for r in previous if r.get("learned")]
         rows = write_recordings(folder, sources, refresh_place=bool(place_clips))
         if place_clips:
             for case in json.loads((MICRO / "variants/place.json").read_text()):
@@ -149,10 +155,23 @@ def build(out, sources, place_clips=None):
                 rows.append(row)
             if len({r["schedule_sha256"] for r in rows[3:]}) != 1 or len({r["rule"] for r in rows[3:]}) != 3:
                 raise ValueError("Expected three distinct rules with one schedule")
+        for row in preserved:
+            (folder / row["file"]).write_bytes((HERE / row["file"]).read_bytes())
+            rows.append(row)
+        if learned_clips:
+            rows = [r for r in rows if not r.get("learned")]
+            for name in ("chingeltei-jam", "sambuu-jam", "sambuu-calm", "zaluuchuud-jam", "zaluuchuud-calm"):
+                row, script = recording(learned_clips / (name + ".json"), f"recording-{len(rows)+1}.js")
+                if len(script.encode()) >= 3_000_000 or row["seconds"] != 720:
+                    raise ValueError("Expected a learned recording below 3 MB and twelve minutes")
+                (folder / row["file"]).write_text(script, encoding="ascii")
+                rows.append(row)
         listing = json.dumps(rows, ensure_ascii=False, indent=2)
         (folder / "manifest.js").write_text(PREFIX + listing + ";\n", encoding="utf-8")
         (folder / "viewer.html").write_text(viewer, encoding="utf-8")
         (folder / "index.html").write_bytes(page)
+        if sum(f.stat().st_size for f in folder.iterdir()) >= 15_000_000:
+            raise ValueError("Offline app exceeds 15 MB")
         for file in folder.iterdir():
             file.replace(out / file.name)
     print(f"Wrote {out / 'index.html'}, viewer.html, manifest.js and {len(rows)} recordings")
@@ -163,8 +182,9 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("traces", type=Path, nargs="*")
     parser.add_argument("--place-clips", type=Path)
+    parser.add_argument("--learned-clips", type=Path)
     args = parser.parse_args()
     try:
-        build(args.folder, args.traces, args.place_clips)
+        build(args.folder, args.traces, args.place_clips, args.learned_clips)
     except (ValueError, OSError, make_page.TraceError) as error:
         parser.error(str(error))

@@ -76,5 +76,156 @@ window.recordings = [
     "file": "recording-6.js",
     "version": 1,
     "seconds": 480
+  },
+  {
+    "place": "Чингэлтэйн өргөн чөлөө · Chingeltei Avenue",
+    "lat": 47.949215832070045,
+    "lon": 106.91398270482138,
+    "run_version": "v25p · not accepted",
+    "share": 0.3,
+    "seed": 43019,
+    "sumo_version": "1.29.0",
+    "description": "Watch the side road: one car wants to turn left and waits for a gap in the traffic. A pink square marks a car that stood still for 5 minutes; the program then lifts it out of the jam.",
+    "context": "Software test, not real traffic. A jam like this happened here in 15 of 15 simulated mornings. Only 30% of the model's cars drive here. Our map is not accepted yet.",
+    "learned": {
+      "slug": "chingeltei",
+      "place": "Чингэлтэйн өргөн чөлөө · Chingeltei Avenue",
+      "keys": [
+        "13131463703"
+      ],
+      "mood": "jam",
+      "run": "chance1000_19",
+      "start": 891,
+      "stop": 1611,
+      "jammed": 15,
+      "total": 15
+    },
+    "rule": "a morning with a jam",
+    "schedule_sha256": "9788efedae3d68ab90b4214999ae6b7c6eebce54151c20afb100332059f46f29",
+    "file": "recording-7.js",
+    "version": 1,
+    "seconds": 720
+  },
+  {
+    "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+    "lat": 47.92149451432093,
+    "lon": 106.90044838040016,
+    "run_version": "v25p · not accepted",
+    "share": 0.3,
+    "seed": 44016,
+    "sumo_version": "1.29.0",
+    "description": "Watch the middle: cars stand inside the junction, also while their light is green. A pink square marks a car that stood still for 5 minutes; the program then lifts it out of the jam.",
+    "context": "Software test, not real traffic. A jam like this happened here in 3 of 15 simulated mornings. Only 30% of the model's cars drive here. Our map is not accepted yet.",
+    "learned": {
+      "slug": "sambuu",
+      "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+      "keys": [
+        "1653176512",
+        "200778676"
+      ],
+      "mood": "jam",
+      "run": "chance2000_16",
+      "start": 2156,
+      "stop": 2876,
+      "jammed": 3,
+      "total": 15
+    },
+    "rule": "a morning with a jam",
+    "schedule_sha256": "e45add02c7ec5819ddd4c91392ce3a82205e0fc4a18537bc29462a02436852c9",
+    "file": "recording-8.js",
+    "version": 1,
+    "seconds": 720
+  },
+  {
+    "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+    "lat": 47.92149451432093,
+    "lon": 106.90044838040016,
+    "run_version": "v25p · not accepted",
+    "share": 0.3,
+    "seed": 43016,
+    "sumo_version": "1.29.0",
+    "description": "The same place at the same time on another simulated morning. No car stood still here for 5 minutes, but there can still be queues.",
+    "context": "Software test, not real traffic. A jam like this happened here in 3 of 15 simulated mornings. Only 30% of the model's cars drive here. Our map is not accepted yet.",
+    "learned": {
+      "slug": "sambuu",
+      "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+      "keys": [
+        "1653176512",
+        "200778676"
+      ],
+      "mood": "calm",
+      "run": "chance1000_16",
+      "start": 2156,
+      "stop": 2876,
+      "jammed": 3,
+      "total": 15
+    },
+    "rule": "a calmer morning",
+    "schedule_sha256": "e26491289a8ce3bf017d5f76a547bb2149276f52d042d403e90eb2ef0398cfad",
+    "file": "recording-9.js",
+    "version": 1,
+    "seconds": 720
+  },
+  {
+    "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+    "lat": 47.92412593641541,
+    "lon": 106.94172970924382,
+    "run_version": "v25p · not accepted",
+    "share": 0.3,
+    "seed": 43020,
+    "sumo_version": "1.29.0",
+    "description": "Watch the middle: cars stand between and inside the junctions. A pink square marks a car that stood still for 5 minutes; the program then lifts it out of the jam.",
+    "context": "Software test, not real traffic. A jam like this happened here in 6 of 15 simulated mornings. Only 30% of the model's cars drive here. Our map is not accepted yet.",
+    "learned": {
+      "slug": "zaluuchuud",
+      "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+      "keys": [
+        "1054352853",
+        "8708814705",
+        "8708814706"
+      ],
+      "mood": "jam",
+      "run": "chance1000_20",
+      "start": 679,
+      "stop": 1399,
+      "jammed": 6,
+      "total": 15
+    },
+    "rule": "a morning with a jam",
+    "schedule_sha256": "35ce5f56254dc63e7ec03ed492147ab1d298f834323fb06dfc448e568f84c5fc",
+    "file": "recording-10.js",
+    "version": 1,
+    "seconds": 720
+  },
+  {
+    "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+    "lat": 47.92412593641541,
+    "lon": 106.94172970924382,
+    "run_version": "v25p · not accepted",
+    "share": 0.3,
+    "seed": 43016,
+    "sumo_version": "1.29.0",
+    "description": "The same place at the same time on another simulated morning. No car stood still here for 5 minutes, but there can still be queues.",
+    "context": "Software test, not real traffic. A jam like this happened here in 6 of 15 simulated mornings. Only 30% of the model's cars drive here. Our map is not accepted yet.",
+    "learned": {
+      "slug": "zaluuchuud",
+      "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+      "keys": [
+        "1054352853",
+        "8708814705",
+        "8708814706"
+      ],
+      "mood": "calm",
+      "run": "chance1000_16",
+      "start": 679,
+      "stop": 1399,
+      "jammed": 6,
+      "total": 15
+    },
+    "rule": "a calmer morning",
+    "schedule_sha256": "e26491289a8ce3bf017d5f76a547bb2149276f52d042d403e90eb2ef0398cfad",
+    "file": "recording-11.js",
+    "version": 1,
+    "seconds": 720
   }
 ];

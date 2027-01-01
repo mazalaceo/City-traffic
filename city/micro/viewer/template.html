@@ -32,6 +32,7 @@ p { margin: 4px 0; }
 
 header { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--edge);
          display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 10px; }
+#recordingContext { padding: 4px 10px; font-size: 13px; overflow-wrap: anywhere; }
 #warning { margin: 0; background: var(--warn-bg); color: var(--warn-text); padding: 2px 8px; border-radius: 6px;
            font-weight: 600; font-size: 13px; }
 
@@ -130,6 +131,7 @@ body:has(#comparison:not([hidden])) { display: flex; flex-direction: column; hei
   <h1 id="title">{{TITLE}}</h1>
   <p id="warning">Simulation output, not yet checked against video</p>
 </header>
+<div id="recordingContext" hidden><p id="recordingSummary"></p><p id="recordingGuide"></p><button id="nextRecording" hidden>Watch the other morning</button><p id="pairReason" hidden></p></div>
 <section id="comparison" hidden>
   <div id="compareBar">
     <b id="compareClock"></b>
@@ -157,7 +159,7 @@ body:has(#comparison:not([hidden])) { display: flex; flex-direction: column; hei
         <button id="zhome">Junction</button>
         <button id="zall">All roads</button>
       </div>
-      <div id="chip" hidden><span id="chipText"></span><button id="chipStop" aria-label="Close car details">Close</button></div>
+      <div id="chip" hidden><span id="chipText"></span><button id="chipStop" style="flex:none;white-space:nowrap" aria-label="Close car details">Close</button></div>
       <p id="loading" role="status">Loading the recording...</p>
     </div>
     <div id="controls">

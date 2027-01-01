@@ -1,0 +1,140 @@
+{
+  "clips": [
+    {
+      "slug": "chingeltei",
+      "place": "Чингэлтэйн өргөн чөлөө · Chingeltei Avenue",
+      "keys": [
+        "13131463703"
+      ],
+      "mood": "jam",
+      "run": "chance1000_19",
+      "start": 891,
+      "stop": 1611,
+      "jammed": 15,
+      "total": 15
+    },
+    {
+      "slug": "sambuu",
+      "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+      "keys": [
+        "1653176512",
+        "200778676"
+      ],
+      "mood": "jam",
+      "run": "chance2000_16",
+      "start": 2156,
+      "stop": 2876,
+      "jammed": 3,
+      "total": 15
+    },
+    {
+      "slug": "sambuu",
+      "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+      "keys": [
+        "1653176512",
+        "200778676"
+      ],
+      "mood": "calm",
+      "run": "chance1000_16",
+      "start": 2156,
+      "stop": 2876,
+      "jammed": 3,
+      "total": 15
+    },
+    {
+      "slug": "zaluuchuud",
+      "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+      "keys": [
+        "1054352853",
+        "8708814705",
+        "8708814706"
+      ],
+      "mood": "jam",
+      "run": "chance1000_20",
+      "start": 679,
+      "stop": 1399,
+      "jammed": 6,
+      "total": 15
+    },
+    {
+      "slug": "zaluuchuud",
+      "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+      "keys": [
+        "1054352853",
+        "8708814705",
+        "8708814706"
+      ],
+      "mood": "calm",
+      "run": "chance1000_16",
+      "start": 679,
+      "stop": 1399,
+      "jammed": 6,
+      "total": 15
+    }
+  ],
+  "census": {
+    "chingeltei": {
+      "jammed": 15,
+      "total": 15,
+      "counts": {
+        "chance1000_16": 5,
+        "chance1000_17": 2,
+        "chance1000_18": 5,
+        "chance1000_19": 4,
+        "chance1000_20": 4,
+        "chance2000_16": 4,
+        "chance2000_17": 1,
+        "chance2000_18": 1,
+        "chance2000_19": 4,
+        "chance2000_20": 3,
+        "day_016": 2,
+        "day_017": 4,
+        "day_018": 2,
+        "day_019": 2,
+        "day_020": 7
+      }
+    },
+    "sambuu": {
+      "jammed": 3,
+      "total": 15,
+      "counts": {
+        "chance1000_16": 0,
+        "chance1000_17": 0,
+        "chance1000_18": 0,
+        "chance1000_19": 0,
+        "chance1000_20": 0,
+        "chance2000_16": 5,
+        "chance2000_17": 0,
+        "chance2000_18": 48,
+        "chance2000_19": 0,
+        "chance2000_20": 0,
+        "day_016": 3,
+        "day_017": 0,
+        "day_018": 0,
+        "day_019": 0,
+        "day_020": 0
+      }
+    },
+    "zaluuchuud": {
+      "jammed": 6,
+      "total": 15,
+      "counts": {
+        "chance1000_16": 0,
+        "chance1000_17": 69,
+        "chance1000_18": 0,
+        "chance1000_19": 56,
+        "chance1000_20": 55,
+        "chance2000_16": 0,
+        "chance2000_17": 0,
+        "chance2000_18": 57,
+        "chance2000_19": 43,
+        "chance2000_20": 0,
+        "day_016": 0,
+        "day_017": 0,
+        "day_018": 0,
+        "day_019": 0,
+        "day_020": 37
+      }
+    }
+  }
+}

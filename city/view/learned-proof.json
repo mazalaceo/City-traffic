@@ -1,0 +1,169 @@
+{
+  "status": "VERIFIED",
+  "source": "Original SUMO logs and tripinfo; replay outputs; verify_learned.py",
+  "scope": "SOFTWARE TEST only; v25p not accepted; real traffic and causes unknown",
+  "runs": [
+    {
+      "run": "chance1000_19",
+      "lifts": 144,
+      "trips": 26352,
+      "seconds": 501.4,
+      "trip_attributes_match": true,
+      "full_lift_sequence_match": true,
+      "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+      "routes_sha256": "af9a9764e7ed16ab73e7186b1724565423353fd5a52ce989f20a847d7a9557a6",
+      "behaviour": {
+        "begin": "0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "43019"
+      }
+    },
+    {
+      "run": "chance2000_16",
+      "lifts": 71,
+      "trips": 26352,
+      "seconds": 471.5,
+      "trip_attributes_match": true,
+      "full_lift_sequence_match": true,
+      "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+      "routes_sha256": "42ad6b2287348dba44f78f86c1bcb910554c652bd82bef529367aff2930f1e14",
+      "behaviour": {
+        "begin": "0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "44016"
+      }
+    },
+    {
+      "run": "chance1000_16",
+      "lifts": 42,
+      "trips": 26352,
+      "seconds": 472.94,
+      "trip_attributes_match": true,
+      "full_lift_sequence_match": true,
+      "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+      "routes_sha256": "42ad6b2287348dba44f78f86c1bcb910554c652bd82bef529367aff2930f1e14",
+      "behaviour": {
+        "begin": "0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "43016"
+      }
+    },
+    {
+      "run": "chance1000_20",
+      "lifts": 262,
+      "trips": 26352,
+      "seconds": 484.65,
+      "trip_attributes_match": true,
+      "full_lift_sequence_match": true,
+      "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+      "routes_sha256": "2c1591b833558ff0e461ee84460bc66e0b6d76f4a2b6b8b5d7cdc91ee8441c6b",
+      "behaviour": {
+        "begin": "0",
+        "end": "5399.0",
+        "time-to-teleport": "300",
+        "seed": "43020"
+      }
+    }
+  ],
+  "clips": [
+    {
+      "file": "recording-7.js",
+      "bytes": 131266,
+      "source": {
+        "slug": "chingeltei",
+        "place": "Чингэлтэйн өргөн чөлөө · Chingeltei Avenue",
+        "keys": [
+          "13131463703"
+        ],
+        "mood": "jam",
+        "run": "chance1000_19",
+        "start": 891,
+        "stop": 1611,
+        "jammed": 15,
+        "total": 15
+      }
+    },
+    {
+      "file": "recording-8.js",
+      "bytes": 116318,
+      "source": {
+        "slug": "sambuu",
+        "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+        "keys": [
+          "1653176512",
+          "200778676"
+        ],
+        "mood": "jam",
+        "run": "chance2000_16",
+        "start": 2156,
+        "stop": 2876,
+        "jammed": 3,
+        "total": 15
+      }
+    },
+    {
+      "file": "recording-9.js",
+      "bytes": 112130,
+      "source": {
+        "slug": "sambuu",
+        "place": "Их тойруу / Самбуугийн · Ikh Toiruu / Sambuu",
+        "keys": [
+          "1653176512",
+          "200778676"
+        ],
+        "mood": "calm",
+        "run": "chance1000_16",
+        "start": 2156,
+        "stop": 2876,
+        "jammed": 3,
+        "total": 15
+      }
+    },
+    {
+      "file": "recording-10.js",
+      "bytes": 112434,
+      "source": {
+        "slug": "zaluuchuud",
+        "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+        "keys": [
+          "1054352853",
+          "8708814705",
+          "8708814706"
+        ],
+        "mood": "jam",
+        "run": "chance1000_20",
+        "start": 679,
+        "stop": 1399,
+        "jammed": 6,
+        "total": 15
+      }
+    },
+    {
+      "file": "recording-11.js",
+      "bytes": 108734,
+      "source": {
+        "slug": "zaluuchuud",
+        "place": "Их тойруу / Залуучуудын · Ikh Toiruu / Zaluuchuud",
+        "keys": [
+          "1054352853",
+          "8708814705",
+          "8708814706"
+        ],
+        "mood": "calm",
+        "run": "chance1000_16",
+        "start": 679,
+        "stop": 1399,
+        "jammed": 6,
+        "total": 15
+      }
+    }
+  ],
+  "interruption": {
+    "exit": 137,
+    "result": "Incomplete shared calm attempt retained separately; not shipped",
+    "cause": "unknown"
+  }
+}

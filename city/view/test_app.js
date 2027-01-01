@@ -53,8 +53,8 @@ async function exercise(browser, width) {
   await click("#zin");
   const camera = await page.evaluate(() => window.__city.view());
   await click("#vehicleMode");
-  assert.equal(await page.locator(".record").count(), 6);
-  assert.equal(await page.locator(".pin").count(), 4);
+  assert.equal(await page.locator(".record").count(), 11);
+  assert.equal(await page.locator(".pin").count(), 7);
   assert.match(await page.locator(".record").first().innerText(), /Ikh Mongol.*[\s\S]*SUMO 1.29.0.*100% of cars.*seed 42/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   assert(!requests.some(r => r.includes("recording-")));

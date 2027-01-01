@@ -29,10 +29,10 @@ def test_original_data_and_rebuild(tmp_path):
 def test_catalogue_matches_recordings():
     manifest = (HERE / "manifest.js").read_text(encoding="utf-8")
     rows = json.loads(manifest.removeprefix(build.PREFIX).rstrip(";\n"))
-    assert len(rows) == 6
-    assert [row["file"] for row in rows] == [f"recording-{i}.js" for i in range(1, 7)]
-    assert len({row["schedule_sha256"] for row in rows[3:]}) == 1
-    assert len({row["rule"] for row in rows[3:]}) == 3
+    assert len(rows) == 11
+    assert [row["file"] for row in rows] == [f"recording-{i}.js" for i in range(1, 12)]
+    assert len({row["schedule_sha256"] for row in rows[3:6]}) == 1
+    assert len({row["rule"] for row in rows[3:6]}) == 3
     for row in rows:
         script = (HERE / row["file"]).read_text()
         packed = base64.b64decode(script.split('"')[-2], validate=True)
@@ -42,7 +42,7 @@ def test_catalogue_matches_recordings():
         assert meta["diagnostic"] is True
         for key in ("place", "lat", "lon", "run_version", "sumo_version", "seed", "share"):
             assert row[key] == meta[key]
-        if "rule" in row:
+        if "rule" in row and not row.get("learned"):
             assert len(script.encode()) < 3_000_000
             assert row["rule"] == meta["rule"]
             assert row["schedule_sha256"] == meta["schedule_sha256"]

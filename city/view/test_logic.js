@@ -63,8 +63,14 @@ async function open(url, width, unzip = DecompressionStream) {
   }
   const document = { createElement: element, getElementById: get, addEventListener: noop, createTextNode: String };
   let now = 0;
+  // Browser Location accepts a relative address; Node's URL.href setter does not.
+  const pageLocation = {
+    get href() { return url.href; },
+    set href(value) { url.href = new URL(value, url).href; },
+    get search() { return url.search; }
+  };
   const context = vm.createContext({
-    document, location: url, innerWidth: width, innerHeight: height, addEventListener: noop,
+    document, location: pageLocation, innerWidth: width, innerHeight: height, addEventListener: noop,
     performance: { now: () => now }, atob, TextDecoder, URLSearchParams, Blob, Response, DecompressionStream: unzip,
     Path2D: class { moveTo() {} lineTo() {} closePath() {} }, ResizeObserver: class { observe() {} },
     matchMedia: () => ({ addEventListener: noop }), getComputedStyle: () => ({ getPropertyValue: () => "" }),
@@ -129,8 +135,8 @@ async function test(width) {
   assert.equal(n.clockText.textContent, clock);
   assert.deepEqual(city.files, ["manifest.js"]);
   assert(n.panel.hidden && !n.catalogue.hidden);
-  assert.equal(n.records.children.length, 6);
-  assert.equal(n.pins.children.length, 4);
+  assert.equal(n.records.children.length, 11);
+  assert.equal(n.pins.children.filter(p => p.className === "pin").length, 7);
   assert.match(n.records.children[0].children[1].children[0].textContent, /Pilot 3206136.*100% of cars.*seed 42/);
   const beforeZoom = n.pins.children[0].style.left;
   n.zin.onclick();
@@ -139,7 +145,7 @@ async function test(width) {
   n.zhome.onclick();
   city.tick();
   assert.equal(n.pins.children[0].style.left, beforeZoom);
-  for (const pin of n.pins.children) {
+  for (const pin of n.pins.children.filter(p => p.className === "pin")) {
     const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
     assert(x > 22 && x < width - 22 && y > 70 && y < (width === 390 ? 490 : 800));
   }
@@ -151,7 +157,7 @@ async function test(width) {
     assert(!n.player.open && !n.player.children.some(el => el.tagName === "iframe"));
   };
   const ikh = await player();
-  assert.deepEqual(ikh.files, ["recording-1.js"]);
+  assert.deepEqual(ikh.files, ["manifest.js", "recording-1.js"]);
   assert(!ikh.nodes.jJam.hidden);
   assert.match(ikh.nodes.jamKey.textContent, /No lock events/);
   assert.equal(ikh.nodes.warning.textContent, "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic. Jams may be artificial.");
@@ -174,7 +180,7 @@ async function test(width) {
   const post = await player();
   assert.match(post.nodes.title.textContent, /Central Post/);
   assert(post.nodes.jJam.hidden);
-  assert.deepEqual(post.files, ["recording-2.js"]);
+  assert.deepEqual(post.files, ["manifest.js", "recording-2.js"]);
   assert.equal(post.nodes.warning.textContent, ikh.nodes.warning.textContent);
   assert.match(post.nodes.waiting.textContent, /461 cars/);
   back();
@@ -195,7 +201,7 @@ async function test(width) {
   n.compareTab.onclick();
   n.watch.onclick();
   const compare = await player();
-  assert.deepEqual(compare.files, ["recording-4.js", "recording-5.js", "recording-6.js"]);
+  assert.deepEqual(compare.files, ["manifest.js", "recording-4.js", "recording-5.js", "recording-6.js"]);
   const panels = compare.context.__comparison;
   assert(panels, compare.nodes.loading.textContent);
   assert.equal(panels.length, 3);
@@ -283,6 +289,40 @@ async function test(width) {
   assert.notEqual(n.clockText.textContent, clock);
   n.vCars.onclick();
   assert.equal(n.vCars["aria-pressed"], "true");
+
+  const learned = city.context.recordings.filter(r => r.learned);
+  assert.equal(learned.length, 5);
+  for (const row of learned) {
+    const clip = await open(new URL("pilots/viewer.html?recording=" + row.file, root), width);
+    const v = clip.context.__viewer;
+    assert(v, clip.nodes.loading.textContent);
+    assert.equal(v.view.t, 0);
+    assert.equal(v.view.playing, false);
+    assert.equal(clip.nodes.warning.textContent, "UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic");
+    assert.equal(clip.nodes.recordingSummary.textContent, row.context);
+    assert(clip.nodes.title.textContent.includes(row.place));
+    if (row.learned.mood === "jam") {
+      clip.nodes.jJam.onclick();
+      clip.tick();
+      assert.match(clip.nodes.jumpNote.textContent, /stood still for 5 minutes and is lifted/);
+      assert(clip.strokes.includes("#ff72cb"));
+      const event = v.trace.meta.jams[0];
+      assert.equal(v.view.t, event.second);
+      assert(v.drawnCars().some(c => c.id === event.vehicle || c.id.startsWith(event.vehicle + "#")));
+    }
+    const other = learned.find(r => r.learned.slug === row.learned.slug && r.learned.mood !== row.learned.mood);
+    if (other) {
+      assert(!clip.nodes.nextRecording.hidden);
+      assert.match(clip.nodes.pairReason.textContent, /would not be a fair comparison/);
+      clip.nodes.nextRecording.onclick();
+      assert(clip.context.location.href.endsWith(other.file));
+      const next = await open(new URL(clip.context.location.href), width);
+      assert.equal(next.context.__viewer.view.t, 0);
+      assert.equal(next.context.__viewer.trace.meta.learned.mood, other.learned.mood);
+      assert.match(clip.context.comparisonProblem([v.trace.meta,next.context.__viewer.trace.meta]), /Different trips, departures or seed/);
+    } else assert(clip.nodes.nextRecording.hidden);
+  }
+  console.log(width + " px Node: all five learned clips, exact lift markers and sequential pairs passed");
 
   const examples = await open(new URL("examples/index.html", root), width);
   examples.nodes.vehicleMode.onclick();

@@ -75,3 +75,39 @@ shows the longest current stop on any recorded road, including off-screen cars.
 It uses the same 0.5 metres per second threshold and recorded speed precision as the
 single player. The outside wait is separate. Between samples the comparison moves
 cars smoothly and keeps the current counts until the next sample.
+
+
+## Learned morning additions
+
+VERIFIED (`city/view/export_learned.py`, `verify_learned.py`, and the player).
+`meta.learned` identifies the source cohort, run, place, mood, time window and
+local-lift frequency. `context` and `description` show the evidence and two
+plain viewing sentences above the map. `view_bounds` supplies the initial
+local map rectangle. The permanent warning remains visible when scrolling.
+The bundled player loads its local manifest to find the other morning.
+Standalone pages keep the same warning and evidence even without that list.
+
+VERIFIED (source and replay SUMO logs). Learned `jams` entries add `vehicle`
+(the original car ID) and `lift_second` (removal time relative to the first
+sample). Their required `second`, `x`, and `y` mark the preceding recorded
+sample. The reason states this one-second offset. Matching uses that exact
+car ID as well as the standing-position check. No cause is inferred.
+
+VERIFIED (recorded local-area gaps). A car may leave the recorded roads and
+return. `recording_gap: true` on a later segment allows the player to follow
+the same original ID without saying SUMO teleported it. The continuous-stop
+clock still resets at each gap. `after_teleport` retains its original meaning.
+
+VERIFIED (the unchanged `compare.js` check). The supplied jam/calm pairs have
+different seeds and schedule fingerprints, so synchronized playback refuses
+them. A button in each paired player opens the other recording at the same
+time of day. No comparison check was relaxed. All clips are SOFTWARE TESTS;
+map v25p remains not accepted and real traffic remains unknown.
+
+
+VERIFIED (current test results in `city/view/.work/tests-complete.log`). Node
+logic passes at 390 and 1280 pixels. Three browser tests fail at Chromium
+startup because a required operation is denied by the environment. No browser
+screenshots were produced or inspected; real layout and touch checks remain
+unfinished. The independent packed-recording check passes for all five new
+clips. No simulation has passed a traffic exam.
