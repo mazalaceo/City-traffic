@@ -69,7 +69,7 @@ wide = picture(1040, 640, 1.55, [
     (R, (322, 52), 'Ж.САМБУУГИЙН ГУДАМЖ', 0, 0, 'end'), (R, (322, 52), 'МУИС →', 0, 24, 'end'),
     (R, (-108, -128), 'ИХ ТОЙРУУ', 0, 0, 'end'), (R, (-108, -128), '↙ Баруун 4 зам', 0, 24, 'end'), (R, (78, 178), 'ИХ ТОЙРУУ ↑', 0, 0, 'start')], 9, 125)
 near = picture(1040, 560, 5.6, [(P, 'Гэсэр сүм', 'Гэсэр сүм', -16, 6, 'end'), (R, (-88, 30), 'ХУВЬСГАЛЫН ЗАМ', 0, 0, 'start'), (R, (90, 8), 'САМБУУГИЙН ГУДАМЖ →', 0, 0, 'end'),
-    (R, (-44, -25), 'ИХ ТОЙРУУ', 0, 0, 'end'), (R, (-44, -25), '(Бөмбөгөр талаас)', 0, 26, 'end'), (R, (54, 43), 'ИХ ТОЙРУУ ↗', 0, 0, 'start'), (P, 'Бэтүб хийд', 'Бэтүб хийд', 16, 6, 'start')], 15, 45)
+    (R, (-44, -25), 'ИХ ТОЙРУУ', 0, 0, 'end'), (R, (-44, -25), '(Бөмбөгөр талаас)', 0, 26, 'end'), (R, (58, 29), 'ИХ ТОЙРУУ ↗', 0, 0, 'start'), (P, 'Бэтүб хийд', 'Бэтүб хийд', 16, 6, 'start')], 15, 45)
 
 open(sys.argv[3], 'w').write('''<!doctype html><meta charset="utf-8"><style>body{margin:0;width:1040px;font-family:Inter,sans-serif;background:#fff;color:#111}
 div{padding:22px 28px}h1{font-size:33px;margin:0 0 8px}p{font-size:22px;line-height:1.4;margin:6px 0}b{color:#d4351c}text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
