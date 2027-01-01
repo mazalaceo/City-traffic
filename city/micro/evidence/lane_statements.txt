@@ -1,0 +1,6 @@
+# What public texts say about the number of lanes of main roads. REPORTED. Search excerpts marked (excerpt) were not opened yet: open them before use.
+# road, from - to | lanes in all | other | date | source
+Чингэлтэйн өргөн чөлөө, 32-ын тойрог - Хайлаастын уулзвар | 4 | 1 km, 14-16 m wide | 2024-08-29 | hpa.ub.gov.mn/8226.html (read)
+Саппорогийн уулзвар - Таван шарын уулзвар | 6 | 3.5 km, to be repaired | date not checked | ikon.mn/n/3ltn, eguur.mn/658245 (excerpt)
+Толгойт - Ард Аюуш (Гэмтлийн эмнэлэг - Содон хороолол) | 6 | new road | date not checked | ipiu.mn, news 01KV2M0DV9TPS46RV152F56KJD (excerpt)
+Олимпийн гүүр (Замын цагдаагийн гүүр) | 4 | 750 m | date not checked | the same (excerpt)

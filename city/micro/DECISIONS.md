@@ -1,6 +1,14 @@
 # Decisions of the owner, the adviser and the advisory board
 Newest first. Earlier verdicts stay as they are: a new rule never turns an old FAIL into a pass.
 
+## 1 January 2027, 16:00 UTC (the adviser looked into two crossings)
+1. **Хайлаастын уулзвар:** that a light exists there is HIGHLY PROBABLE. Its timings, phases and whether it works today are UNVERIFIED. Light programs may be tried in experiments under the rules below (several programs, none chosen by its result).
+   Checked by us: the city writes 1 km from 32-ын тойрог; our maps give 988-1015 m. A second city text gives 4 km from the avenue to the Хайлааст terminus; our map gives 4.06 km.
+2. **Гэсэр сүмийн уулзвар, left turn from the south:** allowed = UNKNOWN, own green arrow = UNKNOWN, own lane = UNKNOWN. The owner cannot confirm them. All cases stay in the test; the one with the best flow is not the right one for that reason.
+   Old observations (2023, 2025) keep their date and never stand for today.
+3. Neither question stops other work.
+Found on the way, not decided yet: the same city text says the kilometre has FOUR lanes in all. Both our maps have four in EACH direction (evidence/junction_facts.csv).
+
 ## 1 January 2027 (after the report of 13:50 UTC)
 1. **Comparing maps.** Main measure: average delay per scheduled car. 20 independent, matched simulated mornings. Provisional limit 1.25 (new map / reference map). Accepted only if the
    whole 90 % range is inside the limit; clearly over it = failed; range across it = inconclusive. The existing statistical safeguards stay. Delay includes waiting to enter, unfinished trips,

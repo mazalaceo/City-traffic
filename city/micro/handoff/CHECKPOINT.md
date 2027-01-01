@@ -5,7 +5,10 @@
   The full recording (54 MB) is not in git; rebuild: `record_city.py`, `pack_city.py`. The owner has a private page with it.
 - Lane `method` (tool, resumable runner): judge is sound; second round for three simulations at once, waiting instead of failing when memory or disk is short, standing cars (`handoff/lane_briefs/method_round2.md`). Then comparison 1.
 - Lane `stand300`: counter proven not to change the traffic; 15-run spread study running. Lane `reported_lights`: 51 reported lights checked against our map; test of a light at Хайлааст with three ASSUMED programmes running. Lanes `left_turn`, `building_gap`: running.
-- After a restart of the computer: `bash S/dev/resume.sh`, `bash S/dev/wait2.sh`. Runners: `S/dev/lanes8`, `S/dev/lanes9`. Older notes follow.
+- **New, 16:05 UTC.** Adviser's evidence checked: the light at Хайлаастын уулзвар is HIGHLY PROBABLE, timings UNVERIFIED; the left turn at Гэсэр stays UNKNOWN in all three points (`../DECISIONS.md`).
+  Found on the way: the city writes that the avenue from 32-ын тойрог to Хайлаастын уулзвар has four lanes in all; BOTH our maps have four in each direction. Lane `lane_counts` (brief in `lane_briefs/`) looks for the same fault in the whole city and
+  builds a candidate for this one road. Nothing is changed in any map yet. Tests of a light at Хайлааст made on the present map must be repeated if the lanes are corrected. Comparison 1 is not touched: both maps have the same lanes there.
+- After a restart of the computer: `bash S/dev/resume.sh`, `bash S/dev/wait2.sh`. Runners: `S/dev/lanes8`, `S/dev/lanes9`, `S/dev/lanes10`. Older notes follow.
 
 **RUNNING since 1 January 2027, 10:44 UTC.** Developer lanes on the owner's Codex subscription (signed in by the owner; model and effort checked in the tool's own record; no API key):
 `jams3` (how three jams begin), `compare_maps` (comparison tool for noisy runs), then `show_jams` (recordings for the app). Two at a time. Runner `S/dev/lanes6/runner.py`
