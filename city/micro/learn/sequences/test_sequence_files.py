@@ -8,6 +8,7 @@ import sys
 
 import pytest
 
+from city.micro.learn.sequences.common import REPO
 from city.micro.learn.sequences import common, make
 from city.micro.learn.sequences.status import status
 
@@ -57,7 +58,7 @@ def test_changed_map_code_method_and_settings_refused(tmp_path, monkeypatch):
 def test_two_writers_cannot_run_together():
     with common.writer():
         command = [sys.executable, "-c", "from city.micro.learn.sequences.common import writer\nwith writer(): pass"]
-        done = subprocess.run(command, capture_output=True, text=True)
+        done = subprocess.run(command, cwd=REPO, capture_output=True, text=True)
         assert done.returncode != 0
         assert "another sequence tool" in done.stderr
     with common.writer():

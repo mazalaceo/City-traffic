@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 from xml.etree import ElementTree as ET
+from city.micro.learn.sequences.common import REPO
 from city.micro.learn.sequences import common, run
 from city.micro.learn.sequences.test_sequence_restart import tiny
 
@@ -38,7 +39,7 @@ run.check_pair=lambda *args: None
 sys.argv=['run.py',str(root),'--jobs','2','--proof']
 run.main()
 '''
-    proc = subprocess.Popen([sys.executable, '-c', script, str(root)])
+    proc = subprocess.Popen([sys.executable, '-c', script, str(root)], cwd=REPO)
     try:
         until = time.monotonic() + 40
         workers = root / 'workers.json'

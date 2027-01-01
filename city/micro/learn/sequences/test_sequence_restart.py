@@ -74,7 +74,7 @@ def stop(folder, seed, side, day, root):
 run.archive = stop
 run.sequence(root, 101, "F", read(root / "lock.json"), days=3, measured=[1,2,3])
 '''
-    killed = subprocess.run([sys.executable, "-c", script, str(parts)],
+    killed = subprocess.run([sys.executable, "-c", script, str(parts)], cwd=common.REPO,
                             env={**os.environ, "NUMBA_CACHE_DIR": str(tmp_path / "cache")},
                             capture_output=True, text=True, timeout=45)
     assert killed.returncode == -9, killed.stderr
