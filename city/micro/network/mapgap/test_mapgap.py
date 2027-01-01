@@ -82,3 +82,13 @@ def test_stand_ends_when_the_car_moves_and_knows_the_first():
     found = stands(pictures)
     assert ("a", 40, True) in found                     # the first car stood all the time
     assert ("a", 20, False) in found and len(found) == 3    # the second moved 2 m at second 20: two stands
+
+
+def test_a_trip_that_ends_on_a_ramp_piece_keeps_its_road():
+    import routes
+    names = {"a": ["a"], "b": ["b", "b~1"]}
+    routes.ramps(names, ["a", "b", "b-AddedOffRampEdge", "gone"])
+    assert names["b-AddedOffRampEdge"] == ["b~1"] and "gone" not in names
+    links = {("a", "b"), ("b", "b~1")}
+    path, why, _ = routes.translate(["a", "b", "b-AddedOffRampEdge"], ["a", "b~1"], names, links, None)
+    assert (path, why) == (["a", "b", "b~1"], "exact")

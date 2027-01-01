@@ -212,9 +212,13 @@ Numbers are distinct cars lifted. A "seed" is one random draw of trips and drivi
 |---|---|---|
 | **frozen map (bench60), empty-road routes: the control** | **48** | **71** |
 | gate limit (1.25 x) | 60 | 88 |
-| **the MAP itself:** v25p, trips start and end where the frozen ones do | 160 (FAIL) | 152 (FAIL) |
+| **the MAP itself:** v25p, trips start and end where the frozen ones do (corrected, see below) | 203 (FAIL) | 203 (FAIL) |
 | v25p, trips from buildings | 1,474 (FAIL) | 1,754 (FAIL) |
 | v25b (v25p with lane counts from reports), trips from buildings | 1,390 (FAIL) | 1,920 (FAIL) |
+
+**Correction, 1 January 2027.** The third row used to say 160 and 152. In that test 350 of the 26,352 trips (1.3 %) started on a ramp piece that the new map does not have,
+and the route finder silently let them drive only their last road. `control.py` now translates such pieces and stops with an error if a route does not start and end where
+its trip does. That both seeds give 203 is a coincidence: different cars at different times, 12 cars in both. The other rows are not affected.
 
 So v25p is **not accepted**, on both seeds. Correcting the speeds helped the frozen map a lot (205 -> 48) and the building trips little.
 The reported lane counts (v25b) do not help clearly either: fewer cars lifted on one seed, more on the other.
@@ -224,9 +228,9 @@ a proof). They are never models to use (`diagnostics/`).
 
 | test on v25p, seed 42 | cars lifted | reading |
 |---|---:|---|
-| main-road trips | 160 | start of the scale (0 %) |
+| main-road trips | 203 (was 160) | start of the scale (0 %) |
 | building trips, small-street part cut off at both ends (`trim.py`) | 1,432 | 97 % of the gap to 1,474 stays: joining from small streets is NOT the main cause |
-| main-road trips plus 3,139 more cars, same total kilometres as the line above (`more.py`) | 421 | 21 % of the gap to 1,432: more driving alone explains only a part |
+| main-road trips plus 3,139 more cars, same total kilometres as the line above (`more.py`) | 421 (still with the 350 short trips) | 18 % of the gap to 1,432 (was 21 %): more driving alone explains only a part |
 
 So most of it comes from WHERE the building trips drive: more cars want certain junctions, for example 47.92142, 106.90033 (2,317
 against 1,561) and 47.92402, 106.96614 (1,691 against 1,190), and left turns at lights rise 26 % while main-road kilometres rise 10.5-12 %

@@ -5,6 +5,9 @@
 "Lifted" means: SUMO removes a car that has stood still for 300 s and puts it back further along its route. We used the
 number of lifted cars as a sign of artificial jams. Trips: 30 % (26,352 cars). Frozen map = bench60, new map = v25p.
 
+> **Under correction, 1 January 2027.** 350 of the 26,352 trips (1.3 %) drove only their last road in both new-map runs. The third row of table 1 is now **203 / 203** cars
+> lifted instead of 160 / 152. The "frozen routes" run and everything that uses it (table 2, places) is being run again. Until then read the numbers below as provisional.
+
 ## Plain summary
 
 1. **The route choice is not the main reason.** When the cars on the new map drive the frozen map's routes, most or all of the extra

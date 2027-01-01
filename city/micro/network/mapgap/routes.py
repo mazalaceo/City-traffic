@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 from collections import Counter, defaultdict
-from itertools import pairwise
+from itertools import groupby, pairwise
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -83,6 +83,15 @@ def pieces():
             for e, parts in found.items() if parts}
 
 
+def ramps(names, roads):
+    """Ramp pieces of the old map that the new map lacks: the exit ramp's is the last piece of its road,
+    the entry ramp's the first.  Without this, trips that end there counted as "missing end"."""
+    for e in set(roads) - set(names):
+        for mark, which in (("-AddedOffRampEdge", -1), ("-AddedOnRampEdge", 0)):
+            if e.endswith(mark) and e[:-len(mark)] in names:
+                names[e] = [names[e[:-len(mark)]][which]]
+
+
 def bridges(links, lengths, names):
     # Only cross short new connectors. Never skip a mapped piece.
     known = {p for parts in names.values() for p in parts}
@@ -108,7 +117,7 @@ def bridges(links, lengths, names):
 
 
 def translate(old, new, names, links, bridge):
-    path = [p for e in old for p in names.get(e, ())]
+    path = [p for p, _ in groupby(p for e in old for p in names.get(e, ()))]      # a ramp piece repeats its road's
     if old[0] not in names or old[-1] not in names:
         return None, "missing end", old[0] + " " + old[-1]
     if (path[0], path[-1]) != (new[0], new[-1]):
@@ -135,6 +144,7 @@ def prepare():
         edge = el.get("id")
         if el.tag == "edge" and edge in lengths and edge not in names:
             names[edge] = [edge]
+    ramps(names, [e for seed in SEEDS for _, route in sample("control", seed).values() for e in route])
     bridge = bridges(links, lengths, names)
     exceptions = []
     for seed in SEEDS:
