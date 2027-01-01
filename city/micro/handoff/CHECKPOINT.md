@@ -1,7 +1,11 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
-**NOW (1 January 2027, 14:10 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`. Next: lanes `method` (tool + resumable runner),
-`stand300` (count standing cars while simulating), `left_turn`, `building_gap`, `city_view`; then comparison 1 (20 sequences, two maps; about 16 hours of computing). Older notes follow.
+**NOW (1 January 2027, 15:45 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`. The comparison has NOT run yet.
+- Lane `city_view`: reviewed, two rounds, in the project (`city/view/CITY_PLAN.md`, `UNKNOWN_REVIEW.md`; player in `city/micro/viewer/city_*`). Whole morning, 26,352 cars, follow a car, longest queues, reason for standing (33 % of stops: cause not recorded).
+  The full recording (54 MB) is not in git; rebuild: `record_city.py`, `pack_city.py`. The owner has a private page with it.
+- Lane `method` (tool, resumable runner): judge is sound; second round for three simulations at once, waiting instead of failing when memory or disk is short, standing cars (`handoff/lane_briefs/method_round2.md`). Then comparison 1.
+- Lane `stand300`: counter proven not to change the traffic; 15-run spread study running. Lane `reported_lights`: 51 reported lights checked against our map; test of a light at Хайлааст with three ASSUMED programmes running. Lanes `left_turn`, `building_gap`: running.
+- After a restart of the computer: `bash S/dev/resume.sh`, `bash S/dev/wait2.sh`. Runners: `S/dev/lanes8`, `S/dev/lanes9`. Older notes follow.
 
 **RUNNING since 1 January 2027, 10:44 UTC.** Developer lanes on the owner's Codex subscription (signed in by the owner; model and effort checked in the tool's own record; no API key):
 `jams3` (how three jams begin), `compare_maps` (comparison tool for noisy runs), then `show_jams` (recordings for the app). Two at a time. Runner `S/dev/lanes6/runner.py`

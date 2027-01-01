@@ -1,0 +1,108 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "direct_counts": {
+    "1": 46221,
+    "2": 68315,
+    "0": 18632,
+    "4": 6945,
+    "3": 2312,
+    "5": 138,
+    "8": 7
+  },
+  "root_counts": {
+    "1": 81189,
+    "0": 47332,
+    "4": 8480,
+    "3": 5069,
+    "5": 492,
+    "8": 8
+  },
+  "unknown_root_share": 0.3319913025180613,
+  "observations": 142570,
+  "audited_cars": 34,
+  "peak_time": 2572,
+  "peak_cars": 4352,
+  "interpolation": {
+    "status": "VERIFIED SOFTWARE TEST",
+    "samples": 4670070,
+    "excluded": 2946659,
+    "rms_m": 0.649196,
+    "p95_upper_m": 1.44,
+    "max_m": 15.4996
+  },
+  "selection": {
+    "status": "VERIFIED (source logs); SOFTWARE TEST",
+    "rule": "CITY_PLAN.md",
+    "counts": [
+      [
+        2,
+        "chance1000_20"
+      ],
+      [
+        3,
+        "chance1000_18"
+      ],
+      [
+        3,
+        "chance2000_18"
+      ],
+      [
+        4,
+        "day_017"
+      ],
+      [
+        5,
+        "chance1000_19"
+      ],
+      [
+        8,
+        "chance2000_17"
+      ],
+      [
+        8,
+        "day_016"
+      ],
+      [
+        14,
+        "chance2000_19"
+      ],
+      [
+        14,
+        "day_020"
+      ],
+      [
+        19,
+        "day_019"
+      ],
+      [
+        28,
+        "chance2000_20"
+      ],
+      [
+        28,
+        "day_018"
+      ],
+      [
+        32,
+        "chance1000_16"
+      ],
+      [
+        32,
+        "chance1000_17"
+      ],
+      [
+        91,
+        "chance2000_16"
+      ]
+    ],
+    "selected": "chance2000_19",
+    "lifts": 14
+  },
+  "replay": {
+    "trips": 26352,
+    "lifts": 14,
+    "seconds": 547.574,
+    "all_trip_attributes_match": true,
+    "entire_lift_sequence_matches": true
+  }
+}

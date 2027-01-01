@@ -1,5 +1,141 @@
 # Ulaanbaatar offline map
 
+## Explore every car across the city
+
+VERIFIED (`CITY_PLAN.md`, `city-proof.json`, `CITY_AUDIT.md`). The **Explore every
+car · whole city** link opens `city.html`. The original model and all eleven
+recordings still open as before. The new whole-city package is generated under
+`.work/city/package/`, deliberately outside git. A fresh checkout also includes
+the **five-minute district sample** link; this is an extract, not a new run.
+Copy the complete generated package to share it, and open its `index.html`.
+It uses local script files, no server, downloads, external fonts or network.
+Real-phone file access depends on the browser, as with the older page.
+
+ASSUMED controls. Drag or pinch the map, or use the zoom buttons. Road colour
+shows mean recorded speed or whether standing cars are present. Grey means
+no recorded cars, not a freely flowing street. At close range car rectangles
+have their actual default simulator dimensions, five by 1.8 metres; the point
+is the front bumper. Tap a car, enter its exact number (the `v` is optional),
+or choose a random car currently on the recorded roads. Following centres
+the camera until you drag or press **Stop following**. The solid route is
+the route through the current road; dashed roads are still ahead. Start and
+end are road endpoints, not building addresses. Departure is scheduled;
+planned arrival is unknown because the input has no such field. Delay is
+SUMO driving time lost plus entry delay. A removal is never interpolated.
+
+ASSUMED queue definition: the largest contiguous standing group on one lane,
+with adjacent front bumpers at most 15 metres apart. This excludes separate
+lanes, even at the same junction. **Longest wait now** uses SUMO's current
+continuous stop. The whole-city clock starts at 08:00 (as in the other recordings) by choice, not observation.
+MAPPED (OpenStreetMap via v25p) road names are retained, including Mongolian;
+missing names stay unknown. A mapped name is not translated or invented.
+
+VERIFIED (source headers and replay proof). The selected D_s42 morning is the
+middle of all fifteen lift counts, with folder names breaking ties. Every
+trip outcome and ordered lift must repeat before packaging is allowed.
+The original 300-second removal setting reproduces a known simulation fault;
+it is not a repair. This is one SOFTWARE TEST, not a congestion comparison.
+No conclusion about Ulaanbaatar traffic follows from it.
+
+### Make and check the city recording
+
+Set `DATA_ROOT` to the supplied read-only data root; run from the project root.
+No installs or network are needed. The recorder checks `free -m` for at least
+4000 MB, uses one thread and stops a run after 1190 wall-clock seconds.
+Run these commands sequentially, with no other heavy process running.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 city/view/record_city.py "$DATA_ROOT/learned/D_s42" "$DATA_ROOT/v25p/working.net.xml.gz" city/view/.work/city/raw
+python3 city/view/pack_city.py city/view/.work/city/raw "$DATA_ROOT/v25p/working.net.xml.gz" "$DATA_ROOT/learned/D_s42/day_019/routes.rou.xml" city/view/.work/city/package city/view/city_sample
+python3 city/view/verify_city.py city/view/.work/city/raw city/view/.work/city/package city/view/city-audit.json --data "$DATA_ROOT/learned/D_s42" --net "$DATA_ROOT/v25p/working.net.xml.gz"
+python3 city/view/build.py city/view
+node city/view/test_city_browser.js city/view/.work/city/package city/view/.work/city/screens
+python3 -m pytest -q -p no:cacheprovider city/view city/micro/viewer/tests
+```
+
+VERIFIED (`record_city.py`). Five-minute files are closed as soon as finished.
+A completed run is reused only after checking every saved output fingerprint,
+all source fingerprints, and the original trips and lifts again. An interrupted
+run restarts from zero: completed pieces alone are not a simulator checkpoint.
+It does not pretend to resume the simulator's random state from positions.
+Partial output is never packaged. A fingerprint is a short identifier of file
+bytes, used to refuse mixed inputs. The original header paths are obsolete;
+the runner maps their basenames to the supplied data, refusing unknown options.
+
+VERIFIED sharing command. `python3 city/view/build.py city/view/.work/city/share
+--city-package city/view/.work/city/package` includes the whole recording and
+the existing application with its eleven recordings, below 60 MB in total.
+Open that folder's `index.html`, or its `city.html` for the explorer. The sharing
+copy compresses the older frozen city JSON and restores the identical bytes
+with a local script before starting the old app. The original checked-in JSON
+stays unchanged. A unit test checks both Python and JavaScript restoration.
+The combined copy omits the separate district sample. That extract lives in
+`city_sample/` for tests and is under two MB. Use a fresh sharing folder.
+
+### How reasons and pieces work
+
+VERIFIED (`city_probe.cpp`, `city_queries.h`). The recorder queries the installed
+SUMO library directly without a network socket. Position, lane, speed, heading,
+route progress, continuous waiting time and driving delay are sampled every
+two seconds. Every five seconds it queries each car stopped longer than ten
+seconds, and its complete chain of close standing leaders. It also records
+the simulator's pending departures. The raw query includes next route lights,
+conflicting vehicles, the next connection, downstream cars, usable lanes and
+lane-change flags. A leader is the car ahead; a conflicting car has a crossing
+path, but is not necessarily blocking this car.
+
+ASSUMED conservative evidence rules (`city_reasons.py`). A close stopped
+leader leads to that car's reason at the same instant. A nearby red on this
+car's route supports a red-light explanation. Giving way also requires a
+closed route connection reporting a conflict and nearby cars to which SUMO
+says this car must respond. No room requires a closed connection without a
+conflict and inadequate recorded downstream space. Needing another lane
+requires SUMO's blocked strategic lane-change flags and no continuation from
+this lane. Multiple physical constraints may coexist; these queries are not
+a simulator causal oracle. Unresolved, circular or missing chains stay unknown.
+Unknown share counts unresolved roots among sampled stops over ten seconds;
+pending entry counts are separate. The page shows evidence time and links
+to the root car, conflicting car or red stop line. Reasons between queries
+can be up to five seconds old; short new stops may not yet have an explanation.
+
+VERIFIED (`city_codec.py`, `city_map.py`, `verify_city.py`). A piece stores successive numeric
+differences separately for each car, then compresses them without losing data.
+The browser loads nearby five-minute pieces and the selected car's route group,
+then drops distant time pieces. Road lines are cached between canvas drawings.
+Map shapes also use exact integer differences. The browser uses numeric road
+and lane indices instead of raw source IDs; full IDs remain in raw evidence.
+Every mapped road line, name, lane-to-road index and junction flag is checked
+against v25p when the verifier receives `--net`.
+Interpolation means moving smoothly between recorded points. The measured
+midpoint errors, excluded lane changes/removals, and the 0.1 m coordinate
+rounding are reported in `city-proof.json` and the page. There is no claimed
+error bound for sharp turns, new departures or gaps between observations.
+
+VERIFIED (tests and audit). The tiny simulated red-light queue checks a red,
+standing leaders and pending entry against known construction. Separate made-up
+query cases check yielding, downstream room, blocked lane changes, cycles and
+ambiguity; these latter cases do not establish that a real simulator exposes
+every cause. `CITY_AUDIT.md` checks distinct cars distributed over the city
+morning against raw queries. `test_city_logic.js` runs without a browser.
+`test_city_browser.js` is the strict reviewer command for file loading, phone
+layout, first picture and 6000-car rendering. The rendering load is explicitly
+synthetic and makes no traffic claim. If Chromium cannot start, that browser
+claim remains unmeasured; Node cannot verify layout or frames per second.
+
+VERIFIED (this round's commands; `REPORT.md`). Full regression: **54 passed,
+4 failed** in 49.30 seconds. All four failures are browser startup failures:
+`sandbox_host_linux.cc:41`, `shutdown: Operation not permitted`. No browser
+check was skipped or weakened. The extra Node page test passes at simulated
+1280 and 390 pixel widths, including local-script loading, cause links,
+selection, route drawing, controls and 6000-car canvas commands. This does
+not establish layout, real-phone operation, first-picture time or frame rate.
+The independent raw-data check passes 7,616,729 position rows, 142,805 reason
+rows, 9,034 pending-entry observations and 34 distinct audited city cars.
+Unknown roots under the current rules account for 33.2% of 142,570 long-stop observations.
+The combined app and whole morning fit below 60 MB; the district sample is
+under 0.83 MB. Final measured totals and test results are in `REPORT.md`.
+
 ## Open it
 
 Open `index.html` in a browser. On a phone, copy the **whole folder** first. If you received a zip, extract it. Use a browser that can open local HTML with neighbouring scripts. A file preview may only show a still page. The address should start with `file://`. You can go offline.
@@ -257,3 +393,49 @@ duplicate lift markers and checks the one-second marker offset. Selection,
 geometry and header parsing share exporter helpers; position and signal
 comparisons use a separate loop. This is not a wholly independent parser or
 a traffic-validation exam.
+
+## Sceptical review repairs
+
+VERIFIED (`REVIEW.md`, regression tests and REPORT.md). Exact chunk-boundary
+interpolation, completed/removed route display, curved-road queues, drag
+thresholds and stop-line links were repaired. Red links use the mapped
+signal/link stop line; raw queries had stored the current lane end. Catalogs,
+routes, reason labels/targets and unknown-share totals are now source checked.
+ASSUMED historical route progress after a removal is uncertain and shown grey.
+Queue gaps on external roads use distance along the mapped centre line; internal
+lanes without road geometry retain the approximate spatial grouping rule.
+UNKNOWN: browser acceptance and live known-answer tests for non-red causes
+remain open. Candidate wording is deliberate, not evidence of a unique cause.
+
+## Repair round: crossings, stops and the first view
+
+MAPPED (OpenStreetMap via v25p): the city includes junction surfaces and turning
+paths used by recorded cars. All junction surfaces are kept. Numeric differences
+compress their coordinates without changing them. Yard/residential road types
+fade at wide zoom; main roads have a wider display stroke. These are ASSUMED
+drawing choices, not changes to road capacity.
+VERIFIED: one repeat records downstream free space/tail speed, side neighbours,
+stop-state flags, age and nearby walkers. All trips/lifts and position pieces
+must match. `unknown-before.json` freezes a seed-2027 reservoir of sixty old
+unknown observations. `UNKNOWN_REVIEW.md` contains the before/after table and
+raw observations; cases were not resampled after viewing the result. Unknown
+causes remain unknown even with priority traffic, walkers or cars alongside.
+The extra sentence states only what was recorded.
+ASSUMED: start at the centre, six kilometres across, at peak car count. Queue
+markers and the street-named list cover the whole recording. Selection zoom
+shows a five-metre car at least twelve pixels long. A dark front shows direction;
+red rear marks show standing/slowing from sampled speeds, not recorded lamp bits.
+Signal bars show recorded colours; grey means no colour was recorded at that
+instant. Red links still jump to the mapped stop line. Fixed-text Mongolian
+is machine-written and must be checked. Dynamic explanations remain English.
+REPORTED (chief engineer, previous build): first picture 1.2/1.0 s and 57/50 fps
+at 1280/390 px with 6000 cars. These measurements do not certify this revision.
+
+VERIFIED (`UNKNOWN_REVIEW.md`): the frozen sixty old unknown observations now
+contain 41 unknown, 12 without insertion space in their chosen next lane, six
+red-light roots and one recorded yielding constraint. The chosen connection
+matters: v32641 cannot use the free space in other lanes. Full-morning rule-based
+unknowns fall from 42.95% to 33.20%; these are observed constraints, not unique
+causal proofs. `audit_unknown.py` preserves the frozen file if it exists; do not
+delete it to select a more favourable sample. The before file must be generated
+before recording/rule changes when starting a different study.

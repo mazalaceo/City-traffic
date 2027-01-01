@@ -1,5 +1,48 @@
 # Reading a vehicle recording
 
+## Whole-city explorer
+
+VERIFIED (`city_*.js` and `../../view/README.md`). `city.html` is a separate
+whole-city player; the existing ubtrace player and comparison checks are kept.
+The city player reads a losslessly compressed `citytrace` recording, not an
+ubtrace. `city_data.js` opens local scripts and limits the time-piece cache;
+`city_logic.js` decodes positions and resolves leader chains; `city_draw.js`
+draws road colours, route progress and cars; `city_app.js` connects the controls.
+`city.css` supplies the phone and laptop layout. `inflate.js` is the existing
+offline decompressor, shared unchanged.
+
+ASSUMED display rules and limits are explained in the main README. Causes
+come from conservative rules over VERIFIED simulator queries. Unknown remains
+unknown. The three permanent warnings apply at every zoom and scroll position.
+MAPPED street names come directly from OpenStreetMap in v25p. Every recording
+is a SOFTWARE TEST and no simulation here has passed a traffic exam.
+
+VERIFIED format (`city_codec.py`). Local scripts call `CityData.receive` with
+a key and base64 gzip bytes. Most pieces contain UTF-8 JSON. Position pieces
+start with `CTD4`, a two-byte frame count, a four-byte car-segment count and
+two-byte absolute sample times, all little endian. Next are 3600 signed
+two-byte integer sine values scaled by 10000. All segment headers follow:
+two-byte car index, first frame index and sample count. Nine separate columns
+hold lane index, x, y, heading, speed, waiting time, driving loss, route index
+and removal epoch. Signed successive differences use zigzag base-128 integers.
+X/y are decimetres, heading tenths of degrees, speed centimetres/second, loss
+tenths of seconds; others are whole units. Each column starts from zero.
+Each column covers all segments before the next column starts. Columns are
+written in order: lane, heading, speed, x, y, wait, loss, route,
+epoch. After the first x/y, the predictor uses average endpoint velocities
+over two seconds; the file stores the exact remaining integer difference.
+Integer arithmetic and the supplied sine table keep both decoders identical.
+A new segment follows a recording gap; a changed removal epoch prevents
+interpolation across a lift. A zigzag integer stores positive and negative
+whole numbers without wasting space. The independent decoder compares every
+saved field against the raw simulator recording.
+
+VERIFIED (`city_map.py`). Map JSON carries a base64 `shapes` field. Each road
+has a signed base-128 point count followed by x/y differences in decimetres;
+coordinates restart from zero at each road. Restore these shapes before drawing.
+The browser uses road/lane indices and internal-junction flags; raw source IDs
+remain in recorder evidence. Mapped road names and every shape point are kept.
+
 A **ubtrace** is a list of recorded moments from SUMO. The viewer plays those moments on a map. It can also show queues, lights, turns and individual paths. Every run is a **SOFTWARE TEST**. Real traffic is unknown.
 
 For the whole application, follow [the offline map instructions](../../view/README.md). For just one recording, run this command from the project root with your own input file.

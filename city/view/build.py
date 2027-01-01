@@ -1,8 +1,12 @@
 """Rebuild the offline city and viewer with the bundled recordings or with ubtrace JSON files."""
 import argparse
+import base64
 import csv
+import gzip
+import zlib
 import json
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -128,7 +132,14 @@ def write_recordings(folder, sources, refresh_place=False):
     return rows
 
 
-def build(out, sources, place_clips=None, learned_clips=None):
+def sharing_gzip(data):
+    encoder=zlib.compressobj(9,zlib.DEFLATED,31,9,zlib.Z_FILTERED)
+    return min([gzip.compress(data,mtime=0),encoder.compress(data)+encoder.flush()],key=len)
+
+
+def build(out, sources, place_clips=None, learned_clips=None, city_package=None):
+    if city_package and out.resolve()==HERE.resolve():
+        raise ValueError('Use a separate folder for a combined sharing copy')
     page = city_page()
     viewer = make_page.render("Vehicle simulation", "").replace(
         '<script type="application/octet-stream" id="data">',
@@ -174,6 +185,45 @@ def build(out, sources, place_clips=None, learned_clips=None):
             raise ValueError("Offline app exceeds 15 MB")
         for file in folder.iterdir():
             file.replace(out / file.name)
+    # The old collection remains independent of the whole-city recording.
+    player = MICRO / 'viewer'
+    source = '.work/city/package/'
+    if city_package:
+        shutil.copytree(city_package, out / 'whole-city', dirs_exist_ok=True)
+        source = 'whole-city/'
+        # The combined page uses the player at the root; retain only data here.
+        for name in ('index.html','city.css','city_data.js','city_logic.js','city_draw.js','city_app.js','city_words.js','inflate.js','position-cache.json','checks.json'):
+            (out/'whole-city'/name).unlink(missing_ok=True)
+    if not city_package and (HERE / 'city_sample').exists():
+        for file in (HERE / 'city_sample').glob('*.js'):
+            if file.stem in ('map','run','catalog','junctions') or file.stem.startswith(('cars-','positions-','reasons-')):
+                shutil.copyfile(file, out / ('city-sample-' + file.name))
+    for name in ('city.css','city_data.js','city_logic.js','city_draw.js','city_app.js', 'city_words.js','inflate.js'):
+        shutil.copyfile(player / name, out / name)
+    explorer = (player / 'city.html').read_text().replace('<body>', '<body data-source="'+source+'">')
+    explorer = explorer.replace('href="../../../index.html"', 'href="index.html"')
+    if city_package:
+        explorer=explorer.replace('    <a href="city.html?sample=1" id="sampleLink">Open the five-minute district sample</a>\n','')
+        # Restore the identical frozen JSON before the old map code starts.
+        original=(out/'index.html').read_bytes()
+        start=original.index(TAG)+len(TAG);stop=original.index(b'</script>',start)
+        packed=base64.b64encode(sharing_gzip(original[start:stop])).decode('ascii')
+        (out/'index-data.js').write_text('document.getElementById("data").textContent = new TextDecoder().decode(gunzip(Uint8Array.from(atob("'+packed+'"), c => c.charCodeAt(0))));\n')
+        boot=b'<script src="inflate.js"></script><script src="index-data.js"></script>'
+        (out/'index.html').write_bytes(original[:start]+b'</script>'+boot+original[stop+9:])
+    (out / 'city.html').write_text(explorer)
+    if city_package:
+        manifest_json=(out/'manifest.js').read_text().removeprefix(PREFIX).rstrip(';\n')
+        manifest_data=base64.b64encode(sharing_gzip(manifest_json.encode())).decode('ascii')
+        (out/'manifest.js').write_text('window.recordings=JSON.parse(new TextDecoder().decode(gunzip(Uint8Array.from(atob("'+manifest_data+'"),c=>c.charCodeAt(0)))));')
+        city_boot=(out/'index.html').read_text().replace('<script src="manifest.js">','<script src="inflate.js"></script><script src="manifest.js">')
+        (out/'index.html').write_text(city_boot)
+        original_viewer=(out/'viewer.html').read_bytes()
+        viewer_data=base64.b64encode(sharing_gzip(original_viewer)).decode('ascii')
+        (out/'viewer.html').write_text('<!doctype html><meta charset="utf-8"><script src="inflate.js"></script><script>document.write(new TextDecoder().decode(gunzip(Uint8Array.from(atob("'+viewer_data+'"),c=>c.charCodeAt(0)))));</script>')
+        total=sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
+        if total>60_000_000:
+            raise ValueError(f'Combined sharing copy exceeds sixty MB: {total}')
     print(f"Wrote {out / 'index.html'}, viewer.html, manifest.js and {len(rows)} recordings")
 
 
@@ -183,8 +233,9 @@ if __name__ == "__main__":
     parser.add_argument("traces", type=Path, nargs="*")
     parser.add_argument("--place-clips", type=Path)
     parser.add_argument("--learned-clips", type=Path)
+    parser.add_argument("--city-package", type=Path)
     args = parser.parse_args()
     try:
-        build(args.folder, args.traces, args.place_clips, args.learned_clips)
+        build(args.folder, args.traces, args.place_clips, args.learned_clips, args.city_package)
     except (ValueError, OSError, make_page.TraceError) as error:
         parser.error(str(error))

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the vehicle simulation · Ulaanbaatar</title>
+<link rel="stylesheet" href="city.css">
+<body data-source=".work/city/package/">
+<header>
+  <strong>UNVALIDATED DIAGNOSTIC SIMULATION - not real traffic</strong>
+  <span>30 % of the cars · map not accepted yet</span>
+</header>
+<p id="intro">A computer simulation of one of 20 learned mornings, with 30 % of the cars, from 08:00 to 09:30.</p>
+<main>
+  <div id="toolbar"><button id="language">Монгол</button><small id="translation"></small>
+    <a href="index.html" id="back">Existing map and 11 recordings</a>
+    <a href="city.html?sample=1" id="sampleLink">Open the five-minute district sample</a>
+    <form id="search"><label id="carLabel" for="car">Car number</label> <input id="car" placeholder="e.g. v1234" autocomplete="off"><button id="find">Find</button></form>
+    <button id="random">Take me to a random car</button>
+    <button id="queue">Biggest queue now</button><button id="longest">Longest wait now</button>
+    <label><span id="colourLabel">Road colours</span> <select id="colour"><option value="speed">Speed</option><option value="standing">Standing cars</option></select></label>
+  </div>
+  <section id="scene" aria-label="Simulation map">
+    <canvas id="map" aria-label="Drag to move, pinch or use buttons to zoom; tap a car to follow it"></canvas>
+    <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="all">Whole city</button><button id="reset">City centre</button></div>
+    <div id="legend">Blue: moving · orange: slow · red: standing · grey: no cars recorded</div>
+  </section>
+  <div id="controls">
+    <button id="play" disabled>Play</button>
+    <label><span id="speedLabel">Speed</span> <select id="speed"><option>1</option><option>5</option><option selected>20</option><option>60</option></select>×</label>
+    <output id="clock">08:00:02</output>
+    <input id="time" type="range" min="2" max="5398" step="1" value="2" aria-label="Simulation time">
+  </div>
+  <p id="status" role="status">Opening the recording…</p>
+  <div id="sidebar"><section id="queues"><h2 id="queueTitle">Longest queues now</h2><div id="queueList"></div></section>
+  <aside id="detail" aria-live="polite"><h1 id="exploreTitle">Explore the morning</h1><p>Zoom in to see individual cars at their true size. Tap a car to follow its whole trip.</p></aside></div>
+  <details id="evidence"><summary id="evidenceTitle">How we know this</summary><p>SOFTWARE TEST. No simulation here has passed an exam. Road names and shapes are MAPPED (OpenStreetMap). Car states are VERIFIED from SUMO, not from the streets. Demand and explanation rules are ASSUMED. The reason is the latest simulator evidence, refreshed every five seconds; ambiguity stays unknown.</p><p id="quality"></p></details>
+</main>
+<script src="inflate.js"></script><script src="city_logic.js"></script><script src="city_data.js"></script><script src="city_draw.js"></script><script src="city_words.js"></script><script src="city_app.js"></script>
+</body>
+</html>
