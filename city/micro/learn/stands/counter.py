@@ -26,6 +26,11 @@ def digest(path):
 
 def save(path, value):
     path = Path(path)
+    # Flush referenced outputs before publishing any completion record.
+    for sibling in path.parent.iterdir():
+        if sibling.is_file() and not sibling.is_symlink():
+            with sibling.open('rb') as stream:
+                os.fsync(stream.fileno())
     temporary = path.with_suffix(path.suffix + '.part')
     with temporary.open('w') as stream:
         json.dump(value, stream, indent=2, sort_keys=True)
@@ -33,12 +38,25 @@ def save(path, value):
         stream.flush()
         os.fsync(stream.fileno())
     temporary.replace(path)
+    parent = path.parent.resolve()
+    stop = HERE if parent == HERE or HERE in parent.parents else parent
+    while True:
+        directory = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+        if parent == stop:
+            break
+        parent = parent.parent
 
 
 def lifts(path):
     result = []
     for line in Path(path).read_text().splitlines():
         match = re.search(r"Teleporting vehicle '([^']+)'.*time=([0-9.]+)", line)
+        if "Teleporting vehicle '" in line and match is None:
+            raise ValueError('missing or invalid teleport time')
         if match:
             result.append((match[1], float(match[2].rstrip('.')), re.sub(r'time=[0-9.]+', 'time=', line)))
     return result
@@ -160,6 +178,8 @@ def execute(command, folder, begin, end, method='libsumo', timeout=1190):
     folder.mkdir(parents=True, exist_ok=True)
     if not (0 < timeout <= 1190) or end <= begin or int(end - begin) != end - begin:
         raise ValueError('invalid time window or wall limit')
+    if begin != int(begin) or end != int(end):
+        raise ValueError('whole-second window boundaries required')
     if method not in ('plain', 'pipe', 'libsumo'):
         raise ValueError('unknown method')
     # One observer per directory. Failed attempts remain visibly incomplete.
@@ -243,6 +263,8 @@ def execute(command, folder, begin, end, method='libsumo', timeout=1190):
                   stand300_ids=sorted({r['car'] for r in events}), scheduled=len(trip),
                   outside_cars=len(outside), never_entered=sum(r['never_entered'] for r in outside),
                   lifts=len(lifts(folder / 'sumo.log')))
+    if method == 'plain':
+        result.update(stand300=None, stand_events=None, stand300_ids=None)
     result['outputs'] = {name: digest(folder / name) for name in
                          ('tripinfo.xml', 'sumo.log', 'stands.jsonl', 'outside.json')}
     save(folder / 'result.json', result)

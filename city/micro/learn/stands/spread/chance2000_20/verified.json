@@ -1,0 +1,45 @@
+{
+  "begin": 0.0,
+  "delay_lower_s": 119.04182339101395,
+  "delay_upper_s": 121.81008955676992,
+  "end": 5399.0,
+  "inputs": {
+    "code": {
+      "counter.py": "9f67c460f9e437a7f91441ffc29a82d438b032ec4ff4e53035921866914a8cc7",
+      "probe.cpp": "a1f99c9d4dfd3ed265f04863597f08b6e8860573d4b56c0be3545d5d03e0c134",
+      "spread.py": "2fb3f42492c912e26d11813b769dd2d02bd5fe212d4381b2579045c49ac7764d",
+      "stand_probe": "24a765786f31f4306683a866287336c759ed431360a73dd2bad68566c727137c",
+      "validate.py": "6840989dc2d111458fc5954f1bfc448d5e80d8259e7e5b28e28f407c3130d11b"
+    },
+    "method": "pipe",
+    "net": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+    "routes": "d56d6a27d426b28cfe16cf89aa1e68d5beb0c99d215e1a47908eebc9ce2f92c1",
+    "source_log": "2064cb09a79bc1ebabc1e795b217f277f88471b0b06a9329e8363f319c1123e5",
+    "source_routes": null,
+    "source_trip": "9473020131ce2517e15bcab2b87e9696b5e0164eb648d89d99a56f7dd8080814"
+  },
+  "learned_day": 20,
+  "lifted_cars": 27,
+  "lifts": 28,
+  "never_entered": 0,
+  "not_finished": 6,
+  "retained": {
+    "command.json": "e9f4edb2a4dda55d7ba5e5f4201a74e4da912d65237c0f209b850f215a058c4d",
+    "inputs.json": "5fd511ecb62d6e0e43fe9941c5eaa71aa5e00d87c4f5dd022cb06d3621f7258e",
+    "outside.json": "b5c04297d6fd542b8f98528a59168a4ad190c04e885ef8c8e27ee86d3ec99ca3",
+    "result.json": "3bc02c64ef7d47a4cd6356595fecd6742f435204e3dae961c8a72290b2abdf61",
+    "stands.jsonl": "d8e5b4acbca2f757aa9ab961c23b83309ad7785aaed9052fd09d9397bd0d4642",
+    "sumo.log": "73177bdaad3e9f8295e26b964c55fa7e4ae2112133123f92a81e81909c598886"
+  },
+  "routes_exit_times_checked": false,
+  "run": "chance2000_20",
+  "runs_preserve_source": true,
+  "scheduled": 26352,
+  "seconds": 734.472,
+  "seed": 44020,
+  "simulator_peak_kib": 1998056,
+  "stand300": 1,
+  "stand_events": 1,
+  "status": "VERIFIED SOFTWARE TEST",
+  "teleport_s": 300.0
+}

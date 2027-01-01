@@ -1,0 +1,32 @@
+{
+  "libsumo/tripinfo.xml": {
+    "bytes": 2915145,
+    "gzip_sha256": "38a06e4c87178e00b669c7890e8c966e928dbae38aa90c27612086146290b8ce",
+    "original_sha256": "a55443f0c137f14e08a1ca85cbc2e4fbabcaf05929d189aa48e34f982b774578"
+  },
+  "libsumo/vehroute.xml": {
+    "bytes": 12889744,
+    "gzip_sha256": "bf608eccc55a0bf7af34e428a078105002abda6923ec67b41b5ef874e7ae4568",
+    "original_sha256": "49c5e161f14e91ab34783768049eeee0f6058244b978485cb8f72dfc4a705cc1"
+  },
+  "pipe/tripinfo.xml": {
+    "bytes": 3025386,
+    "gzip_sha256": "8fe2b295de686c127b4518f8e72afcf0b9b5e3993bfa998fb5c0e60aa1b89a3b",
+    "original_sha256": "39162a61c9d399c5366dc8bdaf5f45356e615e9d0438576dead71e37018687a7"
+  },
+  "pipe/vehroute.xml": {
+    "bytes": 12889786,
+    "gzip_sha256": "69b084730bc3ac3a33a45ae4f7923307058868ae894c24efd4aaa6476bd9a58a",
+    "original_sha256": "30ed97646ef7367534b3c1746b36530663ec920791ef4dd37dc1c6806c329946"
+  },
+  "plain/tripinfo.xml": {
+    "bytes": 2915142,
+    "gzip_sha256": "329493bda6da2bf277e93aff6ad99246befc1a53398dfbf8f9618520da69d1cf",
+    "original_sha256": "4e7deac741b071aa168990f5219671df53d8afd54ed124cddc7752aa5d4e4cfa"
+  },
+  "plain/vehroute.xml": {
+    "bytes": 12889741,
+    "gzip_sha256": "f4e3ced81433edf45050f7ae49fe053acda7ace25c055330240449a144c3aa04",
+    "original_sha256": "6fb11f7e731a45d27891e8da0c810a7491d0e1c5f13152e3fffad1ff269049e7"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "cars": 26352,
+  "case": "city",
+  "intervals_identical": true,
+  "passed": true,
+  "source_matched": true,
+  "status": "VERIFIED SOFTWARE TEST",
+  "trips_routes_lifts_identical": true,
+  "validator_sha256": "6840989dc2d111458fc5954f1bfc448d5e80d8259e7e5b28e28f407c3130d11b"
+}

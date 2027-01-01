@@ -1,0 +1,22 @@
+{
+  "begin": 0.0,
+  "end": 5399.0,
+  "lifts": 8,
+  "method": "libsumo",
+  "never_entered": 0,
+  "observer_process_peak_kib": 76044,
+  "outputs": {
+    "outside.json": "bc8e5ea88903770cd041fa1c174dfd2c4c04c95ba51f1fe2ec3b8743d1e5eaeb",
+    "stands.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sumo.log": "cf009c0301bf42c92824b44ce7542c62160402a4158ee76cdfec83b32cb38250",
+    "tripinfo.xml": "9ecb419b1f0212477c8fe2f49393c432a6cab28a036b1e545096ee6400b2b784"
+  },
+  "outside_cars": 3308,
+  "scheduled": 26352,
+  "seconds": 695.528,
+  "simulator_peak_kib": 2233972,
+  "stand300": 0,
+  "stand300_ids": [],
+  "stand_events": 0,
+  "status": "VERIFIED SOFTWARE TEST"
+}

@@ -1,0 +1,24 @@
+{
+  "begin": 0.0,
+  "end": 5399.0,
+  "lifts": 28,
+  "method": "pipe",
+  "never_entered": 0,
+  "observer_process_peak_kib": 315592,
+  "outputs": {
+    "outside.json": "b5c04297d6fd542b8f98528a59168a4ad190c04e885ef8c8e27ee86d3ec99ca3",
+    "stands.jsonl": "d8e5b4acbca2f757aa9ab961c23b83309ad7785aaed9052fd09d9397bd0d4642",
+    "sumo.log": "73177bdaad3e9f8295e26b964c55fa7e4ae2112133123f92a81e81909c598886",
+    "tripinfo.xml": "540d19c0a3b73e524a59cb3f8e6e41432b32c7584006da1c38456f10677f5a0d"
+  },
+  "outside_cars": 3283,
+  "scheduled": 26352,
+  "seconds": 734.472,
+  "simulator_peak_kib": 1998056,
+  "stand300": 1,
+  "stand300_ids": [
+    "v70655"
+  ],
+  "stand_events": 1,
+  "status": "VERIFIED SOFTWARE TEST"
+}

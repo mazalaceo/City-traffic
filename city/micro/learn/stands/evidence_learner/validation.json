@@ -1,0 +1,17 @@
+{
+  "cars": 26352,
+  "checker_sha256": "82f1392b142654280653e38f63f9abe18431a9f45abaf2f3554c74a70d6c3a73",
+  "lifts": 8,
+  "method": "libsumo",
+  "ordinary_learner_data_identical": true,
+  "passed": true,
+  "seconds": 695.528,
+  "source_hashes": {
+    "edges.xml": "de0f0551c85551bd43a391e89dc85e29d9f5a354aae0e37b7102a9693de30d86",
+    "sumo.log": "1a52a71358270fa00b367119575ea334df5c412151545d1d1b5676ed6f48c0bc",
+    "tripinfo.xml": "3fc42340895936128aca5f1a35039ee2bb0e7c756a4fb50d21833ed54b618e73",
+    "vehroute.xml": "11ac0ca9524579c301e97e9cc7aa5961c1058f9abd4b64524ddb62e3a0965de9"
+  },
+  "stand300": 0,
+  "status": "VERIFIED SOFTWARE TEST"
+}

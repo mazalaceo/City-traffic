@@ -1,0 +1,134 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "cases": 15,
+  "scheduled_counts": [
+    26352
+  ],
+  "qualifying_car_occurrences": 22,
+  "qualifying_stand_events": 22,
+  "qualifying_car_occurrences_never_lifted": 17,
+  "interpretation": "Totals add per-case counts; the same driver can occur in several cases.",
+  "rows": [
+    {
+      "run": "chance1000_16",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "chance1000_17",
+      "stand_cars": 1,
+      "stand_events": 1,
+      "stand_cars_never_lifted": 1,
+      "ended_by": {
+        "drove on": 1
+      }
+    },
+    {
+      "run": "chance1000_18",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "chance1000_19",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "chance1000_20",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "chance2000_16",
+      "stand_cars": 7,
+      "stand_events": 7,
+      "stand_cars_never_lifted": 6,
+      "ended_by": {
+        "drove on": 7
+      }
+    },
+    {
+      "run": "chance2000_17",
+      "stand_cars": 1,
+      "stand_events": 1,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {
+        "drove on": 1
+      }
+    },
+    {
+      "run": "chance2000_18",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "chance2000_19",
+      "stand_cars": 2,
+      "stand_events": 2,
+      "stand_cars_never_lifted": 1,
+      "ended_by": {
+        "drove on": 2
+      }
+    },
+    {
+      "run": "chance2000_20",
+      "stand_cars": 1,
+      "stand_events": 1,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {
+        "drove on": 1
+      }
+    },
+    {
+      "run": "day_016",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "day_017",
+      "stand_cars": 0,
+      "stand_events": 0,
+      "stand_cars_never_lifted": 0,
+      "ended_by": {}
+    },
+    {
+      "run": "day_018",
+      "stand_cars": 1,
+      "stand_events": 1,
+      "stand_cars_never_lifted": 1,
+      "ended_by": {
+        "drove on": 1
+      }
+    },
+    {
+      "run": "day_019",
+      "stand_cars": 8,
+      "stand_events": 8,
+      "stand_cars_never_lifted": 7,
+      "ended_by": {
+        "drove on": 8
+      }
+    },
+    {
+      "run": "day_020",
+      "stand_cars": 1,
+      "stand_events": 1,
+      "stand_cars_never_lifted": 1,
+      "ended_by": {
+        "drove on": 1
+      }
+    }
+  ]
+}

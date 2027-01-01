@@ -1,0 +1,125 @@
+Loading net-file from 'city/micro/learn/stands/evidence_final/tiny/input/net.xml' ... done (1ms).
+Loading additional-files from 'city/micro/learn/stands/evidence_final/tiny/pipe/measure.add.xml' ... done (0ms).
+Warning: Missing green phase in tlLogic 'd', program '0' for tl-index 0.
+Loading route-files incrementally from 'city/micro/learn/stands/evidence_final/tiny/input/routes.xml'
+Loading done.
+Simulation version 1.29.0 started with time: 0.000.
+Warning: Teleporting vehicle 'front'; waited too long (jam), lane='e5_0', time=301.000.
+Warning: Vehicle 'front' ends teleporting on edge 'e6', time=301.000.
+Warning: Teleporting vehicle 'rear'; waited too long (jam), lane='e5_0', time=305.000.
+Warning: Vehicle 'rear' ends teleporting on edge 'e7', time=310.000.
+Warning: Teleporting vehicle 'lift'; waited too long (yield), lane='red_0', time=312.000.
+Warning: Vehicle 'lift' ends teleporting on edge 'exit', time=312.000.
+Warning: Teleporting vehicle 'outside0'; waited too long (jam), lane='e5_0', time=349.000.
+Warning: Vehicle 'outside0' ends teleporting on edge 'e6', time=349.000.
+Warning: Teleporting vehicle 'outside1'; waited too long (jam), lane='e5_0', time=391.000.
+Warning: Vehicle 'outside1' ends teleporting on edge 'e6', time=391.000.
+Warning: Teleporting vehicle 'outside2'; waited too long (jam), lane='e5_0', time=433.000.
+Warning: Vehicle 'outside2' ends teleporting on edge 'e6', time=433.000.
+Warning: Teleporting vehicle 'outside3'; waited too long (jam), lane='e5_0', time=475.000.
+Warning: Vehicle 'outside3' ends teleporting on edge 'e6', time=475.000.
+Warning: Teleporting vehicle 'outside4'; waited too long (jam), lane='e5_0', time=517.000.
+Warning: Vehicle 'outside4' ends teleporting on edge 'e6', time=517.000.
+Warning: Teleporting vehicle 'outside5'; waited too long (jam), lane='e5_0', time=559.000.
+Warning: Vehicle 'outside5' ends teleporting on edge 'e6', time=559.000.
+Warning: Teleporting vehicle 'outside6'; waited too long (jam), lane='e5_0', time=601.000.
+Warning: Vehicle 'outside6' ends teleporting on edge 'e6', time=601.000.
+Warning: Teleporting vehicle 'front'; waited too long (jam), lane='e11_0', time=602.000.
+Warning: Vehicle 'front' teleports beyond arrival edge 'e11', time=602.000.
+Warning: Teleporting vehicle 'outside7'; waited too long (jam), lane='e5_0', time=643.000.
+Warning: Vehicle 'outside7' ends teleporting on edge 'e6', time=643.000.
+Warning: Teleporting vehicle 'outside0'; waited too long (jam), lane='e11_0', time=650.000.
+Warning: Vehicle 'outside0' teleports beyond arrival edge 'e11', time=650.000.
+Warning: Teleporting vehicle 'outside8'; waited too long (jam), lane='e5_0', time=685.000.
+Warning: Vehicle 'outside8' ends teleporting on edge 'e6', time=685.000.
+Warning: Teleporting vehicle 'outside1'; waited too long (jam), lane='e11_0', time=692.000.
+Warning: Vehicle 'outside1' teleports beyond arrival edge 'e11', time=692.000.
+Warning: Teleporting vehicle 'outside9'; waited too long (jam), lane='e5_0', time=727.000.
+Warning: Vehicle 'outside9' ends teleporting on edge 'e6', time=727.000.
+Warning: Teleporting vehicle 'outside2'; waited too long (jam), lane='e11_0', time=734.000.
+Warning: Vehicle 'outside2' teleports beyond arrival edge 'e11', time=734.000.
+Warning: Teleporting vehicle 'outside10'; waited too long (jam), lane='e5_0', time=769.000.
+Warning: Vehicle 'outside10' ends teleporting on edge 'e6', time=769.000.
+Warning: Teleporting vehicle 'outside3'; waited too long (jam), lane='e11_0', time=776.000.
+Warning: Vehicle 'outside3' teleports beyond arrival edge 'e11', time=776.000.
+Warning: Teleporting vehicle 'outside11'; waited too long (jam), lane='e5_0', time=811.000.
+Warning: Vehicle 'outside11' ends teleporting on edge 'e6', time=811.000.
+Warning: Teleporting vehicle 'outside4'; waited too long (jam), lane='e11_0', time=818.000.
+Warning: Vehicle 'outside4' teleports beyond arrival edge 'e11', time=818.000.
+Warning: Teleporting vehicle 'outside12'; waited too long (jam), lane='e5_0', time=853.000.
+Warning: Vehicle 'outside12' ends teleporting on edge 'e6', time=853.000.
+Warning: Teleporting vehicle 'outside5'; waited too long (jam), lane='e11_0', time=860.000.
+Warning: Vehicle 'outside5' teleports beyond arrival edge 'e11', time=860.000.
+Warning: Teleporting vehicle 'outside13'; waited too long (jam), lane='e5_0', time=895.000.
+Warning: Vehicle 'outside13' ends teleporting on edge 'e6', time=895.000.
+Warning: Teleporting vehicle 'outside6'; waited too long (jam), lane='e11_0', time=902.000.
+Warning: Vehicle 'outside6' teleports beyond arrival edge 'e11', time=902.000.
+Warning: Teleporting vehicle 'outside14'; waited too long (jam), lane='e5_0', time=937.000.
+Warning: Vehicle 'outside14' ends teleporting on edge 'e6', time=937.000.
+Warning: Teleporting vehicle 'twice'; waited too long (blocked), lane='twice_0', time=942.000.
+Warning: Vehicle 'twice' teleports beyond arrival edge 'twice', time=942.000.
+Warning: Teleporting vehicle 'outside7'; waited too long (jam), lane='e11_0', time=944.000.
+Warning: Vehicle 'outside7' teleports beyond arrival edge 'e11', time=944.000.
+Warning: Teleporting vehicle 'outside15'; waited too long (jam), lane='e5_0', time=979.000.
+Warning: Vehicle 'outside15' ends teleporting on edge 'e6', time=979.000.
+Warning: Teleporting vehicle 'outside8'; waited too long (jam), lane='e11_0', time=986.000.
+Warning: Vehicle 'outside8' teleports beyond arrival edge 'e11', time=986.000.
+Warning: Teleporting vehicle 'outside16'; waited too long (jam), lane='e5_0', time=1021.000.
+Warning: Vehicle 'outside16' ends teleporting on edge 'e6', time=1021.000.
+Warning: Teleporting vehicle 'outside9'; waited too long (jam), lane='e11_0', time=1028.000.
+Warning: Vehicle 'outside9' teleports beyond arrival edge 'e11', time=1028.000.
+Warning: Teleporting vehicle 'outside17'; waited too long (jam), lane='e5_0', time=1063.000.
+Warning: Vehicle 'outside17' ends teleporting on edge 'e6', time=1063.000.
+Warning: Teleporting vehicle 'outside10'; waited too long (jam), lane='e11_0', time=1070.000.
+Warning: Vehicle 'outside10' teleports beyond arrival edge 'e11', time=1070.000.
+Warning: Teleporting vehicle 'outside18'; waited too long (jam), lane='e5_0', time=1105.000.
+Warning: Vehicle 'outside18' ends teleporting on edge 'e6', time=1105.000.
+Warning: Teleporting vehicle 'outside11'; waited too long (jam), lane='e11_0', time=1112.000.
+Warning: Vehicle 'outside11' teleports beyond arrival edge 'e11', time=1112.000.
+Warning: Teleporting vehicle 'outside19'; waited too long (jam), lane='e5_0', time=1147.000.
+Warning: Vehicle 'outside19' ends teleporting on edge 'e6', time=1147.000.
+Warning: Teleporting vehicle 'outside12'; waited too long (jam), lane='e11_0', time=1154.000.
+Warning: Vehicle 'outside12' teleports beyond arrival edge 'e11', time=1154.000.
+Warning: Teleporting vehicle 'outside20'; waited too long (jam), lane='e5_0', time=1189.000.
+Warning: Vehicle 'outside20' ends teleporting on edge 'e6', time=1189.000.
+Warning: Teleporting vehicle 'outside13'; waited too long (jam), lane='e11_0', time=1196.000.
+Warning: Vehicle 'outside13' teleports beyond arrival edge 'e11', time=1196.000.
+Warning: Teleporting vehicle 'outside21'; waited too long (jam), lane='e5_0', time=1231.000.
+Warning: Vehicle 'outside21' ends teleporting on edge 'e6', time=1231.000.
+Warning: Teleporting vehicle 'outside14'; waited too long (jam), lane='e11_0', time=1238.000.
+Warning: Vehicle 'outside14' teleports beyond arrival edge 'e11', time=1238.000.
+Warning: Teleporting vehicle 'outside22'; waited too long (jam), lane='e5_0', time=1273.000.
+Warning: Vehicle 'outside22' ends teleporting on edge 'e6', time=1273.000.
+Warning: Teleporting vehicle 'outside15'; waited too long (jam), lane='e11_0', time=1280.000.
+Warning: Vehicle 'outside15' teleports beyond arrival edge 'e11', time=1280.000.
+Warning: Teleporting vehicle 'outside23'; waited too long (jam), lane='e5_0', time=1315.000.
+Warning: Vehicle 'outside23' ends teleporting on edge 'e6', time=1315.000.
+Warning: Teleporting vehicle 'outside16'; waited too long (jam), lane='e11_0', time=1322.000.
+Warning: Vehicle 'outside16' teleports beyond arrival edge 'e11', time=1322.000.
+Warning: Teleporting vehicle 'outside24'; waited too long (jam), lane='e5_0', time=1357.000.
+Warning: Vehicle 'outside24' ends teleporting on edge 'e6', time=1357.000.
+Warning: Teleporting vehicle 'outside17'; waited too long (jam), lane='e11_0', time=1364.000.
+Warning: Vehicle 'outside17' teleports beyond arrival edge 'e11', time=1364.000.
+Warning: Teleporting vehicle 'outside25'; waited too long (jam), lane='e5_0', time=1399.000.
+Warning: Vehicle 'outside25' ends teleporting on edge 'e6', time=1399.000.
+Warning: Teleporting vehicle 'outside18'; waited too long (jam), lane='e11_0', time=1406.000.
+Warning: Vehicle 'outside18' teleports beyond arrival edge 'e11', time=1406.000.
+Warning: Teleporting vehicle 'outside26'; waited too long (jam), lane='e5_0', time=1441.000.
+Warning: Vehicle 'outside26' ends teleporting on edge 'e6', time=1441.000.
+Warning: Teleporting vehicle 'outside19'; waited too long (jam), lane='e11_0', time=1448.000.
+Warning: Vehicle 'outside19' teleports beyond arrival edge 'e11', time=1448.000.
+Warning: Teleporting vehicle 'outside27'; waited too long (jam), lane='e5_0', time=1483.000.
+Warning: Vehicle 'outside27' ends teleporting on edge 'e6', time=1483.000.
+Warning: Teleporting vehicle 'outside20'; waited too long (jam), lane='e11_0', time=1490.000.
+Warning: Vehicle 'outside20' teleports beyond arrival edge 'e11', time=1490.000.
+Simulation ended at time: 1501.000.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 0.098s
+ Real time factor: 15316.3
+ UPS: 212091.836735
+Vehicles:
+ Inserted: 41 (Loaded: 51)
+ Running: 15
+ Waiting: 10
+ Teleports: 54 (Jam: 53, Yield: 1)

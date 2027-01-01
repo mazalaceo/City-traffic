@@ -1,0 +1,9 @@
+{
+  "cars": 3165,
+  "case": "cutout",
+  "intervals_identical": true,
+  "passed": true,
+  "source_matched": false,
+  "status": "VERIFIED SOFTWARE TEST",
+  "trips_routes_lifts_identical": true
+}

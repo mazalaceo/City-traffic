@@ -1,0 +1,214 @@
+Loading net-file from '../../data/v25p/working.net.xml.gz' ... done (13250ms).
+Warning: At actuated tlLogic '382804657', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '6030025292', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '6236425319', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1055337678_1055337687_305119842_8047231656', linkIndex 3,4,5,6,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12247627891_12904010807_12904010808_2697594932_#2more', linkIndex 10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_14041902230_14045785011_1423579049', linkIndex 2,3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1477522520_30000000022', actuated phase 4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_2086224567_280738469', linkIndex 14,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_2555820111_2555820122_2555820143_2555820170', linkIndex 11,12,13,14,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_1054352774_cluster_318126753_804743254_804743279_804743361', linkIndex 14,15,16,20,21 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_1204975936_280742161', linkIndex 13,14 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_14127633339_cluster_13009663358_1827538612_8730563264_8730563348', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_1653176512_200778676', linkIndex 5,17 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_2697621679_cluster_2533599357_3279696277_4088707925_947444119', linkIndex 12,13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_281052570_395232771', linkIndex 2,16 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_3371333575_cluster_1653196922_1753278062_947444014', linkIndex 5,6,9,10,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_14075209120_6236433290_6236433296_cluster_1712421366_5472989220', linkIndex 15,16 has no controlling detector.
+Loading route-files incrementally from '../../data/learned/D_s42/day_016/routes.rou.xml'
+Loading done.
+Simulation version 1.29.0 started with time: 0.000.
+Warning: Teleporting vehicle 'v82423'; waited too long (jam), lane=':9324447539_0_1', time=1166.000.
+Warning: Vehicle 'v82423' ends teleporting on edge '1190704686', time=1166.000.
+Warning: Teleporting vehicle 'v34099'; waited too long (yield), lane='1447087274~1_1', time=1168.000.
+Warning: Vehicle 'v34099' ends teleporting on edge '1190704686', time=1168.000.
+Warning: Teleporting vehicle 'v23235'; waited too long (yield), lane='66432627_1', time=1214.000.
+Warning: Vehicle 'v23235' ends teleporting on edge '1190767699', time=1216.000.
+Warning: Teleporting vehicle 'v71882'; waited too long (jam), lane=':200778676_0_0', time=1283.000.
+Warning: Vehicle 'v71882' ends teleporting on edge '-356298472', time=1283.000.
+Warning: Teleporting vehicle 'v7724'; waited too long (jam), lane='356298476#1_3', time=1299.000.
+Warning: Vehicle 'v7724' ends teleporting on edge '356298474', time=1301.000.
+Warning: Teleporting vehicle 'v23821'; waited too long (jam), lane=':1653176512_6_1', time=1302.000.
+Warning: Vehicle 'v23821' ends teleporting on edge '356298474', time=1302.000.
+Warning: Teleporting vehicle 'v60103'; waited too long (jam), lane=':1653176512_6_0', time=1354.000.
+Warning: Vehicle 'v60103' ends teleporting on edge '356298474', time=1354.000.
+Warning: Teleporting vehicle 'v61817'; waited too long (jam), lane=':1653176512_6_0', time=1357.000.
+Warning: Vehicle 'v61817' ends teleporting on edge '356298474', time=1357.000.
+Warning: Teleporting vehicle 'v39391'; waited too long (yield), lane='356298472_1', time=1359.000.
+Warning: Teleporting vehicle 'v77671'; waited too long (yield), lane='356298472_1', time=1360.000.
+Warning: Teleporting vehicle 'v58177'; waited too long (jam), lane='1553860617_0', time=1360.000.
+Warning: Vehicle 'v39391' ends teleporting on edge '356298474', time=1361.000.
+Warning: Vehicle 'v77671' ends teleporting on edge '356298474', time=1362.000.
+Warning: Vehicle 'v58177' ends teleporting on edge '-356298472', time=1362.000.
+Warning: Teleporting vehicle 'v45937'; waited too long (jam), lane=':200778676_0_0', time=1588.000.
+Warning: Vehicle 'v45937' ends teleporting on edge '-356298472', time=1588.000.
+Warning: Teleporting vehicle 'v39128'; waited too long (yield), lane='356298476#1_3', time=1625.000.
+Warning: Vehicle 'v39128' ends teleporting on edge '356298474', time=1627.000.
+Warning: Teleporting vehicle 'v43743'; waited too long (jam), lane='356298472_1', time=1665.000.
+Warning: Teleporting vehicle 'v77381'; waited too long (jam), lane='356298472_0', time=1665.000.
+Warning: Teleporting vehicle 'v49664'; waited too long (jam), lane=':1653176512_6_0', time=1666.000.
+Warning: Vehicle 'v49664' ends teleporting on edge '356298474', time=1666.000.
+Warning: Vehicle 'v77381' ends teleporting on edge '356298474', time=1667.000.
+Warning: Vehicle 'v43743' ends teleporting on edge '134370583', time=1667.000.
+Warning: Teleporting vehicle 'v42714'; waited too long (jam), lane='1298086758~2_1', time=1677.000.
+Warning: Teleporting vehicle 'v54361'; waited too long (yield), lane='-81339356#0~2_1', time=1724.000.
+Warning: Vehicle 'v54361' ends teleporting on edge '1420674940', time=1724.000.
+Warning: Vehicle 'v42714' ends teleporting on edge '356298472', time=1767.000.
+Warning: Teleporting vehicle 'v51332'; waited too long (wrong lane), lane='-356298468_1', time=2124.000.
+Warning: Teleporting vehicle 'v8523'; waited too long (jam), lane=':1653176512_3_0', time=2124.000.
+Warning: Vehicle 'v8523' ends teleporting on edge '134370583', time=2124.000.
+Warning: Vehicle 'v51332' ends teleporting on edge '-356298472', time=2124.000.
+Warning: Teleporting vehicle 'v7944'; waited too long (jam), lane=':1653176512_3_1', time=2125.000.
+Warning: Vehicle 'v7944' ends teleporting on edge '134370583', time=2125.000.
+Warning: Teleporting vehicle 'v5131'; waited too long (jam), lane=':1653176512_3_1', time=2127.000.
+Warning: Vehicle 'v5131' ends teleporting on edge '134370583', time=2127.000.
+Warning: Teleporting vehicle 'v25036'; waited too long (yield), lane='1553860617_0', time=2189.000.
+Warning: Vehicle 'v25036' ends teleporting on edge '-356298472', time=2191.000.
+Warning: Teleporting vehicle 'v3889'; waited too long (yield), lane='356298472_1', time=2230.000.
+Warning: Teleporting vehicle 'v6847'; waited too long (jam), lane=':1653176512_6_1', time=2232.000.
+Warning: Vehicle 'v3889' ends teleporting on edge '356298474', time=2232.000.
+Warning: Vehicle 'v6847' ends teleporting on edge '356298474', time=2232.000.
+Warning: Teleporting vehicle 'v4921'; waited too long (jam), lane=':1653176512_6_0', time=2233.000.
+Warning: Vehicle 'v4921' ends teleporting on edge '356298474', time=2233.000.
+Warning: Teleporting vehicle 'v29031'; waited too long (jam), lane=':1653176512_6_0', time=2236.000.
+Warning: Vehicle 'v29031' ends teleporting on edge '356298474', time=2236.000.
+Warning: Teleporting vehicle 'v1331'; waited too long (jam), lane=':200778676_0_0', time=2237.000.
+Warning: Vehicle 'v1331' ends teleporting on edge '-356298472', time=2237.000.
+Warning: Teleporting vehicle 'v64954'; waited too long (yield), lane='356298472_0', time=2239.000.
+Warning: Teleporting vehicle 'v41273'; waited too long (jam), lane=':1707027309_4_0', time=2240.000.
+Warning: Vehicle 'v64954' ends teleporting on edge '356298474', time=2241.000.
+Warning: Vehicle 'v41273' ends teleporting on edge '356298468', time=2243.000.
+Warning: Teleporting vehicle 'v69192'; waited too long (yield), lane='356298476#1_3', time=2244.000.
+Warning: Vehicle 'v69192' ends teleporting on edge '356298474', time=2246.000.
+Warning: Teleporting vehicle 'v75111'; waited too long (wrong lane), lane='-356298468_1', time=2430.000.
+Warning: Vehicle 'v75111' ends teleporting on edge '-356298472', time=2430.000.
+Warning: Teleporting vehicle 'v74928'; waited too long (jam), lane='356298472_0', time=2535.000.
+Warning: Vehicle 'v74928' ends teleporting on edge '356298474', time=2537.000.
+Warning: Teleporting vehicle 'v17976'; waited too long (jam), lane=':1653176512_6_1', time=2538.000.
+Warning: Vehicle 'v17976' ends teleporting on edge '356298474', time=2538.000.
+Warning: Teleporting vehicle 'v21833'; waited too long (jam), lane=':200778676_0_0', time=2543.000.
+Warning: Vehicle 'v21833' ends teleporting on edge '-356298472', time=2543.000.
+Warning: Teleporting vehicle 'v61230'; waited too long (jam), lane=':1707027309_4_0', time=2544.000.
+Warning: Teleporting vehicle 'v7422'; waited too long (jam), lane='1553860617_0', time=2544.000.
+Warning: Teleporting vehicle 'v7998'; waited too long (jam), lane='356298472_0', time=2545.000.
+Warning: Teleporting vehicle 'v68443'; waited too long (jam), lane=':1653176512_6_0', time=2545.000.
+Warning: Vehicle 'v68443' ends teleporting on edge '356298474', time=2545.000.
+Warning: Vehicle 'v61230' ends teleporting on edge '356298472', time=2545.000.
+Warning: Vehicle 'v7422' ends teleporting on edge '-356298472', time=2546.000.
+Warning: Teleporting vehicle 'v41273'; waited too long (jam), lane=':1653176512_6_0', time=2547.000.
+Warning: Teleporting vehicle 'v63533'; waited too long (jam), lane=':1653176512_3_0', time=2547.000.
+Warning: Vehicle 'v7998' ends teleporting on edge '356298474', time=2547.000.
+Warning: Vehicle 'v63533' ends teleporting on edge '134370583', time=2547.000.
+Warning: Vehicle 'v41273' ends teleporting on edge '356298474', time=2547.000.
+Warning: Teleporting vehicle 'v13492'; waited too long (jam), lane=':200778676_5_2', time=2548.000.
+Warning: Vehicle 'v13492' ends teleporting on edge '81528745#0', time=2548.000.
+Warning: Teleporting vehicle 'v65813'; waited too long (yield), lane='81528773#4_0', time=2550.000.
+Warning: Teleporting vehicle 'v72179'; waited too long (yield), lane='356298476#1_3', time=2550.000.
+Warning: Vehicle 'v65813' ends teleporting on edge '134370583', time=2550.000.
+Warning: Vehicle 'v72179' ends teleporting on edge '356298474', time=2552.000.
+Warning: Teleporting vehicle 'v55677'; waited too long (wrong lane), lane='-356298468_1', time=2735.000.
+Warning: Vehicle 'v55677' ends teleporting on edge '-356298472', time=2735.000.
+Warning: Teleporting vehicle 'v84838'; waited too long (yield), lane='81528773#4_2', time=2739.000.
+Warning: Vehicle 'v84838' ends teleporting on edge '-356298472', time=2741.000.
+Warning: Teleporting vehicle 'v85911'; waited too long (jam), lane=':1653176512_6_1', time=2852.000.
+Warning: Vehicle 'v85911' ends teleporting on edge '356298474', time=2852.000.
+Warning: Teleporting vehicle 'v59948'; waited too long (yield), lane='356298472_1', time=2853.000.
+Warning: Teleporting vehicle 'v15661'; waited too long (yield), lane='356298476#1_3', time=2854.000.
+Warning: Vehicle 'v59948' ends teleporting on edge '356298474', time=2855.000.
+Warning: Teleporting vehicle 'v39428'; waited too long (jam), lane=':200778676_5_2', time=2856.000.
+Warning: Vehicle 'v39428' ends teleporting on edge '81528745#0', time=2856.000.
+Warning: Vehicle 'v15661' ends teleporting on edge '356298474', time=2856.000.
+Warning: Teleporting vehicle 'v10462'; waited too long (jam), lane=':1653176512_6_0', time=2859.000.
+Warning: Vehicle 'v10462' ends teleporting on edge '356298474', time=2859.000.
+Warning: Teleporting vehicle 'v61230'; waited too long (jam), lane=':1653176512_6_0', time=2861.000.
+Warning: Teleporting vehicle 'v6828'; waited too long (jam), lane='1298086758~2_1', time=2861.000.
+Warning: Vehicle 'v61230' ends teleporting on edge '356298474', time=2861.000.
+Warning: Teleporting vehicle 'v5601'; waited too long (yield), lane='356298472_0', time=2863.000.
+Warning: Teleporting vehicle 'v51320'; waited too long (jam), lane='1298086758~1_1', time=2863.000.
+Warning: Vehicle 'v5601' ends teleporting on edge '356298468', time=2863.000.
+Warning: Teleporting vehicle 'v1270'; waited too long (jam), lane=':1707027309_4_0', time=2864.000.
+Warning: Teleporting vehicle 'v27398'; waited too long (jam), lane=':200778676_5_2', time=2865.000.
+Warning: Vehicle 'v27398' ends teleporting on edge '81528745#0', time=2865.000.
+Warning: Vehicle 'v1270' ends teleporting on edge '356298474', time=2870.000.
+Warning: Teleporting vehicle 'v24148'; waited too long (jam), lane=':1653176512_3_0', time=2872.000.
+Warning: Vehicle 'v24148' ends teleporting on edge '134370583', time=2872.000.
+Warning: Teleporting vehicle 'v81930'; waited too long (jam), lane=':1653176512_3_0', time=2876.000.
+Warning: Vehicle 'v81930' ends teleporting on edge '134370583', time=2876.000.
+Warning: Teleporting vehicle 'v30496'; waited too long (jam), lane=':1653176512_3_0', time=2877.000.
+Warning: Vehicle 'v30496' ends teleporting on edge '134370583', time=2877.000.
+Warning: Teleporting vehicle 'v43217'; waited too long (jam), lane='1298086758~1_0', time=2884.000.
+Warning: Teleporting vehicle 'v61654'; waited too long (jam), lane='-134370647#0~2_1', time=2889.000.
+Warning: Vehicle 'v61654' ends teleporting on edge '-134370647#0~3', time=2889.000.
+Warning: Teleporting vehicle 'v84151'; waited too long (yield), lane='81528773#4_0', time=2891.000.
+Warning: Vehicle 'v84151' ends teleporting on edge '134370583', time=2891.000.
+Warning: Teleporting vehicle 'v14998'; waited too long (yield), lane='81528773#4_0', time=2892.000.
+Warning: Vehicle 'v14998' ends teleporting on edge '134370583', time=2892.000.
+Warning: Vehicle 'v6828' ends teleporting on edge '356298472', time=2953.000.
+Warning: Vehicle 'v51320' ends teleporting on edge '134370583', time=2967.000.
+Warning: Vehicle 'v43217' ends teleporting on edge '356298470', time=2970.000.
+Warning: Teleporting vehicle 'v82475'; waited too long (jam), lane=':200778676_0_0', time=3765.000.
+Warning: Vehicle 'v82475' ends teleporting on edge '-356298472', time=3765.000.
+Warning: Teleporting vehicle 'v58811'; waited too long (yield), lane='356298476#1_3', time=3780.000.
+Warning: Teleporting vehicle 'v85200'; waited too long (jam), lane=':1653176512_6_1', time=3781.000.
+Warning: Vehicle 'v85200' ends teleporting on edge '356298474', time=3781.000.
+Warning: Vehicle 'v58811' ends teleporting on edge '356298474', time=3782.000.
+Warning: Teleporting vehicle 'v50879'; waited too long (jam), lane='-134370647#0~4_1', time=3795.000.
+Warning: Vehicle 'v50879' ends teleporting on edge '-134370647#0~5', time=3795.000.
+Warning: Teleporting vehicle 'v48116'; waited too long (jam), lane=':1653176512_6_0', time=3837.000.
+Warning: Vehicle 'v48116' ends teleporting on edge '356298474', time=3837.000.
+Warning: Teleporting vehicle 'v80172'; waited too long (jam), lane=':1653176512_6_0', time=3838.000.
+Warning: Vehicle 'v80172' ends teleporting on edge '356298474', time=3838.000.
+Warning: Teleporting vehicle 'v37320'; waited too long (yield), lane='1000000044188#1_0', time=3913.000.
+Warning: Vehicle 'v37320' ends teleporting on edge '386644347#2~5', time=3913.000.
+Warning: Teleporting vehicle 'v30680'; waited too long (jam), lane='356298472_0', time=3915.000.
+Warning: Vehicle 'v30680' ends teleporting on edge '356298474', time=3917.000.
+Warning: Teleporting vehicle 'v3636'; waited too long (wrong lane), lane='356298476#1_2', time=4085.000.
+Warning: Teleporting vehicle 'v49357'; waited too long (jam), lane='356298476#1_3', time=4086.000.
+Warning: Teleporting vehicle 'v67054'; waited too long (jam), lane=':1653176512_6_1', time=4087.000.
+Warning: Vehicle 'v67054' ends teleporting on edge '356298474', time=4087.000.
+Warning: Vehicle 'v3636' ends teleporting on edge '356298474', time=4087.000.
+Warning: Teleporting vehicle 'v79187'; waited too long (yield), lane='356298472_1', time=4088.000.
+Warning: Vehicle 'v49357' ends teleporting on edge '356298474', time=4088.000.
+Warning: Vehicle 'v79187' ends teleporting on edge '356298474', time=4090.000.
+Warning: Teleporting vehicle 'v31073'; waited too long (jam), lane='-134370647#0~4_1', time=4109.000.
+Warning: Vehicle 'v31073' ends teleporting on edge '-134370647#0~5', time=4109.000.
+Warning: Teleporting vehicle 'v50638'; waited too long (jam), lane=':1653176512_3_1', time=4143.000.
+Warning: Vehicle 'v50638' ends teleporting on edge '134370583', time=4143.000.
+Warning: Teleporting vehicle 'v27493'; waited too long (jam), lane=':1653176512_3_0', time=4145.000.
+Warning: Vehicle 'v27493' ends teleporting on edge '134370583', time=4145.000.
+Warning: Teleporting vehicle 'v68128'; waited too long (yield), lane='356298472_0', time=4220.000.
+Warning: Vehicle 'v68128' ends teleporting on edge '356298474', time=4222.000.
+Warning: Teleporting vehicle 'v30101'; waited too long (jam), lane=':200778676_0_0', time=4390.000.
+Warning: Vehicle 'v30101' ends teleporting on edge '-356298472', time=4390.000.
+Warning: Teleporting vehicle 'v77054'; waited too long (wrong lane), lane='-356298468_1', time=4392.000.
+Warning: Vehicle 'v77054' ends teleporting on edge '-356298472', time=4392.000.
+Warning: Teleporting vehicle 'v9467'; waited too long (yield), lane='356298472_1', time=4394.000.
+Warning: Teleporting vehicle 'v71434'; waited too long (jam), lane=':1707027309_4_1', time=4396.000.
+Warning: Vehicle 'v9467' ends teleporting on edge '356298474', time=4396.000.
+Warning: Vehicle 'v71434' ends teleporting on edge '356298474', time=4407.000.
+Warning: Teleporting vehicle 'v45651'; waited too long (jam), lane=':1653176512_6_1', time=4411.000.
+Warning: Vehicle 'v45651' ends teleporting on edge '356298474', time=4411.000.
+Warning: Teleporting vehicle 'v31073'; waited too long (wrong lane), lane='356298476#1_2', time=4423.000.
+Warning: Vehicle 'v31073' ends teleporting on edge '356298474', time=4425.000.
+Warning: Teleporting vehicle 'v31021'; waited too long (yield), lane='356298476#1_3', time=4515.000.
+Warning: Vehicle 'v31021' ends teleporting on edge '356298474', time=4517.000.
+Warning: Teleporting vehicle 'v69014'; waited too long (jam), lane=':1653176512_3_1', time=4518.000.
+Warning: Vehicle 'v69014' ends teleporting on edge '134370583', time=4518.000.
+Warning: Teleporting vehicle 'v81290'; waited too long (jam), lane=':1653176512_3_0', time=4524.000.
+Warning: Vehicle 'v81290' ends teleporting on edge '134370583', time=4524.000.
+Warning: Teleporting vehicle 'v63589'; waited too long (wrong lane), lane='-356298468_1', time=4697.000.
+Warning: Vehicle 'v63589' ends teleporting on edge '-356298472', time=4697.000.
+Warning: Teleporting vehicle 'v87398'; waited too long (jam), lane='356298472_0', time=4699.000.
+Warning: Vehicle 'v87398' ends teleporting on edge '356298474', time=4701.000.
+Simulation ended at time: 5399.000.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 646.818s
+ Real time factor: 8.34702
+ UPS: 24163.228296
+Vehicles:
+ Inserted: 26352
+ Running: 14
+ Waiting: 0
+ Teleports: 91 (Jam: 60, Yield: 24, Wrong Lane: 7)

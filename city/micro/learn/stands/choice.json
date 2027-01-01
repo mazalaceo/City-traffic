@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED SOFTWARE TEST",
+  "selected": "libsumo",
+  "reason": "Native API preserves every original trip/route/edge XML data attribute. Pipe precision 17 changes numeric edge speeds used by learning.",
+  "costs": {
+    "plain": {
+      "seconds": 439.614,
+      "simulator_peak_kib": 2209320,
+      "observer_process_peak_kib": 79644
+    },
+    "pipe": {
+      "seconds": 477.063,
+      "simulator_peak_kib": 2211516,
+      "observer_process_peak_kib": 80268
+    },
+    "libsumo": {
+      "seconds": 534.35,
+      "simulator_peak_kib": 2233952,
+      "observer_process_peak_kib": 80268
+    }
+  },
+  "limitation": "One recorded cost per method on a shared computer; no universal ranking.",
+  "expectation_not_observed": "libsumo would cost less",
+  "standalone_fastest": "pipe",
+  "learner_validation": "evidence_learner/validation.json",
+  "learner_api_cost": {
+    "seconds": 695.528,
+    "simulator_peak_kib": 2233972,
+    "observer_process_peak_kib": 76044
+  }
+}

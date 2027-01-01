@@ -5,6 +5,7 @@
   (continues after the last finished morning). Look only at health: `python3 city/micro/learn/sequences/status.py /home/cmp/comparison_1` inside the copy; it hides all traffic numbers. Judge ONCE at the end: `python3 city/micro/compare/method1.py /home/cmp/comparison_1`.
   Nothing in the copy, the maps or the trip tables may be changed until then. The number of simulations at once (`--jobs`) may change; it does not change the result.
   Known before the start: the tool often cannot tell for a map that is really 40 % worse (it said FAILED in 52 and 80 of 300 made-up trials, otherwise CANNOT TELL); it never accepted one that is 25 % worse (0 of 300, twice).
+- Lane `stand300`: DONE, in the project (`../learn/stands/`). 0-8 cars per morning stand 5 minutes (15 runs, 5 learned days x 3 seeds, v25p, main-road trips); diagnostic only. Comparison 1 uses an earlier copy of the counter with the same counting rule.
 - Lane `lane_counts`: list in the project (`../network/lane_counts/`): only Чингэлтэйн өргөн чөлөө and 90 m of Ногоон нуурын гудамж are strong cases, no fault in the whole city. Gaps closed, but two joining streams without give-way rule: both drawings rejected. Round 3 running (`lane_briefs/lane_counts_round3.md`).
 - Older, 15:45 UTC:
 - Lane `city_view`: reviewed, two rounds, in the project (`city/view/CITY_PLAN.md`, `UNKNOWN_REVIEW.md`; player in `city/micro/viewer/city_*`). Whole morning, 26,352 cars, follow a car, longest queues, reason for standing (33 % of stops: cause not recorded).

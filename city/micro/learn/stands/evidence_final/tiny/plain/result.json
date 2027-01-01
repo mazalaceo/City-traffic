@@ -1,0 +1,35 @@
+{
+  "begin": 0,
+  "end": 1501,
+  "inputs": {
+    "code": {
+      "counter.py": "9f67c460f9e437a7f91441ffc29a82d438b032ec4ff4e53035921866914a8cc7",
+      "probe.cpp": "a1f99c9d4dfd3ed265f04863597f08b6e8860573d4b56c0be3545d5d03e0c134",
+      "stand_probe": "24a765786f31f4306683a866287336c759ed431360a73dd2bad68566c727137c",
+      "validate.py": "b0b734e7d9b9f9d4de13dd0fdd060ddd04df20fd45ebe0aa6458e01cfb052532"
+    },
+    "end": 1501,
+    "lift": 300,
+    "net": "488495b5a75d98f97abb1b34bd4bd628eb5a5a3adfb5834c33b084a8be601221",
+    "routes": "80fe0706f5447c05ac4aab68914255d449ba4a48ee2f19062b3d25cc785cfaf8",
+    "seed": 42
+  },
+  "lifts": 54,
+  "method": "plain",
+  "never_entered": 10,
+  "observer_process_peak_kib": 35552,
+  "outputs": {
+    "outside.json": "81d4f7f0d3dd40236228b7670129cf08d9ba4b828f84495d83fd0c3d4151d9c5",
+    "stands.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sumo.log": "44ece1b94d734f76d0dfc63aa28352e6389d4014e9da3ac3a83db84a123cbcce",
+    "tripinfo.xml": "fa1ed44393192970ddf3097f7d6d5e0e0e61fba4a56d9945f112eacd3248922f"
+  },
+  "outside_cars": 46,
+  "scheduled": 51,
+  "seconds": 0.315,
+  "simulator_peak_kib": 50264,
+  "stand300": 0,
+  "stand300_ids": [],
+  "stand_events": 0,
+  "status": "VERIFIED SOFTWARE TEST"
+}

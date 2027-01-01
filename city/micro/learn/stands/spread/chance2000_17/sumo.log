@@ -1,0 +1,52 @@
+Loading net-file from '../../data/v25p/working.net.xml.gz' ... done (12110ms).
+Warning: At actuated tlLogic '382804657', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '6030025292', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '6236425319', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1055337678_1055337687_305119842_8047231656', linkIndex 3,4,5,6,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12247627891_12904010807_12904010808_2697594932_#2more', linkIndex 10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_14041902230_14045785011_1423579049', linkIndex 2,3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1477522520_30000000022', actuated phase 4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_2086224567_280738469', linkIndex 14,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_2555820111_2555820122_2555820143_2555820170', linkIndex 11,12,13,14,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_1054352774_cluster_318126753_804743254_804743279_804743361', linkIndex 14,15,16,20,21 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_1204975936_280742161', linkIndex 13,14 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_14127633339_cluster_13009663358_1827538612_8730563264_8730563348', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_1653176512_200778676', linkIndex 5,17 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_2697621679_cluster_2533599357_3279696277_4088707925_947444119', linkIndex 12,13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_281052570_395232771', linkIndex 2,16 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_3371333575_cluster_1653196922_1753278062_947444014', linkIndex 5,6,9,10,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_14075209120_6236433290_6236433296_cluster_1712421366_5472989220', linkIndex 15,16 has no controlling detector.
+Loading route-files incrementally from '../../data/learned/D_s42/day_017/routes.rou.xml'
+Loading done.
+Simulation version 1.29.0 started with time: 0.000.
+Warning: Teleporting vehicle 'v65791'; waited too long (yield), lane='1007610997~12_1', time=1436.000.
+Warning: Vehicle 'v65791' ends teleporting on edge '902479271', time=1436.000.
+Warning: Teleporting vehicle 'v84736'; waited too long (yield), lane='1007610997~12_1', time=1510.000.
+Warning: Vehicle 'v84736' ends teleporting on edge '902479271', time=1510.000.
+Warning: Vehicle 'v87316' performs emergency braking on lane ':cluster_6582117909_8838466512_8838466513_7_1' with decel=9.00000000000000000, wished=4.50000000000000000, severity=1.00022222222222212, time=1671.000.
+Warning: Vehicle 'v67214' performs emergency braking on lane '81528749#1_1' with decel=9.00000000000000000, wished=4.50000000000000000, severity=1.00022222222222212, time=2209.000.
+Warning: Teleporting vehicle 'v12561'; waited too long (yield), lane='1000000044188#1_0', time=2717.000.
+Warning: Vehicle 'v12561' ends teleporting on edge '386644347#2~5', time=2717.000.
+Warning: Vehicle 'v28660' performs emergency braking on lane ':cluster_13276245896_13276245897_14131069069_5541811327_10_0' with decel=9.00000000000000000, wished=4.50000000000000000, severity=1.00022222222222212, time=2955.000.
+Warning: Teleporting vehicle 'v45723'; waited too long (yield), lane='-81339356#0~2_1', time=3139.000.
+Warning: Vehicle 'v45723' ends teleporting on edge '1420674940', time=3139.000.
+Warning: Teleporting vehicle 'v6080'; waited too long (jam), lane='-81339356#0~1_1', time=3140.000.
+Warning: Vehicle 'v6080' ends teleporting on edge '-81339356#0~2', time=3142.000.
+Warning: Teleporting vehicle 'v3924'; waited too long (yield), lane='1000000044188#1_0', time=3189.000.
+Warning: Vehicle 'v3924' ends teleporting on edge '386644347#2~5', time=3189.000.
+Warning: Teleporting vehicle 'v59738'; waited too long (yield), lane='1000000044188#1_0', time=3494.000.
+Warning: Vehicle 'v59738' ends teleporting on edge '386644347#2~5', time=3494.000.
+Warning: Teleporting vehicle 'v51698'; waited too long (yield), lane='1000000044188#1_0', time=3800.000.
+Warning: Vehicle 'v51698' ends teleporting on edge '386644347#2~5', time=3800.000.
+Simulation ended at time: 5399.000.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 498.632s
+ Real time factor: 10.8276
+ UPS: 30472.996117
+Vehicles:
+ Inserted: 26352
+ Running: 4
+ Waiting: 0
+ Teleports: 8 (Jam: 1, Yield: 7)
+ Emergency Braking: 3

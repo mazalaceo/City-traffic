@@ -1,9 +1,16 @@
 # Count five-minute stands
 
+> **Chief engineer's note.** Kept here: code, small result files, every stand that was counted. Not kept: 150 MB of raw simulator output; the commands below make it again.
+> Result in one line: on map v25p with main-road trips (30 % of the demand, 15 runs = 5 learned days x 3 seeds) 0-8 cars per morning stood 5 minutes and all drove on. Too few and too uneven to judge a map; a diagnostic only.
+> SOFTWARE TEST; no simulation has passed an exam.
+
 VERIFIED (`evidence_final/*/validation.json`): both counters preserve every
 car's trips, routes, exit times and lifts on the tiny map, a real-map cut-out,
 and the complete supplied D_s42 day_016 morning. The city also matches its
-saved source. The pipe is selected by recorded cost; see `choice.json`.
+saved source. The pipe is faster for standalone measurement; native libsumo is selected
+for the learner API to preserve ordinary output precision. Its extra city
+check passed: every XML data attribute in tripinfo, routes and edge measurements
+matches the source exactly; see `evidence_learner/validation.json`.
 Every simulation result is a SOFTWARE TEST. No simulation here has passed an exam.
 
 | VERIFIED city cost (`result.json`) | Plain | Pipe | libsumo |
@@ -45,7 +52,7 @@ sample definition. That null result is not a claim about physical city waits.
 
 ## How it works and what is saved
 
-VERIFIED selected method (`counter.py`): normal SUMO writes per-second FCD
+VERIFIED standalone method (`counter.py`): normal SUMO writes per-second FCD
 (floating car data) into a pipe. A pipe passes bytes directly to a reader,
 without storing the full recording. Precision 17 avoids rounding across the
 speed threshold. The reader tracks compact slow spans on each road, then
@@ -53,7 +60,7 @@ splits them at lift times from the completed log. This handles instant
 reinsertion without relying on a missing frame. The final result is ready
 after SUMO closes successfully; temporary spans are then deleted.
 
-VERIFIED alternative (`probe.cpp`): libsumo, the installed simulator library,
+VERIFIED selected learner method (`probe.cpp`): libsumo, the installed simulator library,
 steps the same configuration and queries each car every second without a
 socket. It reads lift events directly and writes qualifying stands. Neither
 method sets speed, route, lights or driver rules.
@@ -81,9 +88,9 @@ data at relative `../../data`. No network or installation is used. Build first.
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 sh city/micro/learn/stands/build.sh
-python3 city/micro/learn/stands/validate.py tiny --output city/micro/learn/stands/evidence_final
-python3 city/micro/learn/stands/validate.py cutout --output city/micro/learn/stands/evidence_final
-python3 city/micro/learn/stands/validate.py city --output city/micro/learn/stands/evidence_final
+python3 city/micro/learn/stands/validate.py tiny --output city/micro/learn/stands/fresh_evidence
+python3 city/micro/learn/stands/validate.py cutout --output city/micro/learn/stands/fresh_evidence
+python3 city/micro/learn/stands/validate.py city --output city/micro/learn/stands/fresh_evidence
 mkdir -p city/micro/learn/stands/.pytest_tmp
 python3 -m pytest -q -p no:cacheprovider --basetemp city/micro/learn/stands/.pytest_tmp/all city/micro/learn/stands
 ```
@@ -131,7 +138,7 @@ and still checks the original-byte hashes. The learner API does not pack or
 remove its normal outputs.
 
 ```sh
-python3 city/micro/learn/stands/pack.py city/micro/learn/stands/evidence_final/city
+python3 city/micro/learn/stands/pack.py city/micro/learn/stands/fresh_evidence/city
 ```
 
 ## Spread and limits of interpretation
@@ -143,7 +150,7 @@ attribute and lift must agree. Source routes/exit times exist only for the
 five learned days; absent chance route evidence is UNKNOWN.
 
 ```sh
-python3 city/micro/learn/stands/spread.py --output city/micro/learn/stands/spread
+python3 city/micro/learn/stands/spread.py --output city/micro/learn/stands/fresh_spread --city city/micro/learn/stands/fresh_evidence/city
 ```
 
 VERIFIED runner behaviour: each finished case is saved and fingerprinted,
@@ -177,3 +184,82 @@ VERIFIED evidence convention: the three retained libsumo command records use
 checkout-relative wrapper executable paths. SUMO arguments are unchanged.
 Reproduce pipe runs through the Python runner, which creates/removes the pipe;
 the saved SUMO argument list alone does not create that pipe.
+
+VERIFIED tested scope: SUMO 1.29, fixed routes, one-second steps and windows
+starting at zero. Fractional window starts and the learner's in-trip route
+controller remain unvalidated; these tests do not claim support for them.
+
+## Final SOFTWARE TEST results
+
+VERIFIED (`spread/mornings.csv`, `summary.json`, `recovery.json`): all 15
+source-preservation checks passed. All have 26,352 scheduled cars. Qualifying
+stand cars per case: 0-8, mean 1.467, sample SD 2.532, CV 1.726. Lift events:
+2-91, mean 19.4, CV 1.169. Lower-delay seconds: 114.154-134.502, CV 0.0476;
+upper-delay seconds: 114.780-144.491, CV 0.0647. These are the five learned
+mornings with three seeds each, not 15 independent mornings.
+
+VERIFIED per learned day, seed range (mean), three cases each:
+
+| Day | Stand cars | Lift events |
+|---|---:|---:|
+| 16 | 0-7 (2.333) | 8-91 (43.667) |
+| 17 | 0-1 (0.667) | 4-32 (14.667) |
+| 18 | 0-1 (0.333) | 3-28 (11.333) |
+| 19 | 0-8 (3.333) | 5-19 (12.667) |
+| 20 | 0-1 (0.667) | 2-28 (14.667) |
+
+VERIFIED: the five day means for stand cars span 0.333-3.333, sample SD 1.304.
+Pooled Pearson correlations: stand/lifts 0.622; stand/lower-delay 0.561.
+ASSUMED interpretation: descriptive associations only; dependence, few days
+and rare counts prevent an independent-morning claim. No limit is proposed.
+
+VERIFIED: 22 qualifying car occurrences across cases, each one stand; 17 had
+no lift in that case. All 22 stands ended by driving on, with observed spans
+300-416 s. A driver can recur in another case, so these are not 22 globally
+unique drivers. Example: day_018 v32188, t=3291..3591, drove on at 3592,
+no lift. The counter captures recoveries that lift totals omit.
+
+VERIFIED integration finding (`test_learner_inputs.py`): global precision 17
+changes numeric edge speeds. ASSUMED risk: feeding those different values
+back into learning can change later route choices. The selected native API
+keeps original precision and passed exact ordinary-data equality on tiny
+and city cases. Its extra city replay took 695.528 s; this is a separate
+shared-host measurement, not a controlled comparison with the earlier table.
+The standalone spread deliberately uses the faster pipe without feeding its
+edge output into learning. No simulation/driver setting was changed to
+improve movement.
+
+VERIFIED historical completion: 17 tests passed in 7.01 s before this review. Repeating the spread command
+resumed all 15 cases without simulation. Repeating `learner_check.py` reused
+the API result and rechecked all original data. All measured runs remained
+below 20 minutes (spread 441.515-745.048 s). Original XML is retained for the
+extra native API proof; compressed XML is retained for the three-method proof.
+
+```sh
+python3 city/micro/learn/stands/learner_check.py --output city/micro/learn/stands/fresh_learner
+```
+
+## Sceptical review
+
+VERIFIED (`review_results.json`, `REVIEW.md`): historical artifact checks were
+rerun separately from current-code tests. Revised code intentionally refuses
+to reuse the old execution fingerprints; they were not rewritten. The fresh
+output examples above start new runs. To recheck retained history without a
+city simulation, run `python3 city/micro/learn/stands/review_evidence.py`.
+
+VERIFIED repair: saving a JSON record now syncs existing sibling files first,
+then the temporary record, then its parent directory after atomic replacement.
+Tests inject a failed sync and check ordering. UNKNOWN: actual hardware power
+interruption recovery; no physical power-cut experiment was performed.
+Unmeasured plain-run totals are now null even through the low-level API.
+Malformed lift warnings and duplicate vehicle evidence are rejected. Fractional
+window boundaries are explicitly rejected rather than allowed to fail later.
+
+VERIFIED evidence limitation: raw trip/route outputs for most spread cases were
+removed after the original checks. Their original preservation flags are
+historical claims, not independently repeated per-car comparisons in this
+review. Retained small-file hashes, source hashes, stand totals and source
+aggregate delay/lift statistics can be checked again. The retained tiny,
+cut-out, city and native API XML allow full direct comparisons.
+
+VERIFIED review suite: all five pytest files rerun after repairs: 22 passed in 11.74 s. See REVIEW.md for the rule-by-rule audit and its resource exception.

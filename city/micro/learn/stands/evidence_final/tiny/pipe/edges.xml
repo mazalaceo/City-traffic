@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2027-01-01T14:07:02.221254+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="city/micro/learn/stands/evidence_final/tiny/input/net.xml"/>
+        <route-files value="city/micro/learn/stands/evidence_final/tiny/input/routes.xml"/>
+        <additional-files value="city/micro/learn/stands/evidence_final/tiny/pipe/measure.add.xml"/>
+    </input>
+
+    <output>
+        <precision value="17"/>
+        <fcd-output value="city/micro/learn/stands/evidence_final/tiny/pipe/fcd.pipe"/>
+        <fcd-output.attributes value="id,speed,lane"/>
+        <tripinfo-output value="city/micro/learn/stands/evidence_final/tiny/pipe/tripinfo.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <tripinfo-output.write-undeparted value="true"/>
+        <vehroute-output value="city/micro/learn/stands/evidence_final/tiny/pipe/vehroute.xml"/>
+        <vehroute-output.exit-times value="true"/>
+        <vehroute-output.write-unfinished value="true"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="1501"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <log value="city/micro/learn/stands/evidence_final/tiny/pipe/sumo.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.000" end="300.000" id="e">
+        <edge id="e0" sampledSeconds="413.00000000000000000" waitingTime="413.00000000000000000" speed="0.05000000000000038" arrived="0" left="8"/>
+        <edge id="e1" sampledSeconds="527.99999999999954525" waitingTime="527.99999999999954525" speed="0.05000000000000045" arrived="0" left="6"/>
+        <edge id="e11" sampledSeconds="18.00000000000000000" waitingTime="0.00000000000000000" speed="0.10000000000000003" arrived="1" left="0"/>
+        <edge id="e2" sampledSeconds="415.99999999999937472" waitingTime="415.99999999999937472" speed="0.05000000000000038" arrived="0" left="5"/>
+        <edge id="e3" sampledSeconds="299.99999999999926104" waitingTime="299.99999999999926104" speed="0.05000000000000028" arrived="0" left="3"/>
+        <edge id="e4" sampledSeconds="187.99999999999948841" waitingTime="187.99999999999948841" speed="0.05000000000000000" arrived="0" left="2"/>
+        <edge id="e5" sampledSeconds="71.99999999999957367" waitingTime="71.99999999999957367" speed="0.04999999999999994" arrived="0" left="0"/>
+        <edge id="red" sampledSeconds="299.00000000000000000" waitingTime="288.00000000000000000" speed="0.31404347826086959" arrived="0" left="0"/>
+        <edge id="twice" sampledSeconds="598.00000000000000000" waitingTime="0.00000000000000000" speed="0.10852842809364549" arrived="0" left="0"/>
+    </interval>
+    <interval begin="300.000" end="600.000" id="e">
+        <edge id="e0" sampledSeconds="417.00000000000000000" waitingTime="417.00000000000000000" speed="0.05000000000000038" arrived="0" left="7"/>
+        <edge id="e1" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e10" sampledSeconds="187.99999999999945999" waitingTime="187.99999999999945999" speed="0.05000000000000000" arrived="0" left="2"/>
+        <edge id="e11" sampledSeconds="76.99999999999957367" waitingTime="76.99999999999957367" speed="0.04999999999999994" arrived="1" left="0"/>
+        <edge id="e2" sampledSeconds="571.99999999999920419" waitingTime="571.99999999999920419" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e3" sampledSeconds="571.99999999999897682" waitingTime="571.99999999999897682" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e4" sampledSeconds="570.99999999999863576" waitingTime="570.99999999999863576" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e5" sampledSeconds="166.99999999999837996" waitingTime="166.99999999999837996" speed="0.04999999999999991" arrived="0" left="8"/>
+        <edge id="e6" sampledSeconds="400.00000000000000000" waitingTime="400.00000000000000000" speed="0.05000000000000037" arrived="0" left="6"/>
+        <edge id="e7" sampledSeconds="501.99999999999965894" waitingTime="501.99999999999965894" speed="0.05000000000000043" arrived="0" left="6"/>
+        <edge id="e8" sampledSeconds="409.99999999999943157" waitingTime="409.99999999999943157" speed="0.05000000000000037" arrived="0" left="5"/>
+        <edge id="e9" sampledSeconds="293.99999999999926104" waitingTime="293.99999999999926104" speed="0.05000000000000027" arrived="0" left="3"/>
+        <edge id="exit" sampledSeconds="10.73883161512027584" waitingTime="0.00000000000000000" speed="9.31199999999999939" arrived="1" left="0"/>
+        <edge id="red" sampledSeconds="13.00000000000000000" waitingTime="13.00000000000000000" speed="0.00000000000000000" arrived="0" left="1"/>
+        <edge id="twice" sampledSeconds="600.00000000000000000" waitingTime="0.00000000000000000" speed="0.09999999999999995" arrived="0" left="0"/>
+    </interval>
+    <interval begin="600.000" end="900.000" id="e">
+        <edge id="e0" sampledSeconds="418.00000000000000000" waitingTime="418.00000000000000000" speed="0.05000000000000038" arrived="0" left="7"/>
+        <edge id="e1" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e10" sampledSeconds="565.99999999999863576" waitingTime="565.99999999999863576" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e11" sampledSeconds="146.99999999999837996" waitingTime="146.99999999999837996" speed="0.04999999999999988" arrived="0" left="7"/>
+        <edge id="e2" sampledSeconds="570.99999999999920419" waitingTime="570.99999999999920419" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e3" sampledSeconds="571.99999999999897682" waitingTime="571.99999999999897682" speed="0.05000000000000047" arrived="0" left="8"/>
+        <edge id="e4" sampledSeconds="568.99999999999840838" waitingTime="568.99999999999840838" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e5" sampledSeconds="162.99999999999837996" waitingTime="162.99999999999837996" speed="0.04999999999999989" arrived="0" left="8"/>
+        <edge id="e6" sampledSeconds="430.00000000000000000" waitingTime="430.00000000000000000" speed="0.05000000000000040" arrived="0" left="8"/>
+        <edge id="e7" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e8" sampledSeconds="571.99999999999920419" waitingTime="571.99999999999920419" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e9" sampledSeconds="571.99999999999897682" waitingTime="571.99999999999897682" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="twice" sampledSeconds="600.00000000000000000" waitingTime="258.00000000000000000" speed="0.12083166666666663" arrived="0" left="0"/>
+    </interval>
+    <interval begin="900.000" end="1200.000" id="e">
+        <edge id="e0" sampledSeconds="417.00000000000000000" waitingTime="417.00000000000000000" speed="0.05000000000000038" arrived="0" left="7"/>
+        <edge id="e1" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="8"/>
+        <edge id="e10" sampledSeconds="567.99999999999863576" waitingTime="567.99999999999863576" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e11" sampledSeconds="149.99999999999837996" waitingTime="149.99999999999837996" speed="0.04999999999999988" arrived="0" left="8"/>
+        <edge id="e2" sampledSeconds="568.99999999999909051" waitingTime="568.99999999999909051" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e3" sampledSeconds="571.99999999999897682" waitingTime="571.99999999999897682" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e4" sampledSeconds="571.99999999999863576" waitingTime="571.99999999999863576" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e5" sampledSeconds="160.99999999999837996" waitingTime="160.99999999999837996" speed="0.04999999999999988" arrived="0" left="7"/>
+        <edge id="e6" sampledSeconds="432.00000000000000000" waitingTime="432.00000000000000000" speed="0.05000000000000040" arrived="0" left="7"/>
+        <edge id="e7" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e8" sampledSeconds="571.99999999999920419" waitingTime="571.99999999999920419" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e9" sampledSeconds="571.99999999999897682" waitingTime="571.99999999999897682" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="twice" sampledSeconds="343.00000000000000000" waitingTime="43.00000000000000000" speed="0.00000000000000000" arrived="0" left="1"/>
+    </interval>
+    <interval begin="1200.000" end="1500.000" id="e">
+        <edge id="e0" sampledSeconds="412.00000000000000000" waitingTime="412.00000000000000000" speed="0.05000000000000038" arrived="0" left="7"/>
+        <edge id="e1" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e10" sampledSeconds="571.99999999999840838" waitingTime="571.99999999999840838" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e11" sampledSeconds="146.99999999999837996" waitingTime="146.99999999999837996" speed="0.04999999999999988" arrived="0" left="7"/>
+        <edge id="e2" sampledSeconds="571.99999999999920419" waitingTime="571.99999999999920419" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e3" sampledSeconds="571.99999999999886313" waitingTime="571.99999999999886313" speed="0.05000000000000049" arrived="0" left="7"/>
+        <edge id="e4" sampledSeconds="571.99999999999863576" waitingTime="571.99999999999863576" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e5" sampledSeconds="160.99999999999837996" waitingTime="160.99999999999837996" speed="0.04999999999999988" arrived="0" left="7"/>
+        <edge id="e6" sampledSeconds="432.00000000000000000" waitingTime="432.00000000000000000" speed="0.05000000000000040" arrived="0" left="7"/>
+        <edge id="e7" sampledSeconds="571.99999999999954525" waitingTime="571.99999999999954525" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e8" sampledSeconds="567.99999999999920419" waitingTime="567.99999999999920419" speed="0.05000000000000047" arrived="0" left="7"/>
+        <edge id="e9" sampledSeconds="571.99999999999897682" waitingTime="571.99999999999897682" speed="0.05000000000000047" arrived="0" left="8"/>
+        <edge id="twice" sampledSeconds="300.00000000000000000" waitingTime="0.00000000000000000" speed="0.00000000000000000" arrived="0" left="0"/>
+    </interval>
+    <interval begin="1500.000" end="1501.000" id="e">
+        <edge id="e0" sampledSeconds="1.00000000000000000" waitingTime="1.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e1" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e10" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e2" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e3" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e4" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e6" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e7" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="1"/>
+        <edge id="e8" sampledSeconds="1.99999999999989875" waitingTime="1.99999999999989875" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="e9" sampledSeconds="2.00000000000000000" waitingTime="2.00000000000000000" speed="0.05000000000000000" arrived="0" left="0"/>
+        <edge id="twice" sampledSeconds="1.00000000000000000" waitingTime="0.00000000000000000" speed="0.00000000000000000" arrived="0" left="0"/>
+    </interval>
+</meandata>

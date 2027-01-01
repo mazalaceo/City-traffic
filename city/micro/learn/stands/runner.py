@@ -1,4 +1,4 @@
-"""The selected pipe counter, with the learner's eight morning inputs."""
+"""The selected native counter, with the learner's eight morning inputs."""
 from pathlib import Path
 import json
 
@@ -14,7 +14,8 @@ def run_sumo(net, route_file, day_dir, begin, end, slice_s, seed, teleport_s):
     folder = Path(day_dir)
     folder.mkdir(parents=True,exist_ok=True)
     inputs = dict(net=digest(net),routes=digest(route_file),begin=begin,end=end,
-                  slice_s=slice_s,seed=seed,teleport_s=teleport_s,method='pipe',
+                  slice_s=slice_s,seed=seed,teleport_s=teleport_s,method='libsumo',
+                  probe=digest(HERE/'probe.cpp'),binary=digest(HERE/'stand_probe'),
                   sumo=digest(sumo_binary()),counter=digest(HERE/'counter.py'),
                   runner=digest(Path(__file__)),command_builder=digest(HERE.parent/'simulate.py'))
     sidecar,complete = folder/'api_inputs.json',folder/'api_done.json'
@@ -35,7 +36,11 @@ def run_sumo(net, route_file, day_dir, begin, end, slice_s, seed, teleport_s):
     if (folder/'result.json').exists():
         (folder/'result.json').unlink()
     command = sumo_command(net,route_file,folder,begin,end,slice_s,seed,teleport_s)
-    result = execute(command,folder,begin,end,method='pipe')
+    result = execute(command,folder,begin,end,method='libsumo')
+    command_file = folder/'command.json'
+    values = json.loads(command_file.read_text())
+    prefix = str(Path.cwd())+'/'
+    save(command_file,[value[len(prefix):] if value.startswith(prefix) else value for value in values])
     names = ('tripinfo.xml','vehroute.xml','edges.xml','measure.add.xml','stands.jsonl',
              'outside.json','sumo.log','console.txt','command.json','result.json','memory_before.txt')
     save(complete,dict(status='VERIFIED SOFTWARE TEST',inputs=inputs,seconds=result['seconds'],

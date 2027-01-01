@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "begin": 0.0,
+    "binary": "24a765786f31f4306683a866287336c759ed431360a73dd2bad68566c727137c",
+    "command_builder": "31000712e43d576e15247f8ae2369074c2ee7ceb3efb690285097edef20c3436",
+    "counter": "9f67c460f9e437a7f91441ffc29a82d438b032ec4ff4e53035921866914a8cc7",
+    "end": 5399.0,
+    "method": "libsumo",
+    "net": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+    "probe": "a1f99c9d4dfd3ed265f04863597f08b6e8860573d4b56c0be3545d5d03e0c134",
+    "routes": "9ed5106a9650d0b32bde5b40cdf83c7e3716fa30c98eb68204f6a27d59cdb550",
+    "runner": "591902b0070b80ec61d05f6085101056527040a48f7ed73a9fb50604597c6f9c",
+    "seed": 42016,
+    "slice_s": 300,
+    "sumo": "2fb400292e4f1a19937ba2536fd2cbcac2ab22a5ecc7577b5447fed278ec8bd6",
+    "teleport_s": 300.0
+  },
+  "outputs": {
+    "command.json": "6d8fa8469f8c2898d915bebe2e9ae66062d62445a3703b69595973975d9c38ea",
+    "console.txt": "01228b3c778f6fbb0593c3bda40883fb6e8a1aa37b8e4009df0581d26ee88732",
+    "edges.xml": "bb0661f85cba906b219131a9b877a563021fd671824143bd1365f135dbf33c15",
+    "measure.add.xml": "130b92a6e2b1342d8f5dc24291f33d6f6612565ba0b19ecc17dd9e9503b12d5b",
+    "memory_before.txt": "800e97efa55c5df958d9ddd8e0e5a96de30a1199d3d5d5746aa6e081e6112ada",
+    "outside.json": "bc8e5ea88903770cd041fa1c174dfd2c4c04c95ba51f1fe2ec3b8743d1e5eaeb",
+    "result.json": "7eb0cb960d76e49b7577d8f74c40dd93ca025e78cce12584aee553899a8c041c",
+    "stands.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sumo.log": "cf009c0301bf42c92824b44ce7542c62160402a4158ee76cdfec83b32cb38250",
+    "tripinfo.xml": "9ecb419b1f0212477c8fe2f49393c432a6cab28a036b1e545096ee6400b2b784",
+    "vehroute.xml": "d06f0a217297b7068840785b584bd3cd3a5991d4c3c28336118ee04a656ad793"
+  },
+  "seconds": 695.528,
+  "status": "VERIFIED SOFTWARE TEST"
+}

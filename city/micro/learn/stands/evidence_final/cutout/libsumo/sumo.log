@@ -1,0 +1,16 @@
+Loading net-file from 'city/micro/learn/stands/evidence_final/cutout/input/net.xml' ... done (50ms).
+Loading additional-files from 'city/micro/learn/stands/evidence_final/cutout/libsumo/measure.add.xml' ... done (2ms).
+Warning: Unused states in tlLogic 'joint_120myangat', program '0' in phase 0 after tl-index 2
+Loading route-files incrementally from 'city/micro/learn/stands/evidence_final/cutout/input/routes.xml'
+Loading done.
+Simulation version 1.29.0 started via libsumo with time: 0.000.
+Simulation ended at time: 5399.000.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 1.977s
+ Real time factor: 2730.91
+ UPS: 123861.406171
+Vehicles:
+ Inserted: 3165
+ Running: 0
+ Waiting: 0

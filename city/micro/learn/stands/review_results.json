@@ -1,0 +1,15 @@
+{
+  "historical_counts": {
+    "city": 26352,
+    "cutout": 3165,
+    "tiny": 51
+  },
+  "limitation": "Deleted spread trip/route output cannot be independently rechecked per car.",
+  "native_xml_data_identical": true,
+  "scope": "Historical artifact recheck; no city simulation rerun with revised code.",
+  "spread_cases": 15,
+  "spread_stand_occurrences": 22,
+  "status": "VERIFIED SOFTWARE TEST",
+  "tiny_intervals": 55,
+  "tiny_unique": 32
+}
