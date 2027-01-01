@@ -1,5 +1,7 @@
 # Learning routes over repeated days
 
+**Newest result: the test on the new map v25p FAILED (software test, both tables in [results_v25p](results_v25p/README.md)).**
+
 ASSUMED driver behaviour. Drivers try a route, remember how long it took, and sometimes
 try another. VERIFIED in `simulate.py`. This software uses SUMO's car-by-car simulation every day.
 Every result here is a SOFTWARE TEST. No simulation has passed an exam.

@@ -1,0 +1,136 @@
+
+== F_s42
+teleports {'mean': 69.2, 'low': 10, 'high': 278}
+finished {'mean': 26309.4, 'low': 26171, 'high': 26345}
+unfinished_on_road {'mean': 42.6, 'low': 7, 'high': 181}
+never_entered {'mean': 0.0, 'low': 0, 'high': 0}
+mean_trip_min {'mean': 10.301, 'low': 9.924, 'high': 11.394}
+can_save_share {'mean': 0.1395, 'low': 0.125, 'high': 0.1687}
+gap {'mean': 0.0529, 'low': 0.02727, 'high': 0.10453}
+converged False
+teleports by morning [36, 442, 184, 136, 183, 124, 141, 17, 87, 48, 13, 8, 55, 9, 11, 278, 12, 10, 35, 11]
+places with a teleport 17
+ten worst places (teleports in mornings 16-20)
+    {'cars teleported': 154, 'lat': 47.92156, 'lon': 106.90056, 'streets': 'Ж.Самбуугийн гудамж / Их тойруу', 'reasons': 'jam 130, wrong lane 18, yield 15'}
+    {'cars teleported': 36, 'lat': 47.92338, 'lon': 106.88974, 'streets': 'Л.Энэбишийн өргөн чөлөө / С.Амарсанаагийн гудамж / Эх нялхасын гудамж', 'reasons': 'yield 45, jam 6'}
+    {'cars teleported': 35, 'lat': 47.92193, 'lon': 106.90372, 'streets': 'Ж.Самбуугийн гудамж', 'reasons': 'jam 19, wrong lane 11, yield 9'}
+    {'cars teleported': 23, 'lat': 47.9187, 'lon': 106.89837, 'streets': 'Жуулчны гудамж / Их тойруу / С.Чоймболын гудамж', 'reasons': 'jam 15, yield 8'}
+    {'cars teleported': 14, 'lat': 47.92479, 'lon': 106.89664, 'streets': 'Хувьсгалын зам', 'reasons': 'yield 10, jam 4'}
+    {'cars teleported': 12, 'lat': 47.92424, 'lon': 106.89262, 'streets': 'Л.Энэбишийн өргөн чөлөө', 'reasons': 'yield 9, jam 3'}
+    {'cars teleported': 9, 'lat': 47.91521, 'lon': 106.89475, 'streets': 'Их тойруу / Энх тайваны өргөн чөлөө / Үндсэн хуулийн гудамж', 'reasons': 'yield 5, jam 4'}
+    {'cars teleported': 7, 'lat': 47.92496, 'lon': 106.89516, 'streets': 'Л.Энэбишийн өргөн чөлөө', 'reasons': 'wrong lane 4, jam 3'}
+    {'cars teleported': 5, 'lat': 47.92157, 'lon': 106.90139, 'streets': 'Ж.Самбуугийн гудамж', 'reasons': 'jam 5'}
+    {'cars teleported': 4, 'lat': 47.91232, 'lon': 106.97795, 'streets': 'Цагдаагийн академийн өргөн чөлөө / Чулуун овооны тойрог', 'reasons': 'jam 3, yield 1'}
+ junction first (47.92166, 106.81668) teleports 16-20: {}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 537, 'wanted_morning1': 507, 'passed_morning1': 501, 'wanted_learned': 526, 'passed_learned': 526}
+    {'side': 'north', 'street': 'Баянхошууны гудамж', 'wanted_loadtest_routes': 556, 'wanted_morning1': 556, 'passed_morning1': 556, 'wanted_learned': 322, 'passed_learned': 322}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 270, 'wanted_morning1': 294, 'passed_morning1': 291, 'wanted_learned': 250, 'passed_learned': 250}
+    {'side': 'west', 'street': 'Толгойтын гудамж', 'wanted_loadtest_routes': 661, 'wanted_morning1': 665, 'passed_morning1': 665, 'wanted_learned': 792, 'passed_learned': 792}
+ junction second (47.92156, 106.84668) teleports 16-20: {}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 448, 'wanted_morning1': 433, 'passed_morning1': 433, 'wanted_learned': 454, 'passed_learned': 454}
+    {'side': 'north', 'street': 'Алтай-3', 'wanted_loadtest_routes': 121, 'wanted_morning1': 122, 'passed_morning1': 122, 'wanted_learned': 120, 'passed_learned': 120}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 158, 'wanted_morning1': 145, 'passed_morning1': 139, 'wanted_learned': 147, 'passed_learned': 147}
+    {'side': 'west', 'street': '(no name)', 'wanted_loadtest_routes': 880, 'wanted_morning1': 869, 'passed_morning1': 869, 'wanted_learned': 791, 'passed_learned': 791}
+
+== F_s7
+teleports {'mean': 42.8, 'low': 9, 'high': 150}
+finished {'mean': 26324.6, 'low': 26258, 'high': 26344}
+unfinished_on_road {'mean': 27.4, 'low': 8, 'high': 94}
+never_entered {'mean': 0.0, 'low': 0, 'high': 0}
+mean_trip_min {'mean': 10.3554, 'low': 10.156, 'high': 10.85}
+can_save_share {'mean': 0.1307, 'low': 0.1183, 'high': 0.139}
+gap {'mean': 0.0401, 'low': 0.03069, 'high': 0.06081}
+converged False
+teleports by morning [46, 584, 440, 264, 93, 119, 9, 12, 133, 58, 169, 17, 169, 52, 11, 16, 150, 9, 18, 21]
+places with a teleport 15
+ten worst places (teleports in mornings 16-20)
+    {'cars teleported': 115, 'lat': 47.92142, 'lon': 106.90033, 'streets': 'Ж.Самбуугийн гудамж / Их тойруу', 'reasons': 'jam 89, yield 17, wrong lane 12'}
+    {'cars teleported': 23, 'lat': 47.92338, 'lon': 106.88974, 'streets': 'Л.Энэбишийн өргөн чөлөө / С.Амарсанаагийн гудамж / Эх нялхасын гудамж', 'reasons': 'yield 35'}
+    {'cars teleported': 12, 'lat': 47.91862, 'lon': 106.85493, 'streets': 'Ард Аюушийн өргөн чөлөө / Дилав Хутагт Жамсранжавын гудамж', 'reasons': 'jam 12, yield 3'}
+    {'cars teleported': 11, 'lat': 47.92479, 'lon': 106.89664, 'streets': 'Хувьсгалын зам', 'reasons': 'yield 8, jam 3'}
+    {'cars teleported': 8, 'lat': 47.94922, 'lon': 106.91398, 'streets': 'Чингэлтэйн өргөн чөлөө', 'reasons': 'yield 10'}
+    {'cars teleported': 6, 'lat': 47.91385, 'lon': 106.89139, 'streets': 'С.Амарсанаагийн гудамж / Сөүлийн гудамж', 'reasons': 'jam 3, wrong lane 2, yield 1'}
+    {'cars teleported': 5, 'lat': 47.91232, 'lon': 106.97795, 'streets': 'Цагдаагийн академийн өргөн чөлөө / Чулуун овооны тойрог', 'reasons': 'jam 3, yield 1, wrong lane 1'}
+    {'cars teleported': 4, 'lat': 47.91332, 'lon': 106.8942, 'streets': 'Сөүлийн гудамж', 'reasons': 'jam 2, yield 2'}
+    {'cars teleported': 2, 'lat': 47.92525, 'lon': 106.89597, 'streets': 'Л.Энэбишийн өргөн чөлөө / Хувьсгалын зам', 'reasons': 'jam 2'}
+    {'cars teleported': 2, 'lat': 47.91728, 'lon': 106.95337, 'streets': 'Энх тайвны өргөн чөлөө', 'reasons': 'jam 2'}
+ junction first (47.92166, 106.81668) teleports 16-20: {}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 558, 'wanted_morning1': 527, 'passed_morning1': 526, 'wanted_learned': 561, 'passed_learned': 561}
+    {'side': 'north', 'street': 'Баянхошууны гудамж', 'wanted_loadtest_routes': 533, 'wanted_morning1': 532, 'passed_morning1': 532, 'wanted_learned': 321, 'passed_learned': 321}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 244, 'wanted_morning1': 272, 'passed_morning1': 270, 'wanted_learned': 239, 'passed_learned': 239}
+    {'side': 'west', 'street': 'Толгойтын гудамж', 'wanted_loadtest_routes': 641, 'wanted_morning1': 649, 'passed_morning1': 649, 'wanted_learned': 772, 'passed_learned': 772}
+ junction second (47.92156, 106.84668) teleports 16-20: {}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 478, 'wanted_morning1': 471, 'passed_morning1': 471, 'wanted_learned': 495, 'passed_learned': 495}
+    {'side': 'north', 'street': 'Алтай-3', 'wanted_loadtest_routes': 150, 'wanted_morning1': 150, 'passed_morning1': 150, 'wanted_learned': 145, 'passed_learned': 145}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 145, 'wanted_morning1': 120, 'passed_morning1': 119, 'wanted_learned': 137, 'passed_learned': 137}
+    {'side': 'west', 'street': '(no name)', 'wanted_loadtest_routes': 833, 'wanted_morning1': 834, 'passed_morning1': 834, 'wanted_learned': 767, 'passed_learned': 767}
+
+== N_s42
+teleports {'mean': 53.4, 'low': 14, 'high': 130}
+finished {'mean': 26279.2, 'low': 26245, 'high': 26294}
+unfinished_on_road {'mean': 72.8, 'low': 58, 'high': 107}
+never_entered {'mean': 0.0, 'low': 0, 'high': 0}
+mean_trip_min {'mean': 14.0024, 'low': 13.888, 'high': 14.153}
+can_save_share {'mean': 0.2037, 'low': 0.1943, 'high': 0.22}
+gap {'mean': 0.0354, 'low': 0.03142, 'high': 0.0409}
+converged False
+teleports by morning [1288, 1721, 752, 475, 372, 115, 58, 138, 89, 100, 22, 71, 76, 27, 29, 47, 16, 14, 60, 130]
+places with a teleport 29
+ten worst places (teleports in mornings 16-20)
+    {'cars teleported': 36, 'lat': 47.92414, 'lon': 106.94191, 'streets': 'Залуучуудын гудамж / Их тойруу', 'reasons': 'jam 20, yield 14, wrong lane 3'}
+    {'cars teleported': 23, 'lat': 47.8989, 'lon': 106.89619, 'streets': 'Б. Шаравын гудамж / Чингисийн өргөн чөлөө', 'reasons': 'yield 24, jam 6'}
+    {'cars teleported': 20, 'lat': 47.90093, 'lon': 106.7207, 'streets': 'Товчооны зам', 'reasons': 'yield 22, jam 9'}
+    {'cars teleported': 19, 'lat': 47.92721, 'lon': 106.94063, 'streets': 'Их тойруу / Сансарын Тойрог', 'reasons': 'yield 9, jam 6, wrong lane 4'}
+    {'cars teleported': 16, 'lat': 47.93484, 'lon': 106.90758, 'streets': 'Э.Галданбошготын гудамж', 'reasons': 'yield 12, jam 7'}
+    {'cars teleported': 11, 'lat': 47.94922, 'lon': 106.91398, 'streets': 'Чингэлтэйн өргөн чөлөө', 'reasons': 'yield 17'}
+    {'cars teleported': 10, 'lat': 47.92685, 'lon': 106.94236, 'streets': 'Б.Доржийн гудамж', 'reasons': 'jam 8, yield 2'}
+    {'cars teleported': 10, 'lat': 47.92928, 'lon': 106.92106, 'streets': 'Их тойруу / Н.Содномын гудамж', 'reasons': 'yield 8, jam 2'}
+    {'cars teleported': 10, 'lat': 47.90791, 'lon': 106.96186, 'streets': 'Нарны зам', 'reasons': 'yield 8, jam 2'}
+    {'cars teleported': 10, 'lat': 47.92498, 'lon': 106.94146, 'streets': '', 'reasons': 'jam 7, yield 3'}
+ junction first (47.92166, 106.81668) teleports 16-20: {'north': 6}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 614, 'wanted_morning1': 597, 'passed_morning1': 521, 'wanted_learned': 631, 'passed_learned': 631}
+    {'side': 'north', 'street': 'Баянхошууны гудамж', 'wanted_loadtest_routes': 456, 'wanted_morning1': 459, 'passed_morning1': 459, 'wanted_learned': 106, 'passed_learned': 106}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 310, 'wanted_morning1': 322, 'passed_morning1': 322, 'wanted_learned': 178, 'passed_learned': 177}
+    {'side': 'west', 'street': 'Толгойтын гудамж', 'wanted_loadtest_routes': 734, 'wanted_morning1': 743, 'passed_morning1': 742, 'wanted_learned': 1039, 'passed_learned': 1039}
+ junction second (47.92156, 106.84668) teleports 16-20: {}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 514, 'wanted_morning1': 508, 'passed_morning1': 430, 'wanted_learned': 582, 'passed_learned': 581}
+    {'side': 'east', 'street': 'Дэнж-1а', 'wanted_loadtest_routes': 10, 'wanted_morning1': 11, 'passed_morning1': 11, 'wanted_learned': 14, 'passed_learned': 14}
+    {'side': 'north', 'street': 'Алтай-3', 'wanted_loadtest_routes': 135, 'wanted_morning1': 140, 'passed_morning1': 140, 'wanted_learned': 90, 'passed_learned': 90}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 145, 'wanted_morning1': 138, 'passed_morning1': 138, 'wanted_learned': 87, 'passed_learned': 87}
+    {'side': 'west', 'street': '(no name)', 'wanted_loadtest_routes': 1030, 'wanted_morning1': 1034, 'passed_morning1': 1034, 'wanted_learned': 939, 'passed_learned': 939}
+teleports at places that also teleport in F [21, 267]
+
+== N_s7
+teleports {'mean': 79.0, 'low': 27, 'high': 131}
+finished {'mean': 26275.0, 'low': 26254, 'high': 26290}
+unfinished_on_road {'mean': 77.0, 'low': 62, 'high': 98}
+never_entered {'mean': 0.0, 'low': 0, 'high': 0}
+mean_trip_min {'mean': 14.1806, 'low': 13.926, 'high': 14.382}
+can_save_share {'mean': 0.2412, 'low': 0.2207, 'high': 0.2583}
+gap {'mean': 0.0438, 'low': 0.03586, 'high': 0.05015}
+converged False
+teleports by morning [1169, 1119, 1045, 595, 112, 218, 123, 94, 57, 73, 152, 78, 267, 31, 84, 90, 131, 65, 27, 82]
+places with a teleport 33
+ten worst places (teleports in mornings 16-20)
+    {'cars teleported': 60, 'lat': 47.92414, 'lon': 106.94191, 'streets': 'Залуучуудын гудамж / Их тойруу', 'reasons': 'jam 35, yield 27, wrong lane 11'}
+    {'cars teleported': 54, 'lat': 47.89904, 'lon': 106.90186, 'streets': 'Чингисийн өргөн чөлөө / Ээрмэлийн гудамж', 'reasons': 'jam 31, yield 30'}
+    {'cars teleported': 31, 'lat': 47.91677, 'lon': 106.91625, 'streets': 'Д.Сүхбаатарын гудамж / Чингисийн өргөн чөлөө / Энх тайваны өргөн чөлөө', 'reasons': 'yield 20, jam 9, wrong lane 2'}
+    {'cars teleported': 28, 'lat': 47.89898, 'lon': 106.90034, 'streets': 'Чингисийн өргөн чөлөө', 'reasons': 'jam 27, yield 1'}
+    {'cars teleported': 16, 'lat': 47.92928, 'lon': 106.92106, 'streets': 'Их тойруу / Н.Содномын гудамж', 'reasons': 'yield 15, jam 11'}
+    {'cars teleported': 14, 'lat': 47.94922, 'lon': 106.91398, 'streets': 'Чингэлтэйн өргөн чөлөө', 'reasons': 'yield 26'}
+    {'cars teleported': 14, 'lat': 47.92525, 'lon': 106.89597, 'streets': 'Л.Энэбишийн өргөн чөлөө / Хувьсгалын зам', 'reasons': 'yield 11, jam 3'}
+    {'cars teleported': 11, 'lat': 47.9048, 'lon': 106.95006, 'streets': 'Хүннүгийн гудамж', 'reasons': 'yield 17, jam 2'}
+    {'cars teleported': 10, 'lat': 47.92693, 'lon': 106.90183, 'streets': 'Л.Энэбишийн өргөн чөлөө', 'reasons': 'yield 11'}
+    {'cars teleported': 10, 'lat': 47.92498, 'lon': 106.94146, 'streets': '', 'reasons': 'yield 6, jam 5'}
+ junction first (47.92166, 106.81668) teleports 16-20: {'south': 1, 'north': 2}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 614, 'wanted_morning1': 601, 'passed_morning1': 535, 'wanted_learned': 635, 'passed_learned': 633}
+    {'side': 'north', 'street': 'Баянхошууны гудамж', 'wanted_loadtest_routes': 457, 'wanted_morning1': 458, 'passed_morning1': 458, 'wanted_learned': 98, 'passed_learned': 98}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 290, 'wanted_morning1': 305, 'passed_morning1': 305, 'wanted_learned': 168, 'passed_learned': 168}
+    {'side': 'west', 'street': 'Толгойтын гудамж', 'wanted_loadtest_routes': 727, 'wanted_morning1': 732, 'passed_morning1': 732, 'wanted_learned': 1009, 'passed_learned': 1009}
+ junction second (47.92156, 106.84668) teleports 16-20: {}
+    {'side': 'east', 'street': '(no name)', 'wanted_loadtest_routes': 543, 'wanted_morning1': 538, 'passed_morning1': 470, 'wanted_learned': 611, 'passed_learned': 610}
+    {'side': 'east', 'street': 'Дэнж-1а', 'wanted_loadtest_routes': 8, 'wanted_morning1': 8, 'passed_morning1': 8, 'wanted_learned': 8, 'passed_learned': 8}
+    {'side': 'north', 'street': 'Алтай-3', 'wanted_loadtest_routes': 147, 'wanted_morning1': 150, 'passed_morning1': 150, 'wanted_learned': 81, 'passed_learned': 81}
+    {'side': 'south', 'street': '(no name)', 'wanted_loadtest_routes': 130, 'wanted_morning1': 121, 'passed_morning1': 121, 'wanted_learned': 74, 'passed_learned': 74}
+    {'side': 'west', 'street': '(no name)', 'wanted_loadtest_routes': 1030, 'wanted_morning1': 1027, 'passed_morning1': 1027, 'wanted_learned': 915, 'passed_learned': 915}
+teleports at places that also teleport in F [62, 395]
