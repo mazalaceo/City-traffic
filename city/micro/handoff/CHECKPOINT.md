@@ -171,7 +171,8 @@ mean hangs on one bad morning; without lifted cars as the yardstick the new map 
 
 **1 January 2027, 01:00 UTC: learning gate FAILED** (rule fixed before the runs: mean lifted cars of mornings 16-20, new map at most 1.25 times the old map, both seeds).
 Seed 42: 53.4 against a limit of 86.5, within. **Seed 7: 79.0 (90, 131, 65, 27, 82) against 53.5, over.** SOFTWARE TEST. The one follow-up run the rule asks for
-(D_s42: new map, old trip ends) is running; its trips had 350 start roads missing and were repaired first.
+(D_s42: new map, old trip ends) finished: mean 14.6 lifts, mornings 16-20 (one seed, NOT yet a finding). Check running, rule in `learn/results_v25p/DECLARED.md`: chance test and D_s7
+(`S/dev/queue3.sh`, log `S/dev/queue3.log`).
 **Chance is large:** learned morning on the same map, same cars and routes, other SUMO seed: 24-393 lifts. Five mornings cannot carry a limit of 1.25 times. The verdict stays; the next
 comparison needs more runs. The same test for the other three runs is running.
 **Mistake found and corrected:** in both tests "new map, old trips" 350 of 26,352 trips (1.3 %) drove only their last road, because their start ramp has no name on the new map.

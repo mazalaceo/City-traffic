@@ -19,7 +19,7 @@ Expectations (NOT blind: I have seen the wrong-speed runs): F 20 - 90, N 60 - 30
   and all 20 mornings are complete.
 - Expectation of the main session (not blind): N/F between 1.2 and 4 because the new map's trips start at buildings; PASS about 1 in 6.
 
-# Addendum, after D_s42 finished (2027-01-01 03:05 UTC), before the runs named here
+# Addendum, after D_s42 finished (2027-01-01 03:01 UTC), before the runs named here
 D_s42 (v25p, main-road trip ends): mornings 16-20: 8, 4, 28, 19, 14 lifts, mean 14.6. F_s42 69.2, N_s42 53.4. One seed and five mornings are weak (chance test), so:
 - the same chance test for D_s42 (mornings 16-20, SUMO seed + 1000 and + 2000), and one more learning run D_s7 with its chance test. Exploratory: the gate verdict stays FAIL.
 - Reading, 15 runs per arm, 90 % range of the ratio of sums (bootstrap as in split_crossings/matched.py), both seeds needed:
