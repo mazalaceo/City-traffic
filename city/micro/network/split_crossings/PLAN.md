@@ -46,3 +46,15 @@ Rule (ASSUMED limits), all five mornings of a seed added up, against `same`: lif
 1.25 times; cars that do not finish are not more. A drawing that meets this for both seeds is a CANDIDATE for the working map. If `joined` meets it and `closed` does not (or the
 other way round) the answer is SENSITIVE to how the crossings are really used, which is UNKNOWN. Nothing is installed before the owner and the adviser have seen it.
 Expectation: both meet it at the crossings; about a third fewer lifts in all; `closed` has slightly longer trips.
+
+## Step 4, first attempt: not valid (1 January 2027, 00:10 UTC)
+Seed 42 was run as written. The untouched morning repeated exactly (130). But `same` had 1,026 lifts in five mornings, the untouched map 267. Comparing the files: a plain
+netconvert rebuild of the city also changes who goes first at 58 turns, 1,070 lane lengths and 174 junction outlines (`../working_v2/README.md` warns about it). So the three
+maps are not v25p, and the run says nothing about v25p. Its numbers are kept (`learned_first_attempt.csv`) and are not used for a decision. The cuts of step 3 are
+compared with a rebuilt copy of the same cut, and the cuts that were not rebuilt lock too; those results stay.
+
+Two things before a second attempt, both on seed 42 only:
+1. **Chance** (`chance.py`): mornings 16-20 on the untouched map with two other SUMO seeds each. If the lifts of identical mornings differ as much as the maps do, five
+   mornings cannot decide, and the rule needs more runs; the limits stay.
+2. **Patch**: the drawings are made by copying ONLY the crossing from the rebuilt map into the untouched file. Everything else must be identical in the file.
+Seed 7 stays unused until both are done.
