@@ -179,7 +179,8 @@ comparison needs more runs. The same test for the other three runs is running.
 Cars lifted, seeds 42 / 7, limit 60 / 88: routes planned on the new map 203 / 203 (was 160 / 152); frozen routes 170 / 181 (was 116 / 166). Still FAIL, a little worse. The conclusions
 of `network/mapgap/FINDINGS.md` stay. Old map and building trips not affected.
 **Split crossings** (`network/split_crossings/`): cause of the locks at places 2 and 6 at a quarter of the traffic; 22 in the city; 42 % of the lifts left after learning (seed 42).
-First whole-city attempt not valid; second attempt with a clean patch is queued (`S/dev/queue2.sh`, log `S/dev/queue2.log`).
+First whole-city attempt not valid. Second, seed 42: lifts at the 16 crossings 190 -> 0 (joined) / 1 (closed), elsewhere and unfinished cars CANNOT TELL: no candidate.
+Seed 7 runs (`S/dev/queue4.sh`). Most remaining lifts: jams on two stretches of Их тойруу (at Самбуугийн, at Залуучуудын), in about 6-7 of 15 mornings (`S/dev/where.py`).
 
 **Decision coming for the owner and advisor (after N_s42):** the number of trips and the zone table were calibrated with trips that start on main roads.
 With trips from buildings, busy junctions get up to 50 % more cars, so the calibration no longer holds. Choices: keep main-road ends for now, or

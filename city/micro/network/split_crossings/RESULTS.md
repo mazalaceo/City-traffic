@@ -159,3 +159,15 @@ python3 -m pytest -q test_split.py
 ```
 `--osm` is the converter's input: it holds the small streets, and its point numbers are the junction names.
 v25p was made from v24's input with only the speeds changed, so it has no input of its own.
+
+## Whole city after learning, second attempt, seed 42 (`matched_N_s42.csv`; rule in PLAN.md; SOFTWARE TEST)
+15 matched runs per map, same cars and routes. Sums over 15 runs, ratio to the untouched map, 90 % range.
+
+| | untouched | joined | closed |
+|---|---|---|---|
+| lifts at the 16 crossings (limit 0.2) | 190 | 0: **MET** | 1: **MET** |
+| lifts elsewhere (limit 1.25) | 1,477 | 1,864 = 1.26 (0.68-2.34): **cannot tell** | 1,448 = 0.98 (0.47-1.78): **cannot tell** |
+| cars that do not finish (limit 1.0) | 2,329 | 3,060 = 1.31 (0.68-2.55): **cannot tell** | 1,943 = 0.83 (0.39-1.65): **cannot tell** |
+
+So both drawings remove the lifts at the crossings themselves (11 % of all), and nothing shows that the city as a whole gets better: **neither is a candidate by the rule.**
+Fixed routes: drivers did not learn again on the changed map. Seed 7 is running; it cannot turn this into a candidate, because both seeds are needed.
