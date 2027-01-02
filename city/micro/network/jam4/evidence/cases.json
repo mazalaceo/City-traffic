@@ -1,0 +1,68 @@
+[
+ {
+  "role": "bad",
+  "id": "N_s7/day_020",
+  "lifts": 25,
+  "first_lift": 2916.0,
+  "paired": "N_s7/day_020",
+  "window": [
+   2316,
+   3216
+  ]
+ },
+ {
+  "role": "bad",
+  "id": "N_s7/chance2000_19",
+  "lifts": 21,
+  "first_lift": 2863.0,
+  "paired": "N_s7/chance2000_19",
+  "window": [
+   2263,
+   3163
+  ]
+ },
+ {
+  "role": "bad",
+  "id": "N_s7/chance2000_18",
+  "lifts": 21,
+  "first_lift": 2998.0,
+  "paired": "N_s7/chance2000_18",
+  "window": [
+   2398,
+   3298
+  ]
+ },
+ {
+  "role": "good",
+  "id": "N_s7/chance1000_20",
+  "lifts": 0,
+  "first_lift": "",
+  "paired": "N_s7/day_020",
+  "window": [
+   2316,
+   3216
+  ]
+ },
+ {
+  "role": "good",
+  "id": "N_s7/chance1000_19",
+  "lifts": 0,
+  "first_lift": "",
+  "paired": "N_s7/chance2000_19",
+  "window": [
+   2263,
+   3163
+  ]
+ },
+ {
+  "role": "good",
+  "id": "N_s7/chance1000_18",
+  "lifts": 0,
+  "first_lift": "",
+  "paired": "N_s7/chance2000_18",
+  "window": [
+   2398,
+   3298
+  ]
+ }
+]
