@@ -19,6 +19,8 @@ CASES = {'old': None, 'both2': '', 'west1': 'W', 'south1': 'S', 'ring1': 'WS'}
 NAMES = {'old': 'map before today (left turn open, all sides two-way)', 'both2': 'left turn closed, all sides two-way', 'west1': 'as both2, west side one-way',
          'south1': 'as both2, south side one-way', 'ring1': 'as both2, west and south side one-way'}
 
+EXTRA = ['noslip']                                           # diagnosis only, see PLAN.md; map made with close_turn/remove_turn.py
+
 
 def removed(ids, sides):
     out = {}
@@ -92,7 +94,8 @@ def wilson(k, n, z=1.96):
 
 def report(out, first, last):
     rows = []
-    for case in CASES:
+    for case in [*CASES, *EXTRA]:
+        if not (pathlib.Path(out) / 'eval' / f'{case}_{first}' / 'r.json').exists(): continue
         R = [json.loads((pathlib.Path(out) / 'eval' / f'{case}_{s}' / 'r.json').read_text()) for s in range(first, last)]; n = len(R)
         lock = sum(r['finished'] < r['scheduled'] for r in R); a, b = wilson(lock, n); delay = [(r['drive_delay'] + r['entry_wait']) / r['scheduled'] for r in R]
         rng = random.Random(1); boot = sorted(sum(rng.choices(delay, k=n)) / n for _ in range(4000)); where = collections.Counter()

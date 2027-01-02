@@ -1,6 +1,10 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
-**NEWEST (2 January 2027, 17:00 UTC). THE ONE-WAY RING IS OUTDATED.** Owner: east and north side of the Zaisan ring are two-way today, the sharp left turn at the bridge is illegal (`../DECISIONS.md`). Every note below about a "corrected" one-way or widened ring is history.
+**NEWEST (2 January 2027, 17:45 UTC). RING TESTS DONE, AUDIT OF TEMPORARY RULES DONE.** `../network/ring_rules/RESULTS.md`: with only the illegal left closed, locked mornings fall from 69 to 5 of 100 (2-11 %), no one-way street needed.
+The 5 start with a left turn into the slip road at the bridge lights: legality UNKNOWN, question to the owner. `../network/temporary_rules/`: one strong suspect in our maps (Khusug Trade loop, a 21-day trial of March 2023) and several announced turn bans that our maps lack.
+Full-city copies with only the illegal turn closed: `/home/lane/data/turnfix/` (rebuild with `close_turn/remove_turn.py`, fingerprints in the audit's README). Comparison 2 waits for the owner's answers on register rows 2, 4, 15, 16.
+
+**BEFORE (2 January 2027, 17:00 UTC). THE ONE-WAY RING IS OUTDATED.** Owner: east and north side of the Zaisan ring are two-way today, the sharp left turn at the bridge is illegal (`../DECISIONS.md`). Every note below about a "corrected" one-way or widened ring is history.
 The old maps (bench60, v25p) had these two sides right and are unchanged. Comparison 1 is not affected by the ring (both maps two-way); both contain the illegal turn. New maps and tests: `../network/ring_rules/PLAN.md`. South and west side UNKNOWN: always run all four cases.
 Comparison 2 stays on hold until the audit of other temporary rules is done.
 
