@@ -18,11 +18,16 @@ WORK2, OUT = HERE / 'work2', EVIDENCE / 'round2.json.gz'
 PLACES, DAYS, CASES = ('R16', 'R43'), (16, 17, 18, 19), ('none', 'none2', 'rule', 'alternative')
 OPPOSITE = 150.0                # degrees between two cars on ordinary road: only a drawing fault can stack them
 LIMIT = 0.05 / 3                # PLAN2.md: three tests share 5 %
+PLAN, SUMMARY = HERE / 'PLAN2.md', EVIDENCE / 'round2_summary.json'
+
+
+def source_folder(family, day):
+    return DATA / 'learned' / family / f'day_{day:03}'
 
 
 def cut_demand(family, day):
     """Cut the cars that pass each place out of one learned city morning, with their real arrival times there."""
-    source = DATA / 'learned' / family / f'day_{day:03}'
+    source = source_folder(family, day)
     keep, links = {}, {}
     for place in PLACES:
         net = list(elements(EVIDENCE / (place + '.net.xml.gz')))
@@ -127,7 +132,7 @@ def one(place, family, day, case):
     options = dict(meta['options'], threads='1', **{'collision.check-junctions': 'true', 'collision.action': 'warn'})
     options['seed'] = str(int(options['seed']) + (case == 'none2'))
     stamp = dict(net=digest(net, True), routes=digest(routes), options=options, probe=digest(WORK / 'probe'),
-                 plan=digest(HERE / 'PLAN2.md'))
+                 plan=digest(PLAN))
     if saved.exists():
         old = json.loads(saved.read_text())
         if old['stamp'] != stamp:
@@ -251,7 +256,7 @@ def main():
             json.dump(runs, stream, ensure_ascii=False, separators=(',', ':'))
     with gzip.open(OUT, 'rt') as stream:
         result = summary(json.load(stream))
-    save(EVIDENCE / 'round2_summary.json', dict(status='SOFTWARE TEST; no exam passed; all light timings ASSUMED', places=result))
+    save(SUMMARY, dict(status='SOFTWARE TEST; no exam passed; all light timings ASSUMED', places=result))
     for place, r in result.items():
         print(place, r['verdict'], 'control usable:', r['rule_usable'], 'smallest visible:', r['smallest_visible_per_morning'])
         for c, t in list(r['control'].items()) + list(r['tests'].items()):
