@@ -36,6 +36,11 @@
 > second. The program is repaired (`service_test.py`). I stopped the repeat of all 700 runs: collisions and overlaps
 > do not depend on it, and round 2 uses the repaired recorder. Round-1 "never discharged" flags (six, all at R28) are void.
 >
+> **How common is the drawing fault?** (`stacked_city.py MAP`, SOFTWARE check of the drawing only.) On v25p 9.4 km of 11,541 km
+> of lanes lie closer than a car's width (1.8 m) to a lane of the opposite direction: 0.08 %. The longest named case is
+> Чингэлтэйн өргөн чөлөө (1.9 km), then Товчооны зам (0.8 km). Such cars do not influence each other in the simulation,
+> but in the app they seem to drive through each other. Not repaired yet.
+>
 > **Checked by me:** the light maps differ from the no-light maps only in the crossing type, the lamp numbers of its
 > movements and the added timing. Files: `round2.py` (program and verdict; `python3 round2.py judge` repeats the
 > verdict from the kept data), `null_round1.py`, `test_round2.py`, `evidence/round2.json.gz`, `evidence/round2_summary.json`.
