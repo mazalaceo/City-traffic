@@ -1,5 +1,7 @@
 # Comparing maps: SOFTWARE TESTS
 
+**First real use, 2 January 2027: corrected map ACCEPTED** ([comparison_1/RESULT.md](comparison_1/RESULT.md)).
+
 ## Frozen Method 1
 
 VERIFIED (self-review regressions): the reader rejects negative entered-car delay

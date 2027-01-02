@@ -1,6 +1,10 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
-**NOW (1 January 2027, 17:00 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`.
+**NOW (2 January 2027, 11:15 UTC). COMPARISON 1 IS JUDGED: ACCEPTED.** Delay per car on the corrected map (v25p) is 0.77-0.83 of the reference (90 % range 0.75-0.86, limit 1.25): `../compare/comparison_1/RESULT.md`. Main-road trip ends, 30 % of the cars, SOFTWARE TEST.
+NEXT, in this order: round 3 for R43 (`../network/add_lights/PLAN3.md`, once); then v25y against the reference; then the plan for the fourth jam place; then an area near the Zaisan bridge with all modelled cars.
+Also: a JICA report with a traffic survey of 2022 was found. Its count tables are NOT read and stay sealed until the owner and adviser decide.
+
+**Earlier (1 January 2027, 17:00 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`.
 - **COMPARISON 1 starts from this checkpoint** (bench60 against v25p, 20 learning sequences on each map, 480 mornings of driving in the computer). Fixed copy of the project: `/home/cmp/repo`, results: `/home/cmp/comparison_1`, start and restart: `bash /home/cmp/start.sh`
   (continues after the last finished morning). Look only at health: `python3 city/micro/learn/sequences/status.py /home/cmp/comparison_1` inside the copy; it hides all traffic numbers. Judge ONCE at the end: `python3 city/micro/compare/method1.py /home/cmp/comparison_1`.
   Nothing in the copy, the maps or the trip tables may be changed until then. The number of simulations at once (`--jobs`) may change; it does not change the result.
