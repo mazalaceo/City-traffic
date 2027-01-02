@@ -4,6 +4,8 @@
 **FOUND 12:20 UTC: the ring around Zaisan hill is one-way by day, both our maps have it two-way.** Lane `one_way` (GPT-6.1 Sol, high; runner `S/dev/lanes12`) builds the correction, moves trip ends, and makes a study area around Zaisan with all modelled cars.
 The older city model (the one with the exam) has the same fault; correcting it means a new exam. Comparison 2 is ON HOLD for this reason (`../compare/comparison_2/PLAN.md`, nothing run).
 **R43 Хайлаастын уулзвар passed round 4** (0 collisions in 20 mornings with the repair; `../network/add_lights/README.md`): it enters the next provisional map as `fixed`.
+**Ring, 13:05 UTC:** the lane's patch removes 28 wrong-way road pieces; no place becomes unreachable, all 87,841 trips kept (172 with a moved end). It left one lane on three sides, but OpenStreetMap says two lanes in one direction by day, so the chief engineer wrote `widen_ring.py`
+(two lanes; no left turn from the bridge, REPORTED by the traffic centre; 121 lane-to-lane movements driven by one car each, no new SUMO warnings, every conflict has a rule). Real lane markings are UNKNOWN. Lane part 2: `lane_briefs/one_way_part2.md`. Ten learning mornings of the Zaisan cut-out with all modelled cars are running (`S/dev/ringtree`).
 NEXT, in this order: review `one_way`; one new map with all corrections; comparison 2 with it; then the plan for the fourth jam place.
 Also: a JICA report with a traffic survey of 2022 was found. Its count tables are NOT read and stay sealed until the owner and adviser decide.
 
