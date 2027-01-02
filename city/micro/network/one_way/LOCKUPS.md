@@ -1,4 +1,7 @@
 # Why the Zaisan area sometimes stood still (2 January 2027)
+
+> **OUTDATED RULE, 2 January 2027.** The owner, who lives there, says that the one-way ring of 2023 was temporary: the east and north sides are two-way today, one lane each way; the sharp left turn at the bridge is illegal.
+> Everything below that uses the one-way or widened ring is kept as history and must not be used for a map. Current work: `../ring_rules/`.
 **SOFTWARE TEST.** No car-by-car simulation has passed an exam. (The exam in `city/results/exam.txt` is about the older model without single cars: routes median error 11 %, 10 of 10 in range; junctions 11 %, 5 of 6.) Nothing here is a statement about real traffic.
 
 **Words.** *Lock-up*: cars wait for each other in a circle and never move again. *Seed*: number that fixes the random choices of one morning. *Frozen routes*: every morning uses the same learned routes.

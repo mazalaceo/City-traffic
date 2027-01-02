@@ -1,6 +1,13 @@
 # Decisions of the owner, the adviser and the advisory board
 Newest first. Earlier verdicts stay as they are: a new rule never turns an old FAIL into a pass.
 
+## 2 January 2027, 17:00 UTC (road rules at Zaisan, owner's local knowledge)
+1. The sharp left turn at the south end of Zaisan bridge is **illegal**: out of the simulation.
+2. Zaisan ring: the **east and north sides are two-way**, one lane each way. The one-way rule of 2023 was temporary. The **south side is unconfirmed** and is looked into separately. (The west side was not mentioned: treated as unconfirmed too.)
+3. Keep the old benchmark, rerun the affected tests. **Better results with the one-way ring are no reason to keep an outdated rule.**
+4. Look for other temporary traffic rules in the city that became permanent in our map by mistake.
+The labels A, B, C of the ring sides (south, east, north) were only an aid for the question. Work: `network/ring_rules/`.
+
 ## 2 January 2027, 05:50 UTC (the loop at Төв шуудан)
 A person who knows the crossing was shown a drawing of the path "slip road, straight across Чингисийн өргөн чөлөө, other slip road, back on Peace Avenue". Answer: impossible and illegal. So the path is a fault of our map and is taken out
 (`network/close_turn/`). This is evidence from the street, given before any effect on traffic was known.

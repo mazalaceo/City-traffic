@@ -1,5 +1,8 @@
 # Zaisan south-area SOFTWARE TEST
 
+> **OUTDATED RULE, 2 January 2027.** The owner, who lives there, says that the one-way ring of 2023 was temporary: the east and north sides are two-way today, one lane each way; the sharp left turn at the bridge is illegal.
+> Everything below that uses the one-way or widened ring is kept as history and must not be used for a map. Current work: `../ring_rules/`.
+
 No car-by-car simulation here has passed an exam. VERIFIED means an executed check
 or named file supports the number. MAPPED means OpenStreetMap; REPORTED means the
 supplied road report or chief's finding; ASSUMED means a modelling choice.

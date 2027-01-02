@@ -1,5 +1,9 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
+**NEWEST (2 January 2027, 17:00 UTC). THE ONE-WAY RING IS OUTDATED.** Owner: east and north side of the Zaisan ring are two-way today, the sharp left turn at the bridge is illegal (`../DECISIONS.md`). Every note below about a "corrected" one-way or widened ring is history.
+The old maps (bench60, v25p) had these two sides right and are unchanged. Comparison 1 is not affected by the ring (both maps two-way); both contain the illegal turn. New maps and tests: `../network/ring_rules/PLAN.md`. South and west side UNKNOWN: always run all four cases.
+Comparison 2 stays on hold until the audit of other temporary rules is done.
+
 **NOW (2 January 2027, 11:15 UTC). COMPARISON 1 IS JUDGED: ACCEPTED.** Delay per car on the corrected map (v25p) is 0.77-0.83 of the reference (90 % range 0.75-0.86, limit 1.25): `../compare/comparison_1/RESULT.md`. Main-road trip ends, 30 % of the cars, SOFTWARE TEST.
 **FOUND 12:20 UTC: the ring around Zaisan hill is one-way by day, both our maps have it two-way.** Lane `one_way` (GPT-6.1 Sol, high; runner `S/dev/lanes12`) builds the correction, moves trip ends, and makes a study area around Zaisan with all modelled cars.
 The older city model (the one with the exam) has the same fault; correcting it means a new exam. Comparison 2 is ON HOLD for this reason (`../compare/comparison_2/PLAN.md`, nothing run).

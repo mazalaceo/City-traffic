@@ -2,6 +2,7 @@
 
 SOFTWARE TEST. No car-by-car simulation has passed an exam.
 
+> **Correction, 17:00 UTC: the one-way ring named below is an outdated rule of 2023** (owner; `../../DECISIONS.md`). Still on hold: first the corrected rules (`../../network/ring_rules/`) and a check for other outdated temporary rules.
 > **ON HOLD, 2 January 2027, 12:20 UTC. Nothing of this has been run.** A larger fault of the map was found first: the streets around Zaisan hill have been one-way by day since
 > 21 January 2023 (head of a department of the traffic control centre, [ikon.mn](https://ikon.mn/n/2rt4); OpenStreetMap has the same rule), and both our maps have them two-way.
 > Driving a map for 16 hours that we already know is wrong there would be a waste. The correction is being built (`../../handoff/lane_briefs/one_way.md`). Then this plan is written
