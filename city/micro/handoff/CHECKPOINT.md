@@ -6,7 +6,8 @@
   Nothing in the copy, the maps or the trip tables may be changed until then. The number of simulations at once (`--jobs`) may change; it does not change the result.
   Known before the start: the tool often cannot tell for a map that is really 40 % worse (it said FAILED in 52 and 80 of 300 made-up trials, otherwise CANNOT TELL); it never accepted one that is 25 % worse (0 of 300, twice).
 - **2 January 2027, 06:00 UTC.** Fourth jam place (Төв шуудан, Peace / Chinggis / Sukhbaatar) studied and reviewed: `../network/jam4/RESULTS.md`. NEXT there, after comparison 1 is judged: write a plan, then test the published 2022 light (4 phases, 140 s)
-  and the missing left-turn ban from the west, each alone, on learned routes. Open question to a local person: may a car from the west cross Chinggis Avenue from one slip road into the other?
+  and the missing left-turn ban from the west, each alone, on learned routes. Answered by a local person: the loop through both slip roads is impossible and illegal. Tool and one-car tests: `../network/close_turn/`; the changed map is only a test copy so far.
+  Known side effect: the older city model (the one with the exam) also sends cars through this loop; correcting that model means a new exam.
 - **2 January 2027, 05:10 UTC.** Developer lanes: GPT-6.1 Sol, high, on the Codex subscription (upgraded by the owner; tested 05:01 UTC, weekly use 0 %, resets 9 January); what people see (app, viewer, maps) goes to Sonnet 5.6, medium; planning, review and the hardest work stay with the main session. A pause for Sonnet lanes lasted ten minutes;
   one Sonnet task started in it runs to its end: how the fourth jam place begins (`../network/jam4/`). An empty file `S/dev/CODEX_PAUSED` stops `resume.sh` and `again.py` from starting Codex lanes (not present now).
   The computer restarted at 04:50; comparison 1 continued from 267 of 480 mornings.

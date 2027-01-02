@@ -1,6 +1,10 @@
 # Decisions of the owner, the adviser and the advisory board
 Newest first. Earlier verdicts stay as they are: a new rule never turns an old FAIL into a pass.
 
+## 2 January 2027, 05:50 UTC (the loop at Төв шуудан)
+A person who knows the crossing was shown a drawing of the path "slip road, straight across Чингисийн өргөн чөлөө, other slip road, back on Peace Avenue". Answer: impossible and illegal. So the path is a fault of our map and is taken out
+(`network/close_turn/`). This is evidence from the street, given before any effect on traffic was known.
+
 ## 2 January 2027, 05:20 UTC (who does what; adds to 05:10)
 Sonnet 5.6: everything people see (app, simulation viewer, maps, charts). GPT-6.1 Sol, high, on the Codex subscription: backend. Main session: planning, review and the hardest tasks.
 Sonnet's effort was not named again; medium is kept, the owner's last stated choice.

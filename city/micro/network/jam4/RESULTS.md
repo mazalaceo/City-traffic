@@ -32,7 +32,7 @@ Four things the study did not connect:
 4. **A left turn that should not exist.** Our map lets cars turn left from the west arm. The 2022 plan gives this turn no green, and OpenStreetMap carries a "no left turn" rule for this approach (relation 14107498).
 
 **What follows.** Points 3 and 4 have evidence of their own, so they are candidates for a correction, whatever they do to the traffic. Point 1 has none: closing the loop because jams then vanish would be choosing by result, so the
-loop stays until somebody who knows the street answers. Order: a written plan first, then a test on learned routes, after comparison 1 is judged. No map was changed.
+loop stays until somebody who knows the street answers. **Answered the same day: impossible and illegal (LOCAL KNOWLEDGE), so the loop is a map fault too; see [`../close_turn/`](../close_turn/README.md).** Order: a written plan first, then a test on learned routes, after comparison 1 is judged. No map was changed.
 
 ## Words
 - **BIG**: junction `cluster_1270396026_2513512815`, with a traffic light.
@@ -53,7 +53,7 @@ All tables: [evidence/map.md](evidence/map.md).
 | Northbound cars cross SMALL freely and then meet a red at BIG (green only in phase 8) with 1.30 m of room: "green at the first, not at the second" | VERIFIED |
 | The light programme, lane turns, priority, junction shapes and the 1.30 m length come from our map-building tool and its settings (SMALL is on a "do not join" list) | VERIFIED file; the choice is OURS |
 | OpenStreetMap: signals are tagged on BIG's two points and on the two crossings, not on SMALL; lane counts and some `turn:lanes` tags | MAPPED, not checked on the street |
-| Whether a car may really drive from slip road `111527413` straight into slip road `108195270` (back onto Peace Avenue). We found no turn restriction for it | UNKNOWN |
+| Whether a car may really drive from slip road `111527413` straight into slip road `108195270` (back onto Peace Avenue). We found no turn restriction for it | UNKNOWN when studied; since then LOCAL KNOWLEDGE: impossible and illegal |
 
 ## 2. How often (all 60 saved mornings)
 VERIFIED from the logs; this matches the earlier rough count. A lift counts here if its lane ends at, or lies

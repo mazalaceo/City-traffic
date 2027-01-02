@@ -194,7 +194,7 @@ Look at both. A project can look great "soon" and much weaker "later".
 | People per 100 m square | WorldPop, 2026 | CC BY 4.0 |
 | Vehicles and population tables | Mongolian National Statistics Office (data.1212.mn) | Official statistics |
 | Traffic counts at junctions and roadside stations | JICA reports (see `../data/sources.md`) | The PDFs are not stored here. Each number points to its page. |
-| Rush-hour driving times | A map provider | **Not in the repository.** The licence does not clearly allow publishing them, so they live in `city/private/`, which git ignores. |
+| Rush-hour driving times | A map provider, through the Firecrawl service (the service does not name it; its signs point to Google Maps) | **Not in the repository.** The licence does not clearly allow publishing them, so they live in `city/private/`, which git ignores. |
 
 Because of the last row, `calibrate.py` only runs where `city/private/` exists. **`test_road.py`
 works without it**, because the tuned settings are already saved in `data/settings.json`.
