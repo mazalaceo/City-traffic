@@ -1,0 +1,127 @@
+{
+  "g0281": {
+    "nodes": [
+      "10000000038333",
+      "10000000038334",
+      "10000000038336"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0296": {
+    "nodes": [
+      "10000000039452",
+      "cluster_10000000039433_10000000039462"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0417": {
+    "nodes": [
+      "10000000047689",
+      "1731666888"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0586": {
+    "nodes": [
+      "10000000057887",
+      "10000000057890",
+      "10000000057945"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0589": {
+    "full_source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+    "nodes": [
+      "10000000058348",
+      "3166477699"
+    ],
+    "reason": "old priority path now gives way: [('1000000016671', '1000000016675', '0', '0')]",
+    "review_candidate": ".work/joins_review/g0589/REFUSED.net.xml.gz",
+    "review_local_before": ".work/g0589/before.net.xml.gz",
+    "review_source_sha256": "991cc096148aa492cbc5bbf1a12357e4fd21c3d50d3968030478ce3d697532fd",
+    "review_target_sha256": "eb136b042dd6cfcdb5b918958721c112007f0b4252af1d8602f7f5795da238ae",
+    "status": "REFUSED"
+  },
+  "g0788": {
+    "nodes": [
+      "10000000073984",
+      "10000000074023",
+      "cluster_10000000074024_10000000199002"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g1216": {
+    "full_source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+    "nodes": [
+      "10000000156488",
+      "cluster_11677322502_2086204740"
+    ],
+    "reason": "old priority path now gives way: [('1000000045132#0', '1000000045129', '0', '0')]",
+    "review_candidate": ".work/joins_review/g1216/REFUSED.net.xml.gz",
+    "review_local_before": ".work/g1216/before.net.xml.gz",
+    "review_source_sha256": "03f7f30a7d46a368a2b41dccf2ac46a74806b7256737e9c6ec1b152ca53cc335",
+    "review_target_sha256": "ccb82d1a13ef801a529f87ac1a0774aa0b4e8bf02e35cf984b2c6ef748df6b18",
+    "status": "REFUSED"
+  },
+  "g1254": {
+    "nodes": [
+      "10000000159948",
+      "10000000159949",
+      "10000000159950",
+      "10000000159952"
+    ],
+    "reason": "d_unclear: missing outside width or internal street",
+    "status": "REFUSED"
+  },
+  "g1455": {
+    "nodes": [
+      "10000000203344",
+      "385678663"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g1524": {
+    "nodes": [
+      "1987283815",
+      "9427187907"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g1535": {
+    "full_source_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+    "nodes": [
+      "2468908664",
+      "cluster_10000000064490_10000000064497"
+    ],
+    "reason": "lane paths changed: lost []; new [('-1000000019198', '427363089#1~1', '0', '1')]",
+    "review_candidate": ".work/joins_review/g1535/REFUSED.net.xml.gz",
+    "review_local_before": ".work/g1535/before.net.xml.gz",
+    "review_source_sha256": "792d103c951862df784a8df83fbff7cbcfe0ecc1ad782ac91d46308f4671d245",
+    "review_target_sha256": "8e4185efe614afb96674ae53f1fcc057589f2170a6be3ec1eb06da4b896f34c8",
+    "status": "REFUSED"
+  },
+  "g1543": {
+    "nodes": [
+      "3496206414",
+      "3496206417"
+    ],
+    "reason": "new converter warnings or baseline failure: {\"Warning: Intersecting left turns at junction 'joined_g1543' from lane '-1000000019675_0' and lane '-1000000019551#0_0' (increase junction radius to avoid this).\": 1}",
+    "status": "REFUSED"
+  },
+  "g1566": {
+    "nodes": [
+      "8708814705",
+      "8708814706",
+      "cluster_1054352853_200778875_2351898127_2351898128"
+    ],
+    "reason": "b_light: light: list only",
+    "status": "REFUSED"
+  }
+}

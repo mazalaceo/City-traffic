@@ -1,0 +1,423 @@
+{
+  "accepted": false,
+  "drawing_sha256": "eb136b042dd6cfcdb5b918958721c112007f0b4252af1d8602f7f5795da238ae",
+  "isolated": [
+    {
+      "passed": true,
+      "path": [
+        "-1000000016675",
+        "-1000000016671",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "-1000000016675",
+        "-126284430~4",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "-1000000016675",
+        "126284430~15",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "-126284430~3",
+        "-1000000016671",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "-126284430~3",
+        "-126284430~4",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "-126284430~3",
+        "1000000016675",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "1000000016671",
+        "-126284430~4",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "1000000016671",
+        "1000000016675",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "1000000016671",
+        "126284430~15",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "126284430~14",
+        "-1000000016671",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "126284430~14",
+        "1000000016675",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    },
+    {
+      "passed": true,
+      "path": [
+        "126284430~14",
+        "126284430~15",
+        "0",
+        "0"
+      ],
+      "warnings": {}
+    }
+  ],
+  "isolated_passed": true,
+  "nodes": [
+    "10000000058348",
+    "3166477699"
+  ],
+  "original_lane_endpoints_equal": true,
+  "reason": "old priority path now gives way: [('1000000016671', '1000000016675', '0', '0')]",
+  "status": "VERIFIED SOFTWARE TEST; rejected inspection drawing only",
+  "trip_translation": {
+    "accepted": false,
+    "changed_routes": 53,
+    "lost": 0,
+    "moved_ends": [
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v2242",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 111.98781352216466,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 105.2,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v3653",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 57.88604406141707,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 51.1,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v63331",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 69.58642673592372,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 62.8,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v74137",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 134.78855924684228,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 128.0,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.003089439841236658,
+        "end": "end",
+        "id": "v1348",
+        "new_edge": "-1000000016675",
+        "new_pos_m": 46.49992760712445,
+        "old_edge": "-1000000016675",
+        "old_pos_m": 46.5,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v43273",
+        "new_edge": "1000000016671",
+        "new_pos_m": 99.09783310415862,
+        "old_edge": "1000000016671",
+        "old_pos_m": 99.1,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v66796",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 46.185661386914795,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 39.4,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v20759",
+        "new_edge": "-126284430~3",
+        "new_pos_m": 11.605758321951443,
+        "old_edge": "-126284430~3",
+        "old_pos_m": 11.6,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 3.5665280491564072e-06,
+        "end": "start",
+        "id": "v65997",
+        "new_edge": "1000000016675",
+        "new_pos_m": 15.559888993588379,
+        "old_edge": "1000000016675",
+        "old_pos_m": 14.1,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.003089439841236658,
+        "end": "end",
+        "id": "v5014",
+        "new_edge": "-1000000016675",
+        "new_pos_m": 46.49992760712445,
+        "old_edge": "-1000000016675",
+        "old_pos_m": 46.5,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 5.647068775513406e-06,
+        "end": "start",
+        "id": "v44998",
+        "new_edge": "-126284430~3",
+        "new_pos_m": 21.710772032961767,
+        "old_edge": "-126284430~3",
+        "old_pos_m": 21.7,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.001951441367428617,
+        "end": "end",
+        "id": "v4875",
+        "new_edge": "-126284430~4",
+        "new_pos_m": 7.686391274069706,
+        "old_edge": "-126284430~4",
+        "old_pos_m": 10.4,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v57442",
+        "new_edge": "1000000016671",
+        "new_pos_m": 121.3973454979313,
+        "old_edge": "1000000016671",
+        "old_pos_m": 121.4,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v10734",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 69.58642673592372,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 62.8,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0002085192589852622,
+        "end": "start",
+        "id": "v17101",
+        "new_edge": "1000000016671",
+        "new_pos_m": 170.99626046903205,
+        "old_edge": "1000000016671",
+        "old_pos_m": 171.0,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 3.637978807091713e-12,
+        "end": "start",
+        "id": "v60016",
+        "new_edge": "-1000000016675",
+        "new_pos_m": 23.199964050238727,
+        "old_edge": "-1000000016675",
+        "old_pos_m": 23.2,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v28098",
+        "new_edge": "1000000016671",
+        "new_pos_m": 88.49806488111089,
+        "old_edge": "1000000016671",
+        "old_pos_m": 88.5,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0008157444853629144,
+        "end": "start",
+        "id": "v76802",
+        "new_edge": "126284430~14",
+        "new_pos_m": 32.30336664842868,
+        "old_edge": "126284430~14",
+        "old_pos_m": 32.3,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v83559",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 129.78839571072953,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 123.0,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v20158",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 90.78712012904313,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 84.0,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "start",
+        "id": "v26193",
+        "new_edge": "-126284430~4",
+        "new_pos_m": 39.980021691455754,
+        "old_edge": "-126284430~4",
+        "old_pos_m": 42.7,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v13550",
+        "new_edge": "1000000016671",
+        "new_pos_m": 67.2985284350163,
+        "old_edge": "1000000016671",
+        "old_pos_m": 67.3,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      },
+      {
+        "distance_m": 0.0,
+        "end": "end",
+        "id": "v44731",
+        "new_edge": "-1000000016671",
+        "new_pos_m": 142.58881436317625,
+        "old_edge": "-1000000016671",
+        "old_pos_m": 135.8,
+        "status": "VERIFIED geometric projection; ASSUMED lane-0 reference where unspecified"
+      }
+    ],
+    "vehicles": 1151
+  },
+  "ways": [
+    [
+      "-1000000016675",
+      "-1000000016671"
+    ],
+    [
+      "-1000000016675",
+      "-126284430~4"
+    ],
+    [
+      "-1000000016675",
+      "126284430~15"
+    ],
+    [
+      "-126284430~3",
+      "-1000000016671"
+    ],
+    [
+      "-126284430~3",
+      "-126284430~4"
+    ],
+    [
+      "-126284430~3",
+      "1000000016675"
+    ],
+    [
+      "1000000016671",
+      "-126284430~4"
+    ],
+    [
+      "1000000016671",
+      "1000000016675"
+    ],
+    [
+      "1000000016671",
+      "126284430~15"
+    ],
+    [
+      "126284430~14",
+      "-1000000016671"
+    ],
+    [
+      "126284430~14",
+      "1000000016675"
+    ],
+    [
+      "126284430~14",
+      "126284430~15"
+    ]
+  ],
+  "ways_count": 12
+}

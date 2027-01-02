@@ -1,0 +1,15 @@
+{
+  "collision_places_sum": true,
+  "evidence_bytes_before_audit": 679371,
+  "group_summaries_match": true,
+  "max_native_wall_s": 66.005,
+  "min_available_memory_mb": 10842,
+  "own_bytes_before_audit": 57819002,
+  "root_report_included": true,
+  "runs": 480,
+  "schedule_and_car_totals_match": true,
+  "scheduled_visit_instances": 3033280,
+  "status": "VERIFIED saved SOFTWARE TEST audit; no traffic exam",
+  "sumo_binary_sha256": "2fb400292e4f1a19937ba2536fd2cbcac2ab22a5ecc7577b5447fed278ec8bd6",
+  "sumo_version": "Eclipse SUMO sumo 1.29.0"
+}

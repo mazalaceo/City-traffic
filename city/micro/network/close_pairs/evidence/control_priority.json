@@ -1,0 +1,65 @@
+{
+  "accepted": false,
+  "paths": {
+    "before": {
+      "connection": {
+        "dir": "s",
+        "from": "1000000016671",
+        "fromLane": "0",
+        "state": "M",
+        "to": "1000000016675",
+        "toLane": "0",
+        "via": ":10000000058348_4_0"
+      },
+      "junction": "10000000058348",
+      "request": {
+        "cont": "0",
+        "foes": "000010",
+        "index": "4",
+        "response": "000000"
+      },
+      "yields_to": []
+    },
+    "rejected_after": {
+      "connection": {
+        "dir": "s",
+        "from": "1000000016671",
+        "fromLane": "0",
+        "state": "m",
+        "to": "1000000016675",
+        "toLane": "0",
+        "via": ":joined_g0589_9_0"
+      },
+      "junction": "joined_g0589",
+      "request": {
+        "cont": "0",
+        "foes": "000000100010",
+        "index": "9",
+        "response": "000000100010"
+      },
+      "yields_to": [
+        {
+          "dir": "s",
+          "from": "-126284430~3",
+          "fromLane": "0",
+          "state": "M",
+          "to": "1000000016675",
+          "toLane": "0",
+          "via": ":joined_g0589_1_0"
+        },
+        {
+          "dir": "r",
+          "from": "126284430~14",
+          "fromLane": "0",
+          "state": "m",
+          "to": "1000000016675",
+          "toLane": "0",
+          "via": ":joined_g0589_5_0"
+        }
+      ]
+    }
+  },
+  "rejected_sha256": "eb136b042dd6cfcdb5b918958721c112007f0b4252af1d8602f7f5795da238ae",
+  "source_sha256": "991cc096148aa492cbc5bbf1a12357e4fd21c3d50d3968030478ce3d697532fd",
+  "status": "VERIFIED SUMO request tables; rejected inspection only"
+}

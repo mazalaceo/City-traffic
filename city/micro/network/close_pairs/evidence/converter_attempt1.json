@@ -1,0 +1,112 @@
+{
+  "g0281": {
+    "nodes": [
+      "10000000038333",
+      "10000000038334",
+      "10000000038336"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0296": {
+    "nodes": [
+      "10000000039452",
+      "cluster_10000000039433_10000000039462"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0417": {
+    "nodes": [
+      "10000000047689",
+      "1731666888"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0586": {
+    "nodes": [
+      "10000000057887",
+      "10000000057890",
+      "10000000057945"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g0589": {
+    "nodes": [
+      "10000000058348",
+      "3166477699"
+    ],
+    "reason": "new converter warnings or baseline failure: {\"Warning: Ambiguous node type for node cluster 'cluster_10000000156488_cluster_11677322502_2086204740' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_2468908664_cluster_10000000064490_10000000064497' (priority,right_before_left), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_10000000058348_3166477699' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguity in turnarounds computation at junction 'joined_g1216'.\": 1, \"Warning: Intersecting left turns at junction 'joined_g1543' from lane '-1000000019675_0' and lane '-1000000019551#0_0' (increase junction radius to avoid this).\": 1}",
+    "status": "REFUSED"
+  },
+  "g0788": {
+    "nodes": [
+      "10000000073984",
+      "10000000074023",
+      "cluster_10000000074024_10000000199002"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g1216": {
+    "nodes": [
+      "10000000156488",
+      "cluster_11677322502_2086204740"
+    ],
+    "reason": "new converter warnings or baseline failure: {\"Warning: Ambiguous node type for node cluster 'cluster_10000000156488_cluster_11677322502_2086204740' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_2468908664_cluster_10000000064490_10000000064497' (priority,right_before_left), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_10000000058348_3166477699' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguity in turnarounds computation at junction 'joined_g1216'.\": 1, \"Warning: Intersecting left turns at junction 'joined_g1543' from lane '-1000000019675_0' and lane '-1000000019551#0_0' (increase junction radius to avoid this).\": 1}",
+    "status": "REFUSED"
+  },
+  "g1254": {
+    "nodes": [
+      "10000000159948",
+      "10000000159949",
+      "10000000159950",
+      "10000000159952"
+    ],
+    "reason": "d_unclear: missing outside width or internal street",
+    "status": "REFUSED"
+  },
+  "g1455": {
+    "nodes": [
+      "10000000203344",
+      "385678663"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g1524": {
+    "nodes": [
+      "1987283815",
+      "9427187907"
+    ],
+    "reason": "c_outline: mapped clearance may hold a car: propose smaller outlines",
+    "status": "REFUSED"
+  },
+  "g1535": {
+    "nodes": [
+      "2468908664",
+      "cluster_10000000064490_10000000064497"
+    ],
+    "reason": "new converter warnings or baseline failure: {\"Warning: Ambiguous node type for node cluster 'cluster_10000000156488_cluster_11677322502_2086204740' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_2468908664_cluster_10000000064490_10000000064497' (priority,right_before_left), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_10000000058348_3166477699' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguity in turnarounds computation at junction 'joined_g1216'.\": 1, \"Warning: Intersecting left turns at junction 'joined_g1543' from lane '-1000000019675_0' and lane '-1000000019551#0_0' (increase junction radius to avoid this).\": 1}",
+    "status": "REFUSED"
+  },
+  "g1543": {
+    "nodes": [
+      "3496206414",
+      "3496206417"
+    ],
+    "reason": "new converter warnings or baseline failure: {\"Warning: Ambiguous node type for node cluster 'cluster_10000000156488_cluster_11677322502_2086204740' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_2468908664_cluster_10000000064490_10000000064497' (priority,right_before_left), setting to 'priority'.\": 1, \"Warning: Ambiguous node type for node cluster 'cluster_10000000058348_3166477699' (right_before_left,priority), setting to 'priority'.\": 1, \"Warning: Ambiguity in turnarounds computation at junction 'joined_g1216'.\": 1, \"Warning: Intersecting left turns at junction 'joined_g1543' from lane '-1000000019675_0' and lane '-1000000019551#0_0' (increase junction radius to avoid this).\": 1}",
+    "status": "REFUSED"
+  },
+  "g1566": {
+    "nodes": [
+      "8708814705",
+      "8708814706",
+      "cluster_1054352853_200778875_2351898127_2351898128"
+    ],
+    "reason": "b_light: light: list only",
+    "status": "REFUSED"
+  }
+}

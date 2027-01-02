@@ -1,0 +1,276 @@
+{
+  "groups": [
+    {
+      "cases": {
+        "before": {
+          "collisions": 0,
+          "mean_delay_on_road_s": 208.7510367707477,
+          "mean_waiting_to_enter_s": 167.7916700903864,
+          "runs": 40,
+          "scheduled_visits": 2434,
+          "unfinished_runs": 0,
+          "unfinished_visits": 0
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g0788",
+      "nodes": [
+        "10000000073984",
+        "10000000074023",
+        "cluster_10000000074024_10000000199002"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 8,
+          "mean_delay_on_road_s": 295.3725605237633,
+          "mean_waiting_to_enter_s": 667.1662053540255,
+          "runs": 40,
+          "scheduled_visits": 5155,
+          "unfinished_runs": 40,
+          "unfinished_visits": 14649
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g0296",
+      "nodes": [
+        "10000000039452",
+        "cluster_10000000039433_10000000039462"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 80,
+          "mean_delay_on_road_s": 6.125597732181425,
+          "mean_waiting_to_enter_s": 0.6399082073434117,
+          "runs": 40,
+          "scheduled_visits": 1852,
+          "unfinished_runs": 0,
+          "unfinished_visits": 0
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g0586",
+      "nodes": [
+        "10000000057887",
+        "10000000057890",
+        "10000000057945"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 275,
+          "mean_delay_on_road_s": 361.30600019487485,
+          "mean_waiting_to_enter_s": 2700.2585846195066,
+          "runs": 40,
+          "scheduled_visits": 10263,
+          "unfinished_runs": 40,
+          "unfinished_visits": 230392
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g0417",
+      "nodes": [
+        "10000000047689",
+        "1731666888"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 0,
+          "mean_delay_on_road_s": 9.391982881597716,
+          "mean_waiting_to_enter_s": 0.7065620542082733,
+          "runs": 40,
+          "scheduled_visits": 701,
+          "unfinished_runs": 0,
+          "unfinished_visits": 0
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g1455",
+      "nodes": [
+        "10000000203344",
+        "385678663"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 193,
+          "mean_delay_on_road_s": 231.81563075859347,
+          "mean_waiting_to_enter_s": 1998.8917203891717,
+          "runs": 40,
+          "scheduled_visits": 12655,
+          "unfinished_runs": 40,
+          "unfinished_visits": 178677
+        }
+      },
+      "category": "b_light",
+      "gate": "REFUSED",
+      "group": "g1566",
+      "nodes": [
+        "8708814705",
+        "8708814706",
+        "cluster_1054352853_200778875_2351898127_2351898128"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "b_light: light: list only"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 566,
+          "mean_delay_on_road_s": 292.1009991849598,
+          "mean_waiting_to_enter_s": 797.7586663551396,
+          "runs": 40,
+          "scheduled_visits": 4601,
+          "unfinished_runs": 40,
+          "unfinished_visits": 18246
+        }
+      },
+      "category": "a_possible",
+      "gate": "REFUSED",
+      "group": "g1543",
+      "nodes": [
+        "3496206414",
+        "3496206417"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "new converter warnings or baseline failure: {\"Warning: Intersecting left turns at junction 'joined_g1543' from lane '-1000000019675_0' and lane '-1000000019551#0_0' (increase junction radius to avoid this).\": 1}"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 4254,
+          "mean_delay_on_road_s": 217.9960295080118,
+          "mean_waiting_to_enter_s": 1593.3455109851036,
+          "runs": 40,
+          "scheduled_visits": 8862,
+          "unfinished_runs": 40,
+          "unfinished_visits": 69909
+        }
+      },
+      "category": "a_possible",
+      "gate": "REFUSED",
+      "group": "g1216",
+      "nodes": [
+        "10000000156488",
+        "cluster_11677322502_2086204740"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "old priority path now gives way: [('1000000045132#0', '1000000045129', '0', '0')]"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 607,
+          "mean_delay_on_road_s": 214.44693655015195,
+          "mean_waiting_to_enter_s": 2635.315635765853,
+          "runs": 40,
+          "scheduled_visits": 9212,
+          "unfinished_runs": 40,
+          "unfinished_visits": 153530
+        }
+      },
+      "category": "d_unclear",
+      "gate": "REFUSED",
+      "group": "g1254",
+      "nodes": [
+        "10000000159948",
+        "10000000159949",
+        "10000000159950",
+        "10000000159952"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "d_unclear: missing outside width or internal street"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 15,
+          "mean_delay_on_road_s": 167.2888017086331,
+          "mean_waiting_to_enter_s": 378.60365206459835,
+          "runs": 40,
+          "scheduled_visits": 6672,
+          "unfinished_runs": 36,
+          "unfinished_visits": 8926
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g0281",
+      "nodes": [
+        "10000000038333",
+        "10000000038334",
+        "10000000038336"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 983,
+          "mean_delay_on_road_s": 185.5446408320592,
+          "mean_waiting_to_enter_s": 1670.9095561098381,
+          "runs": 40,
+          "scheduled_visits": 7848,
+          "unfinished_runs": 40,
+          "unfinished_visits": 45498
+        }
+      },
+      "category": "c_outline",
+      "gate": "REFUSED",
+      "group": "g1524",
+      "nodes": [
+        "1987283815",
+        "9427187907"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "c_outline: mapped clearance may hold a car: propose smaller outlines"
+    },
+    {
+      "cases": {
+        "before": {
+          "collisions": 67,
+          "mean_delay_on_road_s": 415.86132584722964,
+          "mean_waiting_to_enter_s": 2804.618104935446,
+          "runs": 40,
+          "scheduled_visits": 5577,
+          "unfinished_runs": 40,
+          "unfinished_visits": 136578
+        }
+      },
+      "category": "a_possible",
+      "gate": "REFUSED",
+      "group": "g1535",
+      "nodes": [
+        "2468908664",
+        "cluster_10000000064490_10000000064497"
+      ],
+      "performance_gate": "NOT RUN: no accepted after drawing",
+      "refusal": "lane paths changed: lost []; new [('-1000000019198', '427363089#1~1', '0', '1')]"
+    }
+  ],
+  "runs": 480,
+  "status": "VERIFIED SOFTWARE TESTS; no exam passed"
+}

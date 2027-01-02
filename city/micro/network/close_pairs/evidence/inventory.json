@@ -1,0 +1,587 @@
+{
+  "categories": {
+    "a_possible": 578,
+    "b_light": 17,
+    "c_outline": 959,
+    "d_unclear": 17
+  },
+  "chains": 295,
+  "difference": 0,
+  "groups": 1571,
+  "groups_over_100": 142,
+  "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "pairs": 2100,
+  "pairs_over_100": 160,
+  "pairs_short_directions_at_least_100": 159,
+  "pairs_short_directions_exactly_100": [
+    [
+      "2371491816",
+      "cluster_10000000165973_10000000165982"
+    ]
+  ],
+  "pairs_short_directions_over_100": 158,
+  "pairs_under_1m": 1218,
+  "positive_control": {
+    "cars": 53,
+    "category": "a_possible",
+    "controls": {
+      "10000000058348": "right_before_left",
+      "3166477699": "priority"
+    },
+    "id": "g0589",
+    "internal": [
+      "-1000000016673",
+      "1000000016673"
+    ],
+    "lane_paths": 12,
+    "lights": [],
+    "nodes": [
+      "10000000058348",
+      "3166477699"
+    ],
+    "reason": "geometry screen only; physical identity UNKNOWN",
+    "status": "VERIFIED(v25p fields/routes); MAPPED(OSM projected centres); ASSUMED(geometry screen)",
+    "streets": [
+      {
+        "from": "10000000058348",
+        "id": "-1000000016671",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "172.05",
+            "speed": "5.56",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "3",
+        "to": "10000000058317",
+        "type": "highway.residential"
+      },
+      {
+        "from": "3166477699",
+        "id": "-1000000016673",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "0.31",
+            "speed": "5.56",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "3",
+        "to": "10000000058348",
+        "type": "highway.residential"
+      },
+      {
+        "from": "cluster_10000000058358_10000000058363",
+        "id": "-1000000016675",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "46.58",
+            "speed": "5.56",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "3",
+        "to": "10000000058348",
+        "type": "highway.residential"
+      },
+      {
+        "from": "6371815096",
+        "id": "-126284430~3",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "28.17",
+            "speed": "16.67",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "10",
+        "to": "3166477699",
+        "type": "highway.tertiary"
+      },
+      {
+        "from": "3166477699",
+        "id": "-126284430~4",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "42.81",
+            "speed": "16.67",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "10",
+        "to": "1400359000",
+        "type": "highway.tertiary"
+      },
+      {
+        "from": "10000000058317",
+        "id": "1000000016671",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "172.20",
+            "speed": "5.56",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "3",
+        "to": "10000000058348",
+        "type": "highway.residential"
+      },
+      {
+        "from": "10000000058348",
+        "id": "1000000016673",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "0.31",
+            "speed": "5.56",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "3",
+        "to": "3166477699",
+        "type": "highway.residential"
+      },
+      {
+        "from": "10000000058348",
+        "id": "1000000016675",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "43.47",
+            "speed": "5.56",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "3",
+        "to": "cluster_10000000058358_10000000058363",
+        "type": "highway.residential"
+      },
+      {
+        "from": "1400359000",
+        "id": "126284430~14",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "42.64",
+            "speed": "16.67",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "10",
+        "to": "3166477699",
+        "type": "highway.tertiary"
+      },
+      {
+        "from": "3166477699",
+        "id": "126284430~15",
+        "lanes": [
+          {
+            "allow": "not explicit",
+            "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+            "length": "27.81",
+            "speed": "16.67",
+            "width": "not explicit"
+          }
+        ],
+        "priority": "10",
+        "to": "6371815096",
+        "type": "highway.tertiary"
+      }
+    ],
+    "v25x": [],
+    "ways": [
+      [
+        "-1000000016675",
+        "-1000000016671"
+      ],
+      [
+        "-1000000016675",
+        "-126284430~4"
+      ],
+      [
+        "-1000000016675",
+        "126284430~15"
+      ],
+      [
+        "-126284430~3",
+        "-1000000016671"
+      ],
+      [
+        "-126284430~3",
+        "-126284430~4"
+      ],
+      [
+        "-126284430~3",
+        "1000000016675"
+      ],
+      [
+        "1000000016671",
+        "-126284430~4"
+      ],
+      [
+        "1000000016671",
+        "1000000016675"
+      ],
+      [
+        "1000000016671",
+        "126284430~15"
+      ],
+      [
+        "126284430~14",
+        "-1000000016671"
+      ],
+      [
+        "126284430~14",
+        "1000000016675"
+      ],
+      [
+        "126284430~14",
+        "126284430~15"
+      ]
+    ]
+  },
+  "reported_pairs": 2100,
+  "routes_sha256": "dbfc6db417af8f32627b9dac774141d5e50c0b513baf518066445f8dcba0ebdf",
+  "slip_lane": [
+    {
+      "cars": 1911,
+      "category": "b_light",
+      "controls": {
+        "1601410428": "traffic_light",
+        "1709516939": "priority"
+      },
+      "id": "g1517",
+      "internal": [
+        "-1136910766#1",
+        "1136910766#0"
+      ],
+      "lane_paths": 18,
+      "lights": [
+        "1601410428"
+      ],
+      "nodes": [
+        "1601410428",
+        "1709516939"
+      ],
+      "reason": "light: list only",
+      "status": "VERIFIED(v25p fields/routes); MAPPED(OSM projected centres); ASSUMED(geometry screen)",
+      "streets": [
+        {
+          "from": "1709516939",
+          "id": "-1136910766#1",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "0.37",
+              "speed": "16.67",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "0.37",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1601410428",
+          "type": "highway.primary"
+        },
+        {
+          "from": "13827317941",
+          "id": "-1526814848#1",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "8.32",
+              "speed": "16.67",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "8.32",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1601410428",
+          "type": "highway.primary"
+        },
+        {
+          "from": "1601410428",
+          "id": "-653884074#1",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "6.62",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1709516927",
+          "type": "highway.primary"
+        },
+        {
+          "from": "6371807760",
+          "id": "-653884074#3~19",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "49.13",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1601410428",
+          "type": "highway.primary"
+        },
+        {
+          "from": "1601410428",
+          "id": "1136910766#0",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "0.17",
+              "speed": "16.67",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "0.17",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1709516939",
+          "type": "highway.primary"
+        },
+        {
+          "from": "12229815802",
+          "id": "1512062041~1",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "32.03",
+              "speed": "16.67",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "32.03",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1709516939",
+          "type": "highway.primary"
+        },
+        {
+          "from": "1601410428",
+          "id": "1526814848#0",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "7.27",
+              "speed": "16.67",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "7.27",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "13827317941",
+          "type": "highway.primary"
+        },
+        {
+          "from": "1709516927",
+          "id": "158818796#0",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "17.47",
+              "speed": "22.22",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "17.47",
+              "speed": "22.22",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "7",
+          "to": "1709516939",
+          "type": "highway.primary_link"
+        },
+        {
+          "from": "1709516939",
+          "id": "40003557",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "114.86",
+              "speed": "16.67",
+              "width": "not explicit"
+            },
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "114.86",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "480748140",
+          "type": "highway.primary"
+        },
+        {
+          "from": "1709516927",
+          "id": "653884074#0",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "6.79",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "1601410428",
+          "type": "highway.primary"
+        },
+        {
+          "from": "1601410428",
+          "id": "653884074#2",
+          "lanes": [
+            {
+              "allow": "not explicit",
+              "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+              "length": "49.22",
+              "speed": "16.67",
+              "width": "not explicit"
+            }
+          ],
+          "priority": "12",
+          "to": "6371807760",
+          "type": "highway.primary"
+        }
+      ],
+      "v25x": [],
+      "ways": [
+        [
+          "-1526814848#1",
+          "-653884074#1"
+        ],
+        [
+          "-1526814848#1",
+          "40003557"
+        ],
+        [
+          "-1526814848#1",
+          "653884074#2"
+        ],
+        [
+          "-653884074#3~19",
+          "-653884074#1"
+        ],
+        [
+          "-653884074#3~19",
+          "1526814848#0"
+        ],
+        [
+          "-653884074#3~19",
+          "40003557"
+        ],
+        [
+          "1512062041~1",
+          "-653884074#1"
+        ],
+        [
+          "1512062041~1",
+          "1526814848#0"
+        ],
+        [
+          "1512062041~1",
+          "653884074#2"
+        ],
+        [
+          "158818796#0",
+          "-653884074#1"
+        ],
+        [
+          "158818796#0",
+          "1526814848#0"
+        ],
+        [
+          "158818796#0",
+          "40003557"
+        ],
+        [
+          "653884074#0",
+          "1526814848#0"
+        ],
+        [
+          "653884074#0",
+          "40003557"
+        ],
+        [
+          "653884074#0",
+          "653884074#2"
+        ]
+      ]
+    }
+  ],
+  "source_cars": 87841,
+  "status": "VERIFIED source inventory; SOFTWARE TEST inputs only",
+  "unique_source_ids": 87841,
+  "v25x": {
+    "groups_with_overlap": 0,
+    "repair_ids": [
+      8,
+      10
+    ],
+    "source": "junction_repair/provisional_v25p.json + places.json; add_lights/evidence/base.json",
+    "status": "VERIFIED published recipe membership; actual map unavailable"
+  }
+}
