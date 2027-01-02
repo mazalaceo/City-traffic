@@ -32,6 +32,19 @@
 >   Delay did not choose the programme: "give way" was the base programme in PLAN.md before any run.
 > - **R28 and R40** stay out because we do not know which crossing the reports mean.
 >
+> **Round 4, R43 only (20 unused mornings, rule fixed first in PLAN4.md, run once, 2 January 2027): R43 MAY ENTER a provisional map, with the repair.**
+> Round 3 had found no fault by its own limit, but 9 identical collisions in 5 mornings: an oncoming car changed lane inside the 63 m long crossing.
+> The repair forbids lane changes inside that one crossing (ASSUMED that drivers keep their lane there).
+>
+> | R43, per morning | Collisions in all 20 mornings | Overlaps | Delay on the road, s per car | Lifted cars |
+> |---|---|---|---|---|
+> | no light | 0 | 0 | 30 (22-51) | 0.8 (0-3) |
+> | left turns give way | 3 | 0 | 27 (25-31) | 0 (0-0) |
+> | left turns give way, with the repair | 0 | 0 | 27 (25-31) | 0 (0-0) |
+>
+> Verdict: NO EXTRA FAULT SHOWN, and 0 collisions (the plan allowed 1). This does not prove that the light is safe or that its timing is right: the timing stays ASSUMED and the place of the light INFERRED.
+> The delays are no result about the city. Evidence: `evidence/round4_summary.json`, `evidence/round4.json.gz`. (PLAN4.md says it was written at 11:55 UTC; the saved commit `a85196c` shows 11:44 UTC.)
+>
 > **Provisional map v25y with the R16 light (2 January 2027).** Built from v25x with
 > `review_map.py --site R16 --kind rule --base v25x`; content SHA-256 `6aee6bc0e0ec3fab0e35cff7bc8d5879b063d341901e9c908ea6fbddea140c2a`.
 > A separate line-by-line comparison shows 14 changed lines (one crossing type, 13 movements) and 8 new ones (the light).
