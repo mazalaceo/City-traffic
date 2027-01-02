@@ -3,6 +3,8 @@
 ## Summary after review (1 January 2027)
 1. **Чингэлтэйн өргөн чөлөө:** in all 30 mornings with building trips a car turning left from the side road finds no gap for 300 s. The turn exists and works for a single car. Whether a light,
    a sign or another rule helps these drivers in reality is UNKNOWN. Map unchanged: we need evidence, not a guess.
+   Added 2 January 2027: reports make a light here highly probable. In a cut-out with an ASSUMED timing (left turns give way) nobody stands 300 s in 16 mornings; without a light 0 to 7 cars per morning do. The light is not in
+   any map yet: our rule still shows a fault, which seems to come from the drawing (`../add_lights/`).
 2. **Их тойруу at Самбуугийн, and at Залуучуудын:** cars queue INSIDE the junctions or arrive in a wrong lane they cannot leave. Added in the review: the roads between these junctions are
    0.2 m long in our map, but the junction centres (OpenStreetMap) are 23.3 m (Самбуугийн) and 20.7 and 9.8 m (Залуучуудын) apart. Our tools draw the junctions so large that they swallow
    the road between them. The old map has the same fault. So this is OUR CHOICE, not the street. Whether it CAUSES the jams is not shown.
