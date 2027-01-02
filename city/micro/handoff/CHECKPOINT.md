@@ -4,7 +4,7 @@
 The 5 start with a left turn into the slip road at the bridge lights: legality UNKNOWN, question to the owner. `../network/temporary_rules/`: one strong suspect in our maps (Khusug Trade loop, a 21-day trial of March 2023) and several announced turn bans that our maps lack.
 Full-city copies with only the illegal turn closed: `/home/lane/data/turnfix/` (rebuild with `close_turn/remove_turn.py`, fingerprints in the audit's README). Comparison 2 waits for the owner's answers on register rows 2, 4, 15, 16.
 
-**19:30 UTC: crossings drawn too close together** (`../network/close_pairs/README.md`): 2,100 pairs; none of 12 sampled groups passed the safety checks, so no automatic city-wide repair. No map changed. No developer lane is running now.
+**19:22 UTC: crossings drawn too close together** (`../network/close_pairs/README.md`): 2,100 pairs; none of 12 sampled groups passed the safety checks, so no automatic city-wide repair. No map changed. No developer lane is running now.
 
 **18:40 UTC: turns a car cannot make** (`../network/tight_turns/README.md`): cause of most collisions left on the ring. Two repairs tried, both FAIL. Nothing changed in the map; question to the owner (register row 17).
 
