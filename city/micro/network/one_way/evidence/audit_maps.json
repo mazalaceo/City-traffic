@@ -1,0 +1,21 @@
+{
+  "corrected_B_proof": {
+    "changed": 75,
+    "removed": 24,
+    "result": "73fe6a8cc1ed50283b39d813488c2b05f922eeed21cfd872aa98541c6a21e72a",
+    "source": "0733897497c702b7666435747c64a5ca71aff17ef3bf83f5f58caefe3f69e3a9",
+    "status": "VERIFIED exact text graft SOFTWARE TEST",
+    "unchanged_elements": 786648
+  },
+  "original_one_way_hash_reproduced": true,
+  "original_wide_hash_reproduced": true,
+  "status": "VERIFIED static byte checks; corrected proposal NOT vehicle-tested",
+  "wide_proof": {
+    "changed": 418,
+    "removed": 180,
+    "result": "0733897497c702b7666435747c64a5ca71aff17ef3bf83f5f58caefe3f69e3a9",
+    "source": "08cdfe58d4ff502036b941d20e708be228eb3fd797d26a04666defb137a5c550",
+    "status": "VERIFIED exact text graft SOFTWARE TEST",
+    "unchanged_elements": 786258
+  }
+}

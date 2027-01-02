@@ -1,0 +1,117 @@
+{
+  "status": "VERIFIED SOFTWARE TEST null result; no ring conclusion",
+  "before_learning": [
+    {
+      "active": 4516,
+      "arrived": 5964,
+      "entered": 10480,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 6366,
+      "mean_departDelay": 1940.620152859983,
+      "mean_timeLoss": 1595.6537670663658
+    },
+    {
+      "active": 4613,
+      "arrived": 6045,
+      "entered": 10658,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 6188,
+      "mean_departDelay": 1881.5782393524964,
+      "mean_timeLoss": 1610.2155864893743
+    },
+    {
+      "active": 4759,
+      "arrived": 6282,
+      "entered": 11041,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 5805,
+      "mean_departDelay": 1839.4236866797728,
+      "mean_timeLoss": 1621.1561605128813
+    },
+    {
+      "active": 4026,
+      "arrived": 6281,
+      "entered": 10307,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 6539,
+      "mean_departDelay": 1965.1109406626074,
+      "mean_timeLoss": 1415.1059456250744
+    },
+    {
+      "active": 3941,
+      "arrived": 8207,
+      "entered": 12148,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 4698,
+      "mean_departDelay": 1460.8063515760937,
+      "mean_timeLoss": 1351.0877430844118
+    },
+    {
+      "active": 4317,
+      "arrived": 6051,
+      "entered": 10368,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 6478,
+      "mean_departDelay": 1951.6505356852028,
+      "mean_timeLoss": 1490.1695820966402
+    },
+    {
+      "active": 4120,
+      "arrived": 6843,
+      "entered": 10963,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 5883,
+      "mean_departDelay": 1834.4281923703652,
+      "mean_timeLoss": 1426.5632268787842
+    },
+    {
+      "active": 4504,
+      "arrived": 6869,
+      "entered": 11373,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 5473,
+      "mean_departDelay": 1696.0703160960488,
+      "mean_timeLoss": 1532.842507420159
+    },
+    {
+      "active": 4279,
+      "arrived": 5291,
+      "entered": 9570,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 7276,
+      "mean_departDelay": 2225.838393871745,
+      "mean_timeLoss": 1492.93511100558
+    },
+    {
+      "active": 4403,
+      "arrived": 6643,
+      "entered": 11046,
+      "scheduled": 16846,
+      "status": "VERIFIED SOFTWARE TEST; standstills UNKNOWN without FCD",
+      "waiting_to_enter": 5800,
+      "mean_departDelay": 1788.9471827141167,
+      "mean_timeLoss": 1518.1400255253473
+    }
+  ],
+  "wide_finished_range_reported_in_TASK3": [
+    5681,
+    7253
+  ],
+  "reported_northern_crossings": [
+    "480725478",
+    "cluster_14462691068_14462691069_1772497695",
+    "cluster_14041902230_14045785011_1423579049",
+    "6989224501"
+  ],
+  "northern_signal_timings": "ASSUMED; not repaired",
+  "new_large_100_runs": 0
+}

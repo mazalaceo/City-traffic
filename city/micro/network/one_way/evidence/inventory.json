@@ -1,0 +1,11 @@
+{
+  "conditional_rules": 15,
+  "extract_times": {
+    "relations": "2026-12-30T04:45:05Z",
+    "roads": "2026-12-30T04:45:05Z"
+  },
+  "ignored_active_conditional": 7,
+  "rules": 370,
+  "status": "VERIFIED supplied extract inventory; MAPPED rules",
+  "unresolved": 332
+}

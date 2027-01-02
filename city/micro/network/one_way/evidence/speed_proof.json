@@ -1,0 +1,15 @@
+{
+  "cars": 16846,
+  "fcd_in_new_learning_command": false,
+  "fields": [
+    "entered",
+    "arrived",
+    "active",
+    "waiting_to_enter",
+    "scheduled_depart",
+    "departDelay",
+    "timeLoss"
+  ],
+  "missing_planned_routes_filled": 6366,
+  "status": "VERIFIED SOFTWARE TEST: exact same-seed per-car accounting"
+}

@@ -1,0 +1,9 @@
+{
+  "points": [[1000000, 1000000], [1000100, 1000050], [1000200, 1000000]],
+  "lanes": 1,
+  "speed": 10,
+  "ends": [
+    {"node": "A", "turns": [["approach_w", "extra_street"], ["-extra_street", "-approach_w"]]},
+    {"node": "B", "turns": [["extra_street", "approach_e"], ["-approach_e", "-extra_street"]]}
+  ]
+}

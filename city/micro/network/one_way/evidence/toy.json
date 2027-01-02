@@ -1,0 +1,93 @@
+{
+  "forbidden_turn_refused": true,
+  "rows": [
+    {
+      "active": 0,
+      "arrived": 2,
+      "bridge_north": 0,
+      "bridge_south": 0,
+      "case": "before",
+      "collisions": 0,
+      "departDelay_sum": 0.0,
+      "end": 200,
+      "entered": 2,
+      "lifts": 0,
+      "mean_departDelay": 0.0,
+      "mean_timeLoss": 10.16,
+      "moved_on_after300s": 0,
+      "per_car_sha256": "0c45c4dfb5cca77238c941d352b5d3cc767e1ed0a9d2bb19999e1bc8c9c11136",
+      "queue_sha256": "ffc24e699c71e3e3ada28125ac75955dd0fd7f3dbe8321581995d1972a2d722b",
+      "scheduled": 2,
+      "stand_places": {},
+      "status": "VERIFIED SOFTWARE TEST; no traffic exam",
+      "stood300": 0,
+      "timeLoss_sum": 20.32,
+      "used_new_street": 0,
+      "waiting_to_enter": 0
+    },
+    {
+      "active": 0,
+      "arrived": 2,
+      "bridge_north": 0,
+      "bridge_south": 0,
+      "case": "after",
+      "collisions": 0,
+      "departDelay_sum": 0.0,
+      "end": 200,
+      "entered": 2,
+      "lifts": 0,
+      "mean_departDelay": 0.0,
+      "mean_timeLoss": 4.705,
+      "moved_on_after300s": 0,
+      "per_car_sha256": "e93187573a999c511f9360f6b63ef3454e1ac2cf2f918daf7cb4726c659aaf58",
+      "queue_sha256": "ffc24e699c71e3e3ada28125ac75955dd0fd7f3dbe8321581995d1972a2d722b",
+      "scheduled": 2,
+      "stand_places": {},
+      "status": "VERIFIED SOFTWARE TEST; no traffic exam",
+      "stood300": 0,
+      "timeLoss_sum": 9.41,
+      "used_new_street": 2,
+      "waiting_to_enter": 0
+    }
+  ],
+  "status": "VERIFIED SOFTWARE TEST; invented geometry ASSUMED, no real proposal",
+  "variant_proof": {
+    "allowed_extra_turns": [
+      [
+        "-approach_e",
+        "-extra_street"
+      ],
+      [
+        "-extra_street",
+        "-approach_w"
+      ],
+      [
+        "approach_w",
+        "extra_street"
+      ],
+      [
+        "extra_street",
+        "approach_e"
+      ]
+    ],
+    "changed_approaches": [
+      "-approach_e",
+      "-approach_w",
+      "-around_a",
+      "-around_b",
+      "approach_e",
+      "approach_w",
+      "around_a",
+      "around_b"
+    ],
+    "end_junctions": [
+      "A",
+      "B"
+    ],
+    "proposal_sha256": "d7998e36c301af8327a52b0efae5a57640db7f904c643209acb501c5438af26a",
+    "result_sha256": "07150e912fa2e5d425dd2eda665d4fca9d052f8f5dd1228de3ad931cfed35f37",
+    "source_sha256": "789ae8a82558e7cca04e567fe067ef3f04f09c020c4aae0a2745911172ddfa65",
+    "status": "VERIFIED local byte patch SOFTWARE TEST; geometry ASSUMED from supplied proposal",
+    "unchanged_elements": 18
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "counts": [
+    {
+      "case": "before",
+      "events": 1,
+      "place": "13068207351"
+    },
+    {
+      "case": "before",
+      "events": 22,
+      "place": "13827317941"
+    },
+    {
+      "case": "before",
+      "events": 29,
+      "place": "13912743044"
+    },
+    {
+      "case": "before",
+      "events": 6,
+      "place": "1601410428"
+    },
+    {
+      "case": "before",
+      "events": 1,
+      "place": "1709516927"
+    },
+    {
+      "case": "before",
+      "events": 2,
+      "place": "1709516939"
+    },
+    {
+      "case": "before",
+      "events": 10,
+      "place": "cluster_10000000057678_10000000057682"
+    },
+    {
+      "case": "before",
+      "events": 1,
+      "place": "cluster_13912743065_480748151"
+    },
+    {
+      "case": "wide",
+      "events": 1,
+      "place": "10000000057890"
+    },
+    {
+      "case": "wide",
+      "events": 109,
+      "place": "13912743044"
+    },
+    {
+      "case": "wide",
+      "events": 8,
+      "place": "1709516939"
+    },
+    {
+      "case": "wide",
+      "events": 4,
+      "place": "6371782304"
+    },
+    {
+      "case": "wide",
+      "events": 11,
+      "place": "cluster_10000000057678_10000000057682"
+    }
+  ],
+  "events_with_inherited_collider_geometry": 92,
+  "events_with_inherited_overlap_candidates": 2,
+  "status": "VERIFIED twenty evaluated mornings per map"
+}

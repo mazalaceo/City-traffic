@@ -1,0 +1,91 @@
+{
+  "candidate_cycle_runs": 16,
+  "projection": {
+    "cars": 3738,
+    "projected_retained_ends": 258,
+    "status": "VERIFIED exact lane-0 projection; reference ASSUMED"
+  },
+  "status": "VERIFIED SOFTWARE TEST; no city exam",
+  "summary": {
+    "before": {
+      "active": [
+        0,
+        1178
+      ],
+      "all_finished": 6,
+      "area_pass": 14,
+      "arrived": [
+        1848,
+        3738
+      ],
+      "bridge_north": [
+        136,
+        1013
+      ],
+      "bridge_south": [
+        261,
+        936
+      ],
+      "collisions": [
+        1,
+        8
+      ],
+      "mean_departDelay": [
+        0.4646522204387379,
+        689.4611313720796
+      ],
+      "mean_timeLoss": [
+        56.27406099518456,
+        1394.3620706260028
+      ],
+      "stood300": [
+        0,
+        1178
+      ],
+      "waiting_to_enter": [
+        0,
+        712
+      ]
+    },
+    "wide": {
+      "active": [
+        0,
+        0
+      ],
+      "all_finished": 20,
+      "area_pass": 20,
+      "arrived": [
+        3738,
+        3738
+      ],
+      "bridge_north": [
+        1013,
+        1013
+      ],
+      "bridge_south": [
+        936,
+        936
+      ],
+      "collisions": [
+        0,
+        78
+      ],
+      "mean_departDelay": [
+        0.4255939004815414,
+        159.48418138041725
+      ],
+      "mean_timeLoss": [
+        53.2944328517924,
+        333.83060192616404
+      ],
+      "stood300": [
+        0,
+        578
+      ],
+      "waiting_to_enter": [
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "VERIFIED controlled checkpoint interruption SOFTWARE TEST",
+  "interruption": "derived details log failed after state.npz replacement; generated blocking directory removed",
+  "resumed_without_repeating_day_1": true,
+  "last_observed_day": 4,
+  "real_power_loss_tested": false
+}
