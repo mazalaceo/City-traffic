@@ -8,8 +8,23 @@ def one(pattern, text, flags=0):
     m = list(re.finditer(pattern, text, flags))
     if len(m) != 1: raise ValueError(f'{len(m)} matches for {pattern}')
     return m[0]
+def without_waiting_place(text, start, end):
+    """A turn that waits in the middle of the crossing is stored as two paths with a waiting place between them. Before the removal the first path and the
+    waiting place are taken out, so that the turn is one path like all others. Only ever used for a turn that is removed right after."""
+    for m in list(re.finditer(r'[ \t]*<connection from="%s" to="%s" [^\n]* via="([^"]+)"[^\n]*\n' % (re.escape(start), re.escape(end)), text)):
+        a = m[1]; edge = a.rsplit('_', 1)[0]
+        second = re.findall(r'[ \t]*<connection from="%s" to="%s" [^\n]* via="([^"]+)"[^\n]*\n' % (re.escape(edge), re.escape(end)), text)
+        if not second: continue
+        if len(second) != 1: raise ValueError('more than one lane waits: not handled here')
+        b = second[0]; place = one(r'[ \t]*<junction id="%s" type="internal"[^\n]*\n' % re.escape(b), text)[0]
+        text = text.replace(place, '', 1).replace(m[0], m[0].replace('via="%s"' % a, 'via="%s"' % b), 1)
+        text = text.replace(one(r'[ \t]*<connection from="%s" [^\n]*\n' % re.escape(edge), text)[0], '', 1)
+        text = text.replace(one(r'    <edge id="%s" function="internal".*?</edge>\n' % re.escape(edge), text, re.S)[0], '', 1)
+        if re.search('(?<![0-9A-Za-z_])%s(?![0-9])' % re.escape(a), text): raise ValueError('first path still mentioned: ' + a)
+    return text
 def remove(text, start, end):
     """One turn = all its connection lines from road `start` to road `end`."""
+    text = without_waiting_place(text, start, end)
     first = [m for m in re.finditer(r'[ \t]*<connection from="%s" to="%s" [^\n]*\n' % (re.escape(start), re.escape(end)), text)]
     if not first: raise ValueError('no such turn')
     if any(' tl="' in m[0] for m in first): raise ValueError('turn has a light: not handled here')

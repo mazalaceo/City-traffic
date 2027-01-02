@@ -23,3 +23,12 @@ Area cut 200 m north of the bridge: ASSUMED that nothing further north holds car
 **Expected** (written before the runs): the old map locks up in most mornings, as on 2 January (6 of 20 cleared). Closing one rare turn will not repair that. The cases with one-way sides will look better.
 If so, that is NOT a reason to prefer them. It means that the two-way map has a drawing or behaviour fault still to be found, or that the modelled demand is too high there.
 **Next step after the runs:** find where the lock-ups of `both2` start. Repairs must be justified by the shape of the street alone.
+
+## Added 2 January 2027, 17:10 UTC, before the run: case `noslip`
+What we saw first: all 5 locked mornings of `both2` (30038, 30050, 30056, 30074, 30095) start at the same place with the same move: a car going
+south passes the lights at the bridge, then wants to turn LEFT into the short slip road 7 m later (`1526814848#0` -> `1513454028#0`). It waits for a
+gap, the car behind it blocks the lights, and the cars that should give it the gap stand behind the lights.
+- Case `noslip` = `both2` with this one turn closed. Same trips, same 10 learning mornings, same 100 mornings.
+- It answers one question: is this turn THE cause of the locks that are left? Expected if yes: 0 or very few locked mornings.
+- It does NOT answer whether the turn is legal. That is UNKNOWN and goes to the owner. If it is legal today, the turn stays and the repair must be in
+  the drawing of the crossing (two crossings 15 m apart), never by closing it. `noslip` is not used as the map before that answer.

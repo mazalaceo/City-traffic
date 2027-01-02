@@ -2,7 +2,7 @@
 
 2 January 2027. Asked by the owner after the Zaisan ring: a one-way rule of 2023 was temporary, and we had treated it as today's rule.
 **Nothing in the maps was changed because of this list.** A rule is changed only after evidence or a local person says what is true today.
-Full list with sources: `register.csv` (14 rows). *Junction = crossing of streets. OpenStreetMap = the free public map our roads come from.*
+Full list with sources: `register.csv` (16 rows). *Junction = crossing of streets. OpenStreetMap = the free public map our roads come from.*
 
 ## Short answer
 - **One strong suspect is in our maps today:** the crossing by Khusug Trade on Ажилчны гудамж (row 4). In March 2023 it became a one-way loop
@@ -14,6 +14,18 @@ Full list with sources: `register.csv` (14 rows). *Junction = crossing of street
   Continental hotel crossing (row 9). They may have been lifted since: UNKNOWN.
 - One short street by the Flower centre (row 7) may run the wrong way in our maps.
 - The short closures for new asphalt in autumn 2024 left no trace that we found. No unfinished road piece is in our maps.
+
+## Zaisan ring, south side (A) and west side: looked at separately
+- January 2023: the whole ring became one-way, "for a 21-day trial" in the traffic centre's words.
+- May 2023: still one-way by day. At night the WEST side (ХААИС crossing to the KFC crossing) and the north side turned round.
+- 29 September 2023, opening of the new bridge: a traffic official still talks about cars that "circle the ring" ([ikon.mn](https://ikon.mn/n/2yxp)). A hint, not a rule.
+- After that we found nothing with a date. OpenStreetMap still says one-way on all four sides, also on the two sides where the owner knows it is over,
+  so it proves nothing about the other two.
+- **Result: UNKNOWN.** That east and north are two-way again makes it likely that the whole ring is, but that is a guess, and both stay open cases.
+
+## The same kind of fault as the illegal left turn: turns into slip roads
+A slip road is the short lane beside a crossing for turning right. Our maps often also allow other turns into or out of it. `slip_turns.csv` lists 71 such
+places within 120 m of a light; modelled cars use 41 of them. A hit is a place to check, not an error: some are normal joins.
 
 ## How we looked
 1. Every street in our map data (1,921 pieces): tags with hours, "reversible", notes, construction. Only the Zaisan ring has one-way hours.

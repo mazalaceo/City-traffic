@@ -43,3 +43,20 @@ def test_nothing_is_left_of_the_path_and_the_rest_is_untouched():
 def test_it_refuses_what_it_cannot_do():
     with pytest.raises(ValueError): remove(net(), 'a', 'y')                   # no such turn
     with pytest.raises(ValueError): remove(net(' tl="L" linkIndex="0"'), 'a', 'x')
+
+
+def waiting(text):
+    """The same junction, but the path b -> y waits in the middle: J_7 first, then the waiting place, then J_2."""
+    text = text.replace('<connection from="b" to="y" fromLane="0" toLane="0" via=":J_2_0"', '<connection from="b" to="y" fromLane="0" toLane="0" via=":J_7_0"')
+    text = text.replace('    <junction id="J"', '    <edge id=":J_7" function="internal">\n        <lane id=":J_7_0"/>\n    </edge>\n    <junction id="J"', 1)
+    text = text.replace('    <junction id=":J_9_0"', '    <junction id=":J_2_0" type="internal" incLanes=":J_7_0 a_0" intLanes=":J_1_0" />\n    <junction id=":J_9_0"', 1)
+    return text.replace('</net>', '    <connection from=":J_7" to="y" fromLane="0" toLane="0" via=":J_2_0" dir="l" state="m" />\n</net>')
+
+
+def test_a_turn_with_a_waiting_place_leaves_the_same_map_as_one_without():
+    assert waiting(net()) != net() and remove(waiting(net()), 'b', 'y') == remove(net(), 'b', 'y')
+
+
+def test_removing_another_turn_keeps_the_waiting_place():
+    new = remove(waiting(net()), 'a', 'x')
+    assert ':J_7_0' in new and '<junction id=":J_2_0" type="internal"' in new
