@@ -1,7 +1,11 @@
 # Decisions of the owner, the adviser and the advisory board
 Newest first. Earlier verdicts stay as they are: a new rule never turns an old FAIL into a pass.
 
-## 2 January 2027, 05:00 UTC (who writes the code)
+## 2 January 2027, 05:10 UTC (who writes the code, final)
+The owner upgraded the OpenAI plan and took back the decision of 05:00 below. Developer lanes are GPT-6.1 Sol at high effort on the Codex subscription, used when needed. The main session does the hardest work itself.
+Still valid: no API billing and no other model without approval.
+
+## 2 January 2027, 05:00 UTC (who writes the code; taken back at 05:10)
 For a while the developer lanes are Sonnet 5.6 at medium effort instead of GPT-6.1 Sol, because the owner's weekly Codex allowance would run out before it resets.
 No Codex lane starts until the owner says so. Planning, review and the key checks stay with the main session. This replaces the "Work lanes" line of 1 January below.
 
