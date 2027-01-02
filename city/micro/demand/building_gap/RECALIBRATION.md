@@ -1,5 +1,7 @@
 # A training-only refit: design, no run
 
+> **2 January 2027:** the existing driving times have unclear usage rights. Proposal to the board: do not use them as training observations until the supplier answers. See [the feasibility report](../../validation/FEASIBILITY.md), decision 3.
+
 ASSUMED proposal for review. No observations, fit or exam were opened or run.
 VERIFIED code references below describe the supplied implementation, not a
 verified travel model. All future simulations remain SOFTWARE TESTS until

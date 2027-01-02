@@ -59,6 +59,9 @@ Label of every micro result: SOFTWARE TEST, not traffic. Exam of the older stati
 11 % median error (10/10), junctions 11 % (5/6 within 35 %). **No vehicle simulation has ever taken an exam.**
 87,841 trips/h is a calibrated scenario (20 kept settings: 71,049-112,736), never "measured".
 
+**2 January, 06:30 UTC.** Study of outside traffic measurements finished as a desk study: `city/micro/validation/`. Waiting for the board: 8 decisions at the end of `FEASIBILITY.md`.
+Until decided, the driving times in `city/private/` are not to be used for anything new. Comparison 1 was not touched and is still running.
+
 ## 1. Where the code is
 - Repository `mazalaceo/city-traffic`, branch `ccr-fc32bb1c-r7iib7` (it is also the default branch, so no pull request).
 - Last development commit before this file: `9a9b703`. Uncommitted work at that moment: **none**.

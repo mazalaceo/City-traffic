@@ -46,3 +46,8 @@ Work lanes: the owner's subscription, GPT-6.1 Sol, high. No API billing and no o
 ## Kept closed on purpose (1 January 2027)
 The public report of the traffic control centre for 2022 mentions car counts at 50 crossings. They were NOT opened or read; only the names of the crossings were seen. Counts we have never used could later serve as a fresh exam.
 Owner and adviser decide if and how. Until then nobody, lanes included, opens those pages.
+
+## Separate study of outside traffic measurements (owner, 2 January 2027)
+OpenStreetMap stays our editable road map. Study existing driving times, Google Routes API and Roads Management Insights, and design a future validation with own journeys and junction counts as primary evidence.
+Limits: calibration and exam data stay separate; the sealed exam stays closed; buy nothing; collect no more Google data; do not scrape Google Maps; do not change the present benchmark; do not delay development.
+Result: `validation/FEASIBILITY.md` and `validation/ARCHITECTURE.md`, waiting for the board. Nothing in them is approved yet.
