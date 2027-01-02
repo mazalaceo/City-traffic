@@ -1,6 +1,10 @@
 # Decisions of the owner, the adviser and the advisory board
 Newest first. Earlier verdicts stay as they are: a new rule never turns an old FAIL into a pass.
 
+## 2 January 2027, 05:00 UTC (who writes the code)
+For a while the developer lanes are Sonnet 5.6 at medium effort instead of GPT-6.1 Sol, because the owner's weekly Codex allowance would run out before it resets.
+No Codex lane starts until the owner says so. Planning, review and the key checks stay with the main session. This replaces the "Work lanes" line of 1 January below.
+
 ## 1 January 2027, 16:00 UTC (the adviser looked into two crossings)
 1. **Хайлаастын уулзвар:** that a light exists there is HIGHLY PROBABLE. Its timings, phases and whether it works today are UNVERIFIED. Light programs may be tried in experiments under the rules below (several programs, none chosen by its result).
    Checked by us: the city writes 1 km from 32-ын тойрог; our maps give 988-1015 m. A second city text gives 4 km from the avenue to the Хайлааст terminus; our map gives 4.06 km.
