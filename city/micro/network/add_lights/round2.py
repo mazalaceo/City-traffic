@@ -229,7 +229,7 @@ def summary(runs):
             raise ValueError('Mornings are missing at ' + place)
         control = dict(forward=judge(none, none2), backward=judge(none2, none))
         usable = not (control['forward']['fault'] or control['backward']['fault'])
-        tests = {c: judge(none, by[c]) for c in ('rule', 'alternative')}
+        tests = {c: judge(none, by[c]) for c in CASES[2:]}
         out[place] = dict(
             control=control, rule_usable=usable, tests=tests,
             verdict={c: 'CANNOT TELL' if not usable else 'SHOWN FAULT' if t['fault'] else 'NO EXTRA FAULT SHOWN' for c, t in tests.items()},
