@@ -1,0 +1,9 @@
+work/
+runs/
+clearance_runs/
+*pilot_runs/
+inventory.csv
+main_street_exposures.csv
+boundary_evidence.json
+minimal_evidence.json
+narrow_evidence.json

@@ -1,0 +1,27 @@
+[
+  {
+    "case": 4,
+    "variant": "before",
+    "increased_independent_intrusions": 1
+  },
+  {
+    "case": 5,
+    "variant": "move",
+    "increased_independent_intrusions": 0
+  },
+  {
+    "case": 5,
+    "variant": "before",
+    "increased_independent_intrusions": 0
+  },
+  {
+    "case": 20,
+    "variant": "move",
+    "increased_independent_intrusions": 0
+  },
+  {
+    "case": 20,
+    "variant": "before",
+    "increased_independent_intrusions": 0
+  }
+]

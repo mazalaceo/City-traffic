@@ -1,0 +1,80 @@
+{
+  "status": "SOFTWARE TEST; MAPPED geometry; VERIFIED file counts",
+  "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "routes_sha256": "dbfc6db417af8f32627b9dac774141d5e50c0b513baf518066445f8dcba0ebdf",
+  "vehicles": 87841,
+  "passenger_lane_connections": 211110,
+  "true_t": {
+    "lane_turns": 12451,
+    "used_lane_turns": 7798
+  },
+  "true_t_edge_pair_uses": 36141,
+  "counts": {
+    "b": {
+      "lane_turns": 2233,
+      "used_lane_turns": 370,
+      "edge_pairs": 2230,
+      "distinct_edge_pair_uses": 3624,
+      "main_lane_turns": 365,
+      "radius_below": {
+        "9": 2175,
+        "10": 2188,
+        "11": 2202,
+        "12": 2207
+      }
+    },
+    "c": {
+      "lane_turns": 1998,
+      "used_lane_turns": 261,
+      "edge_pairs": 1998,
+      "distinct_edge_pair_uses": 1918,
+      "main_lane_turns": 288,
+      "radius_below": {
+        "9": 264,
+        "10": 471,
+        "11": 662,
+        "12": 1086
+      }
+    }
+  },
+  "named": {
+    "junction": "13912743044",
+    "x": "32987.60",
+    "y": "25875.76",
+    "lon": 106.9162147,
+    "lat": 47.8870054,
+    "from_edge": "-1526720477~4",
+    "to_edge": "1000000016535#1",
+    "from_lane": "0",
+    "to_lane": "0",
+    "from_name": "\u0414\u04af\u043d\u0436\u0438\u043d\u0433\u0430\u0440\u0430\u0432\u044b\u043d \u0433\u0443\u0434\u0430\u043c\u0436",
+    "to_name": "UNKNOWN",
+    "from_class": "highway.primary",
+    "to_class": "highway.residential",
+    "heading_deg": 178.8545,
+    "sideways_m": 4.6941,
+    "lengthwise_m": 0.3956,
+    "path_length_m": 4.71,
+    "drawn_length_m": 4.7107,
+    "min_radius_m": 757.5784,
+    "entry_heading_jump_deg": 85.0683,
+    "exit_heading_jump_deg": 93.608,
+    "radius_upper_bound_m": 1.5091,
+    "radius_screen_m": 1.5091,
+    "below_9m": true,
+    "below_10m": true,
+    "below_11m": true,
+    "below_12m": true,
+    "direction": "l",
+    "light": false,
+    "light_id": "",
+    "edge_pair_uses": 31,
+    "lane_uses": "UNKNOWN",
+    "kind": "b",
+    "main_road": true,
+    "internal_lanes": ":13912743044_11_0 :13912743044_13_0",
+    "geometry_status": "MAPPED OpenStreetMap-derived v25p",
+    "uses_status": "VERIFIED routes.rou.xml edge pairs",
+    "physical_street_identity": "UNKNOWN"
+  }
+}

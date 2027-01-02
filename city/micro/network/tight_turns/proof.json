@@ -1,0 +1,10 @@
+{
+  "status": "VERIFIED direct source comparison; SOFTWARE TEST infrastructure",
+  "original_inner_crossings_match": 21,
+  "variant_structural_gates_pass": 63,
+  "true_t_full_path_passenger_permissions_checked": 12451,
+  "net_sha256": "b27c167118296daff6fc823f100be49a7db87582e24b244fce7c95d42532a598",
+  "routes_sha256": "dbfc6db417af8f32627b9dac774141d5e50c0b513baf518066445f8dcba0ebdf",
+  "source_net_unchanged": true,
+  "source_routes_unchanged": true
+}

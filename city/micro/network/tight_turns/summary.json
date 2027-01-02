@@ -1,0 +1,32 @@
+{
+  "status": "SOFTWARE TEST; VERIFIED saved laboratory outputs, no city inference",
+  "runs": 7560,
+  "expected_runs": 7560,
+  "complete_grid": true,
+  "control_runs": 3780,
+  "failed_control_runs": 0,
+  "control_collisions": 0,
+  "turn_runs": 3780,
+  "turn_collisions": 191,
+  "all_gate_rows": 36,
+  "independent_all_gate_rows": 33,
+  "following_only_case": 17,
+  "changed_repair_gate_rows": [
+    {
+      "case": 5,
+      "variant": "before"
+    },
+    {
+      "case": 5,
+      "variant": "move"
+    }
+  ],
+  "min_memory_mb": 12111,
+  "max_run_wall_s": 0.713,
+  "end_range_s": [
+    160,
+    524
+  ],
+  "source_net_unchanged": true,
+  "source_routes_unchanged": true
+}

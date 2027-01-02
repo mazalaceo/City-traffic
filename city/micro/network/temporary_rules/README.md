@@ -2,7 +2,7 @@
 
 2 January 2027. Asked by the owner after the Zaisan ring: a one-way rule of 2023 was temporary, and we had treated it as today's rule.
 **Nothing in the maps was changed because of this list.** A rule is changed only after evidence or a local person says what is true today.
-Full list with sources: `register.csv` (16 rows). *Junction = crossing of streets. OpenStreetMap = the free public map our roads come from.*
+Full list with sources: `register.csv` (17 rows). *Junction = crossing of streets. OpenStreetMap = the free public map our roads come from.*
 
 ## Short answer
 - **One strong suspect is in our maps today:** the crossing by Khusug Trade on Ажилчны гудамж (row 4). In March 2023 it became a one-way loop

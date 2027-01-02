@@ -1,0 +1,13 @@
+{
+  "status": "SOFTWARE TEST; separate 0.05 s measurement",
+  "runs": 120,
+  "turning_clearances_observed": 60,
+  "expected_turning_clearances": 60,
+  "clearance_min_s": 1.4,
+  "clearance_max_s": 1.4,
+  "control_collisions": 0,
+  "unfinished_runs": 0,
+  "turning_body_overlap_runs": 20,
+  "max_run_wall_s": 0.583,
+  "turning_collision_events": 0
+}

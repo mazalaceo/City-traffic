@@ -31,8 +31,9 @@ In a locked morning the delay of cars that never arrive is counted only up to th
   drawing, not of a rule.
 
 ## Still wrong in all maps
-About 3 to 8 collisions per morning in the simulation, most at one crossing on the north-east of the ring (`13912743044`). Not explained yet; the cause found earlier
-belonged to the widened ring, which is not used here. This alone is a reason not to read the delays as a forecast.
+About 3 to 8 collisions per morning in the simulation, most at one crossing on the north-east of the ring (`13912743044`). Cause: the map lets cars turn back into
+a lane only 4.7 m beside their own, which an ordinary car cannot do in one move (`../tight_turns/README.md`). Not repaired: whether the turn exists on the street is UNKNOWN.
+This alone is a reason not to read the delays as a forecast.
 
 ## Files
 `results.csv` (all numbers), `proof.json` (fingerprints of the maps). The benchmark maps `bench60` and `v25p` were compared before and after: unchanged.

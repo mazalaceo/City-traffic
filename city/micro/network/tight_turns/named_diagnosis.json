@@ -1,0 +1,136 @@
+{
+  "status": "SOFTWARE TEST; VERIFIED FCD and collision snapshots",
+  "geometry": {
+    "junction": "13912743044",
+    "x": "32987.60",
+    "y": "25875.76",
+    "lon": 106.9162147,
+    "lat": 47.8870054,
+    "from_edge": "-1526720477~4",
+    "to_edge": "1000000016535#1",
+    "from_lane": "0",
+    "to_lane": "0",
+    "from_name": "\u0414\u04af\u043d\u0436\u0438\u043d\u0433\u0430\u0440\u0430\u0432\u044b\u043d \u0433\u0443\u0434\u0430\u043c\u0436",
+    "to_name": "UNKNOWN",
+    "from_class": "highway.primary",
+    "to_class": "highway.residential",
+    "heading_deg": 178.8545,
+    "sideways_m": 4.6941,
+    "lengthwise_m": 0.3956,
+    "path_length_m": 4.71,
+    "drawn_length_m": 4.7107,
+    "min_radius_m": 757.5784,
+    "entry_heading_jump_deg": 85.0683,
+    "exit_heading_jump_deg": 93.608,
+    "radius_upper_bound_m": 1.5091,
+    "radius_screen_m": 1.5091,
+    "below_9m": true,
+    "below_10m": true,
+    "below_11m": true,
+    "below_12m": true,
+    "direction": "l",
+    "light": false,
+    "light_id": "",
+    "edge_pair_uses": 31,
+    "lane_uses": "UNKNOWN",
+    "kind": "b",
+    "main_road": true,
+    "internal_lanes": ":13912743044_11_0 :13912743044_13_0",
+    "geometry_status": "MAPPED OpenStreetMap-derived v25p",
+    "uses_status": "VERIFIED routes.rou.xml edge pairs",
+    "physical_street_identity": "UNKNOWN"
+  },
+  "variants": {
+    "base": {
+      "runs": 60,
+      "collision_events": 60,
+      "stopped_overlap_runs": 40,
+      "overlap_without_detector_runs": 0,
+      "collision_event_states": [
+        {
+          "lane": ":13912743044_13_0",
+          "stopped": false,
+          "count": 60
+        }
+      ],
+      "by_gap": {
+        "2": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 20
+        },
+        "4": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 20
+        },
+        "8": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 0
+        }
+      }
+    },
+    "move": {
+      "runs": 60,
+      "collision_events": 60,
+      "stopped_overlap_runs": 0,
+      "overlap_without_detector_runs": 0,
+      "collision_event_states": [
+        {
+          "lane": ":13912743044_13_0",
+          "stopped": false,
+          "count": 60
+        }
+      ],
+      "by_gap": {
+        "2": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 0
+        },
+        "4": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 0
+        },
+        "8": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 0
+        }
+      }
+    },
+    "before": {
+      "runs": 60,
+      "collision_events": 20,
+      "stopped_overlap_runs": 0,
+      "overlap_without_detector_runs": 40,
+      "collision_event_states": [
+        {
+          "lane": ":13912743044_11_0",
+          "stopped": false,
+          "count": 20
+        }
+      ],
+      "by_gap": {
+        "2": {
+          "runs": 20,
+          "collision_events": 20,
+          "stopped_overlap_runs": 0
+        },
+        "4": {
+          "runs": 20,
+          "collision_events": 0,
+          "stopped_overlap_runs": 0
+        },
+        "8": {
+          "runs": 20,
+          "collision_events": 0,
+          "stopped_overlap_runs": 0
+        }
+      }
+    }
+  },
+  "interpretation": "Mutual foe/yield entries exist. Unsafe standing footprint and later moving-body conflicts are distinct observations. Earlier waiting does not fix moving collisions. Exact internal gap-acceptance implementation is UNKNOWN; no source-level engine trace was run."
+}

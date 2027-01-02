@@ -1,0 +1,92 @@
+{
+  "status": "MAPPED OpenStreetMap-derived v25p edge and lane shapes; VERIFIED extraction",
+  "roads": {
+    "-1526720477~4": {
+      "attributes": {
+        "id": "-1526720477~4",
+        "from": "cluster_13912743065_480748151",
+        "to": "13912743044",
+        "name": "\u0414\u04af\u043d\u0436\u0438\u043d\u0433\u0430\u0440\u0430\u0432\u044b\u043d \u0433\u0443\u0434\u0430\u043c\u0436",
+        "priority": "12",
+        "type": "highway.primary",
+        "shape": "32928.53,25882.58 32939.77,25881.15 32974.69,25877.20 32975.72,25877.09 32987.60,25875.76"
+      },
+      "lanes": [
+        {
+          "id": "-1526720477~4_0",
+          "index": "0",
+          "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+          "speed": "16.67",
+          "length": "37.44",
+          "shape": "32931.07,25880.64 32939.58,25879.56 32968.26,25876.32"
+        }
+      ]
+    },
+    "1000000016535#1": {
+      "attributes": {
+        "id": "1000000016535#1",
+        "from": "13912743044",
+        "to": "cluster_13912743065_480748151",
+        "priority": "3",
+        "type": "highway.residential",
+        "spreadType": "center",
+        "shape": "32988.08,25877.29 32972.82,25880.45 32938.79,25884.99 32927.96,25885.02"
+      },
+      "lanes": [
+        {
+          "id": "1000000016535#1_0",
+          "index": "0",
+          "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+          "speed": "4.17",
+          "length": "37.28",
+          "shape": "32969.18,25880.94 32938.79,25884.99 32932.16,25885.01"
+        }
+      ]
+    },
+    "1526814849~1": {
+      "attributes": {
+        "id": "1526814849~1",
+        "from": "480748218",
+        "to": "13912743044",
+        "name": "\u0414\u04af\u043d\u0436\u0438\u043d\u0433\u0430\u0440\u0430\u0432\u044b\u043d \u0433\u0443\u0434\u0430\u043c\u0436",
+        "priority": "12",
+        "type": "highway.primary"
+      },
+      "lanes": [
+        {
+          "id": "1526814849~1_0",
+          "index": "0",
+          "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+          "speed": "16.67",
+          "length": "15.84",
+          "shape": "33008.26,25874.98 32992.53,25876.80"
+        }
+      ]
+    },
+    "1526814849~2": {
+      "attributes": {
+        "id": "1526814849~2",
+        "from": "13912743044",
+        "to": "cluster_13912743065_480748151",
+        "name": "\u0414\u04af\u043d\u0436\u0438\u043d\u0433\u0430\u0440\u0430\u0432\u044b\u043d \u0433\u0443\u0434\u0430\u043c\u0436",
+        "priority": "12",
+        "type": "highway.primary",
+        "shape": "32987.60,25875.76 32975.72,25877.09 32974.69,25877.20 32939.77,25881.15 32928.53,25882.58"
+      },
+      "lanes": [
+        {
+          "id": "1526814849~2_0",
+          "index": "0",
+          "disallow": "tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone",
+          "speed": "16.67",
+          "length": "37.28",
+          "shape": "32968.89,25879.47 32939.96,25882.74 32931.85,25883.77"
+        }
+      ]
+    }
+  },
+  "service_and_incoming_street_reference_shape_intersection": "LINESTRING EMPTY",
+  "minimum_reference_shape_distance_m": 1.5955468535863961,
+  "conclusion": "UNKNOWN physical crossing/kerb position. Stored reference lines do not uniquely support moving a lane endpoint. No endpoint variant built.",
+  "scope": "Lane clipping and offsetting can differ from mapped road reference lines. A reference line is not a kerb survey."
+}

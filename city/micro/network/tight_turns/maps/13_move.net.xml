@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+  <location netOffset="-610262.60,-5279643.03" convBoundary="0.00,0.00,73040.90,49570.44" origBoundary="106.475330,47.655838,107.466790,48.094438" projParameter="+proj=utm +zone=48 +ellps=WGS84 +datum=WGS84 +units=m +no_defs" />
+  <edge id=":2086205361_0" function="internal">
+    <lane id=":2086205361_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.42" length="7.94" shape="32866.66,31695.76 32865.14,31697.56 32864.13,31698.82 32863.18,31700.12 32861.83,31702.05" />
+  </edge>
+  <edge id=":2086205361_1" function="internal">
+    <lane id=":2086205361_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="7.68" shape="32864.63,31693.21 32863.33,31695.09 32862.64,31696.56 32861.81,31697.88 32860.09,31699.27" />
+    <lane id=":2086205361_1_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="7.18" shape="32864.63,31693.21 32863.11,31694.60 32861.77,31695.19 32860.31,31695.62 32858.39,31696.55" />
+  </edge>
+  <edge id=":2086205361_3" function="internal">
+    <lane id=":2086205361_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="4.94" length="9.03" shape="32859.99,31699.11 32858.21,31701.96 32857.92,31703.39 32859.11,31703.40 32861.78,31701.98" />
+  </edge>
+  <edge id="-1000000043697#0" from="boundary_0" to="2086205361" priority="3" type="highway.residential">
+    <lane id="-1000000043697#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="4.17" length="150.0" shape="32773.417448,31821.606613 32850.230000,31712.920000 32859.990000,31699.110000" />
+  </edge>
+  <edge id="1000000043697#0" from="2086205361" to="boundary_1" priority="3" type="highway.residential">
+    <lane id="1000000043697#0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="4.17" length="150.0" shape="32861.830000,31702.050000 32852.840000,31714.770000 32775.252111,31824.549527" />
+  </edge>
+  <edge id="666140128" from="boundary_2" to="2086205361" name="Цагдаагийн гудамж" priority="12" type="highway.primary" spreadType="center">
+    <lane id="666140128_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="150.0" shape="32964.490926,31582.054622 32874.610000,31686.520000 32866.660000,31695.760000" />
+    <lane id="666140128_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="150.0" shape="32962.460926,31579.504622 32872.580000,31683.970000 32864.630000,31693.210000" />
+  </edge>
+  <edge id="666140129" from="2086205361" to="boundary_3" name="Цагдаагийн гудамж" priority="12" type="highway.primary" spreadType="center">
+    <lane id="666140129_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="150.0" shape="32861.780000,31701.980000 32791.810000,31745.560000 32734.463591,31781.277544" />
+    <lane id="666140129_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="150.0" shape="32860.090000,31699.270000 32790.110000,31742.850000 32732.761300,31778.563866" />
+    <lane id="666140129_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="16.67" length="150.0" shape="32858.390000,31696.550000 32788.420000,31740.130000 32731.073591,31775.847544" />
+  </edge>
+  <junction id="2086205361" type="priority" x="32863.21" y="31697.32" incLanes="666140128_0 666140128_1 -1000000043697#0_0" intLanes=":2086205361_0_0 :2086205361_1_0 :2086205361_1_1 :2086205361_3_0" shape="32868.08,31697.54 32864.09,31692.53 32861.84,31693.78 32860.91,31693.98 32859.97,31694.17 32858.89,31694.51 32857.55,31695.20 32862.63,31703.34 32864.85,31701.45 32865.45,31700.59 32866.03,31699.68 32866.83,31698.69" customShape="1">
+    <request index="0" response="0000" foes="0000" cont="0" />
+    <request index="1" response="0000" foes="0000" cont="0" />
+    <request index="2" response="0000" foes="0000" cont="0" />
+    <request index="3" response="0000" foes="0000" cont="0" />
+  </junction>
+  <junction id="boundary_0" type="dead_end" x="32773.417448" y="31821.606613" incLanes="" intLanes="" shape="32773.417448,31821.606613" />
+  <junction id="boundary_1" type="dead_end" x="32775.252111" y="31824.549527" incLanes="1000000043697#0_0" intLanes="" shape="32775.252111,31824.549527" />
+  <junction id="boundary_2" type="dead_end" x="32964.490926" y="31582.054622" incLanes="" intLanes="" shape="32964.490926,31582.054622" />
+  <junction id="boundary_3" type="dead_end" x="32734.463591" y="31781.277544" incLanes="666140129_0 666140129_1 666140129_2" intLanes="" shape="32734.463591,31781.277544" />
+  <connection from="-1000000043697#0" to="666140129" fromLane="0" toLane="0" via=":2086205361_3_0" dir="r" state="M" />
+  <connection from="666140128" to="1000000043697#0" fromLane="0" toLane="0" via=":2086205361_0_0" dir="s" state="M" />
+  <connection from="666140128" to="666140129" fromLane="1" toLane="1" via=":2086205361_1_0" dir="L" state="M" />
+  <connection from="666140128" to="666140129" fromLane="1" toLane="2" via=":2086205361_1_1" dir="L" state="M" />
+  <connection from=":2086205361_0" to="1000000043697#0" fromLane="0" toLane="0" dir="s" state="M" />
+  <connection from=":2086205361_1" to="666140129" fromLane="0" toLane="1" dir="L" state="M" />
+  <connection from=":2086205361_1" to="666140129" fromLane="1" toLane="2" dir="L" state="M" />
+  <connection from=":2086205361_3" to="666140129" fromLane="0" toLane="0" dir="r" state="M" />
+</net>

@@ -1,0 +1,14 @@
+{
+  "status": "SOFTWARE TEST; geometry screen only, not observed collisions",
+  "checked_non_t_split_movements_at_main_through_nodes": 5628,
+  "same_incoming_lane_pairs_excluded": 5516,
+  "lane_pair_exposures": 1657,
+  "junctions": 900,
+  "turn_lane_connections": 1461,
+  "positive_body_sweep_exposures": 601,
+  "kinds": {
+    "ordinary_non_t": 1553,
+    "c": 86,
+    "b": 18
+  }
+}
