@@ -1,7 +1,11 @@
 # Decisions of the owner, the adviser and the advisory board
 Newest first. Earlier verdicts stay as they are: a new rule never turns an old FAIL into a pass.
 
-## 2 January 2027, 05:10 UTC (who writes the code, final)
+## 2 January 2027, 05:20 UTC (who does what; adds to 05:10)
+Sonnet 5.6: everything people see (app, simulation viewer, maps, charts). GPT-6.1 Sol, high, on the Codex subscription: backend. Main session: planning, review and the hardest tasks.
+Sonnet's effort was not named again; medium is kept, the owner's last stated choice.
+
+## 2 January 2027, 05:10 UTC (who writes the code)
 The owner upgraded the OpenAI plan and took back the decision of 05:00 below. Developer lanes are GPT-6.1 Sol at high effort on the Codex subscription, used when needed. The main session does the hardest work itself.
 Still valid: no API billing and no other model without approval.
 
