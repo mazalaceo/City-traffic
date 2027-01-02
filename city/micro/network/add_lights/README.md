@@ -32,6 +32,14 @@
 >   Delay did not choose the programme: "give way" was the base programme in PLAN.md before any run.
 > - **R28 and R40** stay out because we do not know which crossing the reports mean.
 >
+> **Provisional map v25y with the R16 light (2 January 2027).** Built from v25x with
+> `review_map.py --site R16 --kind rule --base v25x`; content SHA-256 `6aee6bc0e0ec3fab0e35cff7bc8d5879b063d341901e9c908ea6fbddea140c2a`.
+> A separate line-by-line comparison shows 14 changed lines (one crossing type, 13 movements) and 8 new ones (the light).
+> Breakage check: ONE city morning (D_s42, day 20, 26,352 cars) with and without the light. All cars entered, 26,348 finished in both,
+> no collision at R16. Delay on the road 112 s without and 119 s with the light, lifted cars 0 and 33: one pair CANNOT TELL better or worse
+> (earlier mornings with these trips, no light: 2 to 91 lifted cars). No lifted car is nearer than 1.2 km to the light. 18 are at Peace Avenue / Чингисийн өргөн чөлөө, where
+> the same morning on v25p, without the light, already lifted 13.
+>
 > **Known fault of the round-1 recorder:** a car that passed two watched crossings in a row was counted only at the
 > second. The program is repaired (`service_test.py`). I stopped the repeat of all 700 runs: collisions and overlaps
 > do not depend on it, and round 2 uses the repaired recorder. Round-1 "never discharged" flags (six, all at R28) are void.

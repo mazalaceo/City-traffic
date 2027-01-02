@@ -19,6 +19,9 @@
      visible (one bad, one good) such a car is the first. So this belongs to the jam, but is not enough to cause it. Six recordings; not a proof.
    - UNKNOWN: whether this left turn is allowed, has its own arrow, or where drivers wait. Do not change the light because traffic then flows better.
 
+5. **A fourth place that jams now and then** (found 2 January 2027, not studied yet): Энх тайваны өргөн чөлөө / Чингисийн өргөн чөлөө / Д.Сүхбаатарын гудамж (junctions `cluster_1270396026_2513512815`, `1241686844`).
+   Cars are lifted there in 2 of 15 mornings of D_s42, 0 of 15 of D_s7, 3 of 15 of N_s42, 5 of 15 of N_s7 on map v25p, and in at least 1 of 20 on the old map (road numbers may differ there, so this can miss some): up to 25 cars in a morning. Cause UNKNOWN.
+
 The recordings (24 MB) are not in the project; `replay.py` makes them again and proves that the lifts are identical. Checked in the review against map and logs: lengths, lanes, four first
 lifts, 119 lifts in 30 mornings.
 
