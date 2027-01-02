@@ -1,7 +1,9 @@
 # Development checkpoint, 2026-12-31 12:20 UTC (20:20 Ulaanbaatar)
 
 **NOW (2 January 2027, 11:15 UTC). COMPARISON 1 IS JUDGED: ACCEPTED.** Delay per car on the corrected map (v25p) is 0.77-0.83 of the reference (90 % range 0.75-0.86, limit 1.25): `../compare/comparison_1/RESULT.md`. Main-road trip ends, 30 % of the cars, SOFTWARE TEST.
-NEXT, in this order: round 3 for R43 (`../network/add_lights/PLAN3.md`, once); then v25y against the reference; then the plan for the fourth jam place; then an area near the Zaisan bridge with all modelled cars.
+**FOUND 12:20 UTC: the ring around Zaisan hill is one-way by day, both our maps have it two-way.** Lane `one_way` (GPT-6.1 Sol, high; runner `S/dev/lanes12`) builds the correction, moves trip ends, and makes a study area around Zaisan with all modelled cars.
+The older city model (the one with the exam) has the same fault; correcting it means a new exam. Comparison 2 is ON HOLD for this reason (`../compare/comparison_2/PLAN.md`, nothing run).
+NEXT, in this order: verdict of round 4 for R43 (`../network/add_lights/PLAN4.md`); review `one_way`; one new map with all corrections; comparison 2 with it; then the plan for the fourth jam place.
 Also: a JICA report with a traffic survey of 2022 was found. Its count tables are NOT read and stay sealed until the owner and adviser decide.
 
 **Earlier (1 January 2027, 17:00 UTC).** Owner decisions: `../DECISIONS.md`. Method for comparing maps, frozen before any run: `../compare/METHOD_1.md`.
